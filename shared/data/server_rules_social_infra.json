@@ -1,0 +1,4197 @@
+{
+  "meta": {
+    "schema_version": "1.0.0",
+    "domain": "social_world_warper_infra_sql",
+    "policy": "classic_2007_2010_anti_p2w_anti_idle",
+    "transport": "authoritative_websocket_wss_no_udp_11050",
+    "sources": [
+      "docs/22-auditoria-servidor-antigo.md",
+      "raw/wk3r-cs/ProjectInfinity/ProjectInfinity.Root/Handling.cs",
+      "raw/wk3r-cs/ProjectInfinity/ProjectInfinity.Root/PacketCreator.cs",
+      "raw/wk3r-cs/ProjectInfinity/ProjectInfinity.Root/GameServer.cs",
+      "raw/wk3r-cs/ProjectInfinity/ProjectInfinity.Root/ChannelServer.cs",
+      "raw/wk3r-cs/ProjectInfinity/ProjectInfinity.Classes/{Party,PartyForumListing,Guild,GVGMatch,Friend,Pet,PvPRoom,PvPLevel,MemoryStoneSavedMap,WonderGate,MonsterCardSet}.cs",
+      "arquivos/rage-2016/wonderkingtest.sql",
+      "wonder-world/server/internal/store/store.go"
+    ]
+  },
+  "audits": {
+    "pets": {
+      "source_json": "shared/data/pets.json",
+      "total_pets_in_json": 33,
+      "total_pets_in_us2010_dat": 33,
+      "total_pets_in_wk3r_dat": 33,
+      "petdata_sprite_files_loaded": 33,
+      "velocity_summary": {
+        "nonzero_velocity_count": 12,
+        "zero_velocity_count": 21,
+        "unique_velocity_pairs": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            2.0,
+            14.5
+          ],
+          [
+            3.5,
+            14.0
+          ]
+        ],
+        "nonzero_velocity_pets": [
+          {
+            "id": 2,
+            "name": "Healing Pet",
+            "vel_x": 2.0,
+            "vel_y": 14.5
+          },
+          {
+            "id": 3,
+            "name": "Pegasus",
+            "vel_x": 2.0,
+            "vel_y": 14.5
+          },
+          {
+            "id": 4,
+            "name": "Mud Man",
+            "vel_x": 2.0,
+            "vel_y": 14.5
+          },
+          {
+            "id": 5,
+            "name": "Ninja Robot",
+            "vel_x": 2.0,
+            "vel_y": 14.5
+          },
+          {
+            "id": 10,
+            "name": "Black Draco",
+            "vel_x": 3.5,
+            "vel_y": 14.0
+          },
+          {
+            "id": 11,
+            "name": "Black Dracan",
+            "vel_x": 3.5,
+            "vel_y": 14.0
+          },
+          {
+            "id": 12,
+            "name": "Black Drake",
+            "vel_x": 3.5,
+            "vel_y": 14.0
+          },
+          {
+            "id": 13,
+            "name": "Red Draco",
+            "vel_x": 3.5,
+            "vel_y": 14.0
+          },
+          {
+            "id": 14,
+            "name": "Red Dracan",
+            "vel_x": 3.5,
+            "vel_y": 14.0
+          },
+          {
+            "id": 15,
+            "name": "Red Drake",
+            "vel_x": 3.5,
+            "vel_y": 14.0
+          },
+          {
+            "id": 16,
+            "name": "Black Panda",
+            "vel_x": 3.5,
+            "vel_y": 14.0
+          },
+          {
+            "id": 17,
+            "name": "Pink Panda",
+            "vel_x": 3.5,
+            "vel_y": 14.0
+          }
+        ]
+      },
+      "fields_preserved_in_pets_json": [
+        "id",
+        "name",
+        "desc",
+        "vel_x",
+        "vel_y",
+        "raw_params_a (10 ints; index 8 == 100 satiety cap, indices 0..5 == base params)",
+        "raw_params_b (17 ints)",
+        "raw_tail (3 ints)",
+        "sprite (petdata_*.dat animations + pic_ids)"
+      ],
+      "fields_omitted_in_pets_json": [
+        "skip12 (3 ints after id — verified always [0, 0, 0] across all 33 pets)"
+      ],
+      "defects_found": [
+        {
+          "id": "PET-01",
+          "status": "fixed_step4",
+          "severity": "resolved",
+          "summary": "FIXED (Step 4): Pet #33 (Sagittarius / 12월 궁수자리) now decoded with cp949 in shared/data/pets.json (0 encoding mismatches across all 33 pets).",
+          "affected_entries": [],
+          "fix": "Decode basepetstatdata.dat strings with cp949 in scripts/extract_game_data.py (applied in Step 4)."
+        },
+        {
+          "id": "PET-02",
+          "status": "fixed_step4",
+          "severity": "resolved",
+          "summary": "FIXED (Step 4): All 21/21 Pet_Eggs in shared/data/items.json now resolve pet_id (1..33) from int32 at offset +860 (-10000 normalized to null).",
+          "affected_count": 0,
+          "verified_offset": 860,
+          "broken_offset": 859,
+          "fix": "Read int32 pet_id from data[o + 860] in scripts/extract_game_data.py (applied in Step 4; verified 21/21 non-zero)."
+        },
+        {
+          "id": "PET-03",
+          "severity": "low",
+          "summary": "Legacy Red Draco Egg (3933) and Black Draco Egg (3995) names are swapped relative to PetID 10 (Black Draco) and 13 (Red Draco).",
+          "details": [
+            {
+              "item_id": 3933,
+              "item_name": "Red Draco Egg",
+              "resolved_pet_id": 10,
+              "resolved_pet_name": "Black Draco",
+              "note": "Legacy baseitemdata.dat swaps Red/Black Draco egg names relative to basepetstatdata.dat IDs 10 (Black Draco) and 13 (Red Draco)."
+            },
+            {
+              "item_id": 3995,
+              "item_name": "Black Draco Egg",
+              "resolved_pet_id": 13,
+              "resolved_pet_name": "Red Draco",
+              "note": "Legacy baseitemdata.dat swaps Red/Black Draco egg names relative to basepetstatdata.dat IDs 10 (Black Draco) and 13 (Red Draco)."
+            }
+          ]
+        }
+      ],
+      "us2010_vs_wk3r_localization_diffs_count": 19,
+      "us2010_vs_wk3r_localization_diffs": [
+        {
+          "pet_id": 1,
+          "us2010_name": "Mecha Dragon",
+          "wk3r_name": "Mecha Dragon",
+          "name_changed": false,
+          "desc_changed": true
+        },
+        {
+          "pet_id": 10,
+          "us2010_name": "Black Draco",
+          "wk3r_name": "Black Draco",
+          "name_changed": false,
+          "desc_changed": true
+        },
+        {
+          "pet_id": 11,
+          "us2010_name": "Black Dracan",
+          "wk3r_name": "Black Dracan",
+          "name_changed": false,
+          "desc_changed": true
+        },
+        {
+          "pet_id": 12,
+          "us2010_name": "Black Drake",
+          "wk3r_name": "Black Drake",
+          "name_changed": false,
+          "desc_changed": true
+        },
+        {
+          "pet_id": 13,
+          "us2010_name": "Red Draco",
+          "wk3r_name": "Red Draco",
+          "name_changed": false,
+          "desc_changed": true
+        },
+        {
+          "pet_id": 14,
+          "us2010_name": "Red Dracan",
+          "wk3r_name": "Red Dracan",
+          "name_changed": false,
+          "desc_changed": true
+        },
+        {
+          "pet_id": 15,
+          "us2010_name": "Red Drake",
+          "wk3r_name": "Red Drake",
+          "name_changed": false,
+          "desc_changed": true
+        },
+        {
+          "pet_id": 18,
+          "us2010_name": "Misa Rabbit (M)",
+          "wk3r_name": "Choco Bun",
+          "name_changed": true,
+          "desc_changed": true
+        },
+        {
+          "pet_id": 19,
+          "us2010_name": "Misa Rabbit (F)",
+          "wk3r_name": "Cream Bun",
+          "name_changed": true,
+          "desc_changed": true
+        },
+        {
+          "pet_id": 20,
+          "us2010_name": "King Spirit",
+          "wk3r_name": "Fierce Ghoul",
+          "name_changed": true,
+          "desc_changed": true
+        },
+        {
+          "pet_id": 21,
+          "us2010_name": "Queen Spirit",
+          "wk3r_name": "Cute Ghoul",
+          "name_changed": true,
+          "desc_changed": true
+        },
+        {
+          "pet_id": 24,
+          "us2010_name": "Pisces",
+          "wk3r_name": "Mermaid",
+          "name_changed": true,
+          "desc_changed": false
+        },
+        {
+          "pet_id": 25,
+          "us2010_name": "Aries",
+          "wk3r_name": "Rammy",
+          "name_changed": true,
+          "desc_changed": false
+        },
+        {
+          "pet_id": 26,
+          "us2010_name": "Taurus",
+          "wk3r_name": "Cowbell",
+          "name_changed": true,
+          "desc_changed": false
+        },
+        {
+          "pet_id": 27,
+          "us2010_name": "Gemini",
+          "wk3r_name": "Twins",
+          "name_changed": true,
+          "desc_changed": false
+        },
+        {
+          "pet_id": 28,
+          "us2010_name": "Cancer",
+          "wk3r_name": "Crabby",
+          "name_changed": true,
+          "desc_changed": false
+        },
+        {
+          "pet_id": 29,
+          "us2010_name": "Leo",
+          "wk3r_name": "Leon",
+          "name_changed": true,
+          "desc_changed": false
+        },
+        {
+          "pet_id": 30,
+          "us2010_name": "Virgo",
+          "wk3r_name": "Sprite",
+          "name_changed": true,
+          "desc_changed": false
+        },
+        {
+          "pet_id": 31,
+          "us2010_name": "Libra",
+          "wk3r_name": "Angel",
+          "name_changed": true,
+          "desc_changed": false
+        }
+      ],
+      "unlinked_pets_without_egg_item": [
+        {
+          "pet_id": 2,
+          "name": "Healing Pet",
+          "role": "legacy_event_or_unlinked"
+        },
+        {
+          "pet_id": 3,
+          "name": "Pegasus",
+          "role": "legacy_event_or_unlinked"
+        },
+        {
+          "pet_id": 4,
+          "name": "Mud Man",
+          "role": "legacy_event_or_unlinked"
+        },
+        {
+          "pet_id": 5,
+          "name": "Ninja Robot",
+          "role": "legacy_event_or_unlinked"
+        },
+        {
+          "pet_id": 6,
+          "name": "6",
+          "role": "placeholder_slot"
+        },
+        {
+          "pet_id": 7,
+          "name": "7",
+          "role": "placeholder_slot"
+        },
+        {
+          "pet_id": 8,
+          "name": "8",
+          "role": "placeholder_slot"
+        },
+        {
+          "pet_id": 9,
+          "name": "9",
+          "role": "placeholder_slot"
+        },
+        {
+          "pet_id": 11,
+          "name": "Black Dracan",
+          "role": "evolution_stage"
+        },
+        {
+          "pet_id": 12,
+          "name": "Black Drake",
+          "role": "evolution_stage"
+        },
+        {
+          "pet_id": 14,
+          "name": "Red Dracan",
+          "role": "evolution_stage"
+        },
+        {
+          "pet_id": 15,
+          "name": "Red Drake",
+          "role": "evolution_stage"
+        }
+      ]
+    },
+    "maps": {
+      "source_index": "shared/data/maps_index.json",
+      "source_dir": "shared/data/maps/",
+      "counts": {
+        "maps_index_total": 403,
+        "parsed_map_jsons": 402,
+        "legacy_unparsed_maps": [
+          0
+        ],
+        "basemapdata_us2010": 392,
+        "basemapdata_wk3r": 391,
+        "basemapdata_us_only_ids": [
+          98
+        ],
+        "in_index_but_not_in_wk3r_basemapdata": [
+          0,
+          98,
+          121,
+          267,
+          268,
+          269,
+          270,
+          271,
+          272,
+          273,
+          996,
+          997
+        ],
+        "moprejen_files_on_disk_us2010": 402,
+        "moprejen_files_on_disk_wk3r": 402,
+        "moprejen_files_loaded_by_extractor": 402,
+        "moprejen_exact_eof_count": 397,
+        "maps_with_map_stat": 352,
+        "maps_with_minimap": 402
+      },
+      "field_preservation": {
+        "header_respawn_map_id": {
+          "preserved": true,
+          "maps_with_key": 402,
+          "nonzero_valid_targets": 400,
+          "zero_respawn_maps": [
+            {
+              "map_id": 35,
+              "name": "Dierona Temple"
+            },
+            {
+              "map_id": 300,
+              "name": "Tutorial"
+            }
+          ],
+          "invalid_targets": []
+        },
+        "portals": {
+          "preserved": true,
+          "total_portals": 841,
+          "portals_with_quest_id_condition": 30,
+          "portals_with_is_mission_map": 41,
+          "preserved_fields": [
+            "x",
+            "y",
+            "w",
+            "h",
+            "flag",
+            "target_map_id",
+            "target_map_name",
+            "quest_id_condition",
+            "is_mission_map"
+          ],
+          "omitted_fields": [
+            "unk1 (always 0), unk2 (50 nonzero), unk3 (15 nonzero) from RoundDataReader.cs:1891-1893"
+          ]
+        },
+        "footholds": {
+          "preserved": true,
+          "maps_with_footholds": 402,
+          "total_footholds": 29029,
+          "preserved_fields": [
+            "x",
+            "y",
+            "inc_x",
+            "inc_y",
+            "direction",
+            "direction_raw",
+            "area"
+          ],
+          "note": "Correctly applies tl_to_tr (y - 1 - inc_y) area adjustment matching RoundDataReader.cs:2134-2137."
+        },
+        "spawns_moprejen": {
+          "preserved_except_case_bug": true,
+          "all_402_moprejen_loaded": true,
+          "maps_with_spawns": 385,
+          "total_spawns_in_json": 6689,
+          "total_respawn_zones": 431,
+          "maps_with_respawn_zones": 385,
+          "total_extra_placements": 414,
+          "maps_with_extra_placements": 52,
+          "preserved_fields": [
+            "mob_id",
+            "mob_name",
+            "x (+58)",
+            "y",
+            "w (+58)",
+            "h",
+            "raw_x",
+            "raw_w",
+            "unk1"
+          ],
+          "missing_computed_field": "pre-bound foothold intersection (RoundDataReader.cs:2142-2156) is not pre-computed in JSON (spawn_has_foothold_binding=false); Go MapRoom should compute it on load."
+        }
+      },
+      "mission_maps": {
+        "maps_named_mission_map_count": 15,
+        "maps_named_mission_map_ids": [
+          10,
+          11,
+          16,
+          17,
+          27,
+          41,
+          45,
+          46,
+          47,
+          141,
+          148,
+          149,
+          181,
+          182,
+          183
+        ],
+        "mission_portal_target_map_ids": [
+          10,
+          11,
+          16,
+          17,
+          41,
+          45,
+          46,
+          47,
+          58,
+          59,
+          65,
+          141,
+          148,
+          149,
+          167,
+          180,
+          181,
+          182,
+          183,
+          396,
+          397,
+          398,
+          580,
+          900,
+          920,
+          921,
+          922,
+          991
+        ]
+      },
+      "defects_found": [
+        {
+          "id": "MAP-01",
+          "status": "fixed_step4",
+          "severity": "resolved",
+          "summary": "FIXED (Step 4): scripts/extract_game_data.py now matches MopRejenData_*.dat case-insensitively, loading all 402/402 files (recovering moprejendata_{206,376,393,400}.dat: +54 spawns, +7 portals, +5 respawn_zones, +3 extra_placements; 0 lost).",
+          "total_lost_spawns": 0,
+          "total_lost_portals": 0,
+          "affected_maps": [],
+          "fix": "Match MopRejenData_*.dat case-insensitively with re.IGNORECASE (applied in Step 4, mirroring RoundDataReader.cs:1857)."
+        },
+        {
+          "id": "MAP-02",
+          "severity": "medium",
+          "summary": "5 MopRejenData files do not terminate at exact EOF under the current parser (maps 267, 268, 269, 270, 996); 9 legacy maps use 86-byte portal stride.",
+          "non_eof_files": [
+            {
+              "map_id": 267,
+              "filename": "MopRejenData_267.dat",
+              "parsed_bytes": 773,
+              "file_size": 687,
+              "delta_bytes": -86
+            },
+            {
+              "map_id": 268,
+              "filename": "MopRejenData_268.dat",
+              "parsed_bytes": 1357,
+              "file_size": 555,
+              "delta_bytes": -802
+            },
+            {
+              "map_id": 269,
+              "filename": "MopRejenData_269.dat",
+              "parsed_bytes": 1381,
+              "file_size": 579,
+              "delta_bytes": -802
+            },
+            {
+              "map_id": 270,
+              "filename": "MopRejenData_270.dat",
+              "parsed_bytes": 1429,
+              "file_size": 627,
+              "delta_bytes": -802
+            },
+            {
+              "map_id": 996,
+              "filename": "MopRejenData_996.dat",
+              "parsed_bytes": 2707,
+              "file_size": 1099,
+              "delta_bytes": -1608
+            }
+          ],
+          "legacy_86b_portal_maps": [
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            271,
+            272,
+            273
+          ]
+        },
+        {
+          "id": "MAP-03",
+          "severity": "low",
+          "summary": "2 maps have header.respawn_map_id == 0 (300 Tutorial, 35 Dierona Temple); Go Revive must fall back to map 301/303 or 39 when respawn_map_id == 0.",
+          "affected_maps": [
+            {
+              "map_id": 35,
+              "name": "Dierona Temple"
+            },
+            {
+              "map_id": 300,
+              "name": "Tutorial"
+            }
+          ]
+        },
+        {
+          "id": "MAP-04",
+          "severity": "low",
+          "summary": "Portal fields unk2 (50 nonzero) and unk3 (15 nonzero) and spawn->foothold binding are omitted from map JSONs."
+        }
+      ],
+      "special_maps": [
+        {
+          "map_id": 21,
+          "name": "Beehive I-3",
+          "respawn_map_id": 5,
+          "portals": 2,
+          "footholds": 86,
+          "spawns": 24,
+          "respawn_zones": 0
+        },
+        {
+          "map_id": 22,
+          "name": "Beehive I-4",
+          "respawn_map_id": 5,
+          "portals": 2,
+          "footholds": 23,
+          "spawns": 13,
+          "respawn_zones": 0
+        },
+        {
+          "map_id": 23,
+          "name": "Beehive II-1",
+          "respawn_map_id": 5,
+          "portals": 2,
+          "footholds": 26,
+          "spawns": 4,
+          "respawn_zones": 0
+        },
+        {
+          "map_id": 24,
+          "name": "Beehive II-2",
+          "respawn_map_id": 5,
+          "portals": 2,
+          "footholds": 42,
+          "spawns": 37,
+          "respawn_zones": 0
+        },
+        {
+          "map_id": 25,
+          "name": "Beehive II-3",
+          "respawn_map_id": 5,
+          "portals": 2,
+          "footholds": 163,
+          "spawns": 7,
+          "respawn_zones": 0
+        },
+        {
+          "map_id": 26,
+          "name": "Beehive II-4",
+          "respawn_map_id": 5,
+          "portals": 2,
+          "footholds": 23,
+          "spawns": 13,
+          "respawn_zones": 0
+        },
+        {
+          "map_id": 27,
+          "name": "[Mission Map]",
+          "respawn_map_id": 39,
+          "portals": 1,
+          "footholds": 88,
+          "spawns": 52,
+          "respawn_zones": 1
+        },
+        {
+          "map_id": 28,
+          "name": "Orcrot Field",
+          "respawn_map_id": 5,
+          "portals": 1,
+          "footholds": 47,
+          "spawns": 8,
+          "respawn_zones": 1
+        },
+        {
+          "map_id": 29,
+          "name": "Elgaill Farm II",
+          "respawn_map_id": 5,
+          "portals": 2,
+          "footholds": 44,
+          "spawns": 75,
+          "respawn_zones": 1
+        },
+        {
+          "map_id": 35,
+          "name": "Dierona Temple",
+          "respawn_map_id": 0,
+          "portals": 1,
+          "footholds": 62,
+          "spawns": 2,
+          "respawn_zones": 1
+        },
+        {
+          "map_id": 39,
+          "name": "Francis Town",
+          "respawn_map_id": 39,
+          "portals": 8,
+          "footholds": 167,
+          "spawns": 22,
+          "respawn_zones": 1
+        },
+        {
+          "map_id": 98,
+          "name": "PVP Test Map",
+          "respawn_map_id": 303,
+          "portals": 3,
+          "footholds": 38,
+          "spawns": 2,
+          "respawn_zones": 2
+        },
+        {
+          "map_id": 300,
+          "name": "Tutorial",
+          "respawn_map_id": 0,
+          "portals": 1,
+          "footholds": 19,
+          "spawns": 0,
+          "respawn_zones": 1
+        },
+        {
+          "map_id": 301,
+          "name": "Mooke's House",
+          "respawn_map_id": 301,
+          "portals": 1,
+          "footholds": 5,
+          "spawns": 9,
+          "respawn_zones": 1
+        },
+        {
+          "map_id": 302,
+          "name": "Training Field",
+          "respawn_map_id": 301,
+          "portals": 1,
+          "footholds": 21,
+          "spawns": 7,
+          "respawn_zones": 1
+        },
+        {
+          "map_id": 399,
+          "name": "Battlefield",
+          "respawn_map_id": 303,
+          "portals": 2,
+          "footholds": 95,
+          "spawns": 1,
+          "respawn_zones": 1
+        },
+        {
+          "map_id": 400,
+          "name": "",
+          "respawn_map_id": 303,
+          "portals": 2,
+          "footholds": 19,
+          "spawns": 0,
+          "respawn_zones": 2
+        },
+        {
+          "map_id": 890,
+          "name": "[Mining Site]",
+          "respawn_map_id": 303,
+          "portals": 1,
+          "footholds": 12,
+          "spawns": 1,
+          "respawn_zones": 1
+        },
+        {
+          "map_id": 903,
+          "name": "[Bonus Map I]",
+          "respawn_map_id": 303,
+          "portals": 1,
+          "footholds": 52,
+          "spawns": 50,
+          "respawn_zones": 1
+        },
+        {
+          "map_id": 904,
+          "name": "[Bonus Map II]",
+          "respawn_map_id": 303,
+          "portals": 1,
+          "footholds": 52,
+          "spawns": 50,
+          "respawn_zones": 1
+        },
+        {
+          "map_id": 989,
+          "name": "Farm",
+          "respawn_map_id": 303,
+          "portals": 1,
+          "footholds": 17,
+          "spawns": 0,
+          "respawn_zones": 2
+        },
+        {
+          "map_id": 991,
+          "name": "[Guild War]",
+          "respawn_map_id": 39,
+          "portals": 2,
+          "footholds": 389,
+          "spawns": 76,
+          "respawn_zones": 2
+        },
+        {
+          "map_id": 994,
+          "name": "Open Market",
+          "respawn_map_id": 303,
+          "portals": 1,
+          "footholds": 41,
+          "spawns": 2,
+          "respawn_zones": 1
+        },
+        {
+          "map_id": 998,
+          "name": "Mini Game",
+          "respawn_map_id": 39,
+          "portals": 0,
+          "footholds": 4,
+          "spawns": 0,
+          "respawn_zones": 1
+        },
+        {
+          "map_id": 999,
+          "name": "Item Mall",
+          "respawn_map_id": 39,
+          "portals": 0,
+          "footholds": 4,
+          "spawns": 0,
+          "respawn_zones": 1
+        }
+      ]
+    }
+  },
+  "scope_matrix": {
+    "game_server_world_cross_channel": [
+      {
+        "subsystem": "Global Session & Account Registry",
+        "reason": "Case-insensitive single active session per account across all channels; prevents duplicate login race."
+      },
+      {
+        "subsystem": "Guilds",
+        "reason": "Roster (online+offline), guild chat, notice, ranks, promote/expel/transfer/disband span all channels (Guild.cs:100-162)."
+      },
+      {
+        "subsystem": "GvG Matches & Arena 991 Coordinator",
+        "reason": "Matches are cross-channel; arena 991 instances MUST also be hosted at World scope (fixing wk3r-pi ChannelServer.MissionMaps split-brain)."
+      },
+      {
+        "subsystem": "Friends & Blocklist",
+        "reason": "Cross-channel lookup, online/offline presence notifications (op 170), Buddy_Info (op 171), SQL-persisted."
+      },
+      {
+        "subsystem": "Whisper (139) & TalkTo (172)",
+        "reason": "Cross-channel direct messages with real offline error feedback, blocklist check, and rate limiting."
+      },
+      {
+        "subsystem": "Mail (361-365)",
+        "reason": "World-scoped SQL mailbox supporting offline recipients and persistent message IDs."
+      },
+      {
+        "subsystem": "Auction House (327-335)",
+        "reason": "Cross-channel listings + 7% fee + SQL transactional purchase/cancel."
+      },
+      {
+        "subsystem": "Warehouse (101-103, 242)",
+        "reason": "Account-shared storage with per-account lock across character switches."
+      },
+      {
+        "subsystem": "Party Forum Index (243-247, 253-254)",
+        "reason": "Global monotonic listing IDs searchable by channel/map/level (joining validates target channel)."
+      },
+      {
+        "subsystem": "PvP Ranking & Stats",
+        "reason": "Persistent cross-channel PvPLevel (1..24) and W/L leaderboard."
+      }
+    ],
+    "channel_server_per_channel": [
+      {
+        "subsystem": "MapRooms & Entity Loop",
+        "reason": "Per-map goroutine owning players, mobs, drops, footholds, portals, and combat ticks."
+      },
+      {
+        "subsystem": "Party (126-129, 134, 174, 175, 239-240, 377)",
+        "reason": "Channel-scoped active group (max 4), EXP split, loot distribution, HP/MP sync (ChannelServer.cs:39)."
+      },
+      {
+        "subsystem": "Mission Map Instances",
+        "reason": "Per-channel instanced maps (`is_mission_map` / `[Mission Map]`), no mob respawn, destroyed immediately when player count reaches 0."
+      },
+      {
+        "subsystem": "PvP Rooms (maps 399/400/989)",
+        "reason": "Channel-scoped waiting room + authoritative WebSocket match arena."
+      },
+      {
+        "subsystem": "Player Stores (map 994)",
+        "reason": "Channel-scoped Open Market stalls referencing real ItemInstance UIDs in escrow."
+      },
+      {
+        "subsystem": "WonderGates (349-351, maps 903/904)",
+        "reason": "Channel-scoped active portal spawns with TTL and timer enforcement."
+      },
+      {
+        "subsystem": "InGameID Allocator",
+        "reason": "Per-channel `atomic.Int64` monotonic/recycled non-colliding ID allocator (replacing buggy ChannelServer.AddPlayer:352-361)."
+      }
+    ]
+  },
+  "chat_and_messaging": {
+    "channels": [
+      {
+        "name": "local",
+        "prefix": "",
+        "legacy_opcode": 61,
+        "scope": "MapRoom",
+        "rate_limit_ms": 500,
+        "max_len_chars": 120
+      },
+      {
+        "name": "whisper",
+        "prefix": "/w",
+        "legacy_opcode": 139,
+        "scope": "GameServer",
+        "rate_limit_ms": 500,
+        "max_len_chars": 120,
+        "requires_offline_error": true
+      },
+      {
+        "name": "talk_to",
+        "prefix": "",
+        "legacy_opcode": 172,
+        "scope": "GameServer",
+        "rate_limit_ms": 500,
+        "max_len_chars": 120,
+        "requires_offline_error": true
+      },
+      {
+        "name": "party",
+        "prefix": "#",
+        "legacy_opcode": 174,
+        "scope": "ChannelServer (Party)",
+        "rate_limit_ms": 300,
+        "max_len_chars": 120,
+        "note": "Missing in wk3r-pi (op 174 reused as OrangeAnnouncement)."
+      },
+      {
+        "name": "guild",
+        "prefix": "@",
+        "legacy_opcode": 224,
+        "scope": "GameServer (Guild)",
+        "rate_limit_ms": 500,
+        "max_len_chars": 120,
+        "note": "Missing in wk3r-pi."
+      },
+      {
+        "name": "trade_zone",
+        "prefix": "&",
+        "legacy_opcode": 173,
+        "scope": "ChannelServer (Zone/Town)",
+        "rate_limit_ms": 3000,
+        "max_len_chars": 120,
+        "note": "Unk0x00AD in wk3r-pi, 0 handlers."
+      },
+      {
+        "name": "admin_notice",
+        "prefix": "/notice",
+        "legacy_opcode": 107,
+        "scope": "GameServer",
+        "requires_gm": true
+      }
+    ],
+    "security_rules": [
+      "Server MUST prepend `<player.Name> : <sanitized_msg>` authoritatively (never trust client-supplied sender prefix).",
+      "Reject control characters, enforce UTF-8 rune length cap, apply token-bucket rate limit, and enforce recipient blocklist on Whisper/TalkTo.",
+      "Exclude `Server_Microphone_Message (270)` paid Cash Shop megaphone (anti-P2W)."
+    ]
+  },
+  "party": {
+    "scope": "ChannelServer",
+    "max_members": 4,
+    "invite_ttl_seconds": 30,
+    "legacy_opcodes": {
+      "request": 126,
+      "response": 127,
+      "list": 128,
+      "close": 129,
+      "leave": 134,
+      "party_chat": 174,
+      "update_hp_mp": 175,
+      "change_leader_request": 239,
+      "change_leader": 240,
+      "option_change": 377
+    },
+    "drops_method_enum": {
+      "0": "free_for_all",
+      "1": "round_robin_sequential",
+      "2": "random_member",
+      "3": "leader_only"
+    },
+    "payment_method_enum": {
+      "0": "equal_split_same_map",
+      "1": "picker_takes_all"
+    },
+    "rules": [
+      "Max 4 members enforced atomically on PartyRequest, PartyRequestResponse, and PartyForumJoin.",
+      "Only the party leader (or a solo player creating a new party) may send invites — fixes Handling.cs:1241 bug blocking inviting a 3rd member.",
+      "PartyRequestResponse MUST validate an active pending invite `(inviter_char_id, target_char_id)` with TTL and verify target is not already in a party.",
+      "Member leave (`Party_Leave 134`) or disconnect removes ONLY that member; if leader leaves and `len(members) >= 2`, rotate leadership to next member and broadcast `Party_Change_Leader (240)`. Disband ONLY if `len(members) <= 1` or leader explicitly disbands.",
+      "Only leader may change leader (`239/240`) or change `DropsMethod`/`PaymentMethod` (`377`); fix inverted parameter order from `PacketCreator.PartyOptionsChange:1339`.",
+      "`Party_Update_HP_MP (175)` sent to party members on HP/MP change (throttled ~250 ms) and on map join.",
+      "`DropsMethod` MUST be enforced in `MapRoom` drop ownership (`TTRO = 30s`) and `ItemPickup`."
+    ],
+    "exp_split_corrected_classic_1x": {
+      "base_rate_multiplier": 1.0,
+      "replaces_wk3r_bugs": [
+        "Removes hardcoded `pExp *= 4` (Player.cs:1488).",
+        "Fixes killer dead branch `Δ >= -14 && Δ <= -10` (should be `10 <= Δ <= 14`) that gave 0 EXP.",
+        "Fixes party-member inverted sign ranges (`-4..14` etc.) and using killer's Δ instead of each member's own Δ.",
+        "Fixes `GainExp(1, share)` bug where `extraEXP` was discarded and teammates received only 4 EXP total.",
+        "Filters eligible teammates strictly to `member.MapID == mob.MapID && member.HP > 0` before computing shares (eliminates multi-map NRE in Handling.cs:3834,3965)."
+      ],
+      "solo_level_delta_table": [
+        {
+          "delta_min": -14,
+          "delta_max": 4,
+          "multiplier": 1.0
+        },
+        {
+          "delta_min": 5,
+          "delta_max": 9,
+          "multiplier": 0.8
+        },
+        {
+          "delta_min": 10,
+          "delta_max": 14,
+          "multiplier": 0.5
+        },
+        {
+          "delta_note": "delta <= -15 or delta >= 15",
+          "multiplier": 0.2
+        }
+      ],
+      "party_bonus_and_share": {
+        "delta_formula": "delta = member.Level - mob.Level (evaluated per eligible member on same map)",
+        "party_size_bonus_table": {
+          "1_eligible_on_map": 1.0,
+          "2_eligible_on_map": 1.2,
+          "3_eligible_on_map": 1.35,
+          "4_eligible_on_map": 1.5
+        },
+        "killer_share_ratio": "60% of pool for killer (or equal weighted share + 20% party bonus per classic WK curve; minimum 1 EXP if mob.Exp > 0)",
+        "member_share_formula": "member_exp = max(1, floor(mob.BaseExp * solo_delta_mult(member.Level - mob.Level) * party_bonus(n_same_map) * role_weight))",
+        "role_weights_2_to_4_members": {
+          "killer_bonus_factor": 1.0,
+          "same_map_teammate_factor": 0.65,
+          "note": "Preserves classic WK intention from Handling.cs:3968-4001 (killer 100% + 20% party bonus; teammates 65%/40%/30%/5% scaled by THEIR OWN level delta) applied directly to Experience (not dropped into unused extraEXP)."
+        }
+      }
+    }
+  },
+  "party_forum": {
+    "scope": "GameServer (index) + ChannelServer (party membership)",
+    "legacy_opcodes": {
+      "search_refresh": 243,
+      "register": 244,
+      "cancel": 245,
+      "modify_message": 246,
+      "view_party_info": 247,
+      "request_join": 253,
+      "join_response": 254,
+      "players_on_map_scroll": 367,
+      "display_scroll_overhead": 368
+    },
+    "rules": [
+      "Global monotonic `atomic.Int64` listing ID (fixes non-static `_IDCounter` in PartyForumListing.cs:13).",
+      "Always key leader/members by persistent `CharID` (fixes `player.ID == Party.LeaderID [InGameID]` mismatch in PartyForumListing.cs:33 and Handling.cs:4790).",
+      "Validate `party.MemberCount < 4` BEFORE adding listing (fixes Handling.cs:4794-4803 order bug).",
+      "One active listing per solo player or per party; only party leader may register/modify/cancel.",
+      "Auto-remove listing on disconnect, party disband, reaching 4 members, or TTL expiration (30 min idle).",
+      "Cross-map lookup within channel when handling `request_join (253)` and `join_response (254)`."
+    ]
+  },
+  "guild": {
+    "scope": "GameServer (World, cross-channel)",
+    "creation_item_id": 1675,
+    "creation_item_name": "Guild Union Stone",
+    "creation_item_npc_shop": {
+      "npc_id": 373,
+      "npc_name": "Ares",
+      "map_id": 203,
+      "price_zed": 2000000
+    },
+    "max_name_length": 16,
+    "max_notice_length": 256,
+    "max_nickname_length": 16,
+    "max_members_cap": 100,
+    "legacy_opcodes": {
+      "name_check": 201,
+      "create": 202,
+      "data": 203,
+      "invite": 205,
+      "invitation_response": 206,
+      "change_member_nickname": 208,
+      "leave": 210,
+      "expel_member": 211,
+      "disband": 213,
+      "change_notice": 215,
+      "promote_member": 216,
+      "transfer_leadership": 218,
+      "transfer_leadership_response": 219,
+      "mark_transmission_emblem": 221,
+      "set_guild": 222,
+      "member_status": 223,
+      "guild_chat": 224,
+      "set_guild_2": 225,
+      "set_guild_to_others": 228,
+      "set_others_guild_to_null": 229,
+      "get_member_info": 238
+    },
+    "ranks": [
+      {
+        "rank": 1,
+        "code": "member",
+        "kr_ui_ref": "Member",
+        "permissions": [
+          "chat",
+          "view_roster",
+          "leave"
+        ]
+      },
+      {
+        "rank": 2,
+        "code": "senior",
+        "kr_ui_ref": "Senior",
+        "permissions": [
+          "chat",
+          "view_roster",
+          "leave"
+        ]
+      },
+      {
+        "rank": 3,
+        "code": "elder",
+        "kr_ui_ref": "0_PopupGuild_Jangro.dat",
+        "permissions": [
+          "chat",
+          "view_roster",
+          "leave",
+          "invite"
+        ]
+      },
+      {
+        "rank": 4,
+        "code": "vice_master",
+        "kr_ui_ref": "0_PopupGuild_BuMaster.dat",
+        "permissions": [
+          "chat",
+          "view_roster",
+          "leave",
+          "invite",
+          "expel_lower",
+          "change_notice",
+          "change_nickname",
+          "gvg_manage"
+        ]
+      },
+      {
+        "rank": 5,
+        "code": "master",
+        "kr_ui_ref": "0_PopupGuild_Master.dat",
+        "permissions": [
+          "all",
+          "promote_demote",
+          "transfer_leadership",
+          "upload_emblem",
+          "disband"
+        ]
+      }
+    ],
+    "rules": [
+      "GuildCreate runs inside a single ACID SQL transaction: verify player has no guild, verify case-insensitive UNIQUE name, verify AND consume item `1675` at specified inventory slot, insert `guilds` + `guild_members (rank=5)` + update `characters.guild_id`, then register singleton in `World.Guilds`.",
+      "Every guild operation checks `player.Guild != nil` and validates caller's `rank` against the rank permission matrix.",
+      "Roster (`Guild_Data 203`) queries `guild_members JOIN characters` returning BOTH online and offline members (plus online flag, channel, level, job1, rank, join date, nickname).",
+      "Broadcast iterates Go slice (`int` index, fixing `byte i` infinite loop in Guild.cs:147) across all channels.",
+      "Presence (`Guild_Member_Status 223`) broadcast to online guildmates on login, logout, level up, and channel switch.",
+      "`Guild_Disband (213)` requires rank 5 (Master), no active GvG match, atomically deletes `guilds` (CASCADE `guild_members`, SET NULL `characters.guild_id`), removes from `World.Guilds`, and broadcasts `SetOthersGuildToNull (229)`.",
+      "`SetGuildToOthers (228)` sends entity `InGameID` (fixing DB `ID` mismatch in PacketCreator.cs:536)."
+    ]
+  },
+  "friends": {
+    "scope": "GameServer (World, cross-channel)",
+    "max_friends": 50,
+    "max_blocked": 50,
+    "invite_ttl_seconds": 60,
+    "legacy_opcodes": {
+      "request": 165,
+      "response": 166,
+      "list": 167,
+      "list_update": 168,
+      "delete": 169,
+      "login_logout_notice": 170,
+      "info": 171
+    },
+    "rules": [
+      "Persisted in SQL `character_friends` (fixing 100% in-memory volatile friends in wk3r-pi).",
+      "Send full `Buddy_List (167)` at `Game_Enter` with accurate `is_online` boolean (fixing inverted `GetPlayer() == null` bug in PacketCreator.cs:1281).",
+      "Buddy_Request creates server-tracked pending invite (rejecting self, duplicates, full list, or blocked users).",
+      "Buddy_Response accept inserts BOTH `(A, B)` and `(B, A)` in one ACID SQL transaction and notifies both online players.",
+      "Buddy_Delete removes BOTH `(A, B)` and `(B, A)` in one ACID SQL transaction (fixing one-sided delete in Handling.cs:1466).",
+      "Emit `Buddy_LogInOrOut_Notice (170)` to all online friends on login, logout, and channel change.",
+      "`Buddy_Info (171)` validates friendship and returns cross-channel `(online, channel_id, job1, level, map_id)`."
+    ]
+  },
+  "pets": {
+    "scope": "ChannelServer (runtime) + SQL `character_pets`",
+    "total_catalog_pets": 33,
+    "pet_egg_items_count": 21,
+    "pet_egg_bindings": [
+      {
+        "item_id": 3933,
+        "item_name": "Red Draco Egg",
+        "is_cash_in_legacy_dat": true,
+        "items_json_pet_id": 10,
+        "byte_859_us10": 0,
+        "byte_860_pet_id_us10": 10,
+        "byte_860_pet_id_wk3r": 10,
+        "acquisition_policy_wonder_world": "convert_to_fair_gameplay_drop_quest_or_zed"
+      },
+      {
+        "item_id": 3947,
+        "item_name": "Black Panda Egg",
+        "is_cash_in_legacy_dat": true,
+        "items_json_pet_id": 16,
+        "byte_859_us10": 0,
+        "byte_860_pet_id_us10": 16,
+        "byte_860_pet_id_wk3r": 16,
+        "acquisition_policy_wonder_world": "convert_to_fair_gameplay_drop_quest_or_zed"
+      },
+      {
+        "item_id": 3949,
+        "item_name": "Pink Panda Egg",
+        "is_cash_in_legacy_dat": true,
+        "items_json_pet_id": 17,
+        "byte_859_us10": 0,
+        "byte_860_pet_id_us10": 17,
+        "byte_860_pet_id_wk3r": 17,
+        "acquisition_policy_wonder_world": "convert_to_fair_gameplay_drop_quest_or_zed"
+      },
+      {
+        "item_id": 3995,
+        "item_name": "Black Draco Egg",
+        "is_cash_in_legacy_dat": true,
+        "items_json_pet_id": 13,
+        "byte_859_us10": 0,
+        "byte_860_pet_id_us10": 13,
+        "byte_860_pet_id_wk3r": 13,
+        "acquisition_policy_wonder_world": "convert_to_fair_gameplay_drop_quest_or_zed"
+      },
+      {
+        "item_id": 4121,
+        "item_name": "Choco Misa Rabbit",
+        "is_cash_in_legacy_dat": true,
+        "items_json_pet_id": 18,
+        "byte_859_us10": 0,
+        "byte_860_pet_id_us10": 18,
+        "byte_860_pet_id_wk3r": 18,
+        "acquisition_policy_wonder_world": "convert_to_fair_gameplay_drop_quest_or_zed"
+      },
+      {
+        "item_id": 4122,
+        "item_name": "Cream Misa Rabbit",
+        "is_cash_in_legacy_dat": true,
+        "items_json_pet_id": 19,
+        "byte_859_us10": 0,
+        "byte_860_pet_id_us10": 19,
+        "byte_860_pet_id_wk3r": 19,
+        "acquisition_policy_wonder_world": "convert_to_fair_gameplay_drop_quest_or_zed"
+      },
+      {
+        "item_id": 4296,
+        "item_name": "Mecha Dragon",
+        "is_cash_in_legacy_dat": true,
+        "items_json_pet_id": 1,
+        "byte_859_us10": 0,
+        "byte_860_pet_id_us10": 1,
+        "byte_860_pet_id_wk3r": 1,
+        "acquisition_policy_wonder_world": "convert_to_fair_gameplay_drop_quest_or_zed"
+      },
+      {
+        "item_id": 4873,
+        "item_name": "King Spirit",
+        "is_cash_in_legacy_dat": true,
+        "items_json_pet_id": 20,
+        "byte_859_us10": 0,
+        "byte_860_pet_id_us10": 20,
+        "byte_860_pet_id_wk3r": 20,
+        "acquisition_policy_wonder_world": "convert_to_fair_gameplay_drop_quest_or_zed"
+      },
+      {
+        "item_id": 4874,
+        "item_name": "Queen Spirit",
+        "is_cash_in_legacy_dat": true,
+        "items_json_pet_id": 21,
+        "byte_859_us10": 0,
+        "byte_860_pet_id_us10": 21,
+        "byte_860_pet_id_wk3r": 21,
+        "acquisition_policy_wonder_world": "convert_to_fair_gameplay_drop_quest_or_zed"
+      },
+      {
+        "item_id": 4988,
+        "item_name": "Capricorn Egg",
+        "is_cash_in_legacy_dat": true,
+        "items_json_pet_id": 22,
+        "byte_859_us10": 0,
+        "byte_860_pet_id_us10": 22,
+        "byte_860_pet_id_wk3r": 22,
+        "acquisition_policy_wonder_world": "convert_to_fair_gameplay_drop_quest_or_zed"
+      },
+      {
+        "item_id": 4989,
+        "item_name": "Aquarius Egg",
+        "is_cash_in_legacy_dat": true,
+        "items_json_pet_id": 23,
+        "byte_859_us10": 0,
+        "byte_860_pet_id_us10": 23,
+        "byte_860_pet_id_wk3r": 23,
+        "acquisition_policy_wonder_world": "convert_to_fair_gameplay_drop_quest_or_zed"
+      },
+      {
+        "item_id": 4990,
+        "item_name": "Pisces Egg",
+        "is_cash_in_legacy_dat": true,
+        "items_json_pet_id": 24,
+        "byte_859_us10": 0,
+        "byte_860_pet_id_us10": 24,
+        "byte_860_pet_id_wk3r": 24,
+        "acquisition_policy_wonder_world": "convert_to_fair_gameplay_drop_quest_or_zed"
+      },
+      {
+        "item_id": 4991,
+        "item_name": "Aries Egg",
+        "is_cash_in_legacy_dat": true,
+        "items_json_pet_id": 25,
+        "byte_859_us10": 0,
+        "byte_860_pet_id_us10": 25,
+        "byte_860_pet_id_wk3r": 25,
+        "acquisition_policy_wonder_world": "convert_to_fair_gameplay_drop_quest_or_zed"
+      },
+      {
+        "item_id": 4992,
+        "item_name": "Taurus Egg",
+        "is_cash_in_legacy_dat": true,
+        "items_json_pet_id": 26,
+        "byte_859_us10": 0,
+        "byte_860_pet_id_us10": 26,
+        "byte_860_pet_id_wk3r": 26,
+        "acquisition_policy_wonder_world": "convert_to_fair_gameplay_drop_quest_or_zed"
+      },
+      {
+        "item_id": 4993,
+        "item_name": "Gemini Egg",
+        "is_cash_in_legacy_dat": true,
+        "items_json_pet_id": 27,
+        "byte_859_us10": 0,
+        "byte_860_pet_id_us10": 27,
+        "byte_860_pet_id_wk3r": 27,
+        "acquisition_policy_wonder_world": "convert_to_fair_gameplay_drop_quest_or_zed"
+      },
+      {
+        "item_id": 4994,
+        "item_name": "Cancer Egg",
+        "is_cash_in_legacy_dat": true,
+        "items_json_pet_id": 28,
+        "byte_859_us10": 0,
+        "byte_860_pet_id_us10": 28,
+        "byte_860_pet_id_wk3r": 28,
+        "acquisition_policy_wonder_world": "convert_to_fair_gameplay_drop_quest_or_zed"
+      },
+      {
+        "item_id": 4995,
+        "item_name": "Leo Egg",
+        "is_cash_in_legacy_dat": true,
+        "items_json_pet_id": 29,
+        "byte_859_us10": 0,
+        "byte_860_pet_id_us10": 29,
+        "byte_860_pet_id_wk3r": 29,
+        "acquisition_policy_wonder_world": "convert_to_fair_gameplay_drop_quest_or_zed"
+      },
+      {
+        "item_id": 4996,
+        "item_name": "Virgo Egg",
+        "is_cash_in_legacy_dat": true,
+        "items_json_pet_id": 30,
+        "byte_859_us10": 0,
+        "byte_860_pet_id_us10": 30,
+        "byte_860_pet_id_wk3r": 30,
+        "acquisition_policy_wonder_world": "convert_to_fair_gameplay_drop_quest_or_zed"
+      },
+      {
+        "item_id": 4997,
+        "item_name": "Libra Egg",
+        "is_cash_in_legacy_dat": true,
+        "items_json_pet_id": 31,
+        "byte_859_us10": 0,
+        "byte_860_pet_id_us10": 31,
+        "byte_860_pet_id_wk3r": 31,
+        "acquisition_policy_wonder_world": "convert_to_fair_gameplay_drop_quest_or_zed"
+      },
+      {
+        "item_id": 4998,
+        "item_name": "Scorpion Egg",
+        "is_cash_in_legacy_dat": true,
+        "items_json_pet_id": 32,
+        "byte_859_us10": 0,
+        "byte_860_pet_id_us10": 32,
+        "byte_860_pet_id_wk3r": 32,
+        "acquisition_policy_wonder_world": "convert_to_fair_gameplay_drop_quest_or_zed"
+      },
+      {
+        "item_id": 4999,
+        "item_name": "Sagittarius Egg",
+        "is_cash_in_legacy_dat": true,
+        "items_json_pet_id": 33,
+        "byte_859_us10": 0,
+        "byte_860_pet_id_us10": 33,
+        "byte_860_pet_id_wk3r": 33,
+        "acquisition_policy_wonder_world": "convert_to_fair_gameplay_drop_quest_or_zed"
+      }
+    ],
+    "pet_food_items": [
+      {
+        "item_id": 3934,
+        "name": "Pet Food",
+        "magic_id": 478,
+        "satiety_restore": 20,
+        "policy": "convert_to_npc_zed_shop",
+        "source_desc": "[Increases 20 satiety]"
+      },
+      {
+        "item_id": 4479,
+        "name": "Super Pet Food",
+        "magic_id": 478,
+        "satiety_restore": null,
+        "policy": "excluded_anti_p2w",
+        "exclusion_reason": "Timed paid satiety-freeze buff ('Your pet's satiety doesn't drop for a limited time') — aligned with anti_p2w_exclusions.json."
+      }
+    ],
+    "evolution_chains": [
+      {
+        "line": "Black Draco",
+        "stages": [
+          {
+            "stage": 1,
+            "pet_id": 10,
+            "name": "Black Draco"
+          },
+          {
+            "stage": 2,
+            "pet_id": 11,
+            "name": "Black Dracan"
+          },
+          {
+            "stage": 3,
+            "pet_id": 12,
+            "name": "Black Drake"
+          }
+        ]
+      },
+      {
+        "line": "Red Draco",
+        "stages": [
+          {
+            "stage": 1,
+            "pet_id": 13,
+            "name": "Red Draco"
+          },
+          {
+            "stage": 2,
+            "pet_id": 14,
+            "name": "Red Dracan"
+          },
+          {
+            "stage": 3,
+            "pet_id": 15,
+            "name": "Red Drake"
+          }
+        ]
+      }
+    ],
+    "legacy_opcodes": {
+      "move": 112,
+      "jump": 114,
+      "cast_skill": 115,
+      "spawn": 116,
+      "remove": 117,
+      "loot_item": 118,
+      "update_level_growth": 119,
+      "death": 120,
+      "update_satiety": 121,
+      "evolve": 123,
+      "swap": 124,
+      "list": 125
+    },
+    "rules": [
+      "Anti-P2W conversion: Pet Eggs and Pet Food are acquired via gameplay (drops/quests/NPC Zed shop), NEVER exclusive Cash Shop P2W.",
+      "Hatching a Pet Egg validates item ownership at slot, consumes 1 egg atomically, resolves `pet_id` from byte `+860`, inserts into `character_pets` (`level=1, growth=0, satiety=100`), and sends updated `Pet_List (125)`.",
+      "Maintain explicit `player.ActivePet` in `MapRoom`; include active pet in `world.snapshot` and `player.appear` so newly arriving players see already-summoned pets.",
+      "`Pet_Spawn (116)` validates `0 <= index < len(player.Pets)` (fixing OOB crash in Handling.cs:3420) and `satiety > 0`.",
+      "`Pet_Loot_Item (118)` validates `player.ActivePet != nil`, `ActivePet.Satiety > 0`, distance between pet/player and drop, and `MapItem` TTRO ownership/lock.",
+      "Server-side satiety decay tick (e.g., -1 satiety every 60s while summoned); at `satiety == 0`, auto-unsummon (`Pet_Remove 117` / `Pet_Death 120`) until fed.",
+      "Abolish non-GM `/pet <id>` command exploit (`Commands.cs:383`)."
+    ]
+  },
+  "pvp_rooms": {
+    "scope": "ChannelServer (room/arena) + GameServer (ranking/stats)",
+    "transport": "authoritative_websocket_only",
+    "legacy_udp_11050_status": "ABOLISHED — RoundSession.cs:59 UDP 11050 had hardcoded 127.0.0.1 bind, unauthenticated FIFO hijacking, buffer copy data race, and <2B crash.",
+    "maps": {
+      "lobby_map_id": 399,
+      "lobby_map_name": "Battlefield",
+      "lobby_spawn": {
+        "x": 900,
+        "y": 703
+      },
+      "waiting_room_map_id": 400,
+      "arena_map_id": 989,
+      "arena_map_name": "Farm"
+    },
+    "default_max_players": 2,
+    "allowed_max_players": [
+      2,
+      4,
+      6,
+      8
+    ],
+    "state_machine": [
+      "Waiting",
+      "Countdown",
+      "InProgress",
+      "Ended",
+      "Closed"
+    ],
+    "ranks_count": 24,
+    "ranks": [
+      {
+        "rank_id": 1,
+        "name": "Dualer"
+      },
+      {
+        "rank_id": 2,
+        "name": "Challenger"
+      },
+      {
+        "rank_id": 3,
+        "name": "Challenger2"
+      },
+      {
+        "rank_id": 4,
+        "name": "Challenger3"
+      },
+      {
+        "rank_id": 5,
+        "name": "Challenger4"
+      },
+      {
+        "rank_id": 6,
+        "name": "Challenger5"
+      },
+      {
+        "rank_id": 7,
+        "name": "Veteran1"
+      },
+      {
+        "rank_id": 8,
+        "name": "Veteran2"
+      },
+      {
+        "rank_id": 9,
+        "name": "Veteran3"
+      },
+      {
+        "rank_id": 10,
+        "name": "Veteran4"
+      },
+      {
+        "rank_id": 11,
+        "name": "Veteran5"
+      },
+      {
+        "rank_id": 12,
+        "name": "Gladiator1"
+      },
+      {
+        "rank_id": 13,
+        "name": "Gladiator2"
+      },
+      {
+        "rank_id": 14,
+        "name": "Gladiator3"
+      },
+      {
+        "rank_id": 15,
+        "name": "Gladiator4"
+      },
+      {
+        "rank_id": 16,
+        "name": "Gladiator5"
+      },
+      {
+        "rank_id": 17,
+        "name": "Vanquisher1"
+      },
+      {
+        "rank_id": 18,
+        "name": "Vanquisher2"
+      },
+      {
+        "rank_id": 19,
+        "name": "Vanquisher3"
+      },
+      {
+        "rank_id": 20,
+        "name": "Vanquisher4"
+      },
+      {
+        "rank_id": 21,
+        "name": "Vanquisher5"
+      },
+      {
+        "rank_id": 22,
+        "name": "Hero"
+      },
+      {
+        "rank_id": 23,
+        "name": "Champion"
+      },
+      {
+        "rank_id": 24,
+        "name": "WonderKing"
+      }
+    ],
+    "legacy_opcodes": {
+      "enter_lobby": 390,
+      "exit_room": 391,
+      "ready_room": 393,
+      "enable_loading": 394,
+      "lock_unlock_movement": 395,
+      "disable_loading": 399,
+      "initial_countdown": 400,
+      "countdown": 401,
+      "hit_entity": 402,
+      "abort_match": 403,
+      "recalibrate_timer": 404,
+      "pvp_player_level": 408,
+      "rooms_list": 411,
+      "create_room": 412,
+      "join_room": 413,
+      "room_info": 415,
+      "invite_room": 416,
+      "invite_send": 417,
+      "end_match": 419,
+      "request_pvp_level": 420,
+      "abolished_udp_opcodes": [
+        386,
+        387,
+        388,
+        405,
+        406,
+        407
+      ]
+    },
+    "rules": [
+      "No fake `TestChar` room (ID 203) and no hardcoded IPs/passwords (`LOLOLIHAZAPASS`) in room board.",
+      "Track readiness in `map[CharID]bool` so a single player cannot double-ready to reach `ReadyCount >= 2`.",
+      "Validate room password (constant-time comparison) and capacity (`len(players) < MaxPlayers`) and `state == Waiting` on `JoinRoom`.",
+      "Server computes all PvP hits, damage, HP, deaths, round timers, and match end (`PvP_EndMatch 419`) authoritatively over WebSocket inside the arena MapRoom goroutine.",
+      "Snapshot player slice before iterating map transitions (eliminating `InvalidOperationException` in Handling.cs:3240-3243).",
+      "Persist W/L/Rating/Rank in SQL `pvp_stats` on match completion; disconnect mid-match counts as forfeit and cleans up empty rooms."
+    ]
+  },
+  "gvg": {
+    "scope": "GameServer (World — unified match & arena 991 coordinator)",
+    "arena_map_id": 991,
+    "arena_map_name": "[Guild War]",
+    "state_machine": [
+      {
+        "id": 1,
+        "name": "Challengable"
+      },
+      {
+        "id": 2,
+        "name": "ConsideringChallenge"
+      },
+      {
+        "id": 3,
+        "name": "Standby"
+      },
+      {
+        "id": 4,
+        "name": "InProgress"
+      },
+      {
+        "id": 5,
+        "name": "Ended"
+      },
+      {
+        "id": 6,
+        "name": "Cancelled"
+      }
+    ],
+    "legacy_opcodes": {
+      "register": 300,
+      "challenge": 302,
+      "menu": 303,
+      "enter_or_watch": 304,
+      "open_portal_or_end": 307,
+      "ready": 308,
+      "countdown_and_start": 309,
+      "set_points_and_ratio": 310
+    },
+    "rules": [
+      "Host arena 991 instances in World scope so guildmates from DIFFERENT channels enter the SAME GvG arena instance (fixing wk3r-pi ChannelServer.MissionMaps split).",
+      "Only rank >= 4 (ViceMaster/Master) may register, challenge, accept/decline, or cancel GvG; validate `Guild != nil` and guild has no other active match.",
+      "Validate state transitions strictly (`Challengable -> ConsideringChallenge -> Standby -> InProgress -> Ended`), with challenge response timeout (60s).",
+      "Implement full match lifecycle (`308 Ready`, `309 Countdown/Start`, authoritative kill scoring, `310 Points/WinLose`, `307 EndMatch`), persist result to `gvg_matches` + `guilds.(gvg_wins, gvg_losses)`, teleport participants back, and destroy arena goroutine."
+    ]
+  },
+  "memory_stone": {
+    "scope": "ChannelServer + SQL `character_memory_stones`",
+    "wave": "Onda 3 (optional fair-gameplay feature)",
+    "legacy_items": [
+      {
+        "item_id": 3702,
+        "name": "Teleport Stone",
+        "type_name": "Teleport_Stone",
+        "policy": "excluded_anti_p2w",
+        "exclusion_reason": "Paid global world-map instant teleport — excluded in anti_p2w_exclusions.json."
+      },
+      {
+        "item_id": 4125,
+        "name": "Teleport Stone [M]",
+        "type_name": "Saved_Location_Teleport",
+        "policy": "convert_to_craftable_or_zed_sink",
+        "note": "Only MemoryStone item converted for optional Wave 3 fair gameplay (whitelist enforced)."
+      }
+    ],
+    "max_saved_slots": 10,
+    "legacy_opcodes": {
+      "get_saved_maps": 324,
+      "save_or_delete_map": 325
+    },
+    "rules": [
+      "Anti-P2W: obtain via crafting or Zed NPC sink, never Cash Shop.",
+      "Enforce `0 <= slot_index < 10` with composite PK `(char_id, slot_index)` (preventing duplicate slots and PK collision).",
+      "Validate target `map_id` against `map_whitelist_policy.whitelisted_map_ids` BOTH on save AND on teleport (blocks Mission Maps, PvP 399/400/989, GvG 991, Bonus 903/904, MiniGame 998, Item Mall 999, Tutorial 300-302, Mining 890, Open Market 994).",
+      "Atomically verify and consume 1 teleport stone from player's inventory on teleport (fixing free arbitrary teleport in Handling.cs:4095-4109)."
+    ],
+    "map_whitelist_policy": {
+      "total_maps_in_index": 403,
+      "total_parsed_maps": 402,
+      "whitelisted_count": 350,
+      "denied_parsed_count": 52,
+      "denied_total_including_unparsed": 53,
+      "denied_categories": {
+        "special_or_excluded_maps": {
+          "0": "legacy_unparsed_map",
+          "98": "pvp_test_map",
+          "121": "unnamed_internal_or_test_map",
+          "267": "unnamed_internal_or_test_map",
+          "268": "unnamed_internal_or_test_map",
+          "269": "unnamed_internal_or_test_map",
+          "270": "unnamed_internal_or_test_map",
+          "271": "unnamed_internal_or_test_map",
+          "272": "unnamed_internal_or_test_map",
+          "273": "unnamed_internal_or_test_map",
+          "300": "tutorial_instance",
+          "301": "tutorial_house",
+          "302": "tutorial_training_field",
+          "399": "pvp_lobby_battlefield",
+          "400": "pvp_room_instance",
+          "890": "mining_site_special",
+          "903": "wondergate_bonus_map_1",
+          "904": "wondergate_bonus_map_2",
+          "989": "pvp_arena_farm",
+          "991": "guild_war_arena",
+          "994": "open_market_special",
+          "996": "unnamed_internal_or_test_map",
+          "997": "unnamed_internal_or_test_map",
+          "998": "minigame_wonderpuzzle",
+          "999": "item_mall_excluded_anti_p2w"
+        },
+        "mission_named_maps": [
+          10,
+          11,
+          16,
+          17,
+          27,
+          41,
+          45,
+          46,
+          47,
+          141,
+          148,
+          149,
+          181,
+          182,
+          183
+        ],
+        "mission_portal_target_maps": [
+          10,
+          11,
+          16,
+          17,
+          41,
+          45,
+          46,
+          47,
+          58,
+          59,
+          65,
+          141,
+          148,
+          149,
+          167,
+          180,
+          181,
+          182,
+          183,
+          396,
+          397,
+          398,
+          580,
+          900,
+          920,
+          921,
+          922,
+          991
+        ]
+      },
+      "whitelisted_map_ids": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        12,
+        13,
+        14,
+        15,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        42,
+        43,
+        44,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        60,
+        61,
+        62,
+        63,
+        64,
+        66,
+        67,
+        68,
+        69,
+        70,
+        71,
+        72,
+        73,
+        74,
+        75,
+        76,
+        77,
+        78,
+        79,
+        80,
+        81,
+        82,
+        83,
+        84,
+        85,
+        86,
+        87,
+        88,
+        89,
+        90,
+        91,
+        92,
+        93,
+        94,
+        95,
+        96,
+        97,
+        99,
+        100,
+        101,
+        102,
+        103,
+        104,
+        105,
+        106,
+        107,
+        108,
+        109,
+        111,
+        112,
+        113,
+        114,
+        115,
+        116,
+        117,
+        118,
+        119,
+        120,
+        122,
+        123,
+        124,
+        125,
+        126,
+        127,
+        128,
+        129,
+        130,
+        131,
+        132,
+        133,
+        134,
+        135,
+        136,
+        137,
+        138,
+        139,
+        140,
+        142,
+        143,
+        144,
+        145,
+        146,
+        147,
+        150,
+        151,
+        152,
+        153,
+        154,
+        155,
+        156,
+        157,
+        158,
+        159,
+        161,
+        162,
+        163,
+        164,
+        165,
+        166,
+        168,
+        169,
+        170,
+        171,
+        172,
+        173,
+        174,
+        175,
+        176,
+        177,
+        178,
+        179,
+        190,
+        191,
+        192,
+        193,
+        194,
+        195,
+        196,
+        197,
+        198,
+        199,
+        200,
+        201,
+        202,
+        203,
+        204,
+        205,
+        206,
+        207,
+        208,
+        209,
+        210,
+        211,
+        212,
+        214,
+        215,
+        216,
+        217,
+        218,
+        219,
+        220,
+        221,
+        222,
+        223,
+        224,
+        225,
+        226,
+        227,
+        228,
+        229,
+        230,
+        231,
+        232,
+        233,
+        234,
+        235,
+        236,
+        237,
+        238,
+        239,
+        240,
+        241,
+        242,
+        243,
+        244,
+        245,
+        246,
+        247,
+        248,
+        249,
+        250,
+        251,
+        252,
+        253,
+        254,
+        255,
+        256,
+        257,
+        258,
+        259,
+        260,
+        261,
+        262,
+        263,
+        264,
+        265,
+        274,
+        303,
+        304,
+        305,
+        306,
+        307,
+        308,
+        309,
+        310,
+        311,
+        312,
+        313,
+        314,
+        315,
+        316,
+        317,
+        318,
+        319,
+        320,
+        321,
+        322,
+        323,
+        324,
+        325,
+        326,
+        327,
+        328,
+        329,
+        330,
+        331,
+        332,
+        333,
+        334,
+        335,
+        336,
+        337,
+        338,
+        339,
+        340,
+        341,
+        342,
+        343,
+        344,
+        345,
+        346,
+        347,
+        350,
+        351,
+        352,
+        353,
+        354,
+        355,
+        356,
+        357,
+        358,
+        359,
+        360,
+        361,
+        365,
+        366,
+        367,
+        368,
+        369,
+        370,
+        371,
+        372,
+        373,
+        374,
+        375,
+        376,
+        377,
+        378,
+        379,
+        380,
+        381,
+        382,
+        383,
+        384,
+        385,
+        386,
+        387,
+        388,
+        389,
+        391,
+        392,
+        393,
+        394,
+        395,
+        565,
+        566,
+        567,
+        568,
+        569,
+        570,
+        571,
+        572,
+        573,
+        574,
+        575,
+        576,
+        577,
+        578,
+        579,
+        891,
+        892,
+        901,
+        902,
+        905,
+        906,
+        907,
+        978,
+        979,
+        990,
+        992,
+        993,
+        995
+      ]
+    }
+  },
+  "wonder_gate": {
+    "scope": "ChannelServer",
+    "bonus_maps": [
+      {
+        "map_id": 903,
+        "name": "[Bonus Map I]",
+        "entry_spawn": {
+          "x": 1002,
+          "y": 1319
+        }
+      },
+      {
+        "map_id": 904,
+        "name": "[Bonus Map II]",
+        "entry_spawn": {
+          "x": 1002,
+          "y": 1319
+        }
+      }
+    ],
+    "legacy_opcodes": {
+      "appear": 349,
+      "disappear": 350,
+      "use": 351,
+      "timer_run": 145
+    },
+    "rules": [
+      "Broadcast `WonderGate_Appear (349)` to entire map (fixing `/gate` unicast bug) and register active gate `{gate_id, map_id, x, y, expires_at}` in `ChannelServer.WonderGates`.",
+      "On `WonderGate_Use (351)`, verify gate exists on player's current map, is not expired, and player is within interaction radius (eliminating arbitrary warp to 903 in Handling.cs:2784-2805).",
+      "Start server-side bonus-map timer (`Timer_Run 145`), save `(prevMapID, prevX, prevY)`, and auto-return player to previous map when timer expires or exit portal is used; broadcast `WonderGate_Disappear (350)` on gate expiry."
+    ]
+  },
+  "wonder_puzzle": {
+    "scope": "ChannelServer",
+    "map_id": 998,
+    "map_name": "Mini Game",
+    "legacy_opcodes": {
+      "display": 286,
+      "load": 287,
+      "end_round": 288,
+      "continue_next_round": 289
+    },
+    "rules": [
+      "Server-authoritative session state `{active, puzzle_seed, current_round, max_round, round_started_at, reward_claimed}`.",
+      "Never trust client `WonderPuzzle_End_Round (288)` blindly: server validates puzzle solution payload and minimum solve time before advancing round.",
+      "Replace unbounded `ItemID = 3999 + (round - 1)` formula (arbitrary item forging exploit in Handling.cs:583-595) with an explicit server-side reward table keyed by verified completed round.",
+      "Mark `reward_claimed = true` and reset `WonWonderPuzzle = false` atomically on gift creation with valid `count >= 1` in SQL `character_gifts` (eliminating infinite farm on map exit)."
+    ]
+  },
+  "monster_book": {
+    "scope": "ChannelServer + SQL `character_monster_cards`",
+    "legacy_opcodes": {
+      "use_monster_card": 357,
+      "view_monster_book": 358,
+      "transform": 359,
+      "convert_card_back_to_item": 360
+    },
+    "card_catalog": {
+      "total_monster_card_items": 27,
+      "normal_3card_sets_count": 7,
+      "normal_3card_sets": [
+        {
+          "transform_skill_id": 40,
+          "set_name": "Puma",
+          "mob_id_confirmed": 21,
+          "mob_name_confirmed": "Yellow Puma",
+          "card_items": [
+            {
+              "slot": "A",
+              "item_id": 4480,
+              "name": "Puma Card A"
+            },
+            {
+              "slot": "B",
+              "item_id": 4481,
+              "name": "Puma Card B"
+            },
+            {
+              "slot": "C",
+              "item_id": 4482,
+              "name": "Puma Card C"
+            }
+          ]
+        },
+        {
+          "transform_skill_id": 71,
+          "set_name": "Pony",
+          "mob_id_confirmed": null,
+          "mob_name_confirmed": null,
+          "card_items": [
+            {
+              "slot": "A",
+              "item_id": 4500,
+              "name": "Pony Card A"
+            },
+            {
+              "slot": "B",
+              "item_id": 4501,
+              "name": "Pony Card B"
+            },
+            {
+              "slot": "C",
+              "item_id": 4502,
+              "name": "Pony Card C"
+            }
+          ]
+        },
+        {
+          "transform_skill_id": 69,
+          "set_name": "Bees",
+          "mob_id_confirmed": null,
+          "mob_name_confirmed": null,
+          "card_items": [
+            {
+              "slot": "A",
+              "item_id": 4503,
+              "name": "Bees Card A"
+            },
+            {
+              "slot": "B",
+              "item_id": 4504,
+              "name": "Bees Card B"
+            },
+            {
+              "slot": "C",
+              "item_id": 4505,
+              "name": "Bees Card C"
+            }
+          ]
+        },
+        {
+          "transform_skill_id": 106,
+          "set_name": "Hafen",
+          "mob_id_confirmed": null,
+          "mob_name_confirmed": null,
+          "card_items": [
+            {
+              "slot": "A",
+              "item_id": 4518,
+              "name": "Hafen Card A"
+            },
+            {
+              "slot": "B",
+              "item_id": 4519,
+              "name": "Hafen Card B"
+            },
+            {
+              "slot": "C",
+              "item_id": 4520,
+              "name": "Hafen Card C"
+            }
+          ]
+        },
+        {
+          "transform_skill_id": 512,
+          "set_name": "Chups",
+          "mob_id_confirmed": null,
+          "mob_name_confirmed": null,
+          "card_items": [
+            {
+              "slot": "A",
+              "item_id": 4797,
+              "name": "Chups Card A"
+            },
+            {
+              "slot": "B",
+              "item_id": 4798,
+              "name": "Chups Card B"
+            },
+            {
+              "slot": "C",
+              "item_id": 4799,
+              "name": "Chups Card C"
+            }
+          ]
+        },
+        {
+          "transform_skill_id": 511,
+          "set_name": "Mad Woman",
+          "mob_id_confirmed": null,
+          "mob_name_confirmed": null,
+          "card_items": [
+            {
+              "slot": "A",
+              "item_id": 4800,
+              "name": "Mad Woman Card A"
+            },
+            {
+              "slot": "B",
+              "item_id": 4801,
+              "name": "Mad Woman Card B"
+            },
+            {
+              "slot": "C",
+              "item_id": 4802,
+              "name": "Mad Woman Card C"
+            }
+          ]
+        },
+        {
+          "transform_skill_id": 355,
+          "set_name": "Chubby",
+          "mob_id_confirmed": null,
+          "mob_name_confirmed": null,
+          "card_items": [
+            {
+              "slot": "A",
+              "item_id": 4836,
+              "name": "Chubby Card A"
+            },
+            {
+              "slot": "B",
+              "item_id": 4837,
+              "name": "Chubby Card B"
+            },
+            {
+              "slot": "C",
+              "item_id": 4838,
+              "name": "Chubby Card C"
+            }
+          ]
+        }
+      ],
+      "legacy_cash_boss_cards_count": 6,
+      "legacy_cash_boss_cards": [
+        {
+          "item_id": 4506,
+          "name": "Mark Card",
+          "transform_skill_id": 166,
+          "policy": "exclude_from_cash_shop_anti_p2w_optional_boss_drop_cosmetic"
+        },
+        {
+          "item_id": 4507,
+          "name": "Rambong Card",
+          "transform_skill_id": 135,
+          "policy": "exclude_from_cash_shop_anti_p2w_optional_boss_drop_cosmetic"
+        },
+        {
+          "item_id": 4508,
+          "name": "Lind Hawk Card",
+          "transform_skill_id": 136,
+          "policy": "exclude_from_cash_shop_anti_p2w_optional_boss_drop_cosmetic"
+        },
+        {
+          "item_id": 4833,
+          "name": "Haechi Card",
+          "transform_skill_id": 515,
+          "policy": "exclude_from_cash_shop_anti_p2w_optional_boss_drop_cosmetic"
+        },
+        {
+          "item_id": 4834,
+          "name": "Turtle Monster Card",
+          "transform_skill_id": 513,
+          "policy": "exclude_from_cash_shop_anti_p2w_optional_boss_drop_cosmetic"
+        },
+        {
+          "item_id": 4835,
+          "name": "Skinny Cutlass Card",
+          "transform_skill_id": 514,
+          "policy": "exclude_from_cash_shop_anti_p2w_optional_boss_drop_cosmetic"
+        }
+      ]
+    },
+    "rules": [
+      "Data-driven lookup covering all 7 normal 3-card sets (21 non-cash cards), not hardcoded to Yellow Puma (mob 21, cards 4480-4482).",
+      "`Use_Monster_Card (357)`: verify the item at `(Etc, slot)` IS the claimed `card_item_id`, consume 1 atomically, and increment the corresponding `card_a/b/c_count` EVEN on first registration (fixing 1st-card swallow bug in Handling.cs:5211-5230).",
+      "`Monster_Card_Transform (359)`: verify `card_a_count >= 1 && card_b_count >= 1 && card_c_count >= 1` BEFORE decrementing (preventing negative counts), apply transform buff (`magic_id`), and broadcast `SkillEffect` to the entire map (not unicast).",
+      "`Convert_Card_Back_Into_Item (360)`: verify `card_slot_count >= 1` AND free inventory space BEFORE adding the exact corresponding card item ID and decrementing in one transaction (eliminating arbitrary item generator exploit in Handling.cs:5261-5298).",
+      "`View_Monster_Book (358)`: serialize every entry consistently as `(card_a_id, card_a_count, card_b_count, card_c_count)` (fixing swapped fields for index >= 1 in Handling.cs:5185-5192)."
+    ]
+  },
+  "normalized_sql_schema": {
+    "target_engines": [
+      "SQLite 3 (WAL mode + foreign_keys=ON + busy_timeout=5000)",
+      "PostgreSQL 15+"
+    ],
+    "replaces": [
+      "arquivos/rage-2016/wonderkingtest.sql (11 tables, missing 10 C# tables, 0 FKs, 0 UNIQUEs, dead giftbox table)",
+      "wonder-world/server/internal/store/store.go (wonderworld_db.json flat file without slots/stats/equips/social)"
+    ],
+    "legacy_wonderkingtest_sql_audit": {
+      "tables_present": [
+        "account",
+        "gameserversettings",
+        "gift",
+        "giftbox",
+        "guild",
+        "item",
+        "keyboardslot",
+        "mail",
+        "pet",
+        "player",
+        "skill"
+      ],
+      "tables_count": 11,
+      "dead_tables": [
+        "giftbox"
+      ],
+      "tables_missing_from_dump": [
+        "quest",
+        "questmob",
+        "gameoptions",
+        "craftskill",
+        "auctionstorageitem",
+        "recipe",
+        "memorystonesavedmap",
+        "monstercardset",
+        "warehouse",
+        "friend"
+      ],
+      "tables_without_primary_key": [
+        "giftbox",
+        "keyboardslot",
+        "mail",
+        "skill"
+      ],
+      "critical_legacy_bugs": [
+        "SQL Injection in MySqlBridge.GenerateUpdateSql:530 (raw string concatenation without MakeSafe/prepared statements).",
+        "Zero ACID transactions: Player.PostSave deletes 13 child tables then runs LOAD DATA LOCAL INFILE from unescaped CSV in /temp/.",
+        "Silent column corruption in InstertData:361-367 (drops string columns because typeof(string).IsPrimitive == false).",
+        "Broken composite PK DDL in CreateTable:221 (`PRIMARY KEY(`a``b`,)`).",
+        "Thread leak in Player.PostLoad:1140-1149 (`while (true) Console.ReadKey()` per login).",
+        "Infinite loop in Player.PostSave:1264-1274 and Guild.PostSave:69-80 (`while (ID == -1)` on failed INSERT)."
+      ]
+    },
+    "normalized_table_count": 26,
+    "tables": [
+      {
+        "name": "accounts",
+        "scope": "GameServer (World)",
+        "pk": [
+          "id"
+        ],
+        "unique": [
+          [
+            "LOWER(username)"
+          ]
+        ],
+        "columns": [
+          {
+            "name": "id",
+            "type": "BIGINT",
+            "pk": true,
+            "auto_increment": true
+          },
+          {
+            "name": "username",
+            "type": "VARCHAR(32)",
+            "nullable": false
+          },
+          {
+            "name": "password_hash",
+            "type": "TEXT",
+            "nullable": false,
+            "check": "LENGTH(password_hash) > 0"
+          },
+          {
+            "name": "salt",
+            "type": "VARCHAR(64)",
+            "nullable": false
+          },
+          {
+            "name": "is_gm",
+            "type": "BOOLEAN",
+            "nullable": false,
+            "default": false
+          },
+          {
+            "name": "banned_until",
+            "type": "TIMESTAMP",
+            "nullable": true
+          },
+          {
+            "name": "created_at",
+            "type": "TIMESTAMP",
+            "nullable": false,
+            "default": "CURRENT_TIMESTAMP"
+          },
+          {
+            "name": "last_login_at",
+            "type": "TIMESTAMP",
+            "nullable": true
+          }
+        ],
+        "notes": "Drops legacy P2W columns `Cash` and `Mileage` (AGENTS.md §1). Password verified via Argon2id + subtle.ConstantTimeCompare rejecting empty hash."
+      },
+      {
+        "name": "account_options",
+        "scope": "GameServer (World)",
+        "pk": [
+          "account_id"
+        ],
+        "fk": [
+          {
+            "column": "account_id",
+            "references": "accounts(id)",
+            "on_delete": "CASCADE"
+          }
+        ],
+        "columns": [
+          {
+            "name": "account_id",
+            "type": "BIGINT",
+            "pk": true
+          },
+          {
+            "name": "options_json",
+            "type": "TEXT",
+            "nullable": false,
+            "default": "{}"
+          },
+          {
+            "name": "updated_at",
+            "type": "TIMESTAMP",
+            "nullable": false,
+            "default": "CURRENT_TIMESTAMP"
+          }
+        ],
+        "notes": "Replaces missing `gameoptions` table (`GameOptions.cs`, op 74)."
+      },
+      {
+        "name": "guilds",
+        "scope": "GameServer (World)",
+        "pk": [
+          "id"
+        ],
+        "unique": [
+          [
+            "LOWER(name)"
+          ]
+        ],
+        "columns": [
+          {
+            "name": "id",
+            "type": "BIGINT",
+            "pk": true,
+            "auto_increment": true
+          },
+          {
+            "name": "name",
+            "type": "VARCHAR(16)",
+            "nullable": false
+          },
+          {
+            "name": "notice",
+            "type": "VARCHAR(256)",
+            "nullable": false,
+            "default": ""
+          },
+          {
+            "name": "leader_char_id",
+            "type": "BIGINT",
+            "nullable": false
+          },
+          {
+            "name": "emblem_blob",
+            "type": "BLOB",
+            "nullable": true
+          },
+          {
+            "name": "gvg_wins",
+            "type": "INTEGER",
+            "nullable": false,
+            "default": 0,
+            "check": "gvg_wins >= 0"
+          },
+          {
+            "name": "gvg_losses",
+            "type": "INTEGER",
+            "nullable": false,
+            "default": 0,
+            "check": "gvg_losses >= 0"
+          },
+          {
+            "name": "created_at",
+            "type": "TIMESTAMP",
+            "nullable": false,
+            "default": "CURRENT_TIMESTAMP"
+          }
+        ],
+        "notes": "Enforces UNIQUE case-insensitive guild name and non-null leader_char_id inside a single transaction on creation."
+      },
+      {
+        "name": "characters",
+        "scope": "GameServer (World)",
+        "pk": [
+          "id"
+        ],
+        "unique": [
+          [
+            "LOWER(name)"
+          ],
+          [
+            "account_id",
+            "slot"
+          ]
+        ],
+        "fk": [
+          {
+            "column": "account_id",
+            "references": "accounts(id)",
+            "on_delete": "CASCADE"
+          },
+          {
+            "column": "guild_id",
+            "references": "guilds(id)",
+            "on_delete": "SET NULL"
+          }
+        ],
+        "columns": [
+          {
+            "name": "id",
+            "type": "BIGINT",
+            "pk": true,
+            "auto_increment": true
+          },
+          {
+            "name": "account_id",
+            "type": "BIGINT",
+            "nullable": false
+          },
+          {
+            "name": "slot",
+            "type": "SMALLINT",
+            "nullable": false,
+            "check": "slot BETWEEN 0 AND 2"
+          },
+          {
+            "name": "name",
+            "type": "VARCHAR(16)",
+            "nullable": false
+          },
+          {
+            "name": "gender",
+            "type": "SMALLINT",
+            "nullable": false,
+            "check": "gender IN (0, 1)"
+          },
+          {
+            "name": "job1",
+            "type": "SMALLINT",
+            "nullable": false,
+            "check": "job1 BETWEEN 1 AND 4"
+          },
+          {
+            "name": "job2",
+            "type": "SMALLINT",
+            "nullable": false,
+            "default": 0
+          },
+          {
+            "name": "job3",
+            "type": "SMALLINT",
+            "nullable": false,
+            "default": 0
+          },
+          {
+            "name": "level",
+            "type": "SMALLINT",
+            "nullable": false,
+            "default": 1,
+            "check": "level BETWEEN 1 AND 141"
+          },
+          {
+            "name": "experience",
+            "type": "BIGINT",
+            "nullable": false,
+            "default": 0,
+            "check": "experience >= 0"
+          },
+          {
+            "name": "hp",
+            "type": "INTEGER",
+            "nullable": false,
+            "check": "hp >= 0"
+          },
+          {
+            "name": "max_hp",
+            "type": "INTEGER",
+            "nullable": false,
+            "check": "max_hp > 0"
+          },
+          {
+            "name": "mp",
+            "type": "INTEGER",
+            "nullable": false,
+            "check": "mp >= 0"
+          },
+          {
+            "name": "max_mp",
+            "type": "INTEGER",
+            "nullable": false,
+            "check": "max_mp > 0"
+          },
+          {
+            "name": "str",
+            "type": "SMALLINT",
+            "nullable": false
+          },
+          {
+            "name": "dex",
+            "type": "SMALLINT",
+            "nullable": false
+          },
+          {
+            "name": "intel",
+            "type": "SMALLINT",
+            "nullable": false
+          },
+          {
+            "name": "luk",
+            "type": "SMALLINT",
+            "nullable": false
+          },
+          {
+            "name": "vit",
+            "type": "SMALLINT",
+            "nullable": false
+          },
+          {
+            "name": "wis",
+            "type": "SMALLINT",
+            "nullable": false
+          },
+          {
+            "name": "bonus_stats",
+            "type": "SMALLINT",
+            "nullable": false,
+            "default": 0,
+            "check": "bonus_stats >= 0"
+          },
+          {
+            "name": "skill_points",
+            "type": "SMALLINT",
+            "nullable": false,
+            "default": 0,
+            "check": "skill_points >= 0"
+          },
+          {
+            "name": "zed",
+            "type": "BIGINT",
+            "nullable": false,
+            "default": 0,
+            "check": "zed >= 0"
+          },
+          {
+            "name": "map_id",
+            "type": "INTEGER",
+            "nullable": false,
+            "default": 300
+          },
+          {
+            "name": "pos_x",
+            "type": "REAL",
+            "nullable": false,
+            "default": 151.0
+          },
+          {
+            "name": "pos_y",
+            "type": "REAL",
+            "nullable": false,
+            "default": 606.0
+          },
+          {
+            "name": "equip_bags",
+            "type": "SMALLINT",
+            "nullable": false,
+            "default": 1,
+            "check": "equip_bags BETWEEN 1 AND 5"
+          },
+          {
+            "name": "etc_bags",
+            "type": "SMALLINT",
+            "nullable": false,
+            "default": 2,
+            "check": "etc_bags BETWEEN 1 AND 5"
+          },
+          {
+            "name": "arrow_item_id",
+            "type": "INTEGER",
+            "nullable": false,
+            "default": 0
+          },
+          {
+            "name": "appearance_json",
+            "type": "TEXT",
+            "nullable": false,
+            "default": "{}"
+          },
+          {
+            "name": "tutorial_step",
+            "type": "SMALLINT",
+            "nullable": false,
+            "default": 1
+          },
+          {
+            "name": "guild_id",
+            "type": "BIGINT",
+            "nullable": true
+          },
+          {
+            "name": "active_pet_id",
+            "type": "BIGINT",
+            "nullable": true
+          },
+          {
+            "name": "is_hidden",
+            "type": "BOOLEAN",
+            "nullable": false,
+            "default": false
+          },
+          {
+            "name": "updated_at",
+            "type": "TIMESTAMP",
+            "nullable": false,
+            "default": "CURRENT_TIMESTAMP"
+          }
+        ],
+        "notes": "Drops anti-P2W/WK3 columns `Job4`, `Attraction`, `Cash_Bags`. Uses BIGINT for zed/experience with CHECK >= 0."
+      },
+      {
+        "name": "guild_members",
+        "scope": "GameServer (World)",
+        "pk": [
+          "guild_id",
+          "char_id"
+        ],
+        "unique": [
+          [
+            "char_id"
+          ]
+        ],
+        "fk": [
+          {
+            "column": "guild_id",
+            "references": "guilds(id)",
+            "on_delete": "CASCADE"
+          },
+          {
+            "column": "char_id",
+            "references": "characters(id)",
+            "on_delete": "CASCADE"
+          }
+        ],
+        "columns": [
+          {
+            "name": "guild_id",
+            "type": "BIGINT",
+            "pk": true
+          },
+          {
+            "name": "char_id",
+            "type": "BIGINT",
+            "pk": true
+          },
+          {
+            "name": "rank",
+            "type": "SMALLINT",
+            "nullable": false,
+            "default": 1,
+            "check": "rank BETWEEN 1 AND 5"
+          },
+          {
+            "name": "nickname",
+            "type": "VARCHAR(16)",
+            "nullable": false,
+            "default": ""
+          },
+          {
+            "name": "joined_at",
+            "type": "TIMESTAMP",
+            "nullable": false,
+            "default": "CURRENT_TIMESTAMP"
+          }
+        ],
+        "notes": "Enables full online+offline roster query without scanning channels; UNIQUE(char_id) prevents multi-guild membership."
+      },
+      {
+        "name": "character_items",
+        "scope": "ChannelServer (persisted ACID)",
+        "pk": [
+          "uid"
+        ],
+        "unique": [
+          [
+            "char_id",
+            "container",
+            "slot"
+          ]
+        ],
+        "fk": [
+          {
+            "column": "char_id",
+            "references": "characters(id)",
+            "on_delete": "CASCADE"
+          }
+        ],
+        "columns": [
+          {
+            "name": "uid",
+            "type": "BIGINT",
+            "pk": true,
+            "auto_increment": true
+          },
+          {
+            "name": "char_id",
+            "type": "BIGINT",
+            "nullable": false
+          },
+          {
+            "name": "container",
+            "type": "SMALLINT",
+            "nullable": false,
+            "check": "container IN (0, 1, 2, 3)"
+          },
+          {
+            "name": "slot",
+            "type": "SMALLINT",
+            "nullable": false,
+            "check": "slot >= 0"
+          },
+          {
+            "name": "item_id",
+            "type": "INTEGER",
+            "nullable": false
+          },
+          {
+            "name": "count",
+            "type": "INTEGER",
+            "nullable": false,
+            "check": "count > 0"
+          },
+          {
+            "name": "enchant_level",
+            "type": "SMALLINT",
+            "nullable": false,
+            "default": 0,
+            "check": "enchant_level BETWEEN 0 AND 10"
+          },
+          {
+            "name": "rare_type",
+            "type": "SMALLINT",
+            "nullable": false,
+            "default": 0,
+            "check": "rare_type BETWEEN 0 AND 3"
+          },
+          {
+            "name": "opt1_type",
+            "type": "SMALLINT",
+            "nullable": false,
+            "default": 0
+          },
+          {
+            "name": "opt1_val",
+            "type": "SMALLINT",
+            "nullable": false,
+            "default": 0
+          },
+          {
+            "name": "opt2_type",
+            "type": "SMALLINT",
+            "nullable": false,
+            "default": 0
+          },
+          {
+            "name": "opt2_val",
+            "type": "SMALLINT",
+            "nullable": false,
+            "default": 0
+          },
+          {
+            "name": "opt3_type",
+            "type": "SMALLINT",
+            "nullable": false,
+            "default": 0
+          },
+          {
+            "name": "opt3_val",
+            "type": "SMALLINT",
+            "nullable": false,
+            "default": 0
+          }
+        ],
+        "notes": "UNIQUE(char_id, container, slot) eliminates Extensions.ToDictionary slot collisions; containers: 0=Equipped, 1=CosmeticWardrobe (0 combat stats, no expiration; aligned with anti_p2w_exclusions.json), 2=Equip, 3=Etc; container 4 (Cash bag) is strictly banned."
+      },
+      {
+        "name": "warehouse_currency",
+        "scope": "GameServer (Account-shared)",
+        "pk": [
+          "account_id"
+        ],
+        "fk": [
+          {
+            "column": "account_id",
+            "references": "accounts(id)",
+            "on_delete": "CASCADE"
+          }
+        ],
+        "columns": [
+          {
+            "name": "account_id",
+            "type": "BIGINT",
+            "pk": true
+          },
+          {
+            "name": "zed",
+            "type": "BIGINT",
+            "nullable": false,
+            "default": 0,
+            "check": "zed >= 0"
+          },
+          {
+            "name": "wh_bags",
+            "type": "SMALLINT",
+            "nullable": false,
+            "default": 1,
+            "check": "wh_bags BETWEEN 1 AND 5"
+          }
+        ],
+        "notes": "Fixes missing `warehouse` table and absurd `[MySqlKey(true)] public int Zed` in legacy Warehouse.cs:8-9."
+      },
+      {
+        "name": "warehouse_items",
+        "scope": "GameServer (Account-shared)",
+        "pk": [
+          "uid"
+        ],
+        "unique": [
+          [
+            "account_id",
+            "slot"
+          ]
+        ],
+        "fk": [
+          {
+            "column": "account_id",
+            "references": "accounts(id)",
+            "on_delete": "CASCADE"
+          }
+        ],
+        "columns": [
+          {
+            "name": "uid",
+            "type": "BIGINT",
+            "pk": true,
+            "auto_increment": true
+          },
+          {
+            "name": "account_id",
+            "type": "BIGINT",
+            "nullable": false
+          },
+          {
+            "name": "slot",
+            "type": "SMALLINT",
+            "nullable": false,
+            "check": "slot >= 0"
+          },
+          {
+            "name": "item_id",
+            "type": "INTEGER",
+            "nullable": false
+          },
+          {
+            "name": "count",
+            "type": "INTEGER",
+            "nullable": false,
+            "check": "count > 0"
+          },
+          {
+            "name": "enchant_level",
+            "type": "SMALLINT",
+            "nullable": false,
+            "default": 0,
+            "check": "enchant_level BETWEEN 0 AND 10"
+          },
+          {
+            "name": "rare_type",
+            "type": "SMALLINT",
+            "nullable": false,
+            "default": 0
+          },
+          {
+            "name": "opt1_type",
+            "type": "SMALLINT",
+            "nullable": false,
+            "default": 0
+          },
+          {
+            "name": "opt1_val",
+            "type": "SMALLINT",
+            "nullable": false,
+            "default": 0
+          },
+          {
+            "name": "opt2_type",
+            "type": "SMALLINT",
+            "nullable": false,
+            "default": 0
+          },
+          {
+            "name": "opt2_val",
+            "type": "SMALLINT",
+            "nullable": false,
+            "default": 0
+          },
+          {
+            "name": "opt3_type",
+            "type": "SMALLINT",
+            "nullable": false,
+            "default": 0
+          },
+          {
+            "name": "opt3_val",
+            "type": "SMALLINT",
+            "nullable": false,
+            "default": 0
+          }
+        ],
+        "notes": "Account-scoped warehouse persisted atomically under per-account lock."
+      },
+      {
+        "name": "character_skills",
+        "scope": "ChannelServer",
+        "pk": [
+          "char_id",
+          "skill_id"
+        ],
+        "fk": [
+          {
+            "column": "char_id",
+            "references": "characters(id)",
+            "on_delete": "CASCADE"
+          }
+        ],
+        "columns": [
+          {
+            "name": "char_id",
+            "type": "BIGINT",
+            "pk": true
+          },
+          {
+            "name": "skill_id",
+            "type": "INTEGER",
+            "pk": true
+          },
+          {
+            "name": "level",
+            "type": "SMALLINT",
+            "nullable": false,
+            "check": "level BETWEEN 1 AND 50"
+          }
+        ],
+        "notes": "Fixes missing PK/index on legacy `skill` table (`wonderkingtest.sql:262`)."
+      },
+      {
+        "name": "character_craft_skills",
+        "scope": "ChannelServer",
+        "pk": [
+          "char_id",
+          "craft_skill_id"
+        ],
+        "fk": [
+          {
+            "column": "char_id",
+            "references": "characters(id)",
+            "on_delete": "CASCADE"
+          }
+        ],
+        "columns": [
+          {
+            "name": "char_id",
+            "type": "BIGINT",
+            "pk": true
+          },
+          {
+            "name": "craft_skill_id",
+            "type": "INTEGER",
+            "pk": true
+          },
+          {
+            "name": "mastery_level",
+            "type": "SMALLINT",
+            "nullable": false,
+            "default": 1
+          },
+          {
+            "name": "mastery_exp",
+            "type": "INTEGER",
+            "nullable": false,
+            "default": 0
+          }
+        ],
+        "notes": "Fixes missing `craftskill` table and silent relog wipe in legacy Player.PostLoad."
+      },
+      {
+        "name": "character_recipes",
+        "scope": "ChannelServer",
+        "pk": [
+          "char_id",
+          "recipe_item_id"
+        ],
+        "fk": [
+          {
+            "column": "char_id",
+            "references": "characters(id)",
+            "on_delete": "CASCADE"
+          }
+        ],
+        "columns": [
+          {
+            "name": "char_id",
+            "type": "BIGINT",
+            "pk": true
+          },
+          {
+            "name": "recipe_item_id",
+            "type": "INTEGER",
+            "pk": true
+          }
+        ],
+        "notes": "Fixes missing `recipe` table (`Recipe.cs`)."
+      },
+      {
+        "name": "character_quests",
+        "scope": "ChannelServer",
+        "pk": [
+          "char_id",
+          "quest_id"
+        ],
+        "fk": [
+          {
+            "column": "char_id",
+            "references": "characters(id)",
+            "on_delete": "CASCADE"
+          }
+        ],
+        "columns": [
+          {
+            "name": "char_id",
+            "type": "BIGINT",
+            "pk": true
+          },
+          {
+            "name": "quest_id",
+            "type": "INTEGER",
+            "pk": true
+          },
+          {
+            "name": "status",
+            "type": "SMALLINT",
+            "nullable": false,
+            "check": "status IN (1, 2, 3)"
+          },
+          {
+            "name": "accepted_at",
+            "type": "TIMESTAMP",
+            "nullable": false,
+            "default": "CURRENT_TIMESTAMP"
+          },
+          {
+            "name": "completed_at",
+            "type": "TIMESTAMP",
+            "nullable": true
+          }
+        ],
+        "notes": "Fixes missing `quest` table and invalid composite PK SQL in MySqlBridge.CreateTable:221. status: 1=in_progress, 2=ready, 3=completed."
+      },
+      {
+        "name": "character_quest_mobs",
+        "scope": "ChannelServer",
+        "pk": [
+          "char_id",
+          "quest_id",
+          "mob_id"
+        ],
+        "fk": [
+          {
+            "column": "char_id, quest_id",
+            "references": "character_quests(char_id, quest_id)",
+            "on_delete": "CASCADE"
+          }
+        ],
+        "columns": [
+          {
+            "name": "char_id",
+            "type": "BIGINT",
+            "pk": true
+          },
+          {
+            "name": "quest_id",
+            "type": "INTEGER",
+            "pk": true
+          },
+          {
+            "name": "mob_id",
+            "type": "INTEGER",
+            "pk": true
+          },
+          {
+            "name": "kill_count",
+            "type": "INTEGER",
+            "nullable": false,
+            "default": 0,
+            "check": "kill_count >= 0"
+          }
+        ],
+        "notes": "Fixes cross-quest wipe bug in Quest.PostSave:44-47 (composite FK scopes kills to (char_id, quest_id))."
+      },
+      {
+        "name": "character_part_time_missions",
+        "scope": "ChannelServer",
+        "pk": [
+          "char_id",
+          "pt_mission_id"
+        ],
+        "fk": [
+          {
+            "column": "char_id",
+            "references": "characters(id)",
+            "on_delete": "CASCADE"
+          }
+        ],
+        "columns": [
+          {
+            "name": "char_id",
+            "type": "BIGINT",
+            "pk": true
+          },
+          {
+            "name": "pt_mission_id",
+            "type": "INTEGER",
+            "pk": true
+          },
+          {
+            "name": "status",
+            "type": "SMALLINT",
+            "nullable": false,
+            "check": "status IN (1, 2, 3)"
+          },
+          {
+            "name": "progress_json",
+            "type": "TEXT",
+            "nullable": false,
+            "default": "{}"
+          },
+          {
+            "name": "updated_at",
+            "type": "TIMESTAMP",
+            "nullable": false,
+            "default": "CURRENT_TIMESTAMP"
+          }
+        ],
+        "notes": "Adds persistence absent from legacy PTMission.cs."
+      },
+      {
+        "name": "character_pets",
+        "scope": "ChannelServer",
+        "pk": [
+          "id"
+        ],
+        "fk": [
+          {
+            "column": "char_id",
+            "references": "characters(id)",
+            "on_delete": "CASCADE"
+          }
+        ],
+        "columns": [
+          {
+            "name": "id",
+            "type": "BIGINT",
+            "pk": true,
+            "auto_increment": true
+          },
+          {
+            "name": "char_id",
+            "type": "BIGINT",
+            "nullable": false
+          },
+          {
+            "name": "pet_id",
+            "type": "SMALLINT",
+            "nullable": false,
+            "check": "pet_id BETWEEN 1 AND 33"
+          },
+          {
+            "name": "nickname",
+            "type": "VARCHAR(20)",
+            "nullable": false,
+            "default": ""
+          },
+          {
+            "name": "level",
+            "type": "SMALLINT",
+            "nullable": false,
+            "default": 1,
+            "check": "level >= 1"
+          },
+          {
+            "name": "growth",
+            "type": "SMALLINT",
+            "nullable": false,
+            "default": 0,
+            "check": "growth BETWEEN 0 AND 100"
+          },
+          {
+            "name": "satiety",
+            "type": "SMALLINT",
+            "nullable": false,
+            "default": 100,
+            "check": "satiety BETWEEN 0 AND 100"
+          },
+          {
+            "name": "is_active",
+            "type": "BOOLEAN",
+            "nullable": false,
+            "default": false
+          },
+          {
+            "name": "created_at",
+            "type": "TIMESTAMP",
+            "nullable": false,
+            "default": "CURRENT_TIMESTAMP"
+          }
+        ],
+        "notes": "Replaces legacy `pet` table; persists active pet state and enforces bounded satiety/growth."
+      },
+      {
+        "name": "character_friends",
+        "scope": "GameServer (World)",
+        "pk": [
+          "char_id",
+          "friend_char_id"
+        ],
+        "fk": [
+          {
+            "column": "char_id",
+            "references": "characters(id)",
+            "on_delete": "CASCADE"
+          },
+          {
+            "column": "friend_char_id",
+            "references": "characters(id)",
+            "on_delete": "CASCADE"
+          }
+        ],
+        "columns": [
+          {
+            "name": "char_id",
+            "type": "BIGINT",
+            "pk": true
+          },
+          {
+            "name": "friend_char_id",
+            "type": "BIGINT",
+            "pk": true
+          },
+          {
+            "name": "relation_type",
+            "type": "SMALLINT",
+            "nullable": false,
+            "default": 1,
+            "check": "relation_type IN (1, 2)"
+          },
+          {
+            "name": "created_at",
+            "type": "TIMESTAMP",
+            "nullable": false,
+            "default": "CURRENT_TIMESTAMP"
+          }
+        ],
+        "notes": "Fixes missing `friend` table; supports 1=friend (inserted/deleted bidirectionally in one tx) and 2=blocked (unidirectional blocklist). CHECK(char_id <> friend_char_id)."
+      },
+      {
+        "name": "mail_messages",
+        "scope": "GameServer (World)",
+        "pk": [
+          "id"
+        ],
+        "fk": [
+          {
+            "column": "recipient_char_id",
+            "references": "characters(id)",
+            "on_delete": "CASCADE"
+          },
+          {
+            "column": "sender_char_id",
+            "references": "characters(id)",
+            "on_delete": "SET NULL"
+          }
+        ],
+        "columns": [
+          {
+            "name": "id",
+            "type": "BIGINT",
+            "pk": true,
+            "auto_increment": true
+          },
+          {
+            "name": "recipient_char_id",
+            "type": "BIGINT",
+            "nullable": false
+          },
+          {
+            "name": "sender_char_id",
+            "type": "BIGINT",
+            "nullable": true
+          },
+          {
+            "name": "sender_name",
+            "type": "VARCHAR(16)",
+            "nullable": false
+          },
+          {
+            "name": "body",
+            "type": "VARCHAR(256)",
+            "nullable": false
+          },
+          {
+            "name": "is_read",
+            "type": "BOOLEAN",
+            "nullable": false,
+            "default": false
+          },
+          {
+            "name": "created_at",
+            "type": "TIMESTAMP",
+            "nullable": false,
+            "default": "CURRENT_TIMESTAMP"
+          },
+          {
+            "name": "expires_at",
+            "type": "TIMESTAMP",
+            "nullable": false
+          }
+        ],
+        "notes": "Fixes missing PK on legacy `mail` table (`wonderkingtest.sql:181`), zero ID bug, and offline delivery."
+      },
+      {
+        "name": "auction_listings",
+        "scope": "GameServer (World)",
+        "pk": [
+          "id"
+        ],
+        "fk": [
+          {
+            "column": "seller_char_id",
+            "references": "characters(id)",
+            "on_delete": "CASCADE"
+          }
+        ],
+        "columns": [
+          {
+            "name": "id",
+            "type": "BIGINT",
+            "pk": true,
+            "auto_increment": true
+          },
+          {
+            "name": "seller_char_id",
+            "type": "BIGINT",
+            "nullable": false
+          },
+          {
+            "name": "item_id",
+            "type": "INTEGER",
+            "nullable": false
+          },
+          {
+            "name": "count",
+            "type": "INTEGER",
+            "nullable": false,
+            "check": "count > 0"
+          },
+          {
+            "name": "unit_price_zed",
+            "type": "BIGINT",
+            "nullable": false,
+            "check": "unit_price_zed > 0"
+          },
+          {
+            "name": "item_meta_json",
+            "type": "TEXT",
+            "nullable": false,
+            "default": "{}"
+          },
+          {
+            "name": "status",
+            "type": "SMALLINT",
+            "nullable": false,
+            "default": 1,
+            "check": "status IN (1, 2, 3, 4)"
+          },
+          {
+            "name": "created_at",
+            "type": "TIMESTAMP",
+            "nullable": false,
+            "default": "CURRENT_TIMESTAMP"
+          },
+          {
+            "name": "expires_at",
+            "type": "TIMESTAMP",
+            "nullable": false
+          }
+        ],
+        "notes": "Fixes zero persistence of active listings in legacy Auction.cs; status: 1=active, 2=sold, 3=cancelled, 4=expired."
+      },
+      {
+        "name": "auction_storage",
+        "scope": "GameServer (World)",
+        "pk": [
+          "id"
+        ],
+        "fk": [
+          {
+            "column": "owner_char_id",
+            "references": "characters(id)",
+            "on_delete": "CASCADE"
+          }
+        ],
+        "columns": [
+          {
+            "name": "id",
+            "type": "BIGINT",
+            "pk": true,
+            "auto_increment": true
+          },
+          {
+            "name": "owner_char_id",
+            "type": "BIGINT",
+            "nullable": false
+          },
+          {
+            "name": "listing_id",
+            "type": "BIGINT",
+            "nullable": true
+          },
+          {
+            "name": "kind",
+            "type": "SMALLINT",
+            "nullable": false,
+            "check": "kind IN (1, 2)"
+          },
+          {
+            "name": "item_id",
+            "type": "INTEGER",
+            "nullable": false,
+            "default": 0
+          },
+          {
+            "name": "count",
+            "type": "INTEGER",
+            "nullable": false,
+            "default": 0
+          },
+          {
+            "name": "item_meta_json",
+            "type": "TEXT",
+            "nullable": false,
+            "default": "{}"
+          },
+          {
+            "name": "zed_amount",
+            "type": "BIGINT",
+            "nullable": false,
+            "default": 0,
+            "check": "zed_amount >= 0"
+          },
+          {
+            "name": "claimed",
+            "type": "BOOLEAN",
+            "nullable": false,
+            "default": false
+          },
+          {
+            "name": "created_at",
+            "type": "TIMESTAMP",
+            "nullable": false,
+            "default": "CURRENT_TIMESTAMP"
+          }
+        ],
+        "notes": "Replaces missing `auctionstorageitem` table; kind: 1=purchased/returned_item, 2=sale_proceeds_after_7pct_fee. Owner check mandatory on claim."
+      },
+      {
+        "name": "character_memory_stones",
+        "scope": "ChannelServer",
+        "pk": [
+          "char_id",
+          "slot_index"
+        ],
+        "fk": [
+          {
+            "column": "char_id",
+            "references": "characters(id)",
+            "on_delete": "CASCADE"
+          }
+        ],
+        "columns": [
+          {
+            "name": "char_id",
+            "type": "BIGINT",
+            "pk": true
+          },
+          {
+            "name": "slot_index",
+            "type": "SMALLINT",
+            "pk": true,
+            "check": "slot_index BETWEEN 0 AND 9"
+          },
+          {
+            "name": "map_id",
+            "type": "INTEGER",
+            "nullable": false
+          },
+          {
+            "name": "saved_at",
+            "type": "TIMESTAMP",
+            "nullable": false,
+            "default": "CURRENT_TIMESTAMP"
+          }
+        ],
+        "notes": "Fixes missing `memorystonesavedmap` table and isolated PK on `IndexInList` (`MemoryStoneSavedMap.cs:7-8`)."
+      },
+      {
+        "name": "character_monster_cards",
+        "scope": "ChannelServer",
+        "pk": [
+          "char_id",
+          "transform_skill_id"
+        ],
+        "fk": [
+          {
+            "column": "char_id",
+            "references": "characters(id)",
+            "on_delete": "CASCADE"
+          }
+        ],
+        "columns": [
+          {
+            "name": "char_id",
+            "type": "BIGINT",
+            "pk": true
+          },
+          {
+            "name": "transform_skill_id",
+            "type": "INTEGER",
+            "pk": true
+          },
+          {
+            "name": "card_a_count",
+            "type": "INTEGER",
+            "nullable": false,
+            "default": 0,
+            "check": "card_a_count >= 0"
+          },
+          {
+            "name": "card_b_count",
+            "type": "INTEGER",
+            "nullable": false,
+            "default": 0,
+            "check": "card_b_count >= 0"
+          },
+          {
+            "name": "card_c_count",
+            "type": "INTEGER",
+            "nullable": false,
+            "default": 0,
+            "check": "card_c_count >= 0"
+          }
+        ],
+        "notes": "Fixes missing `monstercardset` table and CHECK >= 0 prevents negative card exploits (`Handling.cs:5245-5250`)."
+      },
+      {
+        "name": "character_gifts",
+        "scope": "GameServer (World)",
+        "pk": [
+          "id"
+        ],
+        "fk": [
+          {
+            "column": "recipient_char_id",
+            "references": "characters(id)",
+            "on_delete": "CASCADE"
+          }
+        ],
+        "columns": [
+          {
+            "name": "id",
+            "type": "BIGINT",
+            "pk": true,
+            "auto_increment": true
+          },
+          {
+            "name": "recipient_char_id",
+            "type": "BIGINT",
+            "nullable": false
+          },
+          {
+            "name": "sender_name",
+            "type": "VARCHAR(32)",
+            "nullable": false
+          },
+          {
+            "name": "is_gm_gift",
+            "type": "BOOLEAN",
+            "nullable": false,
+            "default": false
+          },
+          {
+            "name": "item_id",
+            "type": "INTEGER",
+            "nullable": false
+          },
+          {
+            "name": "count",
+            "type": "INTEGER",
+            "nullable": false,
+            "check": "count > 0"
+          },
+          {
+            "name": "item_meta_json",
+            "type": "TEXT",
+            "nullable": false,
+            "default": "{}"
+          },
+          {
+            "name": "claimed",
+            "type": "BOOLEAN",
+            "nullable": false,
+            "default": false
+          },
+          {
+            "name": "created_at",
+            "type": "TIMESTAMP",
+            "nullable": false,
+            "default": "CURRENT_TIMESTAMP"
+          }
+        ],
+        "notes": "Replaces legacy `gift` table and drops dead `giftbox` table (`wonderkingtest.sql:103-111`). Used for WonderPuzzle/event/GM rewards (never Cash Shop)."
+      },
+      {
+        "name": "character_keybinds",
+        "scope": "ChannelServer",
+        "pk": [
+          "char_id",
+          "slot_index"
+        ],
+        "fk": [
+          {
+            "column": "char_id",
+            "references": "characters(id)",
+            "on_delete": "CASCADE"
+          }
+        ],
+        "columns": [
+          {
+            "name": "char_id",
+            "type": "BIGINT",
+            "pk": true
+          },
+          {
+            "name": "slot_index",
+            "type": "SMALLINT",
+            "pk": true
+          },
+          {
+            "name": "binding_type",
+            "type": "SMALLINT",
+            "nullable": false
+          },
+          {
+            "name": "target_id",
+            "type": "INTEGER",
+            "nullable": false
+          }
+        ],
+        "notes": "Replaces mismatched `keyboardslot (unk..unk3)` (`wonderkingtest.sql:164-170` vs `KeyBoardSlot.cs:5-15`)."
+      },
+      {
+        "name": "pvp_stats",
+        "scope": "GameServer (World)",
+        "pk": [
+          "char_id"
+        ],
+        "fk": [
+          {
+            "column": "char_id",
+            "references": "characters(id)",
+            "on_delete": "CASCADE"
+          }
+        ],
+        "columns": [
+          {
+            "name": "char_id",
+            "type": "BIGINT",
+            "pk": true
+          },
+          {
+            "name": "pvp_rank",
+            "type": "SMALLINT",
+            "nullable": false,
+            "default": 1,
+            "check": "pvp_rank BETWEEN 1 AND 24"
+          },
+          {
+            "name": "rating_points",
+            "type": "INTEGER",
+            "nullable": false,
+            "default": 1000,
+            "check": "rating_points >= 0"
+          },
+          {
+            "name": "wins",
+            "type": "INTEGER",
+            "nullable": false,
+            "default": 0,
+            "check": "wins >= 0"
+          },
+          {
+            "name": "losses",
+            "type": "INTEGER",
+            "nullable": false,
+            "default": 0,
+            "check": "losses >= 0"
+          },
+          {
+            "name": "draws",
+            "type": "INTEGER",
+            "nullable": false,
+            "default": 0,
+            "check": "draws >= 0"
+          },
+          {
+            "name": "updated_at",
+            "type": "TIMESTAMP",
+            "nullable": false,
+            "default": "CURRENT_TIMESTAMP"
+          }
+        ],
+        "notes": "Persists PvP W/L and rank (`PvPLevel.cs` 1..24) previously hardcoded to 0 in PacketCreator.PvPStatusSelf:2329-2339."
+      },
+      {
+        "name": "gvg_matches",
+        "scope": "GameServer (World)",
+        "pk": [
+          "id"
+        ],
+        "fk": [
+          {
+            "column": "guild1_id",
+            "references": "guilds(id)",
+            "on_delete": "CASCADE"
+          },
+          {
+            "column": "guild2_id",
+            "references": "guilds(id)",
+            "on_delete": "SET NULL"
+          },
+          {
+            "column": "winner_guild_id",
+            "references": "guilds(id)",
+            "on_delete": "SET NULL"
+          }
+        ],
+        "columns": [
+          {
+            "name": "id",
+            "type": "BIGINT",
+            "pk": true,
+            "auto_increment": true
+          },
+          {
+            "name": "guild1_id",
+            "type": "BIGINT",
+            "nullable": false
+          },
+          {
+            "name": "guild2_id",
+            "type": "BIGINT",
+            "nullable": true
+          },
+          {
+            "name": "state",
+            "type": "SMALLINT",
+            "nullable": false,
+            "check": "state BETWEEN 1 AND 6"
+          },
+          {
+            "name": "guild1_score",
+            "type": "INTEGER",
+            "nullable": false,
+            "default": 0
+          },
+          {
+            "name": "guild2_score",
+            "type": "INTEGER",
+            "nullable": false,
+            "default": 0
+          },
+          {
+            "name": "winner_guild_id",
+            "type": "BIGINT",
+            "nullable": true
+          },
+          {
+            "name": "started_at",
+            "type": "TIMESTAMP",
+            "nullable": true
+          },
+          {
+            "name": "ended_at",
+            "type": "TIMESTAMP",
+            "nullable": true
+          }
+        ],
+        "notes": "Persists GvG match history and eliminates memory leaks from GameServer.GVGMatches."
+      },
+      {
+        "name": "server_settings",
+        "scope": "GameServer (World)",
+        "pk": [
+          "id"
+        ],
+        "columns": [
+          {
+            "name": "id",
+            "type": "SMALLINT",
+            "pk": true
+          },
+          {
+            "name": "channel_count",
+            "type": "SMALLINT",
+            "nullable": false,
+            "default": 1,
+            "check": "channel_count >= 1"
+          },
+          {
+            "name": "motd_notice",
+            "type": "TEXT",
+            "nullable": false,
+            "default": ""
+          },
+          {
+            "name": "exp_rate",
+            "type": "REAL",
+            "nullable": false,
+            "default": 1.0
+          },
+          {
+            "name": "zed_rate",
+            "type": "REAL",
+            "nullable": false,
+            "default": 1.0
+          },
+          {
+            "name": "drop_rate",
+            "type": "REAL",
+            "nullable": false,
+            "default": 1.0
+          }
+        ],
+        "notes": "Replaces `gameserversettings`; defaults strictly to 1.0x classic rates (eliminating wk3r-pi hardcoded 4x EXP and 1.8x Zed)."
+      }
+    ],
+    "acid_and_concurrency_invariants": [
+      "100% parameterized queries (`?` in SQLite / `$1..$N` in Postgres); zero dynamic SQL string interpolation.",
+      "Every multi-entity mutation (PlayerTrade commit, GuildCreate, GuildDisband, FriendAccept/Delete, AuctionBuy, Warehouse transfer, Quest complete, Character save/delete) runs inside a single ACID transaction (`BEGIN IMMEDIATE` in SQLite WAL / `SELECT ... FOR UPDATE` in Postgres).",
+      "Deterministic lock ordering by ascending `char_id` (and ascending `account_id`) on any two-party operation to make deadlocks mathematically impossible.",
+      "No DELETE-all + bulk-reinsert save pattern: use dirty-tracking UPSERTs (`INSERT ... ON CONFLICT DO UPDATE`) inside transactions.",
+      "All currency (`zed`) and experience (`experience`) columns are signed `BIGINT` with `CHECK >= 0` and checked Go `int64` arithmetic preventing overflow/underflow."
+    ]
+  },
+  "security_and_go_infra_checklist": {
+    "auth_and_session": [
+      "Argon2id (or Argon2i) hashed off the main accept loop with per-IP/per-account rate limiting.",
+      "`subtle.ConstantTimeCompare` explicitly rejecting empty stored hash (`len(hash) == 0` -> deny).",
+      "Generic auth failure error (or rate-limited response) preventing account enumeration.",
+      "CSPRNG one-time session transfer ticket (32 bytes, TTL 30s, single-use) between Login and Channel (never pass password hash).",
+      "Strict session FSM (`Unauth -> Lobby -> InGame`): reject any gameplay message before `InGame` and any auth message after.",
+      "Global case-insensitive account online registry preventing simultaneous logins across channels."
+    ],
+    "websocket_transport": [
+      "TLS/WSS in production; abolish legacy `RoundAES` ECB static key, login XOR, and UDP `11050`.",
+      "`conn.SetReadLimit(65536)` + `SetReadDeadline` refreshed by WebSocket ping/pong heartbeats (auto-disconnect dead peers within 45-60s).",
+      "Bounded outbound send channel per session with non-blocking drop/disconnect on slow consumer (eliminating busy-wait and memory leaks).",
+      "Guaranteed `defer` cleanup: remove player from MapRoom, Party, PvP/GvG room, Trade, PartyForum, ActiveSession registry, and flush ACID save."
+    ],
+    "rbac_and_gm_commands": [
+      "Abolish client packet injection (`!#[opcode]` in CommandHandling.cs:74-156).",
+      "Require `account.IsGM == true` server-side for ALL admin commands (`/pet`, `/opcode`, `/pos`, `/listall`, `/find`, `/ents`, `/mapid`, `/pack`, `/shutdown`, `Dev_Command 94`), with audit logging."
+    ]
+  }
+}

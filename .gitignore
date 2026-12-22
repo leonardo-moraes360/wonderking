@@ -1,0 +1,34 @@
+# Godot 4 build & import cache
+client/.godot/
+client/.mono/
+client/export_presets.cfg
+*.translation
+
+# Go build & test artifacts
+server/*.test
+server/wkserver
+server/bin/
+*.out
+coverage.*
+
+# Local server runtime database
+server/data/*.db
+server/data/*.db-shm
+server/data/*.db-wal
+server/data/*.sqlite
+server/data/*.sqlite3
+server/data/*.json
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# OS & Editors
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+.idea/
+.vscode/

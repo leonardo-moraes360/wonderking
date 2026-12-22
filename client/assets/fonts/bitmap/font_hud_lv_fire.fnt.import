@@ -1,0 +1,17 @@
+[remap]
+
+importer="font_data_bmfont"
+type="FontFile"
+uid="uid://cjmypn8kvn5q2"
+path="res://.godot/imported/font_hud_lv_fire.fnt-d5895e282592364fe7ee61d4ff03f592.fontdata"
+
+[deps]
+
+source_file="res://assets/fonts/bitmap/font_hud_lv_fire.fnt"
+dest_files=["res://.godot/imported/font_hud_lv_fire.fnt-d5895e282592364fe7ee61d4ff03f592.fontdata"]
+
+[params]
+
+fallbacks=[]
+compress=true
+scaling_mode=2

@@ -1,0 +1,17 @@
+[remap]
+
+importer="font_data_bmfont"
+type="FontFile"
+uid="uid://baevm3ehlh8jg"
+path="res://.godot/imported/font_hud_lv_white.fnt-f526bc20820ba2fbb20709b6b89b1e7a.fontdata"
+
+[deps]
+
+source_file="res://assets/fonts/bitmap/font_hud_lv_white.fnt"
+dest_files=["res://.godot/imported/font_hud_lv_white.fnt-f526bc20820ba2fbb20709b6b89b1e7a.fontdata"]
+
+[params]
+
+fallbacks=[]
+compress=true
+scaling_mode=2

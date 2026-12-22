@@ -1,0 +1,815 @@
+{
+  "schema_version": "1.0.0",
+  "generated_at": "2026-12-21T21:40:43Z",
+  "policy": {
+    "anti_p2w": true,
+    "ttro_seconds": 30,
+    "ttl_seconds": 90,
+    "pickup_max_dist_px": 160,
+    "zed_item_id": 435,
+    "scarecrow_20_suppressed": true
+  },
+  "total_mobs": 13,
+  "mobs": [
+    {
+      "mob_id": 20,
+      "name_en": "Scarecrow",
+      "name_ptbr": "Espantalho",
+      "maps": [
+        301
+      ],
+      "level": 1,
+      "hp": 40,
+      "exp": 0,
+      "tutorial_dummy_no_drop": true,
+      "zed": {
+        "item_id": 435,
+        "min": 1,
+        "max": 3,
+        "chance_pct": 0,
+        "canonical_chance_pct": 30
+      },
+      "drops": []
+    },
+    {
+      "mob_id": 21,
+      "name_en": "Yellow Puma",
+      "name_ptbr": "Puma Amarelo",
+      "maps": [
+        302,
+        304,
+        305,
+        306,
+        308,
+        309
+      ],
+      "level": 2,
+      "hp": 35,
+      "exp": 1,
+      "tutorial_dummy_no_drop": false,
+      "zed": {
+        "item_id": 435,
+        "min": 2,
+        "max": 6,
+        "chance_pct": 75,
+        "canonical_chance_pct": 30
+      },
+      "drops": [
+        {
+          "item_id": 4197,
+          "name_ptbr": "Pigmento Amarelo",
+          "category": "etc",
+          "chance_pct": 50,
+          "min_qty": 1,
+          "max_qty": 1,
+          "source": "canonical_npcs_json"
+        },
+        {
+          "item_id": 380,
+          "name_ptbr": "Poção de PV (P)",
+          "category": "consume",
+          "chance_pct": 30,
+          "min_qty": 1,
+          "max_qty": 2,
+          "source": "elgale_classic_sustain"
+        },
+        {
+          "item_id": 381,
+          "name_ptbr": "Poção de PM (P)",
+          "category": "consume",
+          "chance_pct": 18,
+          "min_qty": 1,
+          "max_qty": 1,
+          "source": "elgale_classic_sustain"
+        },
+        {
+          "item_id": 4480,
+          "name_ptbr": "Carta de Puma A",
+          "category": "card",
+          "chance_pct": 15,
+          "min_qty": 1,
+          "max_qty": 1,
+          "source": "monster_book_rules"
+        },
+        {
+          "item_id": 4481,
+          "name_ptbr": "Carta de Puma B",
+          "category": "card",
+          "chance_pct": 10,
+          "min_qty": 1,
+          "max_qty": 1,
+          "source": "monster_book_rules"
+        },
+        {
+          "item_id": 4482,
+          "name_ptbr": "Carta de Puma C",
+          "category": "card",
+          "chance_pct": 8,
+          "min_qty": 1,
+          "max_qty": 1,
+          "source": "monster_book_rules"
+        },
+        {
+          "item_id": 64,
+          "name_ptbr": "Sandálias de Couro",
+          "category": "equip",
+          "chance_pct": 4,
+          "min_qty": 1,
+          "max_qty": 1,
+          "source": "elgale_starter_gear"
+        },
+        {
+          "item_id": 67,
+          "name_ptbr": "Luvas de Algodão",
+          "category": "equip",
+          "chance_pct": 4,
+          "min_qty": 1,
+          "max_qty": 1,
+          "source": "elgale_starter_gear"
+        }
+      ]
+    },
+    {
+      "mob_id": 22,
+      "name_en": "Yellow Easter",
+      "name_ptbr": "Coelho Amarelo",
+      "maps": [
+        308,
+        311,
+        312,
+        313,
+        314,
+        315
+      ],
+      "level": 8,
+      "hp": 320,
+      "exp": 7,
+      "tutorial_dummy_no_drop": false,
+      "zed": {
+        "item_id": 435,
+        "min": 8,
+        "max": 24,
+        "chance_pct": 45,
+        "canonical_chance_pct": 30
+      },
+      "drops": [
+        {
+          "item_id": 1373,
+          "name_ptbr": "Tecido de Seda",
+          "category": "etc",
+          "chance_pct": 3,
+          "min_qty": 1,
+          "max_qty": 1,
+          "source": "canonical_npcs_json"
+        },
+        {
+          "item_id": 4434,
+          "name_ptbr": "Pelo de Coelho da Páscoa",
+          "category": "etc",
+          "chance_pct": 50,
+          "min_qty": 1,
+          "max_qty": 1,
+          "source": "canonical_npcs_json"
+        },
+        {
+          "item_id": 1027,
+          "name_ptbr": "Ovo de Páscoa",
+          "category": "etc",
+          "chance_pct": 50,
+          "min_qty": 1,
+          "max_qty": 1,
+          "source": "canonical_npcs_json"
+        }
+      ]
+    },
+    {
+      "mob_id": 23,
+      "name_en": "Blue Easter",
+      "name_ptbr": "Coelho Azul",
+      "maps": [
+        311,
+        312,
+        313,
+        314,
+        315
+      ],
+      "level": 9,
+      "hp": 340,
+      "exp": 8,
+      "tutorial_dummy_no_drop": false,
+      "zed": {
+        "item_id": 435,
+        "min": 9,
+        "max": 27,
+        "chance_pct": 45,
+        "canonical_chance_pct": 30
+      },
+      "drops": [
+        {
+          "item_id": 400,
+          "name_ptbr": "Couro Cru",
+          "category": "etc",
+          "chance_pct": 3,
+          "min_qty": 1,
+          "max_qty": 1,
+          "source": "canonical_npcs_json"
+        },
+        {
+          "item_id": 387,
+          "name_ptbr": "Maçã",
+          "category": "etc",
+          "chance_pct": 2,
+          "min_qty": 1,
+          "max_qty": 1,
+          "source": "canonical_npcs_json"
+        },
+        {
+          "item_id": 4434,
+          "name_ptbr": "Pelo de Coelho da Páscoa",
+          "category": "etc",
+          "chance_pct": 50,
+          "min_qty": 1,
+          "max_qty": 1,
+          "source": "canonical_npcs_json"
+        },
+        {
+          "item_id": 1027,
+          "name_ptbr": "Ovo de Páscoa",
+          "category": "etc",
+          "chance_pct": 50,
+          "min_qty": 1,
+          "max_qty": 1,
+          "source": "canonical_npcs_json"
+        }
+      ]
+    },
+    {
+      "mob_id": 63,
+      "name_en": "Blue Puma",
+      "name_ptbr": "Puma Azul",
+      "maps": [
+        305,
+        306,
+        307,
+        308,
+        309,
+        310,
+        311
+      ],
+      "level": 4,
+      "hp": 98,
+      "exp": 3,
+      "tutorial_dummy_no_drop": false,
+      "zed": {
+        "item_id": 435,
+        "min": 4,
+        "max": 12,
+        "chance_pct": 45,
+        "canonical_chance_pct": 30
+      },
+      "drops": [
+        {
+          "item_id": 4199,
+          "name_ptbr": "Pigmento Azul",
+          "category": "etc",
+          "chance_pct": 50,
+          "min_qty": 1,
+          "max_qty": 1,
+          "source": "canonical_npcs_json"
+        },
+        {
+          "item_id": 380,
+          "name_ptbr": "Poção de PV (P)",
+          "category": "consume",
+          "chance_pct": 25,
+          "min_qty": 1,
+          "max_qty": 2,
+          "source": "elgale_classic_sustain"
+        },
+        {
+          "item_id": 381,
+          "name_ptbr": "Poção de PM (P)",
+          "category": "consume",
+          "chance_pct": 22,
+          "min_qty": 1,
+          "max_qty": 2,
+          "source": "elgale_classic_sustain"
+        },
+        {
+          "item_id": 4481,
+          "name_ptbr": "Carta de Puma B",
+          "category": "card",
+          "chance_pct": 12,
+          "min_qty": 1,
+          "max_qty": 1,
+          "source": "monster_book_rules"
+        },
+        {
+          "item_id": 4482,
+          "name_ptbr": "Carta de Puma C",
+          "category": "card",
+          "chance_pct": 10,
+          "min_qty": 1,
+          "max_qty": 1,
+          "source": "monster_book_rules"
+        },
+        {
+          "item_id": 146,
+          "name_ptbr": "Escudo de Couro",
+          "category": "equip",
+          "chance_pct": 4,
+          "min_qty": 1,
+          "max_qty": 1,
+          "source": "elgale_starter_gear"
+        }
+      ]
+    },
+    {
+      "mob_id": 64,
+      "name_en": "Red Puma",
+      "name_ptbr": "Puma Vermelho",
+      "maps": [
+        306,
+        307,
+        308,
+        309,
+        310,
+        312,
+        314
+      ],
+      "level": 5,
+      "hp": 150,
+      "exp": 4,
+      "tutorial_dummy_no_drop": false,
+      "zed": {
+        "item_id": 435,
+        "min": 5,
+        "max": 15,
+        "chance_pct": 45,
+        "canonical_chance_pct": 30
+      },
+      "drops": [
+        {
+          "item_id": 4198,
+          "name_ptbr": "Pigmento Rosa",
+          "category": "etc",
+          "chance_pct": 50,
+          "min_qty": 1,
+          "max_qty": 1,
+          "source": "canonical_npcs_json"
+        },
+        {
+          "item_id": 383,
+          "name_ptbr": "Poção de PV (M)",
+          "category": "consume",
+          "chance_pct": 20,
+          "min_qty": 1,
+          "max_qty": 1,
+          "source": "elgale_classic_sustain"
+        },
+        {
+          "item_id": 384,
+          "name_ptbr": "Poção de PM (M)",
+          "category": "consume",
+          "chance_pct": 15,
+          "min_qty": 1,
+          "max_qty": 1,
+          "source": "elgale_classic_sustain"
+        },
+        {
+          "item_id": 4482,
+          "name_ptbr": "Carta de Puma C",
+          "category": "card",
+          "chance_pct": 14,
+          "min_qty": 1,
+          "max_qty": 1,
+          "source": "monster_book_rules"
+        },
+        {
+          "item_id": 1284,
+          "name_ptbr": "Pedra de Arma (Baixa)",
+          "category": "etc",
+          "chance_pct": 3,
+          "min_qty": 1,
+          "max_qty": 1,
+          "source": "elgale_classic_sustain"
+        }
+      ]
+    },
+    {
+      "mob_id": 74,
+      "name_en": "Leaf Puma",
+      "name_ptbr": "Puma Folha",
+      "maps": [
+        304,
+        305,
+        306,
+        308
+      ],
+      "level": 3,
+      "hp": 85,
+      "exp": 2,
+      "tutorial_dummy_no_drop": false,
+      "zed": {
+        "item_id": 435,
+        "min": 3,
+        "max": 9,
+        "chance_pct": 45,
+        "canonical_chance_pct": 30
+      },
+      "drops": [
+        {
+          "item_id": 4197,
+          "name_ptbr": "Pigmento Amarelo",
+          "category": "etc",
+          "chance_pct": 35,
+          "min_qty": 1,
+          "max_qty": 1,
+          "source": "elgale_classic_sustain"
+        },
+        {
+          "item_id": 380,
+          "name_ptbr": "Poção de PV (P)",
+          "category": "consume",
+          "chance_pct": 25,
+          "min_qty": 1,
+          "max_qty": 2,
+          "source": "elgale_classic_sustain"
+        },
+        {
+          "item_id": 381,
+          "name_ptbr": "Poção de PM (P)",
+          "category": "consume",
+          "chance_pct": 20,
+          "min_qty": 1,
+          "max_qty": 1,
+          "source": "elgale_classic_sustain"
+        },
+        {
+          "item_id": 4480,
+          "name_ptbr": "Carta de Puma A",
+          "category": "card",
+          "chance_pct": 12,
+          "min_qty": 1,
+          "max_qty": 1,
+          "source": "monster_book_rules"
+        },
+        {
+          "item_id": 4481,
+          "name_ptbr": "Carta de Puma B",
+          "category": "card",
+          "chance_pct": 10,
+          "min_qty": 1,
+          "max_qty": 1,
+          "source": "monster_book_rules"
+        },
+        {
+          "item_id": 188,
+          "name_ptbr": "Chapéu de Aprendiz",
+          "category": "equip",
+          "chance_pct": 4,
+          "min_qty": 1,
+          "max_qty": 1,
+          "source": "elgale_starter_gear"
+        }
+      ]
+    },
+    {
+      "mob_id": 117,
+      "name_en": "Carrot Rabbit",
+      "name_ptbr": "Coelho-Cenoura",
+      "maps": [
+        312,
+        313,
+        314,
+        315
+      ],
+      "level": 10,
+      "hp": 380,
+      "exp": 10,
+      "tutorial_dummy_no_drop": false,
+      "zed": {
+        "item_id": 435,
+        "min": 10,
+        "max": 30,
+        "chance_pct": 45,
+        "canonical_chance_pct": 30
+      },
+      "drops": [
+        {
+          "item_id": 1373,
+          "name_ptbr": "Tecido de Seda",
+          "category": "etc",
+          "chance_pct": 5,
+          "min_qty": 1,
+          "max_qty": 1,
+          "source": "canonical_npcs_json"
+        },
+        {
+          "item_id": 1045,
+          "name_ptbr": "Pelo de Coelho",
+          "category": "etc",
+          "chance_pct": 50,
+          "min_qty": 1,
+          "max_qty": 1,
+          "source": "canonical_npcs_json"
+        }
+      ]
+    },
+    {
+      "mob_id": 274,
+      "name_en": "Debiel",
+      "name_ptbr": "Debiel",
+      "maps": [
+        314,
+        315
+      ],
+      "level": 13,
+      "hp": 480,
+      "exp": 19,
+      "tutorial_dummy_no_drop": false,
+      "zed": {
+        "item_id": 435,
+        "min": 13,
+        "max": 39,
+        "chance_pct": 45,
+        "canonical_chance_pct": 30
+      },
+      "drops": [
+        {
+          "item_id": 400,
+          "name_ptbr": "Couro Cru",
+          "category": "etc",
+          "chance_pct": 6,
+          "min_qty": 1,
+          "max_qty": 1,
+          "source": "canonical_npcs_json"
+        },
+        {
+          "item_id": 1373,
+          "name_ptbr": "Tecido de Seda",
+          "category": "etc",
+          "chance_pct": 6,
+          "min_qty": 1,
+          "max_qty": 1,
+          "source": "canonical_npcs_json"
+        },
+        {
+          "item_id": 1026,
+          "name_ptbr": "Cristal de Orvalho",
+          "category": "etc",
+          "chance_pct": 50,
+          "min_qty": 1,
+          "max_qty": 1,
+          "source": "canonical_npcs_json"
+        },
+        {
+          "item_id": 952,
+          "name_ptbr": "Asas de Fada",
+          "category": "etc",
+          "chance_pct": 50,
+          "min_qty": 1,
+          "max_qty": 1,
+          "source": "canonical_npcs_json"
+        }
+      ]
+    },
+    {
+      "mob_id": 510,
+      "name_en": "Treasure Box",
+      "name_ptbr": "Estátua do Tigre",
+      "maps": [
+        303,
+        304,
+        305,
+        306,
+        307,
+        308,
+        309,
+        310,
+        311,
+        312,
+        313,
+        314,
+        315
+      ],
+      "level": 0,
+      "hp": 10,
+      "exp": 0,
+      "tutorial_dummy_no_drop": false,
+      "zed": {
+        "item_id": 435,
+        "min": 0,
+        "max": 0,
+        "chance_pct": 0,
+        "canonical_chance_pct": 0
+      },
+      "drops": [
+        {
+          "item_id": 4087,
+          "name_ptbr": "Máscara de Tigre (M)",
+          "category": "equip",
+          "chance_pct": 2,
+          "min_qty": 1,
+          "max_qty": 1,
+          "source": "canonical_npcs_json"
+        },
+        {
+          "item_id": 4088,
+          "name_ptbr": "Máscara de Tigre (F)",
+          "category": "equip",
+          "chance_pct": 2,
+          "min_qty": 1,
+          "max_qty": 1,
+          "source": "canonical_npcs_json"
+        },
+        {
+          "item_id": 4089,
+          "name_ptbr": "Essência de Tigre",
+          "category": "consume",
+          "chance_pct": 30,
+          "min_qty": 5,
+          "max_qty": 5,
+          "source": "canonical_npcs_json"
+        },
+        {
+          "item_id": 157,
+          "name_ptbr": "Mega Poção de PV (G)",
+          "category": "consume",
+          "chance_pct": 40,
+          "min_qty": 10,
+          "max_qty": 10,
+          "source": "canonical_npcs_json"
+        },
+        {
+          "item_id": 163,
+          "name_ptbr": "Mega Poção de PM (G)",
+          "category": "consume",
+          "chance_pct": 40,
+          "min_qty": 10,
+          "max_qty": 10,
+          "source": "canonical_npcs_json"
+        },
+        {
+          "item_id": 2247,
+          "name_ptbr": "Bomba Majeong [Alta]",
+          "category": "etc",
+          "chance_pct": 50,
+          "min_qty": 500,
+          "max_qty": 500,
+          "source": "canonical_npcs_json"
+        }
+      ]
+    },
+    {
+      "mob_id": 521,
+      "name_en": "Wriggly",
+      "name_ptbr": "Minhoca Elástica",
+      "maps": [
+        307,
+        309,
+        310,
+        315
+      ],
+      "level": 7,
+      "hp": 250,
+      "exp": 6,
+      "tutorial_dummy_no_drop": false,
+      "zed": {
+        "item_id": 435,
+        "min": 7,
+        "max": 21,
+        "chance_pct": 45,
+        "canonical_chance_pct": 30
+      },
+      "drops": [
+        {
+          "item_id": 387,
+          "name_ptbr": "Maçã",
+          "category": "etc",
+          "chance_pct": 2,
+          "min_qty": 1,
+          "max_qty": 1,
+          "source": "canonical_npcs_json"
+        },
+        {
+          "item_id": 380,
+          "name_ptbr": "Poção de PV (P)",
+          "category": "consume",
+          "chance_pct": 25,
+          "min_qty": 1,
+          "max_qty": 2,
+          "source": "elgale_classic_sustain"
+        },
+        {
+          "item_id": 381,
+          "name_ptbr": "Poção de PM (P)",
+          "category": "consume",
+          "chance_pct": 20,
+          "min_qty": 1,
+          "max_qty": 1,
+          "source": "elgale_classic_sustain"
+        }
+      ]
+    },
+    {
+      "mob_id": 528,
+      "name_en": "Hermit",
+      "name_ptbr": "Eremita",
+      "maps": [
+        315
+      ],
+      "level": 11,
+      "hp": 420,
+      "exp": 12,
+      "tutorial_dummy_no_drop": false,
+      "zed": {
+        "item_id": 435,
+        "min": 11,
+        "max": 33,
+        "chance_pct": 45,
+        "canonical_chance_pct": 30
+      },
+      "drops": [
+        {
+          "item_id": 4933,
+          "name_ptbr": "Folha de Eremita",
+          "category": "etc",
+          "chance_pct": 50,
+          "min_qty": 1,
+          "max_qty": 1,
+          "source": "canonical_npcs_json"
+        }
+      ]
+    },
+    {
+      "mob_id": 545,
+      "name_en": "Carrot Man",
+      "name_ptbr": "Homem-Cenoura",
+      "maps": [
+        307,
+        308,
+        309,
+        310
+      ],
+      "level": 8,
+      "hp": 300,
+      "exp": 7,
+      "tutorial_dummy_no_drop": false,
+      "zed": {
+        "item_id": 435,
+        "min": 8,
+        "max": 24,
+        "chance_pct": 45,
+        "canonical_chance_pct": 30
+      },
+      "drops": [
+        {
+          "item_id": 4932,
+          "name_ptbr": "Semente de Cenoura",
+          "category": "etc",
+          "chance_pct": 40,
+          "min_qty": 1,
+          "max_qty": 1,
+          "source": "canonical_npcs_json"
+        },
+        {
+          "item_id": 387,
+          "name_ptbr": "Maçã",
+          "category": "etc",
+          "chance_pct": 3,
+          "min_qty": 1,
+          "max_qty": 1,
+          "source": "canonical_npcs_json"
+        },
+        {
+          "item_id": 115,
+          "name_ptbr": "Cenoura",
+          "category": "etc",
+          "chance_pct": 30,
+          "min_qty": 1,
+          "max_qty": 1,
+          "source": "canonical_npcs_json"
+        },
+        {
+          "item_id": 383,
+          "name_ptbr": "Poção de PV (M)",
+          "category": "consume",
+          "chance_pct": 22,
+          "min_qty": 1,
+          "max_qty": 1,
+          "source": "elgale_classic_sustain"
+        },
+        {
+          "item_id": 384,
+          "name_ptbr": "Poção de PM (M)",
+          "category": "consume",
+          "chance_pct": 15,
+          "min_qty": 1,
+          "max_qty": 1,
+          "source": "elgale_classic_sustain"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1837 @@
+{
+  "meta": {
+    "schema_version": "1.0.0",
+    "sources": [
+      "arquivos/rage-2016/wk3r-data/baseshopdata.dat",
+      "shared/data/shops.json",
+      "shared/data/npcs.json",
+      "shared/data/maps_index.json",
+      "arquivos/clients/wk-us-2010-01/value/warp_*.dat",
+      "arquivos/rage-2016/wk3r-data/warp_*.dat",
+      "arquivos/rage-2016/wk3r-data/NpcVillageIdx.dat",
+      "raw/wk3r-cs/ProjectInfinity/ProjectInfinity.Root/Handling.cs:2044-2060"
+    ],
+    "key_discovery": "Warper routes and Zed fares live in baseshopdata.dat (NPCShop.ShopData) under the 8 Wapi NPCs (items[index] = destination map_id, cost[index] = Zed fare). The 47 warp_*.dat files are NOT route tables — they are XOR-0xC5 client UI description/briefing banners (header=20, uint32 map_id, 5 fixed-width text lines: 36 English 244B + 11 legacy Korean 196B, byte-identical between US-2010 and wk3r-data).",
+    "shops_json_vs_baseshopdata_mismatches": 0,
+    "warp_dat_us2010_vs_wk3r_byte_identical": true
+  },
+  "summary": {
+    "warper_npc_count": 8,
+    "total_directed_routes": 27,
+    "unconfigured_wapi_npcs": 1,
+    "warp_dat_total_files": 47,
+    "warp_dat_en_244b_count": 36,
+    "warp_dat_en_town_descriptions": 12,
+    "warp_dat_en_mission_briefings": 24,
+    "warp_dat_ko_legacy_196b_count": 11,
+    "npc_village_idx_count": 75
+  },
+  "legacy_handler_audit": {
+    "source": "raw/wk3r-cs/ProjectInfinity/ProjectInfinity.Root/Handling.cs:2044-2060",
+    "opcode": 252,
+    "opcode_name": "Use_Warper",
+    "legacy_packet_fields": [
+      "uint16 npc_shop_key",
+      "int16 route_index",
+      "int16 client_dest_map_id"
+    ],
+    "legacy_vulnerabilities": [
+      "Does NOT verify player.Zed >= cost (allows negative Zed / free infinite warps).",
+      "Does NOT verify that NPC `key` exists in `NPCShop.ShopData`, is a Wapi warper, or is present on player's current map within interaction range.",
+      "Does NOT validate `0 <= index < cost.Count` (IndexOutOfRangeException crash).",
+      "Trusts client-supplied `client_dest_map_id` instead of reading `ShopData[key].items[index]` (arbitrary map teleport exploit to PvP/GvG/ItemMall/Boss maps)."
+    ],
+    "canonical_go_validation_rules": [
+      "Verify session is in InGame phase, player is alive, not in trade/PvP/GvG lock.",
+      "Verify `npc_id` is in `warper_routes.json` AND `npc.origin_map_id == player.MapID` AND player is within interaction radius of the Wapi NPC.",
+      "Verify `0 <= route_index < len(warper.routes)`.",
+      "Resolve `dest_map_id` and `cost_zed` EXCLUSIVELY from server table (ignore any client-sent destination map_id or cost).",
+      "Verify `player.Zed >= cost_zed` (int64, non-negative) before atomic debit + map transition.",
+      "Reject if destination map does not exist or is unavailable."
+    ]
+  },
+  "warpers": [
+    {
+      "npc_id": 442,
+      "npc_name": "Wapi",
+      "origin_map_id": 303,
+      "origin_map_name": "Elgaill Town",
+      "route_count": 3,
+      "routes": [
+        {
+          "route_index": 0,
+          "dest_map_id": 316,
+          "dest_map_name": "Dioraf Bridge",
+          "cost_zed": 500,
+          "raw_amount_field": 1
+        },
+        {
+          "route_index": 1,
+          "dest_map_id": 323,
+          "dest_map_name": "Paviola Circus",
+          "cost_zed": 560,
+          "raw_amount_field": 1
+        },
+        {
+          "route_index": 2,
+          "dest_map_id": 37,
+          "dest_map_name": "Francis Dock I",
+          "cost_zed": 2000,
+          "raw_amount_field": 1
+        }
+      ]
+    },
+    {
+      "npc_id": 443,
+      "npc_name": "Wapi",
+      "origin_map_id": 39,
+      "origin_map_name": "Francis Town",
+      "route_count": 4,
+      "routes": [
+        {
+          "route_index": 0,
+          "dest_map_id": 37,
+          "dest_map_name": "Francis Dock I",
+          "cost_zed": 3000,
+          "raw_amount_field": 1
+        },
+        {
+          "route_index": 1,
+          "dest_map_id": 385,
+          "dest_map_name": "WonderPlus",
+          "cost_zed": 7000,
+          "raw_amount_field": 1
+        },
+        {
+          "route_index": 2,
+          "dest_map_id": 99,
+          "dest_map_name": "Abeldras Temple",
+          "cost_zed": 5000,
+          "raw_amount_field": 1
+        },
+        {
+          "route_index": 3,
+          "dest_map_id": 57,
+          "dest_map_name": "Hellen Town",
+          "cost_zed": 10000,
+          "raw_amount_field": 1
+        }
+      ]
+    },
+    {
+      "npc_id": 444,
+      "npc_name": "Wapi",
+      "origin_map_id": 57,
+      "origin_map_name": "Hellen Town",
+      "route_count": 5,
+      "routes": [
+        {
+          "route_index": 0,
+          "dest_map_id": 39,
+          "dest_map_name": "Francis Town",
+          "cost_zed": 10000,
+          "raw_amount_field": 1
+        },
+        {
+          "route_index": 1,
+          "dest_map_id": 385,
+          "dest_map_name": "WonderPlus",
+          "cost_zed": 10000,
+          "raw_amount_field": 1
+        },
+        {
+          "route_index": 2,
+          "dest_map_id": 197,
+          "dest_map_name": "Nagpha Swamp",
+          "cost_zed": 16200,
+          "raw_amount_field": 1
+        },
+        {
+          "route_index": 3,
+          "dest_map_id": 222,
+          "dest_map_name": "Yafkun Campsite",
+          "cost_zed": 18000,
+          "raw_amount_field": 1
+        },
+        {
+          "route_index": 4,
+          "dest_map_id": 179,
+          "dest_map_name": "Entrance To Moles Mine",
+          "cost_zed": 21000,
+          "raw_amount_field": 1
+        }
+      ]
+    },
+    {
+      "npc_id": 449,
+      "npc_name": "Wapi",
+      "origin_map_id": 222,
+      "origin_map_name": "Yafkun Campsite",
+      "route_count": 1,
+      "routes": [
+        {
+          "route_index": 0,
+          "dest_map_id": 57,
+          "dest_map_name": "Hellen Town",
+          "cost_zed": 20000,
+          "raw_amount_field": 1
+        }
+      ]
+    },
+    {
+      "npc_id": 546,
+      "npc_name": "Wapi",
+      "origin_map_id": 323,
+      "origin_map_name": "Paviola Circus",
+      "route_count": 5,
+      "routes": [
+        {
+          "route_index": 0,
+          "dest_map_id": 303,
+          "dest_map_name": "Elgaill Town",
+          "cost_zed": 800,
+          "raw_amount_field": 1
+        },
+        {
+          "route_index": 1,
+          "dest_map_id": 316,
+          "dest_map_name": "Dioraf Bridge",
+          "cost_zed": 500,
+          "raw_amount_field": 1
+        },
+        {
+          "route_index": 2,
+          "dest_map_id": 350,
+          "dest_map_name": "Beehive Entrance",
+          "cost_zed": 1000,
+          "raw_amount_field": 1
+        },
+        {
+          "route_index": 3,
+          "dest_map_id": 332,
+          "dest_map_name": "Wind Altar",
+          "cost_zed": 1500,
+          "raw_amount_field": 1
+        },
+        {
+          "route_index": 4,
+          "dest_map_id": 335,
+          "dest_map_name": "Elgaill Dock",
+          "cost_zed": 2000,
+          "raw_amount_field": 1
+        }
+      ]
+    },
+    {
+      "npc_id": 553,
+      "npc_name": "Wapi",
+      "origin_map_id": 316,
+      "origin_map_name": "Dioraf Bridge",
+      "route_count": 2,
+      "routes": [
+        {
+          "route_index": 0,
+          "dest_map_id": 323,
+          "dest_map_name": "Paviola Circus",
+          "cost_zed": 800,
+          "raw_amount_field": 1
+        },
+        {
+          "route_index": 1,
+          "dest_map_id": 303,
+          "dest_map_name": "Elgaill Town",
+          "cost_zed": 500,
+          "raw_amount_field": 1
+        }
+      ]
+    },
+    {
+      "npc_id": 617,
+      "npc_name": "Wapi",
+      "origin_map_id": 37,
+      "origin_map_name": "Francis Dock I",
+      "route_count": 3,
+      "routes": [
+        {
+          "route_index": 0,
+          "dest_map_id": 39,
+          "dest_map_name": "Francis Town",
+          "cost_zed": 3000,
+          "raw_amount_field": 1
+        },
+        {
+          "route_index": 1,
+          "dest_map_id": 385,
+          "dest_map_name": "WonderPlus",
+          "cost_zed": 3000,
+          "raw_amount_field": 1
+        },
+        {
+          "route_index": 2,
+          "dest_map_id": 303,
+          "dest_map_name": "Elgaill Town",
+          "cost_zed": 2000,
+          "raw_amount_field": 1
+        }
+      ]
+    },
+    {
+      "npc_id": 645,
+      "npc_name": "Wapi",
+      "origin_map_id": 385,
+      "origin_map_name": "WonderPlus",
+      "route_count": 4,
+      "routes": [
+        {
+          "route_index": 0,
+          "dest_map_id": 37,
+          "dest_map_name": "Francis Dock I",
+          "cost_zed": 3000,
+          "raw_amount_field": 1
+        },
+        {
+          "route_index": 1,
+          "dest_map_id": 117,
+          "dest_map_name": "Entrance To North Lab",
+          "cost_zed": 5000,
+          "raw_amount_field": 1
+        },
+        {
+          "route_index": 2,
+          "dest_map_id": 39,
+          "dest_map_name": "Francis Town",
+          "cost_zed": 7000,
+          "raw_amount_field": 1
+        },
+        {
+          "route_index": 3,
+          "dest_map_id": 57,
+          "dest_map_name": "Hellen Town",
+          "cost_zed": 10000,
+          "raw_amount_field": 1
+        }
+      ]
+    }
+  ],
+  "routes_flat": [
+    {
+      "npc_id": 442,
+      "npc_name": "Wapi",
+      "origin_map_id": 303,
+      "origin_map_name": "Elgaill Town",
+      "route_index": 0,
+      "dest_map_id": 316,
+      "dest_map_name": "Dioraf Bridge",
+      "cost_zed": 500,
+      "raw_amount_field": 1
+    },
+    {
+      "npc_id": 442,
+      "npc_name": "Wapi",
+      "origin_map_id": 303,
+      "origin_map_name": "Elgaill Town",
+      "route_index": 1,
+      "dest_map_id": 323,
+      "dest_map_name": "Paviola Circus",
+      "cost_zed": 560,
+      "raw_amount_field": 1
+    },
+    {
+      "npc_id": 442,
+      "npc_name": "Wapi",
+      "origin_map_id": 303,
+      "origin_map_name": "Elgaill Town",
+      "route_index": 2,
+      "dest_map_id": 37,
+      "dest_map_name": "Francis Dock I",
+      "cost_zed": 2000,
+      "raw_amount_field": 1
+    },
+    {
+      "npc_id": 443,
+      "npc_name": "Wapi",
+      "origin_map_id": 39,
+      "origin_map_name": "Francis Town",
+      "route_index": 0,
+      "dest_map_id": 37,
+      "dest_map_name": "Francis Dock I",
+      "cost_zed": 3000,
+      "raw_amount_field": 1
+    },
+    {
+      "npc_id": 443,
+      "npc_name": "Wapi",
+      "origin_map_id": 39,
+      "origin_map_name": "Francis Town",
+      "route_index": 1,
+      "dest_map_id": 385,
+      "dest_map_name": "WonderPlus",
+      "cost_zed": 7000,
+      "raw_amount_field": 1
+    },
+    {
+      "npc_id": 443,
+      "npc_name": "Wapi",
+      "origin_map_id": 39,
+      "origin_map_name": "Francis Town",
+      "route_index": 2,
+      "dest_map_id": 99,
+      "dest_map_name": "Abeldras Temple",
+      "cost_zed": 5000,
+      "raw_amount_field": 1
+    },
+    {
+      "npc_id": 443,
+      "npc_name": "Wapi",
+      "origin_map_id": 39,
+      "origin_map_name": "Francis Town",
+      "route_index": 3,
+      "dest_map_id": 57,
+      "dest_map_name": "Hellen Town",
+      "cost_zed": 10000,
+      "raw_amount_field": 1
+    },
+    {
+      "npc_id": 444,
+      "npc_name": "Wapi",
+      "origin_map_id": 57,
+      "origin_map_name": "Hellen Town",
+      "route_index": 0,
+      "dest_map_id": 39,
+      "dest_map_name": "Francis Town",
+      "cost_zed": 10000,
+      "raw_amount_field": 1
+    },
+    {
+      "npc_id": 444,
+      "npc_name": "Wapi",
+      "origin_map_id": 57,
+      "origin_map_name": "Hellen Town",
+      "route_index": 1,
+      "dest_map_id": 385,
+      "dest_map_name": "WonderPlus",
+      "cost_zed": 10000,
+      "raw_amount_field": 1
+    },
+    {
+      "npc_id": 444,
+      "npc_name": "Wapi",
+      "origin_map_id": 57,
+      "origin_map_name": "Hellen Town",
+      "route_index": 2,
+      "dest_map_id": 197,
+      "dest_map_name": "Nagpha Swamp",
+      "cost_zed": 16200,
+      "raw_amount_field": 1
+    },
+    {
+      "npc_id": 444,
+      "npc_name": "Wapi",
+      "origin_map_id": 57,
+      "origin_map_name": "Hellen Town",
+      "route_index": 3,
+      "dest_map_id": 222,
+      "dest_map_name": "Yafkun Campsite",
+      "cost_zed": 18000,
+      "raw_amount_field": 1
+    },
+    {
+      "npc_id": 444,
+      "npc_name": "Wapi",
+      "origin_map_id": 57,
+      "origin_map_name": "Hellen Town",
+      "route_index": 4,
+      "dest_map_id": 179,
+      "dest_map_name": "Entrance To Moles Mine",
+      "cost_zed": 21000,
+      "raw_amount_field": 1
+    },
+    {
+      "npc_id": 449,
+      "npc_name": "Wapi",
+      "origin_map_id": 222,
+      "origin_map_name": "Yafkun Campsite",
+      "route_index": 0,
+      "dest_map_id": 57,
+      "dest_map_name": "Hellen Town",
+      "cost_zed": 20000,
+      "raw_amount_field": 1
+    },
+    {
+      "npc_id": 546,
+      "npc_name": "Wapi",
+      "origin_map_id": 323,
+      "origin_map_name": "Paviola Circus",
+      "route_index": 0,
+      "dest_map_id": 303,
+      "dest_map_name": "Elgaill Town",
+      "cost_zed": 800,
+      "raw_amount_field": 1
+    },
+    {
+      "npc_id": 546,
+      "npc_name": "Wapi",
+      "origin_map_id": 323,
+      "origin_map_name": "Paviola Circus",
+      "route_index": 1,
+      "dest_map_id": 316,
+      "dest_map_name": "Dioraf Bridge",
+      "cost_zed": 500,
+      "raw_amount_field": 1
+    },
+    {
+      "npc_id": 546,
+      "npc_name": "Wapi",
+      "origin_map_id": 323,
+      "origin_map_name": "Paviola Circus",
+      "route_index": 2,
+      "dest_map_id": 350,
+      "dest_map_name": "Beehive Entrance",
+      "cost_zed": 1000,
+      "raw_amount_field": 1
+    },
+    {
+      "npc_id": 546,
+      "npc_name": "Wapi",
+      "origin_map_id": 323,
+      "origin_map_name": "Paviola Circus",
+      "route_index": 3,
+      "dest_map_id": 332,
+      "dest_map_name": "Wind Altar",
+      "cost_zed": 1500,
+      "raw_amount_field": 1
+    },
+    {
+      "npc_id": 546,
+      "npc_name": "Wapi",
+      "origin_map_id": 323,
+      "origin_map_name": "Paviola Circus",
+      "route_index": 4,
+      "dest_map_id": 335,
+      "dest_map_name": "Elgaill Dock",
+      "cost_zed": 2000,
+      "raw_amount_field": 1
+    },
+    {
+      "npc_id": 553,
+      "npc_name": "Wapi",
+      "origin_map_id": 316,
+      "origin_map_name": "Dioraf Bridge",
+      "route_index": 0,
+      "dest_map_id": 323,
+      "dest_map_name": "Paviola Circus",
+      "cost_zed": 800,
+      "raw_amount_field": 1
+    },
+    {
+      "npc_id": 553,
+      "npc_name": "Wapi",
+      "origin_map_id": 316,
+      "origin_map_name": "Dioraf Bridge",
+      "route_index": 1,
+      "dest_map_id": 303,
+      "dest_map_name": "Elgaill Town",
+      "cost_zed": 500,
+      "raw_amount_field": 1
+    },
+    {
+      "npc_id": 617,
+      "npc_name": "Wapi",
+      "origin_map_id": 37,
+      "origin_map_name": "Francis Dock I",
+      "route_index": 0,
+      "dest_map_id": 39,
+      "dest_map_name": "Francis Town",
+      "cost_zed": 3000,
+      "raw_amount_field": 1
+    },
+    {
+      "npc_id": 617,
+      "npc_name": "Wapi",
+      "origin_map_id": 37,
+      "origin_map_name": "Francis Dock I",
+      "route_index": 1,
+      "dest_map_id": 385,
+      "dest_map_name": "WonderPlus",
+      "cost_zed": 3000,
+      "raw_amount_field": 1
+    },
+    {
+      "npc_id": 617,
+      "npc_name": "Wapi",
+      "origin_map_id": 37,
+      "origin_map_name": "Francis Dock I",
+      "route_index": 2,
+      "dest_map_id": 303,
+      "dest_map_name": "Elgaill Town",
+      "cost_zed": 2000,
+      "raw_amount_field": 1
+    },
+    {
+      "npc_id": 645,
+      "npc_name": "Wapi",
+      "origin_map_id": 385,
+      "origin_map_name": "WonderPlus",
+      "route_index": 0,
+      "dest_map_id": 37,
+      "dest_map_name": "Francis Dock I",
+      "cost_zed": 3000,
+      "raw_amount_field": 1
+    },
+    {
+      "npc_id": 645,
+      "npc_name": "Wapi",
+      "origin_map_id": 385,
+      "origin_map_name": "WonderPlus",
+      "route_index": 1,
+      "dest_map_id": 117,
+      "dest_map_name": "Entrance To North Lab",
+      "cost_zed": 5000,
+      "raw_amount_field": 1
+    },
+    {
+      "npc_id": 645,
+      "npc_name": "Wapi",
+      "origin_map_id": 385,
+      "origin_map_name": "WonderPlus",
+      "route_index": 2,
+      "dest_map_id": 39,
+      "dest_map_name": "Francis Town",
+      "cost_zed": 7000,
+      "raw_amount_field": 1
+    },
+    {
+      "npc_id": 645,
+      "npc_name": "Wapi",
+      "origin_map_id": 385,
+      "origin_map_name": "WonderPlus",
+      "route_index": 3,
+      "dest_map_id": 57,
+      "dest_map_name": "Hellen Town",
+      "cost_zed": 10000,
+      "raw_amount_field": 1
+    }
+  ],
+  "unconfigured_wapi_npcs": [
+    {
+      "npc_id": 638,
+      "name": "Wapi",
+      "map_id": 0
+    }
+  ],
+  "warp_dat_briefings_en": [
+    {
+      "filename": "warp_1.dat",
+      "file_size": 244,
+      "header_type": 20,
+      "map_id": 1,
+      "map_name": "Elgaill Docks",
+      "category": "warper_town_description",
+      "language": "en_us2010",
+      "lines": [
+        "Elgaill Docks is the No. 1 trading port in Wind",
+        "You can go on a boat to the beautiful city of",
+        "Francis from here."
+      ],
+      "text": "Elgaill Docks is the No. 1 trading port in Wind You can go on a boat to the beautiful city of Francis from here."
+    },
+    {
+      "filename": "warp_10.dat",
+      "file_size": 244,
+      "header_type": 20,
+      "map_id": 10,
+      "map_name": "[Mission Map]",
+      "category": "mission_briefing",
+      "language": "en_us2010",
+      "lines": [
+        "The Mission starts now!",
+        "Destroy all the Gas Generator while",
+        "slaying the monsters in your way.",
+        "You have 20 minutes."
+      ],
+      "text": "The Mission starts now! Destroy all the Gas Generator while slaying the monsters in your way. You have 20 minutes."
+    },
+    {
+      "filename": "warp_100.dat",
+      "file_size": 244,
+      "header_type": 20,
+      "map_id": 100,
+      "map_name": "Francis Town B",
+      "category": "warper_town_description",
+      "language": "en_us2010",
+      "lines": [
+        "The No.1 trading city in Windus. The safety of",
+        "by the sudden appearance of evil monsters. It's",
+        "for an adventurer's aid to ensure its safety."
+      ],
+      "text": "The No.1 trading city in Windus. The safety of by the sudden appearance of evil monsters. It's for an adventurer's aid to ensure its safety."
+    },
+    {
+      "filename": "warp_11.dat",
+      "file_size": 244,
+      "header_type": 20,
+      "map_id": 11,
+      "map_name": "[Mission Map]",
+      "category": "mission_briefing",
+      "language": "en_us2010",
+      "lines": [
+        "The mission starts right now. Defeat Mark on",
+        "this map. There's no time limit, but be careful",
+        "He's extremely strong. Good luck!"
+      ],
+      "text": "The mission starts right now. Defeat Mark on this map. There's no time limit, but be careful He's extremely strong. Good luck!"
+    },
+    {
+      "filename": "warp_121.dat",
+      "file_size": 244,
+      "header_type": 20,
+      "map_id": 121,
+      "map_name": "",
+      "category": "mission_briefing",
+      "language": "en_us2010",
+      "lines": [
+        "The mission starts now. Destroy the Black",
+        "Magic Stone while protecting the Bound Stones.",
+        "time limit is 10 min. It's not going to be easy",
+        "but try your best!"
+      ],
+      "text": "The mission starts now. Destroy the Black Magic Stone while protecting the Bound Stones. time limit is 10 min. It's not going to be easy but try your best!"
+    },
+    {
+      "filename": "warp_141.dat",
+      "file_size": 244,
+      "header_type": 20,
+      "map_id": 141,
+      "map_name": "[Mission Map]",
+      "category": "mission_briefing",
+      "language": "en_us2010",
+      "lines": [
+        "The Mission starts now!",
+        "Guide Prince Merong to Dugong. There are",
+        "many enemies on the way there so protect",
+        "him!"
+      ],
+      "text": "The Mission starts now! Guide Prince Merong to Dugong. There are many enemies on the way there so protect him!"
+    },
+    {
+      "filename": "warp_16.dat",
+      "file_size": 244,
+      "header_type": 20,
+      "map_id": 16,
+      "map_name": "[Mission Map]",
+      "category": "mission_briefing",
+      "language": "en_us2010",
+      "lines": [
+        "The Mission starts now!",
+        "Bees and Duncan Bees are gunning after",
+        "the Beehive! Protect the Beehive for",
+        "5 minutes from their invasion!"
+      ],
+      "text": "The Mission starts now! Bees and Duncan Bees are gunning after the Beehive! Protect the Beehive for 5 minutes from their invasion!"
+    },
+    {
+      "filename": "warp_17.dat",
+      "file_size": 244,
+      "header_type": 20,
+      "map_id": 17,
+      "map_name": "[Mission Map]",
+      "category": "mission_briefing",
+      "language": "en_us2010",
+      "lines": [
+        "The mission starts right now. Defeat Rambong on",
+        "this map. There's no time limit, but be well",
+        "prepared. He is, after all, the leader of the",
+        "wasps. Good luck!"
+      ],
+      "text": "The mission starts right now. Defeat Rambong on this map. There's no time limit, but be well prepared. He is, after all, the leader of the wasps. Good luck!"
+    },
+    {
+      "filename": "warp_180.dat",
+      "file_size": 244,
+      "header_type": 20,
+      "map_id": 180,
+      "map_name": "[Mission]",
+      "category": "mission_briefing",
+      "language": "en_us2010",
+      "lines": [
+        "The Mission starts now!",
+        "Wooden Bears and Gray Bears are coming",
+        "to steal the honey in the jar.  Please",
+        "protect the honey for 10 min."
+      ],
+      "text": "The Mission starts now! Wooden Bears and Gray Bears are coming to steal the honey in the jar.  Please protect the honey for 10 min."
+    },
+    {
+      "filename": "warp_181.dat",
+      "file_size": 244,
+      "header_type": 20,
+      "map_id": 181,
+      "map_name": "[Mission Map]",
+      "category": "mission_briefing",
+      "language": "en_us2010",
+      "lines": [
+        "The Mission starts now!",
+        "You must defeat the Poison Gas Mushrooms.",
+        "You should watch out for the monsters",
+        "that try to stop you.  The time limit",
+        "is 10 min."
+      ],
+      "text": "The Mission starts now! You must defeat the Poison Gas Mushrooms. You should watch out for the monsters that try to stop you.  The time limit is 10 min."
+    },
+    {
+      "filename": "warp_182.dat",
+      "file_size": 244,
+      "header_type": 20,
+      "map_id": 182,
+      "map_name": "[Mission Map]",
+      "category": "mission_briefing",
+      "language": "en_us2010",
+      "lines": [
+        "The Mission starts now!",
+        "You must protect the Hellen Kunta Guardian",
+        "Statue from the monsters.  Please guard",
+        "the statue from the monsters' attack for",
+        "10 min."
+      ],
+      "text": "The Mission starts now! You must protect the Hellen Kunta Guardian Statue from the monsters.  Please guard the statue from the monsters' attack for 10 min."
+    },
+    {
+      "filename": "warp_183.dat",
+      "file_size": 244,
+      "header_type": 20,
+      "map_id": 183,
+      "map_name": "[Mission Map]",
+      "category": "mission_briefing",
+      "language": "en_us2010",
+      "lines": [
+        "The Mission starts now!",
+        "On behalf of Chris, you must destroy all",
+        "the houses of Lumbermen, who took down the",
+        "fences of the ranch.  The time limit is",
+        "30 min."
+      ],
+      "text": "The Mission starts now! On behalf of Chris, you must destroy all the houses of Lumbermen, who took down the fences of the ranch.  The time limit is 30 min."
+    },
+    {
+      "filename": "warp_197.dat",
+      "file_size": 244,
+      "header_type": 20,
+      "map_id": 197,
+      "map_name": "Nagpha Swamp",
+      "category": "warper_town_description",
+      "language": "en_us2010",
+      "lines": [
+        "Once a beautiful town with a sparkling",
+        "lake called Siberta, Pruneus showed",
+        "up and defiled the lake by turning",
+        "it into a swamp. Eventually, the",
+        "town fell into ruin."
+      ],
+      "text": "Once a beautiful town with a sparkling lake called Siberta, Pruneus showed up and defiled the lake by turning it into a swamp. Eventually, the town fell into ruin."
+    },
+    {
+      "filename": "warp_220.dat",
+      "file_size": 244,
+      "header_type": 20,
+      "map_id": 220,
+      "map_name": "Lamupel Road I",
+      "category": "mission_briefing",
+      "language": "en_us2010",
+      "lines": [
+        "The mission starts right now. Destroy the Black",
+        "Magic Stone while protecting the Bound Stones.",
+        "time limit is 10 min. It's not going to be easy",
+        "but try your best!"
+      ],
+      "text": "The mission starts right now. Destroy the Black Magic Stone while protecting the Bound Stones. time limit is 10 min. It's not going to be easy but try your best!"
+    },
+    {
+      "filename": "warp_222.dat",
+      "file_size": 244,
+      "header_type": 20,
+      "map_id": 222,
+      "map_name": "Yafkun Campsite",
+      "category": "warper_town_description",
+      "language": "en_us2010",
+      "lines": [
+        "A campsite led by Yaf, the leader",
+        "of Nyaku. To survive the battle",
+        "against the mighty evils of the",
+        "Highlands, you need this place to",
+        "replenish yourself."
+      ],
+      "text": "A campsite led by Yaf, the leader of Nyaku. To survive the battle against the mighty evils of the Highlands, you need this place to replenish yourself."
+    },
+    {
+      "filename": "warp_27.dat",
+      "file_size": 244,
+      "header_type": 20,
+      "map_id": 27,
+      "map_name": "[Mission Map]",
+      "category": "mission_briefing",
+      "language": "en_us2010",
+      "lines": [],
+      "text": ""
+    },
+    {
+      "filename": "warp_303.dat",
+      "file_size": 244,
+      "header_type": 20,
+      "map_id": 303,
+      "map_name": "Elgaill Town",
+      "category": "warper_town_description",
+      "language": "en_us2010",
+      "lines": [
+        "A town created by an Elven goddess.",
+        "Due to the invasion of the Sinistry",
+        "of Devils, the warriors gather here",
+        "to train for battle against the",
+        "Devil King."
+      ],
+      "text": "A town created by an Elven goddess. Due to the invasion of the Sinistry of Devils, the warriors gather here to train for battle against the Devil King."
+    },
+    {
+      "filename": "warp_323.dat",
+      "file_size": 244,
+      "header_type": 20,
+      "map_id": 323,
+      "map_name": "Paviola Circus",
+      "category": "warper_town_description",
+      "language": "en_us2010",
+      "lines": [
+        "Paviola, the best circus of the Utan empire!",
+        "You can enjoy the amazing shows and a",
+        "hilarious performance by the clown here!"
+      ],
+      "text": "Paviola, the best circus of the Utan empire! You can enjoy the amazing shows and a hilarious performance by the clown here!"
+    },
+    {
+      "filename": "warp_335.dat",
+      "file_size": 244,
+      "header_type": 20,
+      "map_id": 335,
+      "map_name": "Elgaill Dock",
+      "category": "warper_town_description",
+      "language": "en_us2010",
+      "lines": [
+        "Elgaill Docks is the number 1 trading port in",
+        "Windus. You can go on a boat to the beautiful",
+        "city of Francis from here."
+      ],
+      "text": "Elgaill Docks is the number 1 trading port in Windus. You can go on a boat to the beautiful city of Francis from here."
+    },
+    {
+      "filename": "warp_37.dat",
+      "file_size": 244,
+      "header_type": 20,
+      "map_id": 37,
+      "map_name": "Francis Dock I",
+      "category": "warper_town_description",
+      "language": "en_us2010",
+      "lines": [
+        "Francis Docks goes to Elgaill Island.  You",
+        "can take the boat from the docks here to",
+        "visit your friends."
+      ],
+      "text": "Francis Docks goes to Elgaill Island.  You can take the boat from the docks here to visit your friends."
+    },
+    {
+      "filename": "warp_385.dat",
+      "file_size": 244,
+      "header_type": 20,
+      "map_id": 385,
+      "map_name": "WonderPlus",
+      "category": "warper_town_description",
+      "language": "en_us2010",
+      "lines": [
+        "A detour area located in the desert of",
+        "Windus. Merchants have built this",
+        "mall for traveling adventurers. A place",
+        "of allure and glamor that protects",
+        "adventurers from the harsh winds of the"
+      ],
+      "text": "A detour area located in the desert of Windus. Merchants have built this mall for traveling adventurers. A place of allure and glamor that protects adventurers from the harsh winds of the"
+    },
+    {
+      "filename": "warp_39.dat",
+      "file_size": 244,
+      "header_type": 20,
+      "map_id": 39,
+      "map_name": "Francis Town",
+      "category": "warper_town_description",
+      "language": "en_us2010",
+      "lines": [
+        "Francis Town is the No. 1 trading city",
+        "in Windus. The safety of the city is",
+        "threatened by the sudden appearance of",
+        "evil monsters. It's desperately waiting",
+        "for an adventurer's aid to save it."
+      ],
+      "text": "Francis Town is the No. 1 trading city in Windus. The safety of the city is threatened by the sudden appearance of evil monsters. It's desperately waiting for an adventurer's aid to save it."
+    },
+    {
+      "filename": "warp_396.dat",
+      "file_size": 244,
+      "header_type": 20,
+      "map_id": 396,
+      "map_name": "Puma Habitat",
+      "category": "mission_briefing",
+      "language": "en_us2010",
+      "lines": [
+        "The quarantined Puma Kings have broken",
+        "through the Elgaill Barrier! Stop them in",
+        "5 minutes before they go on a rampage!"
+      ],
+      "text": "The quarantined Puma Kings have broken through the Elgaill Barrier! Stop them in 5 minutes before they go on a rampage!"
+    },
+    {
+      "filename": "warp_398.dat",
+      "file_size": 244,
+      "header_type": 20,
+      "map_id": 398,
+      "map_name": "Scoundrel's Barricades",
+      "category": "mission_briefing",
+      "language": "en_us2010",
+      "lines": [
+        "Cop Chups is outnumbered and needs",
+        "backup! Assist him by rounding up the",
+        "criminal organization heads!"
+      ],
+      "text": "Cop Chups is outnumbered and needs backup! Assist him by rounding up the criminal organization heads!"
+    },
+    {
+      "filename": "warp_41.dat",
+      "file_size": 244,
+      "header_type": 20,
+      "map_id": 41,
+      "map_name": "[Mission Map]",
+      "category": "mission_briefing",
+      "language": "en_us2010",
+      "lines": [
+        "The Mission starts now!",
+        "Destroy the Black Magic Stone that Mook",
+        "is using as a training block. Slay the",
+        "Yellow Easters that get in your way!",
+        "You have 5 minutes."
+      ],
+      "text": "The Mission starts now! Destroy the Black Magic Stone that Mook is using as a training block. Slay the Yellow Easters that get in your way! You have 5 minutes."
+    },
+    {
+      "filename": "warp_45.dat",
+      "file_size": 244,
+      "header_type": 20,
+      "map_id": 45,
+      "map_name": "[Mission Map]",
+      "category": "mission_briefing",
+      "language": "en_us2010",
+      "lines": [
+        "The Mission starts now!",
+        "Destroy the Black Magic Stone while",
+        "defending the two Guardian Stones. Slay",
+        "all the monsters that get in your way!",
+        "You have 10 minutes."
+      ],
+      "text": "The Mission starts now! Destroy the Black Magic Stone while defending the two Guardian Stones. Slay all the monsters that get in your way! You have 10 minutes."
+    },
+    {
+      "filename": "warp_46.dat",
+      "file_size": 244,
+      "header_type": 20,
+      "map_id": 46,
+      "map_name": "[Mission Map]",
+      "category": "mission_briefing",
+      "language": "en_us2010",
+      "lines": [
+        "Chubbies and Cabi are invading the",
+        "warehouse to take all the goods again.",
+        "Help Automan by defending the town for",
+        "5 minutes!"
+      ],
+      "text": "Chubbies and Cabi are invading the warehouse to take all the goods again. Help Automan by defending the town for 5 minutes!"
+    },
+    {
+      "filename": "warp_47.dat",
+      "file_size": 244,
+      "header_type": 20,
+      "map_id": 47,
+      "map_name": "[Mission Map]",
+      "category": "mission_briefing",
+      "language": "en_us2010",
+      "lines": [
+        "The town's lost rations were found.",
+        "However, W.T Crang is protecting stolen",
+        "goods. Defeat him and take the goods back!"
+      ],
+      "text": "The town's lost rations were found. However, W.T Crang is protecting stolen goods. Defeat him and take the goods back!"
+    },
+    {
+      "filename": "warp_5.dat",
+      "file_size": 244,
+      "header_type": 20,
+      "map_id": 5,
+      "map_name": "Elgaill Town",
+      "category": "warper_town_description",
+      "language": "en_us2010",
+      "lines": [
+        "A town created by an Elven goddess.",
+        "Due to the invasion of the Sinistry",
+        "of Devils, the warriors gather here",
+        "to train for battle against the",
+        "Devil King."
+      ],
+      "text": "A town created by an Elven goddess. Due to the invasion of the Sinistry of Devils, the warriors gather here to train for battle against the Devil King."
+    },
+    {
+      "filename": "warp_57.dat",
+      "file_size": 244,
+      "header_type": 20,
+      "map_id": 57,
+      "map_name": "Hellen Town",
+      "category": "warper_town_description",
+      "language": "en_us2010",
+      "lines": [
+        "Hellen is a city with many names such as City",
+        "of Steel, City of Lumber, or City of",
+        "Mercenaries. It has a history as complicated",
+        "as the name suggests. The city is at odds",
+        "against the Okellusha Tribe."
+      ],
+      "text": "Hellen is a city with many names such as City of Steel, City of Lumber, or City of Mercenaries. It has a history as complicated as the name suggests. The city is at odds against the Okellusha Tribe."
+    },
+    {
+      "filename": "warp_59.dat",
+      "file_size": 244,
+      "header_type": 20,
+      "map_id": 59,
+      "map_name": "Francis",
+      "category": "mission_briefing",
+      "language": "en_us2010",
+      "lines": [
+        "You have entered the Boss Rush map. Defeat all",
+        "the Boss monsters in the map. Remember, you'll",
+        "instantly if you touch the electric Death Effec",
+        "on the back of the Boss."
+      ],
+      "text": "You have entered the Boss Rush map. Defeat all the Boss monsters in the map. Remember, you'll instantly if you touch the electric Death Effec on the back of the Boss."
+    },
+    {
+      "filename": "warp_65.dat",
+      "file_size": 244,
+      "header_type": 20,
+      "map_id": 65,
+      "map_name": "Place of No Wind",
+      "category": "mission_briefing",
+      "language": "en_us2010",
+      "lines": [
+        "This is the final mission in Elgaill. Defeat De",
+        "on this map. There's no time limit, but be care",
+        "His strength is not to be underestimated.",
+        "Good luck!"
+      ],
+      "text": "This is the final mission in Elgaill. Defeat De on this map. There's no time limit, but be care His strength is not to be underestimated. Good luck!"
+    },
+    {
+      "filename": "warp_900.dat",
+      "file_size": 244,
+      "header_type": 20,
+      "map_id": 900,
+      "map_name": "[Event]",
+      "category": "mission_briefing",
+      "language": "en_us2010",
+      "lines": [
+        "Make sure that these horrible Trot",
+        "Cactus are never able to sing again.",
+        "Press the B button to use your Toy Hammer",
+        "and bash them up good! Avoid hitting",
+        "the other cactus!"
+      ],
+      "text": "Make sure that these horrible Trot Cactus are never able to sing again. Press the B button to use your Toy Hammer and bash them up good! Avoid hitting the other cactus!"
+    },
+    {
+      "filename": "warp_920.dat",
+      "file_size": 244,
+      "header_type": 20,
+      "map_id": 920,
+      "map_name": "Beach Arena",
+      "category": "mission_briefing",
+      "language": "en_us2010",
+      "lines": [
+        "Guy and Cody challenges you to a foot",
+        "race. Show these naive little kids",
+        "what a foot race is about!"
+      ],
+      "text": "Guy and Cody challenges you to a foot race. Show these naive little kids what a foot race is about!"
+    },
+    {
+      "filename": "warp_921.dat",
+      "file_size": 244,
+      "header_type": 20,
+      "map_id": 921,
+      "map_name": "Fenced-off Ground",
+      "category": "mission_briefing",
+      "language": "en_us2010",
+      "lines": [
+        "Let's guide the struggling Gentle Sheep",
+        "back home. Evade the Okellu-kids as you",
+        "guide 30 sheep back home in 5 minutes!"
+      ],
+      "text": "Let's guide the struggling Gentle Sheep back home. Evade the Okellu-kids as you guide 30 sheep back home in 5 minutes!"
+    },
+    {
+      "filename": "warp_922.dat",
+      "file_size": 244,
+      "header_type": 20,
+      "map_id": 922,
+      "map_name": "Seaside Arena",
+      "category": "mission_briefing",
+      "language": "en_us2010",
+      "lines": [
+        "The kids are accusing you of cheating.",
+        "They want to challenge you again. Put",
+        "these kids in their place!"
+      ],
+      "text": "The kids are accusing you of cheating. They want to challenge you again. Put these kids in their place!"
+    }
+  ],
+  "warp_dat_briefings_ko_legacy": [
+    {
+      "filename": "warp_010.dat",
+      "file_size": 196,
+      "header_type": 20,
+      "map_id": 10,
+      "map_name": "[Mission Map]",
+      "category": "mission_briefing",
+      "language": "ko_legacy",
+      "lines": [
+        "r지금부터 미션이 시작 됩니다.",
+        "w이 맵은 r가스생성기w를 파괴해야",
+        "w맵으로 r상당히 복잡한 곳 입니다.",
+        "현명한 판단으로 무사히 완료하시길",
+        "r바랍니다. 제한시간은 20분 입니다."
+      ],
+      "text": "r지금부터 미션이 시작 됩니다. w이 맵은 r가스생성기w를 파괴해야 w맵으로 r상당히 복잡한 곳 입니다. 현명한 판단으로 무사히 완료하시길 r바랍니다. 제한시간은 20분 입니다."
+    },
+    {
+      "filename": "warp_011.dat",
+      "file_size": 196,
+      "header_type": 20,
+      "map_id": 11,
+      "map_name": "[Mission Map]",
+      "category": "mission_briefing",
+      "language": "ko_legacy",
+      "lines": [
+        "r지금부터 미션을 시작할게요~",
+        "w이 맵은 r마크w를 처치해야 하는 맵으",
+        "시간 제한은 없습니다. 상당히 강한",
+        "녀석이니 신중을 기하시길 바랍니다.",
+        "건투를 빌어요!"
+      ],
+      "text": "r지금부터 미션을 시작할게요~ w이 맵은 r마크w를 처치해야 하는 맵으 시간 제한은 없습니다. 상당히 강한 녀석이니 신중을 기하시길 바랍니다. 건투를 빌어요!"
+    },
+    {
+      "filename": "warp_016.dat",
+      "file_size": 196,
+      "header_type": 20,
+      "map_id": 16,
+      "map_name": "[Mission Map]",
+      "category": "mission_briefing",
+      "language": "ko_legacy",
+      "lines": [
+        "r지금부터 미션을 시작할게요~",
+        "w이 맵은 r알집w을 보호해야 하는 맵으",
+        "r10분w동안 지켜내야 합니다. 강한놈들",
+        "덤벼오니 주의하셔야 해요. 행운이 함�",
+        "하기를 바랍니다."
+      ],
+      "text": "r지금부터 미션을 시작할게요~ w이 맵은 r알집w을 보호해야 하는 맵으 r10분w동안 지켜내야 합니다. 강한놈들 덤벼오니 주의하셔야 해요. 행운이 함� 하기를 바랍니다."
+    },
+    {
+      "filename": "warp_017.dat",
+      "file_size": 196,
+      "header_type": 20,
+      "map_id": 17,
+      "map_name": "[Mission Map]",
+      "category": "mission_briefing",
+      "language": "ko_legacy",
+      "lines": [
+        "r지금부터 미션을 시작할게요~",
+        "w이 맵은 r람봉w을 처치해야 하는 맵으",
+        "시간 제한은 없습니다. 말벌들의 대장�",
+        "만큼 막강한 녀석이니 준비를 단단히",
+        "하시길 바랍니다. 건투를 빌어요!"
+      ],
+      "text": "r지금부터 미션을 시작할게요~ w이 맵은 r람봉w을 처치해야 하는 맵으 시간 제한은 없습니다. 말벌들의 대장� 만큼 막강한 녀석이니 준비를 단단히 하시길 바랍니다. 건투를 빌어요!"
+    },
+    {
+      "filename": "warp_027.dat",
+      "file_size": 196,
+      "header_type": 20,
+      "map_id": 27,
+      "map_name": "[Mission Map]",
+      "category": "mission_briefing",
+      "language": "ko_legacy",
+      "lines": [
+        "r지금부터 미션이 시작 됩니다.",
+        "w이 맵은 r흑마석w을 파괴해야 하는",
+        "w맵으로 r미로로 구성 된 곳입니다.",
+        "현명한 판단으로 무사히 완료하시길",
+        "바랍니다. 행운이 있기를"
+      ],
+      "text": "r지금부터 미션이 시작 됩니다. w이 맵은 r흑마석w을 파괴해야 하는 w맵으로 r미로로 구성 된 곳입니다. 현명한 판단으로 무사히 완료하시길 바랍니다. 행운이 있기를"
+    },
+    {
+      "filename": "warp_041.dat",
+      "file_size": 196,
+      "header_type": 20,
+      "map_id": 41,
+      "map_name": "[Mission Map]",
+      "category": "mission_briefing",
+      "language": "ko_legacy",
+      "lines": [
+        "r지금부터 미션이 시작 됩니다.",
+        "w이 맵은 r흑마석w을 파괴해야 하는 맵",
+        "r5분w의 시간 제한이 있습니다. r노란",
+        "r이스터w들을 처치 한 후 r흑마석w을",
+        "파괴하세요! 시간이 얼마 없어요."
+      ],
+      "text": "r지금부터 미션이 시작 됩니다. w이 맵은 r흑마석w을 파괴해야 하는 맵 r5분w의 시간 제한이 있습니다. r노란 r이스터w들을 처치 한 후 r흑마석w을 파괴하세요! 시간이 얼마 없어요."
+    },
+    {
+      "filename": "warp_045.dat",
+      "file_size": 196,
+      "header_type": 20,
+      "map_id": 45,
+      "map_name": "[Mission Map]",
+      "category": "mission_briefing",
+      "language": "ko_legacy",
+      "lines": [
+        "r지금부터 미션이 시작 됩니다.",
+        "w이 맵은 r흑마석w을 파괴해야 하는",
+        "w맵으로 r10분w의 시간 제한이 있습니�",
+        "r결계석w들을 지켜내며 r흑마석w을",
+        "파괴하세요! 어려우시겠지만 화이팅!"
+      ],
+      "text": "r지금부터 미션이 시작 됩니다. w이 맵은 r흑마석w을 파괴해야 하는 w맵으로 r10분w의 시간 제한이 있습니� r결계석w들을 지켜내며 r흑마석w을 파괴하세요! 어려우시겠지만 화이팅!"
+    },
+    {
+      "filename": "warp_046.dat",
+      "file_size": 196,
+      "header_type": 20,
+      "map_id": 46,
+      "map_name": "[Mission Map]",
+      "category": "mission_briefing",
+      "language": "ko_legacy",
+      "lines": [
+        "r지금부터 미션을 시작할게요~",
+        "w이 맵은 r생선더미w를 보호해야 하는",
+        "w맵으로 r20분w동안 지켜내야 합니다.",
+        "도둑갈매기 녀석들이 덤벼드니",
+        "조심하세요. 건투를 빕니다 -"
+      ],
+      "text": "r지금부터 미션을 시작할게요~ w이 맵은 r생선더미w를 보호해야 하는 w맵으로 r20분w동안 지켜내야 합니다. 도둑갈매기 녀석들이 덤벼드니 조심하세요. 건투를 빕니다 -"
+    },
+    {
+      "filename": "warp_047.dat",
+      "file_size": 196,
+      "header_type": 20,
+      "map_id": 47,
+      "map_name": "[Mission Map]",
+      "category": "mission_briefing",
+      "language": "ko_legacy",
+      "lines": [
+        "r잠시 뒤 미션을 시작할게요~",
+        "w이 맵은 r생선더미w를 보호해야 하는",
+        "w맵으로 r20분w동안 지켜내야 합니다.",
+        "도둑갈매기 녀석들이 덤벼드니",
+        "조심하세요. 건투를 빕니다 -"
+      ],
+      "text": "r잠시 뒤 미션을 시작할게요~ w이 맵은 r생선더미w를 보호해야 하는 w맵으로 r20분w동안 지켜내야 합니다. 도둑갈매기 녀석들이 덤벼드니 조심하세요. 건투를 빕니다 -"
+    },
+    {
+      "filename": "warp_059.dat",
+      "file_size": 196,
+      "header_type": 20,
+      "map_id": 59,
+      "map_name": "Francis",
+      "category": "mission_briefing",
+      "language": "ko_legacy",
+      "lines": [
+        "r보스러쉬 맵에 입장했습니다!",
+        "맵에 있는 보스몬스터를 모조리",
+        "w처치해 주세요. r단, 보스 뒤쪽의",
+        "r전기를 생성하는 데드이펙트에",
+        "r닿으면 무조건 사망하니 주의하세요."
+      ],
+      "text": "r보스러쉬 맵에 입장했습니다! 맵에 있는 보스몬스터를 모조리 w처치해 주세요. r단, 보스 뒤쪽의 r전기를 생성하는 데드이펙트에 r닿으면 무조건 사망하니 주의하세요."
+    },
+    {
+      "filename": "warp_065.dat",
+      "file_size": 196,
+      "header_type": 20,
+      "map_id": 65,
+      "map_name": "Place of No Wind",
+      "category": "mission_briefing",
+      "language": "ko_legacy",
+      "lines": [
+        "r엘가일 최종 미션입니다.",
+        "w이 맵은 r데브락w를 처치해야 하는",
+        "맵으로 시간 제한은 없습니다.",
+        "무시무시하게 강한녀석이니",
+        "조심하세요. 행운을 빕니다!"
+      ],
+      "text": "r엘가일 최종 미션입니다. w이 맵은 r데브락w를 처치해야 하는 맵으로 시간 제한은 없습니다. 무시무시하게 강한녀석이니 조심하세요. 행운을 빕니다!"
+    }
+  ],
+  "npc_village_index": [
+    {
+      "npc_id": 13,
+      "npc_name": "Draff",
+      "village_map_id": 5,
+      "village_map_name": "Elgaill Town"
+    },
+    {
+      "npc_id": 7,
+      "npc_name": "James",
+      "village_map_id": 5,
+      "village_map_name": "Elgaill Town"
+    },
+    {
+      "npc_id": 298,
+      "npc_name": "Chef Tom",
+      "village_map_id": 5,
+      "village_map_name": "Elgaill Town"
+    },
+    {
+      "npc_id": 14,
+      "npc_name": "Serin",
+      "village_map_id": 5,
+      "village_map_name": "Elgaill Town"
+    },
+    {
+      "npc_id": 15,
+      "npc_name": "Resetti",
+      "village_map_id": 5,
+      "village_map_name": "Elgaill Town"
+    },
+    {
+      "npc_id": 10,
+      "npc_name": "Affalo Schmit",
+      "village_map_id": 5,
+      "village_map_name": "Elgaill Town"
+    },
+    {
+      "npc_id": 9,
+      "npc_name": "Adell Schmit",
+      "village_map_id": 5,
+      "village_map_name": "Elgaill Town"
+    },
+    {
+      "npc_id": 12,
+      "npc_name": "Rio",
+      "village_map_id": 5,
+      "village_map_name": "Elgaill Town"
+    },
+    {
+      "npc_id": 8,
+      "npc_name": "Andy",
+      "village_map_id": 5,
+      "village_map_name": "Elgaill Town"
+    },
+    {
+      "npc_id": 11,
+      "npc_name": "Shue",
+      "village_map_id": 5,
+      "village_map_name": "Elgaill Town"
+    },
+    {
+      "npc_id": 329,
+      "npc_name": "Boys for Men",
+      "village_map_id": 5,
+      "village_map_name": "Elgaill Town"
+    },
+    {
+      "npc_id": 330,
+      "npc_name": "Stop It",
+      "village_map_id": 5,
+      "village_map_name": "Elgaill Town"
+    },
+    {
+      "npc_id": 28,
+      "npc_name": "Farmer",
+      "village_map_id": 4,
+      "village_map_name": "West Elgaill Forest I"
+    },
+    {
+      "npc_id": 16,
+      "npc_name": "Mooke",
+      "village_map_id": 6,
+      "village_map_name": "Elgaill Training Field I"
+    },
+    {
+      "npc_id": 27,
+      "npc_name": "Bibi",
+      "village_map_id": 33,
+      "village_map_name": "Beehive"
+    },
+    {
+      "npc_id": 156,
+      "npc_name": "Melvin",
+      "village_map_id": 78,
+      "village_map_name": "German Market"
+    },
+    {
+      "npc_id": 209,
+      "npc_name": "Wind Altar",
+      "village_map_id": 49,
+      "village_map_name": "Ocean Cliff"
+    },
+    {
+      "npc_id": 1,
+      "npc_name": "Wallace",
+      "village_map_id": 1,
+      "village_map_name": "Elgaill Docks"
+    },
+    {
+      "npc_id": 203,
+      "npc_name": "Talon",
+      "village_map_id": 1,
+      "village_map_name": "Elgaill Docks"
+    },
+    {
+      "npc_id": 62,
+      "npc_name": "Cassy",
+      "village_map_id": 37,
+      "village_map_name": "Francis Dock I"
+    },
+    {
+      "npc_id": 61,
+      "npc_name": "Bruncher",
+      "village_map_id": 37,
+      "village_map_name": "Francis Dock I"
+    },
+    {
+      "npc_id": 220,
+      "npc_name": "Talon",
+      "village_map_id": 37,
+      "village_map_name": "Francis Dock I"
+    },
+    {
+      "npc_id": 88,
+      "npc_name": "Merion",
+      "village_map_id": 39,
+      "village_map_name": "Francis Town"
+    },
+    {
+      "npc_id": 164,
+      "npc_name": "Steward Brill",
+      "village_map_id": 39,
+      "village_map_name": "Francis Town"
+    },
+    {
+      "npc_id": 44,
+      "npc_name": "Automan",
+      "village_map_id": 39,
+      "village_map_name": "Francis Town"
+    },
+    {
+      "npc_id": 45,
+      "npc_name": "Ross",
+      "village_map_id": 39,
+      "village_map_name": "Francis Town"
+    },
+    {
+      "npc_id": 49,
+      "npc_name": "Lio",
+      "village_map_id": 39,
+      "village_map_name": "Francis Town"
+    },
+    {
+      "npc_id": 50,
+      "npc_name": "Wiss",
+      "village_map_id": 39,
+      "village_map_name": "Francis Town"
+    },
+    {
+      "npc_id": 66,
+      "npc_name": "Bellito",
+      "village_map_id": 39,
+      "village_map_name": "Francis Town"
+    },
+    {
+      "npc_id": 300,
+      "npc_name": "Chef Jack",
+      "village_map_id": 39,
+      "village_map_name": "Francis Town"
+    },
+    {
+      "npc_id": 502,
+      "npc_name": "Boys for Men",
+      "village_map_id": 39,
+      "village_map_name": "Francis Town"
+    },
+    {
+      "npc_id": 48,
+      "npc_name": "Brown",
+      "village_map_id": 100,
+      "village_map_name": "Francis Town B"
+    },
+    {
+      "npc_id": 47,
+      "npc_name": "Violet",
+      "village_map_id": 100,
+      "village_map_name": "Francis Town B"
+    },
+    {
+      "npc_id": 46,
+      "npc_name": "T.R.Z.",
+      "village_map_id": 100,
+      "village_map_name": "Francis Town B"
+    },
+    {
+      "npc_id": 51,
+      "npc_name": "Cody",
+      "village_map_id": 100,
+      "village_map_name": "Francis Town B"
+    },
+    {
+      "npc_id": 503,
+      "npc_name": "Stop It",
+      "village_map_id": 100,
+      "village_map_name": "Francis Town B"
+    },
+    {
+      "npc_id": 53,
+      "npc_name": "Kawoo",
+      "village_map_id": 100,
+      "village_map_name": "Francis Town B"
+    },
+    {
+      "npc_id": 450,
+      "npc_name": "Floresia",
+      "village_map_id": 100,
+      "village_map_name": "Francis Town B"
+    },
+    {
+      "npc_id": 52,
+      "npc_name": "Max",
+      "village_map_id": 100,
+      "village_map_name": "Francis Town B"
+    },
+    {
+      "npc_id": 89,
+      "npc_name": "Zerald",
+      "village_map_id": 38,
+      "village_map_name": "Francis Beach"
+    },
+    {
+      "npc_id": 92,
+      "npc_name": "Luke",
+      "village_map_id": 43,
+      "village_map_name": "Francis Lighthouse"
+    },
+    {
+      "npc_id": 91,
+      "npc_name": "Wolf",
+      "village_map_id": 124,
+      "village_map_name": "Palm Beach I"
+    },
+    {
+      "npc_id": 90,
+      "npc_name": "Kashia",
+      "village_map_id": 125,
+      "village_map_name": "Coral Beach III"
+    },
+    {
+      "npc_id": 500,
+      "npc_name": "Melvin",
+      "village_map_id": 54,
+      "village_map_name": "Wreck"
+    },
+    {
+      "npc_id": 94,
+      "npc_name": "Dirk",
+      "village_map_id": 57,
+      "village_map_name": "Hellen Town"
+    },
+    {
+      "npc_id": 95,
+      "npc_name": "Gina",
+      "village_map_id": 57,
+      "village_map_name": "Hellen Town"
+    },
+    {
+      "npc_id": 104,
+      "npc_name": "Rodie",
+      "village_map_id": 57,
+      "village_map_name": "Hellen Town"
+    },
+    {
+      "npc_id": 102,
+      "npc_name": "Blade",
+      "village_map_id": 57,
+      "village_map_name": "Hellen Town"
+    },
+    {
+      "npc_id": 100,
+      "npc_name": "Spencer",
+      "village_map_id": 57,
+      "village_map_name": "Hellen Town"
+    },
+    {
+      "npc_id": 101,
+      "npc_name": "Pikey",
+      "village_map_id": 57,
+      "village_map_name": "Hellen Town"
+    },
+    {
+      "npc_id": 96,
+      "npc_name": "Annis",
+      "village_map_id": 57,
+      "village_map_name": "Hellen Town"
+    },
+    {
+      "npc_id": 105,
+      "npc_name": "Big Mama",
+      "village_map_id": 57,
+      "village_map_name": "Hellen Town"
+    },
+    {
+      "npc_id": 417,
+      "npc_name": "Roco",
+      "village_map_id": 57,
+      "village_map_name": "Hellen Town"
+    },
+    {
+      "npc_id": 270,
+      "npc_name": "Bert",
+      "village_map_id": 57,
+      "village_map_name": "Hellen Town"
+    },
+    {
+      "npc_id": 271,
+      "npc_name": "Clark",
+      "village_map_id": 57,
+      "village_map_name": "Hellen Town"
+    },
+    {
+      "npc_id": 340,
+      "npc_name": "Wapons",
+      "village_map_id": 145,
+      "village_map_name": "Forgotten Beach I"
+    },
+    {
+      "npc_id": 103,
+      "npc_name": "Chris",
+      "village_map_id": 202,
+      "village_map_name": "Hellen Ranch"
+    },
+    {
+      "npc_id": 97,
+      "npc_name": "Peter",
+      "village_map_id": 133,
+      "village_map_name": "Road to Hellen"
+    },
+    {
+      "npc_id": 93,
+      "npc_name": "Lauren",
+      "village_map_id": 203,
+      "village_map_name": "Hellen Office"
+    },
+    {
+      "npc_id": 373,
+      "npc_name": "Ares",
+      "village_map_id": 203,
+      "village_map_name": "Hellen Office"
+    },
+    {
+      "npc_id": 428,
+      "npc_name": "Office Board",
+      "village_map_id": 203,
+      "village_map_name": "Hellen Office"
+    },
+    {
+      "npc_id": 501,
+      "npc_name": "Melvin",
+      "village_map_id": 134,
+      "village_map_name": "German Market"
+    },
+    {
+      "npc_id": 360,
+      "npc_name": "Neil",
+      "village_map_id": 222,
+      "village_map_name": "Yafkun Campsite"
+    },
+    {
+      "npc_id": 362,
+      "npc_name": "Katy Kat",
+      "village_map_id": 222,
+      "village_map_name": "Yafkun Campsite"
+    },
+    {
+      "npc_id": 324,
+      "npc_name": "Yaf",
+      "village_map_id": 222,
+      "village_map_name": "Yafkun Campsite"
+    },
+    {
+      "npc_id": 98,
+      "npc_name": "Falsetto",
+      "village_map_id": 205,
+      "village_map_name": "Nagpha Swamp VI"
+    },
+    {
+      "npc_id": 207,
+      "npc_name": "Kadopan",
+      "village_map_id": 236,
+      "village_map_name": "Ritual Site"
+    },
+    {
+      "npc_id": 99,
+      "npc_name": "Dumble",
+      "village_map_id": 196,
+      "village_map_name": "West Hellen Forest IV"
+    },
+    {
+      "npc_id": 79,
+      "npc_name": "Wicked Sun",
+      "village_map_id": 166,
+      "village_map_name": "Temple 19F"
+    },
+    {
+      "npc_id": 430,
+      "npc_name": "Fallen Bird Totem",
+      "village_map_id": 155,
+      "village_map_name": "Hellen Kunta II"
+    },
+    {
+      "npc_id": 323,
+      "npc_name": "Swamp Store",
+      "village_map_id": 197,
+      "village_map_name": "Nagpha Swamp"
+    },
+    {
+      "npc_id": 471,
+      "npc_name": "Rocky",
+      "village_map_id": 258,
+      "village_map_name": "Moles' Den"
+    },
+    {
+      "npc_id": 453,
+      "npc_name": "Havoc",
+      "village_map_id": 254,
+      "village_map_name": "Moles A-2"
+    },
+    {
+      "npc_id": 452,
+      "npc_name": "Cruderock",
+      "village_map_id": 263,
+      "village_map_name": "Moles C-2"
+    },
+    {
+      "npc_id": 451,
+      "npc_name": "Pivrott",
+      "village_map_id": 265,
+      "village_map_name": "Moles C-4"
+    }
+  ]
+}

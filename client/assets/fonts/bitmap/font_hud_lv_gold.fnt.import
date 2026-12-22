@@ -1,0 +1,17 @@
+[remap]
+
+importer="font_data_bmfont"
+type="FontFile"
+uid="uid://8oc648c3neca"
+path="res://.godot/imported/font_hud_lv_gold.fnt-bf8348b99b13b0ea5d77b026f3f179a7.fontdata"
+
+[deps]
+
+source_file="res://assets/fonts/bitmap/font_hud_lv_gold.fnt"
+dest_files=["res://.godot/imported/font_hud_lv_gold.fnt-bf8348b99b13b0ea5d77b026f3f179a7.fontdata"]
+
+[params]
+
+fallbacks=[]
+compress=true
+scaling_mode=2

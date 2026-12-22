@@ -1,0 +1,17 @@
+[remap]
+
+importer="font_data_bmfont"
+type="FontFile"
+uid="uid://0bbrh0goxb6j"
+path="res://.godot/imported/font_dmg_normal.fnt-5a213f1616f7213057f65f4d352fade8.fontdata"
+
+[deps]
+
+source_file="res://assets/fonts/bitmap/font_dmg_normal.fnt"
+dest_files=["res://.godot/imported/font_dmg_normal.fnt-5a213f1616f7213057f65f4d352fade8.fontdata"]
+
+[params]
+
+fallbacks=[]
+compress=true
+scaling_mode=2

@@ -1,0 +1,591 @@
+[gd_scene load_steps=21 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/login_screen.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://assets/ui/login/kit/login_bg_clean_1024x768.png" id="2_bg"]
+[ext_resource type="Texture2D" path="res://assets/ui/login/kit/login_logo_wk.png" id="3_logo"]
+[ext_resource type="Texture2D" path="res://assets/ui/login/kit/login_panel_frame.png" id="4_panel"]
+[ext_resource type="Texture2D" path="res://assets/ui/login/kit/login_label_pill.png" id="5_label_pill"]
+[ext_resource type="Texture2D" path="res://assets/ui/login/kit/login_input_pill_normal.png" id="6_input_normal"]
+[ext_resource type="Texture2D" path="res://assets/ui/login/kit/login_checkbox_unchecked.png" id="7_cb_unchecked"]
+[ext_resource type="Texture2D" path="res://assets/ui/login/kit/login_checkbox_checked.png" id="8_cb_checked"]
+[ext_resource type="Texture2D" path="res://assets/ui/login/kit/login_btn_ok_normal.png" id="9_ok_normal"]
+[ext_resource type="Texture2D" path="res://assets/ui/login/kit/login_btn_ok_hover.png" id="10_ok_hover"]
+[ext_resource type="Texture2D" path="res://assets/ui/login/kit/login_btn_ok_pressed.png" id="11_ok_pressed"]
+[ext_resource type="Texture2D" path="res://assets/ui/login/kit/login_btn_yellow_normal.png" id="12_yel_normal"]
+[ext_resource type="Texture2D" path="res://assets/ui/login/kit/login_btn_yellow_hover.png" id="13_yel_hover"]
+[ext_resource type="Texture2D" path="res://assets/ui/login/kit/login_btn_yellow_pressed.png" id="14_yel_pressed"]
+[ext_resource type="Texture2D" path="res://assets/ui/login/kit/login_popup_dialog.png" id="15_popup"]
+[ext_resource type="Texture2D" path="res://assets/ui/login/kit/login_btn_close_normal.png" id="16_close_normal"]
+[ext_resource type="Texture2D" path="res://assets/ui/login/kit/login_btn_close_hover.png" id="17_close_hover"]
+[ext_resource type="Texture2D" path="res://assets/ui/login/kit/login_btn_close_pressed.png" id="18_close_pressed"]
+[ext_resource type="FontFile" path="res://assets/fonts/ui/NotoSans-Bold.ttf" id="19_font_bold"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_footer_audio"]
+content_margin_left = 4.0
+content_margin_top = 0.0
+content_margin_right = 4.0
+content_margin_bottom = 0.0
+
+[node name="LoginScreen" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_script")
+
+[node name="Background" type="TextureRect" parent="."]
+texture_filter = 2
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_bg")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Logo" type="Sprite2D" parent="."]
+unique_name_in_owner = true
+texture_filter = 4
+position = Vector2(512.5, 102)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("3_logo")
+
+[node name="LoginWindow" type="Control" parent="."]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 309.0
+offset_top = 558.0
+offset_right = 714.0
+offset_bottom = 735.0
+
+[node name="PanelFrame" type="TextureRect" parent="LoginWindow"]
+texture_filter = 2
+layout_mode = 0
+offset_right = 405.0
+offset_bottom = 177.0
+mouse_filter = 2
+texture = ExtResource("4_panel")
+expand_mode = 1
+stretch_mode = 0
+
+[node name="HeaderLabel" type="Label" parent="LoginWindow"]
+layout_mode = 0
+offset_left = 24.0
+offset_top = 6.0
+offset_right = 381.0
+offset_bottom = 27.0
+theme_type_variation = &"PanelHeader"
+theme_override_colors/font_color = Color(1, 0.964706, 0.839216, 1)
+theme_override_font_sizes/font_size = 13
+text = "Entrar — WONDER KING"
+vertical_alignment = 1
+
+[node name="IdLabelPill" type="TextureRect" parent="LoginWindow"]
+texture_filter = 2
+layout_mode = 0
+offset_left = 29.0
+offset_top = 37.0
+offset_right = 122.0
+offset_bottom = 67.0
+mouse_filter = 2
+texture = ExtResource("5_label_pill")
+expand_mode = 1
+stretch_mode = 0
+
+[node name="IdLabel" type="Label" parent="LoginWindow/IdLabelPill"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -2.0
+offset_bottom = -2.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_type_variation = &"LoginPillLabel"
+text = "ID"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="IdInputPill" type="TextureRect" parent="LoginWindow"]
+unique_name_in_owner = true
+texture_filter = 2
+layout_mode = 0
+offset_left = 124.0
+offset_top = 37.0
+offset_right = 286.0
+offset_bottom = 67.0
+texture = ExtResource("6_input_normal")
+expand_mode = 1
+stretch_mode = 0
+
+[node name="IdInput" type="LineEdit" parent="LoginWindow/IdInputPill"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 10.0
+offset_top = 3.0
+offset_right = 152.0
+offset_bottom = 27.0
+focus_neighbor_bottom = NodePath("../../PasswordInputPill/PasswordInput")
+focus_next = NodePath("../../PasswordInputPill/PasswordInput")
+focus_previous = NodePath("../../PasswordInputPill/PasswordInput")
+theme_type_variation = &"LoginPillInput"
+placeholder_text = "dummy ou wk3r"
+max_length = 32
+caret_blink = true
+
+[node name="PasswordLabelPill" type="TextureRect" parent="LoginWindow"]
+texture_filter = 2
+layout_mode = 0
+offset_left = 29.0
+offset_top = 71.0
+offset_right = 122.0
+offset_bottom = 101.0
+mouse_filter = 2
+texture = ExtResource("5_label_pill")
+expand_mode = 1
+stretch_mode = 0
+
+[node name="PasswordLabel" type="Label" parent="LoginWindow/PasswordLabelPill"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -2.0
+offset_bottom = -2.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_type_variation = &"LoginPillLabel"
+text = "Senha"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="PasswordInputPill" type="TextureRect" parent="LoginWindow"]
+unique_name_in_owner = true
+texture_filter = 2
+layout_mode = 0
+offset_left = 124.0
+offset_top = 71.0
+offset_right = 286.0
+offset_bottom = 101.0
+texture = ExtResource("6_input_normal")
+expand_mode = 1
+stretch_mode = 0
+
+[node name="PasswordInput" type="LineEdit" parent="LoginWindow/PasswordInputPill"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 10.0
+offset_top = 3.0
+offset_right = 152.0
+offset_bottom = 27.0
+focus_neighbor_top = NodePath("../../IdInputPill/IdInput")
+focus_next = NodePath("../../IdInputPill/IdInput")
+focus_previous = NodePath("../../IdInputPill/IdInput")
+theme_type_variation = &"LoginPillInput"
+placeholder_text = "Digite sua senha"
+max_length = 64
+caret_blink = true
+secret = true
+
+[node name="SaveIdCheck" type="TextureButton" parent="LoginWindow"]
+unique_name_in_owner = true
+texture_filter = 2
+layout_mode = 0
+offset_left = 292.0
+offset_top = 42.0
+offset_right = 308.0
+offset_bottom = 58.0
+focus_mode = 0
+toggle_mode = true
+button_pressed = true
+texture_normal = ExtResource("7_cb_unchecked")
+texture_pressed = ExtResource("8_cb_checked")
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="SaveIdLabel" type="Label" parent="LoginWindow"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 313.0
+offset_top = 40.0
+offset_right = 381.0
+offset_bottom = 60.0
+mouse_filter = 0
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0.0705882, 0.0470588, 0.0313726, 0.96)
+theme_override_constants/outline_size = 1
+theme_override_fonts/font = ExtResource("19_font_bold")
+theme_override_font_sizes/font_size = 11
+text = "Salvar ID"
+vertical_alignment = 1
+
+[node name="LoginButton" type="TextureButton" parent="LoginWindow"]
+unique_name_in_owner = true
+texture_filter = 2
+layout_mode = 0
+offset_left = 288.0
+offset_top = 71.0
+offset_right = 372.0
+offset_bottom = 101.0
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("9_ok_normal")
+texture_pressed = ExtResource("11_ok_pressed")
+texture_hover = ExtResource("10_ok_hover")
+texture_disabled = ExtResource("11_ok_pressed")
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="LoginButtonLabel" type="Label" parent="LoginWindow/LoginButton"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -3.0
+offset_bottom = -3.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_type_variation = &"LoginOkBtnLabel"
+text = "Entrar"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="CreateAccountButton" type="TextureButton" parent="LoginWindow"]
+unique_name_in_owner = true
+texture_filter = 2
+layout_mode = 0
+offset_left = 43.0
+offset_top = 115.0
+offset_right = 122.0
+offset_bottom = 159.0
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("12_yel_normal")
+texture_pressed = ExtResource("14_yel_pressed")
+texture_hover = ExtResource("13_yel_hover")
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="Label" type="Label" parent="LoginWindow/CreateAccountButton"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -1.0
+offset_bottom = -1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_type_variation = &"LoginYellowBtnLabel"
+text = "Criar
+Conta"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ControlsButton" type="TextureButton" parent="LoginWindow"]
+unique_name_in_owner = true
+texture_filter = 2
+layout_mode = 0
+offset_left = 123.0
+offset_top = 115.0
+offset_right = 202.0
+offset_bottom = 159.0
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("12_yel_normal")
+texture_pressed = ExtResource("14_yel_pressed")
+texture_hover = ExtResource("13_yel_hover")
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="Label" type="Label" parent="LoginWindow/ControlsButton"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_type_variation = &"LoginYellowBtnLabel"
+text = "Controles"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ServerButton" type="TextureButton" parent="LoginWindow"]
+unique_name_in_owner = true
+texture_filter = 2
+layout_mode = 0
+offset_left = 203.0
+offset_top = 115.0
+offset_right = 282.0
+offset_bottom = 159.0
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("12_yel_normal")
+texture_pressed = ExtResource("14_yel_pressed")
+texture_hover = ExtResource("13_yel_hover")
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="Label" type="Label" parent="LoginWindow/ServerButton"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_type_variation = &"LoginYellowBtnLabel"
+text = "Servidor"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="QuitButton" type="TextureButton" parent="LoginWindow"]
+unique_name_in_owner = true
+texture_filter = 2
+layout_mode = 0
+offset_left = 283.0
+offset_top = 115.0
+offset_right = 362.0
+offset_bottom = 159.0
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("12_yel_normal")
+texture_pressed = ExtResource("14_yel_pressed")
+texture_hover = ExtResource("13_yel_hover")
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="Label" type="Label" parent="LoginWindow/QuitButton"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_type_variation = &"LoginYellowBtnLabel"
+theme_override_font_sizes/font_size = 13
+text = "Sair"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="FooterBar" type="Control" parent="."]
+layout_mode = 0
+offset_top = 749.0
+offset_right = 1024.0
+offset_bottom = 768.0
+mouse_filter = 2
+
+[node name="FooterBg" type="ColorRect" parent="FooterBar"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.0509804, 0.0509804, 0.0745098, 0.8)
+
+[node name="CopyrightLabel" type="Label" parent="FooterBar"]
+layout_mode = 0
+offset_left = 14.0
+offset_top = 1.0
+offset_right = 560.0
+offset_bottom = 18.0
+theme_type_variation = &"FooterStatus"
+theme_override_font_sizes/font_size = 10
+text = "WONDER WORLD — RECONSTRUÇÃO CLÁSSICA DE WONDER KING ONLINE (PT-BR)"
+vertical_alignment = 1
+
+[node name="StatusRow" type="HBoxContainer" parent="FooterBar"]
+layout_mode = 0
+offset_left = 570.0
+offset_top = 1.0
+offset_right = 1010.0
+offset_bottom = 18.0
+theme_override_constants/separation = 6
+alignment = 2
+
+[node name="StatusDotHolder" type="CenterContainer" parent="FooterBar/StatusRow"]
+layout_mode = 2
+
+[node name="StatusDot" type="ColorRect" parent="FooterBar/StatusRow/StatusDotHolder"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(7, 7)
+layout_mode = 2
+color = Color(0.58, 0.72, 0.85, 1)
+
+[node name="StatusLabel" type="Label" parent="FooterBar/StatusRow"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"FooterStatus"
+theme_override_colors/font_color = Color(0.831373, 0.823529, 0.784314, 0.96)
+theme_override_font_sizes/font_size = 10
+text = "Pronto para conectar"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="AudioDivider" type="Label" parent="FooterBar/StatusRow"]
+layout_mode = 2
+theme_type_variation = &"FooterStatus"
+theme_override_colors/font_color = Color(0.55, 0.57, 0.64, 0.65)
+theme_override_font_sizes/font_size = 10
+text = "|"
+vertical_alignment = 1
+
+[node name="SoundToggleButton" type="Button" parent="FooterBar/StatusRow"]
+unique_name_in_owner = true
+layout_mode = 2
+tooltip_text = "Alternar áudio e música (tecla M)"
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(1, 0.86, 0.38, 0.96)
+theme_override_colors/font_hover_color = Color(1, 0.96, 0.72, 1)
+theme_override_colors/font_pressed_color = Color(0.95, 0.72, 0.22, 1)
+theme_override_colors/font_outline_color = Color(0.0705882, 0.0470588, 0.0313726, 0.95)
+theme_override_constants/outline_size = 1
+theme_override_fonts/font = ExtResource("19_font_bold")
+theme_override_font_sizes/font_size = 10
+theme_override_styles/normal = SubResource("StyleBoxEmpty_footer_audio")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_footer_audio")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_footer_audio")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_footer_audio")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_footer_audio")
+text = "Som: ON"
+flat = true
+
+[node name="ModalOverlay" type="ColorRect" parent="."]
+unique_name_in_owner = true
+visible = false
+z_index = 100
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.02, 0.02, 0.04, 0.58)
+
+[node name="ModalCenter" type="CenterContainer" parent="ModalOverlay"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ModalDialog" type="Control" parent="ModalOverlay/ModalCenter"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(400, 236)
+layout_mode = 2
+
+[node name="ModalFrame" type="NinePatchRect" parent="ModalOverlay/ModalCenter/ModalDialog"]
+texture_filter = 2
+layout_mode = 1
+anchors_preset = 0
+anchor_right = 2.0
+anchor_bottom = 2.0
+scale = Vector2(0.5, 0.5)
+mouse_filter = 2
+texture = ExtResource("15_popup")
+patch_margin_left = 56
+patch_margin_top = 112
+patch_margin_right = 72
+patch_margin_bottom = 56
+
+[node name="ModalTitleLabel" type="Label" parent="ModalOverlay/ModalCenter/ModalDialog"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 28.0
+offset_top = 3.0
+offset_right = -38.0
+offset_bottom = 28.0
+grow_horizontal = 2
+theme_type_variation = &"PanelHeader"
+theme_override_colors/font_color = Color(1, 0.980392, 0.901961, 1)
+theme_override_font_sizes/font_size = 13
+text = "Aviso"
+vertical_alignment = 1
+
+[node name="ModalCloseButton" type="TextureButton" parent="ModalOverlay/ModalCenter/ModalDialog"]
+unique_name_in_owner = true
+texture_filter = 2
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -29.0
+offset_top = 5.0
+offset_right = -8.0
+offset_bottom = 26.0
+grow_horizontal = 0
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("16_close_normal")
+texture_pressed = ExtResource("18_close_pressed")
+texture_hover = ExtResource("17_close_hover")
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="ModalBodyMargin" type="MarginContainer" parent="ModalOverlay/ModalCenter/ModalDialog"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 30
+theme_override_constants/margin_top = 56
+theme_override_constants/margin_right = 30
+theme_override_constants/margin_bottom = 24
+
+[node name="ModalVBox" type="VBoxContainer" parent="ModalOverlay/ModalCenter/ModalDialog/ModalBodyMargin"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="ModalBodyLabel" type="RichTextLabel" parent="ModalOverlay/ModalCenter/ModalDialog/ModalBodyMargin/ModalVBox"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_colors/default_color = Color(0.941176, 0.937255, 0.909804, 1)
+theme_override_font_sizes/normal_font_size = 12
+theme_override_font_sizes/bold_font_size = 12
+bbcode_enabled = true
+text = ""
+fit_content = true
+
+[node name="ServerInputBox" type="VBoxContainer" parent="ModalOverlay/ModalCenter/ModalDialog/ModalBodyMargin/ModalVBox"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="ServerUrlLabel" type="Label" parent="ModalOverlay/ModalCenter/ModalDialog/ModalBodyMargin/ModalVBox/ServerInputBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.8, 0, 1)
+theme_override_fonts/font = ExtResource("19_font_bold")
+theme_override_font_sizes/font_size = 12
+text = "Endereço WebSocket do servidor:"
+
+[node name="ServerUrlInput" type="LineEdit" parent="ModalOverlay/ModalCenter/ModalDialog/ModalBodyMargin/ModalVBox/ServerInputBox"]
+unique_name_in_owner = true
+layout_mode = 2
+placeholder_text = "ws://127.0.0.1:8081/ws"
+caret_blink = true
+
+[node name="ServerHintLabel" type="Label" parent="ModalOverlay/ModalCenter/ModalDialog/ModalBodyMargin/ModalVBox/ServerInputBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.741176, 0.729412, 0.784314, 0.95)
+theme_override_font_sizes/font_size = 11
+text = "Padrão local: ws://127.0.0.1:8081/ws"
+
+[node name="ModalButtonsRow" type="HBoxContainer" parent="ModalOverlay/ModalCenter/ModalDialog/ModalBodyMargin/ModalVBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 10
+alignment = 1

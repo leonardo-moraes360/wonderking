@@ -1,0 +1,17 @@
+[remap]
+
+importer="font_data_bmfont"
+type="FontFile"
+uid="uid://kflx57ebnhpg"
+path="res://.godot/imported/font_reward_zed.fnt-8efa305618a5242b11eb956207b51fcf.fontdata"
+
+[deps]
+
+source_file="res://assets/fonts/bitmap/font_reward_zed.fnt"
+dest_files=["res://.godot/imported/font_reward_zed.fnt-8efa305618a5242b11eb956207b51fcf.fontdata"]
+
+[params]
+
+fallbacks=[]
+compress=true
+scaling_mode=2

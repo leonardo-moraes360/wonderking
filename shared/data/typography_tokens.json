@@ -1,0 +1,518 @@
+{
+  "schema_version": "1.0.0",
+  "project": "Wonder King Online (Classic 2007-2010 PT-BR Reconstruction)",
+  "paprika_library": {
+    "id": "69zeroxvou",
+    "name": "Wonder King — Telas",
+    "target_version": "v10",
+    "page_name": "06 · Tipografia"
+  },
+  "historical_findings": {
+    "engine_text_renderer": {
+      "binary": "WonderKing.exe (DDraw.obj::Crate_Text_Bmp @ VA 0x00621050) / FLORA.exe (US 2009-2010)",
+      "method": "Win32 GDI CreateFontA + AddFontResourceExA(FR_PRIVATE) blitted via 1024x30 16bpp DIBSection with DRAFT_QUALITY (crisp aliased pixel rendering) and 1px dark outline/drop-shadow",
+      "base_ui_size_px": 12,
+      "header_ui_size_px": 14,
+      "hfont_slots_kr_2026": [
+        {
+          "slot": "default / newfont[0]",
+          "file": "value/gulim.dat",
+          "face": "GulimChe (굴림체)",
+          "height_px": 12,
+          "weight": 400,
+          "quality": "DRAFT_QUALITY (1)"
+        },
+        {
+          "slot": "newfont[7]",
+          "file": "value/gulim.dat",
+          "face": "GulimChe (굴림체)",
+          "height_px": 12,
+          "weight": 700,
+          "quality": "DRAFT_QUALITY (1)"
+        },
+        {
+          "slot": "newfont[2]",
+          "file": "value/msgothic.dat",
+          "face": "MS PGothic",
+          "height_px": 12,
+          "weight": 700,
+          "quality": "DRAFT_QUALITY (1)"
+        },
+        {
+          "slot": "newfont[3]",
+          "file": "value/msmincho.dat",
+          "face": "MS PMincho",
+          "height_px": 14,
+          "weight": 700,
+          "quality": "DRAFT_QUALITY (1)"
+        },
+        {
+          "slot": "newfont[4]",
+          "file": "value/msgothic.dat",
+          "face": "MS UI Gothic",
+          "height_px": 12,
+          "weight": 700,
+          "quality": "DRAFT_QUALITY (1)"
+        },
+        {
+          "slot": "newfont[5], newfont[9]",
+          "file": "value/Graduate.dat",
+          "face": "Graduate (SIL OFL)",
+          "height_px": 12,
+          "weight": 400,
+          "quality": "PROOF_QUALITY (2)"
+        },
+        {
+          "slot": "newfont[8]",
+          "file": "value/NotoSansKR.dat",
+          "face": "NotoSansKR (SIL OFL)",
+          "height_px": 12,
+          "weight": 700,
+          "quality": "DEFAULT_QUALITY (0)"
+        }
+      ],
+      "western_us_2009_2010": {
+        "launcher_font": "Arial (Load.exe CreateFontA)",
+        "ingame_ui_style": "Tahoma / Arial clean humanist/grotesque sans-serif at 11-13px with 1px dark outline/drop-shadow",
+        "redistributable_replacement": "Noto Sans (SIL OFL 1.1, ttfautohint) — matches Tahoma/Gulim open humanist proportions, officially adopted by WK KR in NotoSansKR.dat, 100% PT-BR glyph coverage"
+      }
+    },
+    "sampled_us_2010_colors": {
+      "source": "arquivos/clients/wk-us-2010-01/picdata/1_UIsource_131.dat (Login) & 1_UIsource_148.dat (HUD)",
+      "login_header_accent": "#FFCC00",
+      "login_header_brand": "#FFFFFF",
+      "label_pill_text": "#BBBBBB",
+      "save_id_text": "#FFFFFF",
+      "btn_ok_text": "#F4ECFF",
+      "btn_yellow_text": "#AA3300",
+      "footer_copyright": "#FFCC00",
+      "panel_bg_dark": "#18181E",
+      "panel_border_orange": "#D8501C"
+    },
+    "bitmap_font_sources_us_2010": [
+      "picdata/special_effectpic_7_8b.dat (8-bit DXT5 combat numbers: enemy, guard, crit, heal, mp + miss)",
+      "picdata/effectpic_5_1b.dat (classic gold normal hit, ZED/EXP popups, CRITICAL/LEVEL UP/BREAK/DEFEND/ATTACK/GET badges)",
+      "picdata/1_UIsource_148.dat (HUD LV white bold 0..9% + LV/HP/MP micro-badges)",
+      "picdata/0_InterfaceSource_2_edit.dat (classic pixel LV.0..9 gold/fire, tiny HUD stat white 0..9/%, compact Zed gold & bonus green)",
+      "picdata/1_uisource_195_8b.dat (large bold italic amber-gold combo digits)"
+    ]
+  },
+  "ui_fonts": {
+    "ui_regular": {
+      "family": "Noto Sans",
+      "style": "Regular",
+      "weight": 400,
+      "license": "SIL Open Font License 1.1",
+      "godot_path": "res://assets/fonts/ui/NotoSans-Regular.ttf",
+      "paprika_file": "NotoSans-Regular.ttf",
+      "ptbr_verified": true,
+      "role": "Primary UI body, inputs, chat messages, tooltips, quest text"
+    },
+    "ui_bold": {
+      "family": "Noto Sans",
+      "style": "Bold",
+      "weight": 700,
+      "license": "SIL Open Font License 1.1",
+      "godot_path": "res://assets/fonts/ui/NotoSans-Bold.ttf",
+      "paprika_file": "NotoSans-Bold.ttf",
+      "ptbr_verified": true,
+      "role": "Panel headers, buttons, label pills, nameplates, footer status"
+    },
+    "display_bold": {
+      "family": "Noto Sans Display",
+      "style": "Bold",
+      "weight": 700,
+      "license": "SIL Open Font License 1.1",
+      "godot_path": "res://assets/fonts/ui/NotoSansDisplay-Bold.ttf",
+      "paprika_file": "NotoSansDisplay-Bold.ttf",
+      "ptbr_verified": true,
+      "role": "Screen display titles, modal banners, map zone callouts"
+    }
+  },
+  "text_styles": {
+    "title_display": {
+      "font_ref": "display_bold",
+      "godot_font": "res://assets/fonts/ui/NotoSansDisplay-Bold.ttf",
+      "size_px": 22,
+      "weight": 700,
+      "line_height_px": 28,
+      "color": "#FFF6D6",
+      "outline_size_px": 2,
+      "outline_color": "#261206",
+      "shadow_offset": [
+        1,
+        2
+      ],
+      "shadow_color": "#000000CC",
+      "usage": "Screen titles, region banners, modal hero headers"
+    },
+    "panel_header": {
+      "font_ref": "ui_bold",
+      "godot_font": "res://assets/fonts/ui/NotoSans-Bold.ttf",
+      "size_px": 14,
+      "weight": 700,
+      "line_height_px": 18,
+      "color": "#FFFFFF",
+      "accent_color": "#FFCC00",
+      "outline_size_px": 2,
+      "outline_color": "#381200",
+      "shadow_offset": [
+        1,
+        1
+      ],
+      "shadow_color": "#000000B8",
+      "usage": "Orange window headers ('Entrar — WONDER KING', 'Servidor e Canal', modal titles)"
+    },
+    "button_primary": {
+      "font_ref": "ui_bold",
+      "godot_font": "res://assets/fonts/ui/NotoSans-Bold.ttf",
+      "size_px": 13,
+      "weight": 700,
+      "line_height_px": 16,
+      "color": "#FFFFFF",
+      "hover_color": "#FFF9D6",
+      "disabled_color": "#B8B8C4",
+      "outline_size_px": 2,
+      "outline_color": "#2B1858",
+      "shadow_offset": [
+        0,
+        1
+      ],
+      "shadow_color": "#1A0D38CC",
+      "usage": "Glossy purple/lavender primary CTA ('Entrar', 'Confirmar')"
+    },
+    "button_secondary": {
+      "font_ref": "ui_bold",
+      "godot_font": "res://assets/fonts/ui/NotoSans-Bold.ttf",
+      "size_px": 12,
+      "weight": 700,
+      "line_height_px": 15,
+      "color": "#7A2000",
+      "hover_color": "#5C1400",
+      "pressed_color": "#440E00",
+      "outline_size_px": 1,
+      "outline_color": "#FFE88A",
+      "shadow_offset": [
+        0,
+        1
+      ],
+      "shadow_color": "#FFDF6B88",
+      "usage": "Golden beveled action buttons ('Criar Conta', 'Controles', 'Servidor', 'Sair', 'OK')"
+    },
+    "label_pill": {
+      "font_ref": "ui_bold",
+      "godot_font": "res://assets/fonts/ui/NotoSans-Bold.ttf",
+      "size_px": 12,
+      "weight": 700,
+      "line_height_px": 16,
+      "color": "#E2E4EC",
+      "outline_size_px": 1,
+      "outline_color": "#101014",
+      "shadow_offset": [
+        0,
+        1
+      ],
+      "shadow_color": "#000000CC",
+      "usage": "Dark beveled field pills ('ID', 'Senha', stat tags)"
+    },
+    "input_text": {
+      "font_ref": "ui_regular",
+      "godot_font": "res://assets/fonts/ui/NotoSans-Regular.ttf",
+      "size_px": 13,
+      "weight": 400,
+      "line_height_px": 18,
+      "color": "#FFFFFF",
+      "placeholder_color": "#8E93A6",
+      "caret_color": "#FFCC00",
+      "selection_color": "#D8501C99",
+      "outline_size_px": 0,
+      "outline_color": "#00000000",
+      "shadow_offset": [
+        0,
+        1
+      ],
+      "shadow_color": "#00000099",
+      "usage": "LineEdit fields (ID, Senha, Chat input, Character name)"
+    },
+    "body_modal": {
+      "font_ref": "ui_regular",
+      "godot_font": "res://assets/fonts/ui/NotoSans-Regular.ttf",
+      "size_px": 13,
+      "weight": 400,
+      "line_height_px": 19,
+      "color": "#F0EFE8",
+      "muted_color": "#BDBAC8",
+      "highlight_color": "#FFCC00",
+      "outline_size_px": 1,
+      "outline_color": "#121016",
+      "shadow_offset": [
+        0,
+        1
+      ],
+      "shadow_color": "#000000AA",
+      "usage": "Modal dialog descriptions, quest dialogue, tutorial instructions"
+    },
+    "chat_message": {
+      "font_ref": "ui_regular",
+      "godot_font": "res://assets/fonts/ui/NotoSans-Regular.ttf",
+      "size_px": 12,
+      "weight": 400,
+      "line_height_px": 16,
+      "color": "#FFFFFF",
+      "channel_colors": {
+        "general": "#FFFFFF",
+        "party": "#66D9FF",
+        "guild": "#88FF77",
+        "whisper": "#FF99EE",
+        "system": "#FFCC33",
+        "combat": "#FFA060",
+        "error": "#FF6655"
+      },
+      "outline_size_px": 1,
+      "outline_color": "#0B0C10",
+      "shadow_offset": [
+        1,
+        1
+      ],
+      "shadow_color": "#000000D0",
+      "usage": "In-game chat log & speech bubbles (matches classic WK 12px GDI chat)"
+    },
+    "nameplate": {
+      "font_ref": "ui_bold",
+      "godot_font": "res://assets/fonts/ui/NotoSans-Bold.ttf",
+      "size_px": 12,
+      "weight": 700,
+      "line_height_px": 15,
+      "color": "#FFFFFF",
+      "npc_color": "#FFE066",
+      "mob_color": "#FF8877",
+      "guild_color": "#88DDFF",
+      "outline_size_px": 2,
+      "outline_color": "#0A0A0E",
+      "shadow_offset": [
+        1,
+        1
+      ],
+      "shadow_color": "#000000E0",
+      "usage": "Overhead player/NPC/monster name tags"
+    },
+    "footer_status": {
+      "font_ref": "ui_bold",
+      "godot_font": "res://assets/fonts/ui/NotoSans-Bold.ttf",
+      "size_px": 11,
+      "weight": 700,
+      "line_height_px": 14,
+      "color": "#FFCC00",
+      "secondary_color": "#D4D2C8",
+      "outline_size_px": 1,
+      "outline_color": "#000000",
+      "shadow_offset": [
+        0,
+        1
+      ],
+      "shadow_color": "#000000CC",
+      "usage": "Bottom 19px #111111 classic status/copyright bar & micro hints"
+    }
+  },
+  "bitmap_roles": {
+    "hud_level": {
+      "font": "font_hud_lv_gold",
+      "godot_fnt": "res://assets/fonts/bitmap/font_hud_lv_gold.fnt",
+      "godot_png": "res://assets/fonts/bitmap/font_hud_lv_gold.png",
+      "line_height_px": 12,
+      "chars": "LV.0123456789",
+      "usage": "Classic pixel-art LV.99 level indicator"
+    },
+    "hud_level_badge": {
+      "font": "font_hud_lv_white",
+      "godot_fnt": "res://assets/fonts/bitmap/font_hud_lv_white.fnt",
+      "godot_png": "res://assets/fonts/bitmap/font_hud_lv_white.png",
+      "line_height_px": 19,
+      "chars": "0123456789%",
+      "usage": "Bold white outlined 001 level number inside top-left orange HUD orb"
+    },
+    "hud_level_highlight": {
+      "font": "font_hud_lv_fire",
+      "godot_fnt": "res://assets/fonts/bitmap/font_hud_lv_fire.fnt",
+      "godot_png": "res://assets/fonts/bitmap/font_hud_lv_fire.png",
+      "line_height_px": 10,
+      "chars": "LV.0123456789",
+      "usage": "Highlighted fiery-gold LV indicator (active/boss target)"
+    },
+    "hud_stat": {
+      "font": "font_hud_stat_white",
+      "godot_fnt": "res://assets/fonts/bitmap/font_hud_stat_white.fnt",
+      "godot_png": "res://assets/fonts/bitmap/font_hud_stat_white.png",
+      "line_height_px": 8,
+      "chars": "0123456789/%",
+      "usage": "Tiny crisp HP/MP/EXP bar numbers (120/120, 45%)"
+    },
+    "hud_zed": {
+      "font": "font_hud_zed_gold",
+      "godot_fnt": "res://assets/fonts/bitmap/font_hud_zed_gold.fnt",
+      "godot_png": "res://assets/fonts/bitmap/font_hud_zed_gold.png",
+      "line_height_px": 9,
+      "chars": "0123456789/,Z",
+      "usage": "Zed currency & gold counters (12,345)"
+    },
+    "hud_stat_bonus": {
+      "font": "font_hud_small_green",
+      "godot_fnt": "res://assets/fonts/bitmap/font_hud_small_green.fnt",
+      "godot_png": "res://assets/fonts/bitmap/font_hud_small_green.png",
+      "line_height_px": 8,
+      "chars": "0123456789/",
+      "usage": "Buffed/bonus stat counters"
+    },
+    "damage_normal": {
+      "font": "font_dmg_normal",
+      "godot_fnt": "res://assets/fonts/bitmap/font_dmg_normal.fnt",
+      "godot_png": "res://assets/fonts/bitmap/font_dmg_normal.png",
+      "line_height_px": 32,
+      "chars": "0123456789",
+      "usage": "Player normal hit floating combat damage (classic WK gold-orange)"
+    },
+    "damage_crit": {
+      "font": "font_dmg_crit",
+      "godot_fnt": "res://assets/fonts/bitmap/font_dmg_crit.fnt",
+      "godot_png": "res://assets/fonts/bitmap/font_dmg_crit.png",
+      "line_height_px": 32,
+      "chars": "0123456789",
+      "usage": "Critical hit floating combat damage (fiery orange-red, 8-bit alpha)"
+    },
+    "damage_enemy": {
+      "font": "font_dmg_enemy",
+      "godot_fnt": "res://assets/fonts/bitmap/font_dmg_enemy.fnt",
+      "godot_png": "res://assets/fonts/bitmap/font_dmg_enemy.png",
+      "line_height_px": 32,
+      "chars": "0123456789",
+      "usage": "Mob/enemy hit taken by player (crimson red, 8-bit alpha)"
+    },
+    "damage_guard": {
+      "font": "font_dmg_guard",
+      "godot_fnt": "res://assets/fonts/bitmap/font_dmg_guard.fnt",
+      "godot_png": "res://assets/fonts/bitmap/font_dmg_guard.png",
+      "line_height_px": 32,
+      "chars": "0123456789",
+      "usage": "Guarded/neutral/reduced floating damage (silver-white, 8-bit alpha)"
+    },
+    "damage_heal": {
+      "font": "font_dmg_heal",
+      "godot_fnt": "res://assets/fonts/bitmap/font_dmg_heal.fnt",
+      "godot_png": "res://assets/fonts/bitmap/font_dmg_heal.png",
+      "line_height_px": 32,
+      "chars": "0123456789",
+      "usage": "HP recovery / heal numbers (lime green, 8-bit alpha)"
+    },
+    "damage_mp": {
+      "font": "font_dmg_mp",
+      "godot_fnt": "res://assets/fonts/bitmap/font_dmg_mp.fnt",
+      "godot_png": "res://assets/fonts/bitmap/font_dmg_mp.png",
+      "line_height_px": 32,
+      "chars": "0123456789",
+      "usage": "MP recovery / magic damage numbers (blue-violet, 8-bit alpha)"
+    },
+    "popup_exp": {
+      "font": "font_reward_exp",
+      "godot_fnt": "res://assets/fonts/bitmap/font_reward_exp.fnt",
+      "godot_png": "res://assets/fonts/bitmap/font_reward_exp.png",
+      "line_height_px": 16,
+      "chars": "EXP.+0123456789",
+      "usage": "Floating EXP gain popup (EXP.+120)"
+    },
+    "popup_zed": {
+      "font": "font_reward_zed",
+      "godot_fnt": "res://assets/fonts/bitmap/font_reward_zed.fnt",
+      "godot_png": "res://assets/fonts/bitmap/font_reward_zed.png",
+      "line_height_px": 17,
+      "chars": "ZED.+0123456789",
+      "usage": "Floating Zed loot popup (ZED.+50)"
+    },
+    "hud_combo": {
+      "font": "font_combo_gold",
+      "godot_fnt": "res://assets/fonts/bitmap/font_combo_gold.fnt",
+      "godot_png": "res://assets/fonts/bitmap/font_combo_gold.png",
+      "line_height_px": 38,
+      "chars": "0123456789",
+      "usage": "Large bold italic amber-gold combo / milestone counter"
+    }
+  },
+  "combat_badges": {
+    "godot_png": "res://assets/fonts/sprites/combat_badges.png",
+    "paprika_file": "combat_badges.png",
+    "width": 543,
+    "height": 95,
+    "badge_count": 10,
+    "regions": {
+      "critical": {
+        "x": 8,
+        "y": 9,
+        "w": 130,
+        "h": 32,
+        "source": "effectpic_5_1b_DXT1.png"
+      },
+      "level_up": {
+        "x": 146,
+        "y": 8,
+        "w": 150,
+        "h": 35,
+        "source": "effectpic_5_1b_DXT1.png"
+      },
+      "break": {
+        "x": 304,
+        "y": 11,
+        "w": 101,
+        "h": 28,
+        "source": "effectpic_5_1b_DXT1.png"
+      },
+      "defend": {
+        "x": 413,
+        "y": 9,
+        "w": 122,
+        "h": 32,
+        "source": "effectpic_5_1b_DXT1.png"
+      },
+      "attack": {
+        "x": 8,
+        "y": 52,
+        "w": 134,
+        "h": 34,
+        "source": "effectpic_5_1b_DXT1.png"
+      },
+      "get": {
+        "x": 150,
+        "y": 51,
+        "w": 117,
+        "h": 36,
+        "source": "effectpic_5_1b_DXT1.png"
+      },
+      "miss": {
+        "x": 275,
+        "y": 55,
+        "w": 70,
+        "h": 27,
+        "source": "special_effectpic_7_8b_DXT5.png"
+      },
+      "hud_lv": {
+        "x": 353,
+        "y": 61,
+        "w": 24,
+        "h": 16,
+        "source": "1_UIsource_148_ARGB1555.png"
+      },
+      "hud_hp": {
+        "x": 385,
+        "y": 64,
+        "w": 21,
+        "h": 9,
+        "source": "1_UIsource_148_ARGB1555.png"
+      },
+      "hud_mp": {
+        "x": 414,
+        "y": 64,
+        "w": 18,
+        "h": 9,
+        "source": "1_UIsource_148_ARGB1555.png"
+      }
+    }
+  }
+}

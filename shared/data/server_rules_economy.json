@@ -1,0 +1,1711 @@
+{
+  "meta": {
+    "schema_version": "1.0.0",
+    "generator": "scripts/extract_server_rules_economy.py",
+    "canonical_baseline": "Wonder King Online US 2010-01 + wk3r-pi specification audit (anti-P2W)",
+    "audit_reference": "docs/22-auditoria-servidor-antigo.md & docs/24-regras-itens-economia.md"
+  },
+  "data_audit_summary": {
+    "baseline_sources": {
+      "items_json": "shared/data/items.json (from arquivos/clients/wk-us-2010-01/value/baseitemdata.dat)",
+      "shops_json": "shared/data/shops.json (from arquivos/clients/wk-us-2010-01/value/baseshopdata.dat)",
+      "parser_reference": "raw/wk3r-cs/WKDataReader/ValueReader/RoundDataReader.cs (LoadItems L1348-1479, LoadShops L2753-2793)"
+    },
+    "items_audit": {
+      "total_records_us10_json": 5542,
+      "core_field_mismatches_vs_us10_dat": 0,
+      "named_count": 5364,
+      "disabled_count": 2314,
+      "slot_no_nonzero": 3223,
+      "slot_no2_nonzero": 121,
+      "class_req_nonzero": 2236,
+      "sex_distribution": {
+        "0": 3965,
+        "1": 791,
+        "2": 786
+      },
+      "level_req_gt_0": 2175,
+      "max_level_req": 150,
+      "max_stack_zero_count": 872,
+      "price_gt_0": 1888,
+      "craft_recipes_count": 921,
+      "options_present_count": 1347,
+      "options_available_true_count": 1236,
+      "contains_present_total": 53,
+      "contains_valid_lootboxes_chance_gt_0": 39,
+      "contains_binary_padding_noise_chance_0": 14,
+      "cash_flag_1_count": 861,
+      "cash_flag_0_count": 4681,
+      "cash_items_with_nonzero_combat_stats": 51,
+      "corrupted_item_type_uint32_max": [
+        {
+          "id": 4786,
+          "name": "Holiday Clothes",
+          "type": 4294967295,
+          "cash": 1
+        }
+      ],
+      "pet_id_offset_bug": {
+        "status": "FIXED_STEP4",
+        "severity": "RESOLVED",
+        "summary": "FIXED (Step 4): RoundDataReader.cs:1454-1456 read 1 byte at offset 859 (always 0). extract_game_data.py now reads the 4-byte-aligned int32 PetID at offset 860 (-10000 -> null, 1..33 -> pet_id), resolving all 21/21 Pet_Eggs in shared/data/items.json cleanly.",
+        "json_pet_id_nonnull_count": 21,
+        "dat_offset_859_nonzero_count": 0,
+        "dat_offset_860_pet_eggs_resolved": 21,
+        "pet_egg_mappings": [
+          {
+            "item_id": 3933,
+            "item_name": "Red Draco Egg",
+            "json_pet_id_offset_859": 10,
+            "dat_pet_id_offset_860": 10,
+            "pets_json_name": "Black Draco",
+            "note": "Historical ID swap in baseitemdata.dat (Red Draco Egg -> Black Draco, Black Draco Egg -> Red Draco)"
+          },
+          {
+            "item_id": 3947,
+            "item_name": "Black Panda Egg",
+            "json_pet_id_offset_859": 16,
+            "dat_pet_id_offset_860": 16,
+            "pets_json_name": "Black Panda",
+            "note": null
+          },
+          {
+            "item_id": 3949,
+            "item_name": "Pink Panda Egg",
+            "json_pet_id_offset_859": 17,
+            "dat_pet_id_offset_860": 17,
+            "pets_json_name": "Pink Panda",
+            "note": null
+          },
+          {
+            "item_id": 3995,
+            "item_name": "Black Draco Egg",
+            "json_pet_id_offset_859": 13,
+            "dat_pet_id_offset_860": 13,
+            "pets_json_name": "Red Draco",
+            "note": "Historical ID swap in baseitemdata.dat (Red Draco Egg -> Black Draco, Black Draco Egg -> Red Draco)"
+          },
+          {
+            "item_id": 4121,
+            "item_name": "Choco Misa Rabbit",
+            "json_pet_id_offset_859": 18,
+            "dat_pet_id_offset_860": 18,
+            "pets_json_name": "Misa Rabbit (M)",
+            "note": null
+          },
+          {
+            "item_id": 4122,
+            "item_name": "Cream Misa Rabbit",
+            "json_pet_id_offset_859": 19,
+            "dat_pet_id_offset_860": 19,
+            "pets_json_name": "Misa Rabbit (F)",
+            "note": null
+          },
+          {
+            "item_id": 4296,
+            "item_name": "Mecha Dragon",
+            "json_pet_id_offset_859": 1,
+            "dat_pet_id_offset_860": 1,
+            "pets_json_name": "Mecha Dragon",
+            "note": null
+          },
+          {
+            "item_id": 4873,
+            "item_name": "King Spirit",
+            "json_pet_id_offset_859": 20,
+            "dat_pet_id_offset_860": 20,
+            "pets_json_name": "King Spirit",
+            "note": null
+          },
+          {
+            "item_id": 4874,
+            "item_name": "Queen Spirit",
+            "json_pet_id_offset_859": 21,
+            "dat_pet_id_offset_860": 21,
+            "pets_json_name": "Queen Spirit",
+            "note": null
+          },
+          {
+            "item_id": 4988,
+            "item_name": "Capricorn Egg",
+            "json_pet_id_offset_859": 22,
+            "dat_pet_id_offset_860": 22,
+            "pets_json_name": "Capricorn",
+            "note": null
+          },
+          {
+            "item_id": 4989,
+            "item_name": "Aquarius Egg",
+            "json_pet_id_offset_859": 23,
+            "dat_pet_id_offset_860": 23,
+            "pets_json_name": "Aquarius",
+            "note": null
+          },
+          {
+            "item_id": 4990,
+            "item_name": "Pisces Egg",
+            "json_pet_id_offset_859": 24,
+            "dat_pet_id_offset_860": 24,
+            "pets_json_name": "Pisces",
+            "note": null
+          },
+          {
+            "item_id": 4991,
+            "item_name": "Aries Egg",
+            "json_pet_id_offset_859": 25,
+            "dat_pet_id_offset_860": 25,
+            "pets_json_name": "Aries",
+            "note": null
+          },
+          {
+            "item_id": 4992,
+            "item_name": "Taurus Egg",
+            "json_pet_id_offset_859": 26,
+            "dat_pet_id_offset_860": 26,
+            "pets_json_name": "Taurus",
+            "note": null
+          },
+          {
+            "item_id": 4993,
+            "item_name": "Gemini Egg",
+            "json_pet_id_offset_859": 27,
+            "dat_pet_id_offset_860": 27,
+            "pets_json_name": "Gemini",
+            "note": null
+          },
+          {
+            "item_id": 4994,
+            "item_name": "Cancer Egg",
+            "json_pet_id_offset_859": 28,
+            "dat_pet_id_offset_860": 28,
+            "pets_json_name": "Cancer",
+            "note": null
+          },
+          {
+            "item_id": 4995,
+            "item_name": "Leo Egg",
+            "json_pet_id_offset_859": 29,
+            "dat_pet_id_offset_860": 29,
+            "pets_json_name": "Leo",
+            "note": null
+          },
+          {
+            "item_id": 4996,
+            "item_name": "Virgo Egg",
+            "json_pet_id_offset_859": 30,
+            "dat_pet_id_offset_860": 30,
+            "pets_json_name": "Virgo",
+            "note": null
+          },
+          {
+            "item_id": 4997,
+            "item_name": "Libra Egg",
+            "json_pet_id_offset_859": 31,
+            "dat_pet_id_offset_860": 31,
+            "pets_json_name": "Libra",
+            "note": null
+          },
+          {
+            "item_id": 4998,
+            "item_name": "Scorpion Egg",
+            "json_pet_id_offset_859": 32,
+            "dat_pet_id_offset_860": 32,
+            "pets_json_name": "Scorpion",
+            "note": null
+          },
+          {
+            "item_id": 4999,
+            "item_name": "Sagittarius Egg",
+            "json_pet_id_offset_859": 33,
+            "dat_pet_id_offset_860": 33,
+            "pets_json_name": "12월 궁수자리",
+            "note": null
+          }
+        ]
+      },
+      "us10_vs_wk3r_data_diff": {
+        "us10_total": 5542,
+        "wk3r_total": 5720,
+        "ids_only_in_wk3r": 178,
+        "ids_only_in_wk3r_cash_1": 83,
+        "wk3r_corrupted_craft_material_count": 923,
+        "wk3r_options_available_count": 0,
+        "wk3r_contains_count": 0,
+        "verdict": "Keep wk-us-2010-01 (5,542 items) as canonical SoT; wk3r-data (5,720) corrupted 923 craftMaterial fields and zeroed all optionsAvailible/options/ItemsContain while adding mostly post-2010 cash mounts/chests."
+      }
+    },
+    "shops_audit": {
+      "total_records": 38,
+      "field_mismatches_vs_us10_dat": 0,
+      "total_listings_all_records": 858,
+      "merchant_shop_count": 29,
+      "merchant_listing_count": 831,
+      "merchant_cash_items_count": 0,
+      "merchant_listings_cost_differs_from_item_price": 826,
+      "empty_shop_ids": [
+        97
+      ],
+      "warper_npc_records_in_baseshopdata": {
+        "severity": "MEDIUM",
+        "count": 8,
+        "npc_ids": [
+          442,
+          443,
+          444,
+          449,
+          546,
+          553,
+          617,
+          645
+        ],
+        "total_routes": 27,
+        "false_positive_cash_item_labels_in_shops_json": 6,
+        "summary": "8 Wapi NPC entries in baseshopdata.dat store destination MapIDs (not ItemIDs) in items[] for UseWarper (Handling.cs:2044). extract_game_data.py labeled those MapIDs using items_by_id (e.g. Map 39 Francis Town -> 'Thief Eyes C'). Go server MUST treat these 8 NPCs as Warper routes, never as item merchants."
+      },
+      "us10_vs_wk3r_baseshopdata_diff_shops": 13
+    }
+  },
+  "inventory_containers": {
+    "source": "ItemType.cs:3-12, Player.cs:545-548, 794-797, 1060-1099",
+    "slots_per_bag": 20,
+    "max_bags_per_expandable_container": 5,
+    "packet_item_stats_bytes": 11,
+    "packet_item_stats_layout": [
+      {
+        "field": "Level",
+        "type": "uint8",
+        "bytes": 1
+      },
+      {
+        "field": "RareType",
+        "type": "uint8",
+        "bytes": 1
+      },
+      {
+        "field": "AddOption1",
+        "type": "uint8",
+        "bytes": 1
+      },
+      {
+        "field": "AddOption2",
+        "type": "uint8",
+        "bytes": 1
+      },
+      {
+        "field": "AddOption3",
+        "type": "uint8",
+        "bytes": 1
+      },
+      {
+        "field": "Option1",
+        "type": "int16",
+        "bytes": 2
+      },
+      {
+        "field": "Option2",
+        "type": "int16",
+        "bytes": 2
+      },
+      {
+        "field": "Option3",
+        "type": "int16",
+        "bytes": 2
+      }
+    ],
+    "containers": [
+      {
+        "id": 0,
+        "name": "Equipped",
+        "scope": "character",
+        "initial_bags": 1,
+        "max_bags": 1,
+        "initial_slots": 20,
+        "max_slots": 20,
+        "status": "active_classic",
+        "notes": "Fixed 20 equip slots (0..19). Equipped arrow/ammo tracked separately (legacy restore slot 24)."
+      },
+      {
+        "id": 1,
+        "name": "CashEquiped",
+        "scope": "character",
+        "initial_bags": 1,
+        "max_bags": 1,
+        "initial_slots": 20,
+        "max_slots": 20,
+        "status": "repurposed_cosmetic_wardrobe_zero_stats",
+        "notes": "Anti-P2W: pure cosmetic appearance overlay ONLY; MUST NEVER contribute stats in CalculateStats (replaces Player.cs:1821)."
+      },
+      {
+        "id": 2,
+        "name": "Equip",
+        "scope": "character",
+        "initial_bags": 1,
+        "max_bags": 5,
+        "initial_slots": 20,
+        "max_slots": 100,
+        "status": "active_classic",
+        "expansion_method": "Zed gold sink or quests (replaces Bag_Plus_Equip 3706 cash item)."
+      },
+      {
+        "id": 3,
+        "name": "Etc",
+        "scope": "character",
+        "initial_bags": 2,
+        "max_bags": 5,
+        "initial_slots": 40,
+        "max_slots": 100,
+        "status": "active_classic",
+        "expansion_method": "Zed gold sink or quests (replaces Bag_Plus_Item 3705 cash item)."
+      },
+      {
+        "id": 4,
+        "name": "Cash",
+        "scope": "character",
+        "initial_bags": 5,
+        "max_bags": 5,
+        "initial_slots": 100,
+        "max_slots": 100,
+        "status": "excluded_cash_shop_replaced_by_cosmetic_wardrobe",
+        "notes": "No paid Cash Inventory in wonder-world/. Converted cosmetics stored in dedicated cosmetic wardrobe (no expiration, 0 stats)."
+      },
+      {
+        "id": 5,
+        "name": "Warehouse",
+        "scope": "account",
+        "initial_bags": 1,
+        "max_bags": 5,
+        "initial_slots": 20,
+        "max_slots": 100,
+        "status": "active_classic",
+        "expansion_method": "Zed gold sink or quests (replaces Bag_Plus_WH 3707 cash item). Shared across characters of same AccountID."
+      },
+      {
+        "id": 6,
+        "name": "GiftBox",
+        "scope": "character",
+        "initial_bags": null,
+        "max_bags": null,
+        "initial_slots": null,
+        "max_slots": null,
+        "status": "active_non_p2w_system_rewards_only",
+        "notes": "Used only for non-P2W system/event/WonderPuzzle deliveries with persistent SQL monotonic IDs."
+      }
+    ],
+    "equip_slot_map": {
+      "1": "Hat",
+      "2": "Shirt / Full-body Top (slotNo2=5 occupies Pants)",
+      "3": "Main Weapon (slotNo2=15 two-handed occupies Shield)",
+      "4": "Gloves",
+      "5": "Pants",
+      "6": "Shoes",
+      "7": "Consumable Buff Slot (legacy special)",
+      "8": "Earrings / Glasses (cosmetic)",
+      "9": "Necklace / Face Paint (cosmetic)",
+      "10": "Ring",
+      "11": "Bracelet",
+      "12": "Hair (cosmetic appearance)",
+      "13": "Eyes (cosmetic appearance)",
+      "14": "Cape",
+      "15": "Shield / Off-hand",
+      "16": "Mount / Store Stall",
+      "19": "Charm / Symbol"
+    }
+  },
+  "item_classification_and_validation": {
+    "source": "Item.cs:68-82, 104-115; Handling.cs:2116-2270; Player.cs:888-1015, 1740-1755; izarooni PlayerEquipRequest.java:40",
+    "container_classification_precedence": [
+      {
+        "order": 1,
+        "condition": "item.id in anti_p2w_exclusions.excluded_item_ids or item.disabled",
+        "container": "REJECTED"
+      },
+      {
+        "order": 2,
+        "condition": "item.id in anti_p2w_exclusions.converted_cosmetic_ids",
+        "container": "CosmeticWardrobe (0 stats)"
+      },
+      {
+        "order": 3,
+        "condition": "item.type == 47 (Machine)",
+        "container": "Equip"
+      },
+      {
+        "order": 4,
+        "condition": "item.is_arrow and item.weapon_kind != 0",
+        "container": "Etc"
+      },
+      {
+        "order": 5,
+        "condition": "item.slot_no != 0 or item.slot_no2 != 0",
+        "container": "Equip"
+      },
+      {
+        "order": 6,
+        "condition": "default",
+        "container": "Etc"
+      }
+    ],
+    "equip_validation_rules": [
+      "Item instance must exist at (Equip, srcSlot) with 0 <= srcSlot < Equip_Bags * 20.",
+      "dstSlot must equal item.slot_no (or item.slot_no2 if nonzero) and 0 <= dstSlot < 20.",
+      "If item.slot_no2 != 0 (two-handed weapon slot 3+15 or full-body outfit slot 2+5), atomically verify free bag space if secondary slot is also occupied.",
+      "player.Level >= item.level_req.",
+      "item.sex == 0 or item.sex == player.Gender (1=Male, 2=Female).",
+      "Class check: if any(class_req) != 0, player's Job1/Job2/Job3 must match class_req[0..2] (class_req[3] / Job4 forbidden by anti-P2W).",
+      "Recalculate derived stats once and broadcast avatar update to MapRoom."
+    ],
+    "unequip_validation_rules": [
+      "Item instance must exist at (Equipped, srcSlot) with 0 <= srcSlot < 20 (fixes NRE at Handling.cs:2219).",
+      "0 <= dstSlot < Equip_Bags * 20 (fixes off-by-one '>' at Handling.cs:2210) and dstSlot must be empty.",
+      "Recalculate derived stats and broadcast avatar update."
+    ],
+    "move_and_merge_rules": [
+      "Both srcSlot and dstSlot must satisfy 0 <= slot < container_bags * 20 (strict '<', fixing Handling.cs:2244).",
+      "Reject cross-container moves (Equip <-> Etc) via Item_Move.",
+      "If srcSlot == dstSlot, no-op.",
+      "If dstSlot is empty: move src to dstSlot.",
+      "If dstSlot holds same ItemID AND container == Etc AND max_stack > 1 AND dst.Count < max_stack: merge transfer = min(src.Count, max_stack - dst.Count); dst.Count += transfer; src.Count -= transfer; delete src if src.Count == 0.",
+      "Otherwise: swap srcSlot and dstSlot atomically."
+    ],
+    "stack_and_space_rules": [
+      "Normalize max_stack = max(1, item.max_stack) when adding to inventory (872 items in baseitemdata.dat have max_stack == 0).",
+      "Split incoming amount > max_stack across multiple free slots atomically; reject entire add if required_slots > free_slots (fixes ghost slot b2 == bags*20 in Player.cs:907-970 and integer division bug in enoughIventorySpace Player.cs:1751).",
+      "Remove/reduce MUST delete item record when Count reaches 0 and MUST NOT emit hardcoded placeholder ItemID 3883 (Player.cs:877)."
+    ],
+    "drop_and_pickup_rules": {
+      "source": "MapItem.cs:9-56, Handling.cs:2391-2534",
+      "currency_item_id": 435,
+      "legacy_ttl_seconds": 100,
+      "legacy_ttro_seconds": 60,
+      "canonical_ttl_seconds": 100,
+      "canonical_ttro_seconds": 30,
+      "canonical_guards": [
+        "Drop supports partial stack splits (0 < count <= item.Count) instead of dropping whole stack (Handling.cs:2483).",
+        "Zed drop (item 435) validates 0 < count <= player.Zed using int64 (fixes negative Zed exploit at Handling.cs:2506).",
+        "Pickup validates Euclidean distance <= pickup_radius, TTRO ownership (owner or owner's party while elapsed < TTRO), atomic single-winner claim in MapRoom, and real inventory capacity before removing from map.",
+        "Pet_Loot_Item (op 118) must additionally validate player.ActivePet != null and pet range."
+      ]
+    },
+    "consumable_and_itembox_rules": {
+      "source": "Handling.cs:872-925 (op 63), 4335-4373 (op 184)",
+      "guards": [
+        "Inventory_Update (op 63) MUST locate item by exact (Etc, slot, item_id) rather than Find(ItemID) alone, validate consumable item type, and check Count >= 1.",
+        "Use_ItemBox (op 184) MUST verify the item at (Etc, position) actually has ItemID == key and has valid contains entries with chance > 0, and deliver output into the correct container (Equip vs Etc) rather than forcing Etc.",
+        "ANTI-P2W GUARD (op 184): Reject opening any box whose ItemID is in anti_p2w_exclusions.excluded_item_ids (including 4357 Cash Exch. Ticket, 842 Lotto, 5141-5143, 5768).",
+        "ANTI-P2W SANITIZATION (op 184): Before rolling, filter out any contains[] entry whose item_id is in anti_p2w_exclusions.excluded_item_ids and renormalize remaining positive weights to 100% (applies to 5026 Gift Box, 5027 Gift Box [Pre], 5028 Shining Gift Box; reject box if 0 valid entries remain). Assert at server startup that no active box can roll an excluded item."
+      ]
+    }
+  },
+  "rarity_and_option_system": {
+    "source": "Item.cs:117-185, Handling.cs:3897-3940, Player.cs:1829-1909",
+    "craft_rarity_curve_SetRndValues": {
+      "roll_expression": "Random.Next(0, 100) in [0..99]",
+      "tiers": [
+        {
+          "rare_type": 3,
+          "label": "Unique/Tier3",
+          "roll_min": 0,
+          "roll_max": 1,
+          "probability": 0.02,
+          "option_count": 3,
+          "tier_multiplier": 1.0,
+          "random_factor_range": [
+            0.8,
+            0.99
+          ]
+        },
+        {
+          "rare_type": 2,
+          "label": "Rare/Tier2",
+          "roll_min": 2,
+          "roll_max": 15,
+          "probability": 0.14,
+          "option_count": 2,
+          "tier_multiplier": 0.8,
+          "random_factor_range": [
+            0.8,
+            0.99
+          ]
+        },
+        {
+          "rare_type": 1,
+          "label": "Magic/Tier1",
+          "roll_min": 16,
+          "roll_max": 50,
+          "probability": 0.35,
+          "option_count": 1,
+          "tier_multiplier": 0.4,
+          "random_factor_range": [
+            0.8,
+            0.99
+          ]
+        },
+        {
+          "rare_type": 0,
+          "label": "Common/Tier0",
+          "roll_min": 51,
+          "roll_max": 99,
+          "probability": 0.49,
+          "option_count": 0,
+          "tier_multiplier": 0.0,
+          "random_factor_range": null
+        }
+      ],
+      "value_formula": "int16(floor(getOptionValue(item_id, opt_id) * (Random.Next(80, 100) * 0.01) * tier_multiplier + 1.0))"
+    },
+    "mob_drop_rarity_curve": {
+      "drop_trigger_expression": "Random.Next(0, 100) <= 25 and mob.ID != 20",
+      "drop_trigger_probability": 0.26,
+      "candidate_pool_filter": "item.level_req in [mob.Level - 3, mob.Level + 12] and item.class_req[0] != 0 and item.options_available and not item.is_cash and not item.disabled",
+      "roll_expression": "Random.Next(0, 100) in [0..99]",
+      "tiers": [
+        {
+          "rare_type": 3,
+          "label": "Unique/Tier3",
+          "roll_min": 0,
+          "roll_max": 20,
+          "probability": 0.21,
+          "option_count": 3,
+          "tier_multiplier": 1.0,
+          "random_factor_range": [
+            0.8,
+            0.99
+          ]
+        },
+        {
+          "rare_type": 2,
+          "label": "Rare/Tier2",
+          "roll_min": 21,
+          "roll_max": 35,
+          "probability": 0.15,
+          "option_count": 2,
+          "tier_multiplier": 0.8,
+          "random_factor_range": [
+            0.8,
+            0.99
+          ]
+        },
+        {
+          "rare_type": 1,
+          "label": "Magic/Tier1",
+          "roll_min": 36,
+          "roll_max": 70,
+          "probability": 0.35,
+          "option_count": 1,
+          "tier_multiplier": 0.4,
+          "random_factor_range": [
+            0.8,
+            0.99
+          ]
+        },
+        {
+          "rare_type": 0,
+          "label": "Common/Tier0",
+          "roll_min": 71,
+          "roll_max": 99,
+          "probability": 0.29,
+          "option_count": 0,
+          "tier_multiplier": 0.0,
+          "random_factor_range": null
+        }
+      ],
+      "legacy_bugs_to_fix_in_go": [
+        "Handling.cs:3925-3929: 'byte b2 = b; while (b != b2)' is always false -> RareType 2 always rolls two identical options. Fix: sample distinct indices without replacement across all nonzero options.",
+        "Item.cs:139,140,150 & Handling.cs:3923,3938: Random.Next(0, options.Count - 1) excludes options[2]. Fix: use Random.Next(0, len(valid_options)).",
+        "Handling.cs:3905: Random.Next(0, list2.Count - 1) excludes last candidate item. Fix: use Random.Next(0, len(list2))."
+      ]
+    },
+    "getOptionValue_table": {
+      "source": "Item.cs:159-185",
+      "scale_formula": "scale = float32(item.level_req) / 130.0",
+      "option_1_by_classNo2": {
+        "5": {
+          "class_name": "Warrior",
+          "coefficient": 910.0
+        },
+        "6": {
+          "class_name": "Knight",
+          "coefficient": 550.0
+        },
+        "9": {
+          "class_name": "Ninja",
+          "coefficient": 550.0
+        },
+        "10": {
+          "class_name": "Rogue",
+          "coefficient": 550.0
+        },
+        "11": {
+          "class_name": "Archer",
+          "coefficient": 600.0
+        },
+        "12": {
+          "class_name": "Gunner",
+          "coefficient": 700.0
+        },
+        "default": {
+          "class_name": "Other/0/7/8",
+          "coefficient": 550.0
+        }
+      },
+      "by_option_id": {
+        "1": {
+          "coefficient": "by_classNo2 (550..910)",
+          "applied_in_legacy_CalculateStats": true,
+          "stat_effect": "Min/Max Physical Attack (Melee or Ranged)"
+        },
+        "2": {
+          "coefficient": 800.0,
+          "applied_in_legacy_CalculateStats": false,
+          "stat_effect": "Magic Attack (missing in legacy CalculateStats; wire in Go)"
+        },
+        "3": {
+          "coefficient": 50.0,
+          "applied_in_legacy_CalculateStats": false,
+          "stat_effect": "Physical Defense / base stat (missing in legacy CalculateStats)"
+        },
+        "4": {
+          "coefficient": 80.0,
+          "applied_in_legacy_CalculateStats": false,
+          "stat_effect": "Secondary stat / Hit (missing in legacy CalculateStats)"
+        },
+        "5": {
+          "coefficient": 65.0,
+          "applied_in_legacy_CalculateStats": false,
+          "stat_effect": "Secondary stat / Evasion (missing in legacy CalculateStats)"
+        },
+        "6": {
+          "coefficient": 45.0,
+          "applied_in_legacy_CalculateStats": false,
+          "stat_effect": "Secondary stat / Critical (missing in legacy CalculateStats)"
+        },
+        "7": {
+          "coefficient": 1000.0,
+          "applied_in_legacy_CalculateStats": true,
+          "stat_effect": "MaxHP"
+        },
+        "8": {
+          "coefficient": 1000.0,
+          "applied_in_legacy_CalculateStats": true,
+          "stat_effect": "MaxMP"
+        },
+        "9": {
+          "coefficient": 150.0,
+          "applied_in_legacy_CalculateStats": true,
+          "stat_effect": "HPRegen"
+        },
+        "10": {
+          "coefficient": 150.0,
+          "applied_in_legacy_CalculateStats": true,
+          "stat_effect": "MPRegen"
+        },
+        "default_11_to_16": {
+          "coefficient": 2000.0,
+          "applied_in_legacy_CalculateStats": false,
+          "stat_effect": "Fallback coefficient in Item.cs:183 (present in baseitemdata.dat options 11..16)"
+        }
+      }
+    }
+  },
+  "enchant": {
+    "source": "raw/wk3r-cs/ProjectInfinity/ProjectInfinity.Root/Handling.cs:4966-5034 (opcode 154)",
+    "max_level": 10,
+    "valid_stones_classic": {
+      "weapon_stones_type_50": [
+        1284,
+        1285,
+        1286
+      ],
+      "armor_stones_type_51": [
+        1287,
+        1288,
+        1289
+      ],
+      "note": "Weapon_Stone (50) only valid on weapons; Armor_Stone (51) only valid on armor/accessories. Cash Big Weapon Stone (4156) and 100% Pre. Weapon Stone (5314) are excluded by anti-P2W."
+    },
+    "anti_underflow_and_safety_guards": [
+      "Reject if current_level >= 10.",
+      "Reject if target item is in Equipped container (must be in Equip inventory bag).",
+      "Require valid enchantment stone matching item category (type 50 weapon / type 51 armor) with Count >= 1; atomically consume 1 stone inside ACID transaction.",
+      "Evaluate break (b == 4 for level >= 5) BEFORE clamping positive gain to (10 - current_level).",
+      "On failure downgrade (-1 or -2), clamp new_level = max(0, current_level - penalty) to prevent uint8 underflow to 254/255.",
+      "Send 0xFF result code on break/destroy (matches Handling.cs:5030)."
+    ],
+    "levels": [
+      {
+        "current_level": 0,
+        "roll_range_exclusive_max": 4,
+        "success_total_probability": 0.75,
+        "success_delta_probabilities": {
+          "+1": 0.25,
+          "+2": 0.25,
+          "+3": 0.25
+        },
+        "fail_total_probability": 0.25,
+        "fail_subroll_uniform_3": {
+          "minus_1_target": 0,
+          "minus_2_target": 0,
+          "hold_target": 0,
+          "resulting_level_probabilities": {
+            "0": 0.25
+          }
+        },
+        "break_destroy_probability": 0.0,
+        "legacy_wk3r_anomaly": "byte underflow wraps 0-1->255 / 0-2->254 / 1-2->255"
+      },
+      {
+        "current_level": 1,
+        "roll_range_exclusive_max": 4,
+        "success_total_probability": 0.75,
+        "success_delta_probabilities": {
+          "+1": 0.25,
+          "+2": 0.25,
+          "+3": 0.25
+        },
+        "fail_total_probability": 0.25,
+        "fail_subroll_uniform_3": {
+          "minus_1_target": 0,
+          "minus_2_target": 0,
+          "hold_target": 1,
+          "resulting_level_probabilities": {
+            "0": 0.166667,
+            "1": 0.083333
+          }
+        },
+        "break_destroy_probability": 0.0,
+        "legacy_wk3r_anomaly": "byte underflow wraps 0-1->255 / 0-2->254 / 1-2->255"
+      },
+      {
+        "current_level": 2,
+        "roll_range_exclusive_max": 4,
+        "success_total_probability": 0.75,
+        "success_delta_probabilities": {
+          "+1": 0.25,
+          "+2": 0.25,
+          "+3": 0.25
+        },
+        "fail_total_probability": 0.25,
+        "fail_subroll_uniform_3": {
+          "minus_1_target": 1,
+          "minus_2_target": 0,
+          "hold_target": 2,
+          "resulting_level_probabilities": {
+            "0": 0.083333,
+            "1": 0.083333,
+            "2": 0.083333
+          }
+        },
+        "break_destroy_probability": 0.0,
+        "legacy_wk3r_anomaly": null
+      },
+      {
+        "current_level": 3,
+        "roll_range_exclusive_max": 4,
+        "success_total_probability": 0.75,
+        "success_delta_probabilities": {
+          "+1": 0.25,
+          "+2": 0.25,
+          "+3": 0.25
+        },
+        "fail_total_probability": 0.25,
+        "fail_subroll_uniform_3": {
+          "minus_1_target": 2,
+          "minus_2_target": 1,
+          "hold_target": 3,
+          "resulting_level_probabilities": {
+            "1": 0.083333,
+            "2": 0.083333,
+            "3": 0.083333
+          }
+        },
+        "break_destroy_probability": 0.0,
+        "legacy_wk3r_anomaly": null
+      },
+      {
+        "current_level": 4,
+        "roll_range_exclusive_max": 4,
+        "success_total_probability": 0.75,
+        "success_delta_probabilities": {
+          "+1": 0.25,
+          "+2": 0.25,
+          "+3": 0.25
+        },
+        "fail_total_probability": 0.25,
+        "fail_subroll_uniform_3": {
+          "minus_1_target": 3,
+          "minus_2_target": 2,
+          "hold_target": 4,
+          "resulting_level_probabilities": {
+            "2": 0.083333,
+            "3": 0.083333,
+            "4": 0.083333
+          }
+        },
+        "break_destroy_probability": 0.0,
+        "legacy_wk3r_anomaly": null
+      },
+      {
+        "current_level": 5,
+        "roll_range_exclusive_max": 5,
+        "success_total_probability": 0.6,
+        "success_delta_probabilities": {
+          "+1": 0.2,
+          "+2": 0.2,
+          "+3": 0.2
+        },
+        "fail_total_probability": 0.2,
+        "fail_subroll_uniform_3": {
+          "minus_1_target": 4,
+          "minus_2_target": 3,
+          "hold_target": 5,
+          "resulting_level_probabilities": {
+            "3": 0.066667,
+            "4": 0.066667,
+            "5": 0.066667
+          }
+        },
+        "break_destroy_probability": 0.2,
+        "legacy_wk3r_anomaly": null
+      },
+      {
+        "current_level": 6,
+        "roll_range_exclusive_max": 5,
+        "success_total_probability": 0.6,
+        "success_delta_probabilities": {
+          "+1": 0.2,
+          "+2": 0.2,
+          "+3": 0.2
+        },
+        "fail_total_probability": 0.2,
+        "fail_subroll_uniform_3": {
+          "minus_1_target": 5,
+          "minus_2_target": 4,
+          "hold_target": 6,
+          "resulting_level_probabilities": {
+            "4": 0.066667,
+            "5": 0.066667,
+            "6": 0.066667
+          }
+        },
+        "break_destroy_probability": 0.2,
+        "legacy_wk3r_anomaly": null
+      },
+      {
+        "current_level": 7,
+        "roll_range_exclusive_max": 5,
+        "success_total_probability": 0.6,
+        "success_delta_probabilities": {
+          "+1": 0.2,
+          "+2": 0.2,
+          "+3": 0.2
+        },
+        "fail_total_probability": 0.2,
+        "fail_subroll_uniform_3": {
+          "minus_1_target": 6,
+          "minus_2_target": 5,
+          "hold_target": 7,
+          "resulting_level_probabilities": {
+            "5": 0.066667,
+            "6": 0.066667,
+            "7": 0.066667
+          }
+        },
+        "break_destroy_probability": 0.2,
+        "legacy_wk3r_anomaly": "Handling.cs:4981 clamps b=4 (break) to 10-lvl BEFORE break check, accidentally turning 20% break into guaranteed upgrade!"
+      },
+      {
+        "current_level": 8,
+        "roll_range_exclusive_max": 5,
+        "success_total_probability": 0.6,
+        "success_delta_probabilities": {
+          "+1": 0.2,
+          "+2": 0.4
+        },
+        "fail_total_probability": 0.2,
+        "fail_subroll_uniform_3": {
+          "minus_1_target": 7,
+          "minus_2_target": 6,
+          "hold_target": 8,
+          "resulting_level_probabilities": {
+            "6": 0.066667,
+            "7": 0.066667,
+            "8": 0.066667
+          }
+        },
+        "break_destroy_probability": 0.2,
+        "legacy_wk3r_anomaly": "Handling.cs:4981 clamps b=4 (break) to 10-lvl BEFORE break check, accidentally turning 20% break into guaranteed upgrade!"
+      },
+      {
+        "current_level": 9,
+        "roll_range_exclusive_max": 5,
+        "success_total_probability": 0.6,
+        "success_delta_probabilities": {
+          "+1": 0.6
+        },
+        "fail_total_probability": 0.2,
+        "fail_subroll_uniform_3": {
+          "minus_1_target": 8,
+          "minus_2_target": 7,
+          "hold_target": 9,
+          "resulting_level_probabilities": {
+            "7": 0.066667,
+            "8": 0.066667,
+            "9": 0.066667
+          }
+        },
+        "break_destroy_probability": 0.2,
+        "legacy_wk3r_anomaly": "Handling.cs:4981 clamps b=4 (break) to 10-lvl BEFORE break check, accidentally turning 20% break into guaranteed upgrade!"
+      }
+    ]
+  },
+  "mining": {
+    "source": "raw/wk3r-cs/ProjectInfinity/ProjectInfinity.Classes/Player.cs:1565-1680 & Handling.cs:3437-3459 (ops 343/344/345)",
+    "tick_interval_ms": 30000,
+    "mining_site_map_id": 890,
+    "mining_site_map_name": "[Mining Site]",
+    "roll_semantics": "Independent Bernoulli trial per ore entry on each 30s tick (expected drops/tick excluding quest = 0.746).",
+    "pickaxe_rules": {
+      "classic_pickaxe_item_id": 436,
+      "classic_pickaxe_name": "Pickaxe",
+      "classic_pickaxe_vendor_price_zed": 100,
+      "legacy_cash_pickaxe_excluded": [
+        4351,
+        4475
+      ],
+      "durability_consumed_per_tick": 1,
+      "canonical_guards": [
+        "Require player to be in authorized mining map/zone (Map 890 [Mining Site] or designated mining node) and stationary/mining state.",
+        "Require classic Pickaxe (item 436) in inventory before starting and on every tick; auto-stop mining when pickaxes run out or inventory is full.",
+        "Bind mining timer to MapRoom/session context and cancel cleanly on stop, move, combat, map change, or disconnect (fixes zombie Channel.Enqueue loop in Player.cs:1679).",
+        "Check inventory capacity BEFORE adding drops (fixes NRE in Player.cs:1674)."
+      ]
+    },
+    "ores_count": 16,
+    "ores": [
+      {
+        "item_id": 392,
+        "name": "Emerald Ore",
+        "item_type": 23,
+        "item_type_name": "Materials_Crafting",
+        "roll_expression": "Random.Next(0, 100) <= 5",
+        "probability": 0.06,
+        "probability_pct": 6.0,
+        "tier": "standard",
+        "anti_p2w_action": "keep_classic"
+      },
+      {
+        "item_id": 390,
+        "name": "Sun Stone Ore",
+        "item_type": 108,
+        "item_type_name": "Obsolete",
+        "roll_expression": "Random.Next(0, 100) <= 5",
+        "probability": 0.06,
+        "probability_pct": 6.0,
+        "tier": "standard",
+        "anti_p2w_action": "keep_classic"
+      },
+      {
+        "item_id": 1119,
+        "name": "Moon Stone",
+        "item_type": 23,
+        "item_type_name": "Materials_Crafting",
+        "roll_expression": "Random.Next(0, 100) <= 5",
+        "probability": 0.06,
+        "probability_pct": 6.0,
+        "tier": "standard",
+        "anti_p2w_action": "keep_classic"
+      },
+      {
+        "item_id": 1043,
+        "name": "Dark Stone",
+        "item_type": 23,
+        "item_type_name": "Materials_Crafting",
+        "roll_expression": "Random.Next(0, 100) <= 5",
+        "probability": 0.06,
+        "probability_pct": 6.0,
+        "tier": "standard",
+        "anti_p2w_action": "keep_classic"
+      },
+      {
+        "item_id": 1144,
+        "name": "Shining Stone",
+        "item_type": 23,
+        "item_type_name": "Materials_Crafting",
+        "roll_expression": "Random.Next(0, 100) <= 5",
+        "probability": 0.06,
+        "probability_pct": 6.0,
+        "tier": "standard",
+        "anti_p2w_action": "keep_classic"
+      },
+      {
+        "item_id": 394,
+        "name": "Diamond Ore",
+        "item_type": 23,
+        "item_type_name": "Materials_Crafting",
+        "roll_expression": "Random.Next(0, 100) <= 5",
+        "probability": 0.06,
+        "probability_pct": 6.0,
+        "tier": "standard",
+        "anti_p2w_action": "keep_classic"
+      },
+      {
+        "item_id": 761,
+        "name": "Silver",
+        "item_type": 24,
+        "item_type_name": "Special",
+        "roll_expression": "Random.Next(0, 100) <= 5",
+        "probability": 0.06,
+        "probability_pct": 6.0,
+        "tier": "standard",
+        "anti_p2w_action": "keep_classic"
+      },
+      {
+        "item_id": 391,
+        "name": "Iron",
+        "item_type": 24,
+        "item_type_name": "Special",
+        "roll_expression": "Random.Next(0, 100) <= 5",
+        "probability": 0.06,
+        "probability_pct": 6.0,
+        "tier": "standard",
+        "anti_p2w_action": "keep_classic"
+      },
+      {
+        "item_id": 1380,
+        "name": "Copper",
+        "item_type": 24,
+        "item_type_name": "Special",
+        "roll_expression": "Random.Next(0, 100) <= 5",
+        "probability": 0.06,
+        "probability_pct": 6.0,
+        "tier": "standard",
+        "anti_p2w_action": "keep_classic"
+      },
+      {
+        "item_id": 395,
+        "name": "Gold",
+        "item_type": 23,
+        "item_type_name": "Materials_Crafting",
+        "roll_expression": "Random.Next(0, 100) <= 5",
+        "probability": 0.06,
+        "probability_pct": 6.0,
+        "tier": "standard",
+        "anti_p2w_action": "keep_classic"
+      },
+      {
+        "item_id": 1393,
+        "name": "Mithril Ore",
+        "item_type": 23,
+        "item_type_name": "Materials_Crafting",
+        "roll_expression": "Random.Next(0, 100) <= 5",
+        "probability": 0.06,
+        "probability_pct": 6.0,
+        "tier": "standard",
+        "anti_p2w_action": "keep_classic"
+      },
+      {
+        "item_id": 3556,
+        "name": "Murky",
+        "item_type": 24,
+        "item_type_name": "Special",
+        "roll_expression": "Random.Next(0, 1000) <= 1",
+        "probability": 0.002,
+        "probability_pct": 0.2,
+        "tier": "rare",
+        "anti_p2w_action": "keep_classic"
+      },
+      {
+        "item_id": 1389,
+        "name": "Mithril",
+        "item_type": 23,
+        "item_type_name": "Materials_Crafting",
+        "roll_expression": "Random.Next(0, 1000) <= 1",
+        "probability": 0.002,
+        "probability_pct": 0.2,
+        "tier": "rare",
+        "anti_p2w_action": "keep_classic"
+      },
+      {
+        "item_id": 1404,
+        "name": "Gold Ingot",
+        "item_type": 23,
+        "item_type_name": "Materials_Crafting",
+        "roll_expression": "Random.Next(0, 100) <= 5",
+        "probability": 0.06,
+        "probability_pct": 6.0,
+        "tier": "standard",
+        "anti_p2w_action": "keep_classic"
+      },
+      {
+        "item_id": 1125,
+        "name": "Silver Bar",
+        "item_type": 23,
+        "item_type_name": "Materials_Crafting",
+        "roll_expression": "Random.Next(0, 100) <= 1",
+        "probability": 0.02,
+        "probability_pct": 2.0,
+        "tier": "uncommon",
+        "anti_p2w_action": "keep_classic"
+      },
+      {
+        "item_id": 4352,
+        "name": "Wonder Stone",
+        "item_type": 98,
+        "item_type_name": "Special_WonderStone",
+        "roll_expression": "Random.Next(0, 1000) <= 1",
+        "probability": 0.002,
+        "probability_pct": 0.2,
+        "tier": "rare_wonderstone_p2w_review",
+        "anti_p2w_action": "exclude_or_replace_gacha_item"
+      }
+    ],
+    "quest_conditional_drop": {
+      "quest_id": 9,
+      "required_quest_process": 1,
+      "item_id": 1392,
+      "name": "Azure Ore",
+      "roll_expression": "Random.Next(0, 100) <= 60",
+      "probability": 0.61,
+      "probability_pct": 61.0,
+      "requires_not_already_in_inventory": true
+    }
+  },
+  "commerce_and_mail_rules": {
+    "npc_shop": {
+      "source": "Handling.cs:734-787 (ops 65/66), baseshopdata.dat",
+      "scope": "MapRoom",
+      "merchant_shop_count": 29,
+      "excluded_warper_npc_ids": [
+        442,
+        443,
+        444,
+        449,
+        546,
+        553,
+        617,
+        645
+      ],
+      "buy_price_source": "shops.json[npc_id].items[index].cost * qty",
+      "buy_quantity_multiplier": "shops.json[npc_id].items[index].amount * qty",
+      "sell_price_formula_legacy": {
+        "etc_item_zed_per_unit": 20,
+        "equip_item_formula": "round_away_from_zero((level_req * (level_req - 1) + 30) / 10.0) * 10",
+        "note": "Legacy NPCSellItem ignores baseitemdata.dat.Price; preserve classic sell curve or reconcile with Price in balance pass."
+      },
+      "currency_bounds": {
+        "type": "int64",
+        "min": 0,
+        "max": 2147483647
+      }
+    },
+    "auction_house": {
+      "source": "Handling.cs:2808-3065 (ops 327-335), Auction.cs, GameServer.cs:17,44",
+      "scope": "WorldServer (cross-channel)",
+      "sales_tax_rate": 0.07,
+      "seller_net_multiplier": 0.93,
+      "seller_net_integer_formula": "gross - (gross * 7) / 100",
+      "listing_fee_zed": 0,
+      "auction_storage_max_items": 10,
+      "canonical_expiration_hours": 72,
+      "canonical_max_page_size": 50,
+      "legacy_bugs_eliminated": [
+        "Zero SQL persistence of active/sold listings (Auction.postSave empty).",
+        "AuctionBuy debited client-sent price (0 Zed purchase) and mutated shared reference on partial buy.",
+        "AuctionCancel and AuctionZedReceive never checked listing.PlayerID == player.ID (theft).",
+        "AuctionShow wrote (byte)Count (overflow > 255 listings)."
+      ]
+    },
+    "player_store": {
+      "source": "Handling.cs:1777-2032 (ops 189-197, 200), PlayerShop.cs, ChannelServer.cs:301-306",
+      "scope": "ChannelServer",
+      "allowed_map_id": 994,
+      "allowed_map_name": "Open Market",
+      "sales_tax_rate": 0.0,
+      "classic_stall_item_id": 1458,
+      "max_slots_default": 15,
+      "legacy_bugs_eliminated": [
+        "Start/Reopen forged new Item(...) directly from client packet bytes without checking inventory ownership.",
+        "Purchase removed itemSell[i] without removing price[i] and passed byte 1/0 instead of ItemType 3/2 -> OOB after granting item & Zed (infinite dupe)."
+      ]
+    },
+    "mail": {
+      "source": "Handling.cs:3462-3542 (ops 361-365), Mail.cs, PacketCreator.cs:1558-1626",
+      "scope": "WorldServer (cross-channel)",
+      "items_per_page": 13,
+      "max_pages": 7,
+      "max_inbox_messages": 91,
+      "sender_max_chars": 20,
+      "list_preview_max_chars": 25,
+      "body_lines": 5,
+      "body_chars_per_line": 40,
+      "body_max_chars": 200,
+      "attachments_classic_protocol": false,
+      "offline_delivery_canonical": true,
+      "legacy_bugs_eliminated": [
+        "Only delivered to online players.",
+        "Mail.ID remained 0 for all messages.",
+        "MailDelete called pack.ReadInt32() inside List.Find predicate (stream desync)."
+      ]
+    },
+    "crafting_and_cooking": {
+      "source": "CraftSkill.cs:46-79, Handling.cs:4544-4623 (ops 160/161), 5448-5485 (ops 232/233/138)",
+      "craft_zed_cost_classic": 10000,
+      "craft_success_rate": 1.0,
+      "craft_applies_rarity_to_equip": true,
+      "cook_zed_cost_classic": 0,
+      "cook_success_rate": 1.0,
+      "canonical_fixes": [
+        "Persist CraftSkills and LearntRecipes in SQL (fixing wipe on relogin in Player.PostLoad).",
+        "Validate NPC presence and shop listing on BuyCraftingSkill / LearnRecipe.",
+        "Check Zed >= 10000 AND total material quantity across all player stacks BEFORE creating output; consume atomically and remove zero-count stacks.",
+        "Increment mixerLevel mastery on craft (op 158) and send Send_All_Crafting_Skills (op 231) on login."
+      ]
+    }
+  },
+  "anti_dupe_state_machines": {
+    "PlayerTrade": {
+      "opcodes": [
+        79,
+        80,
+        81,
+        82
+      ],
+      "scope": "MapRoom (same map only)",
+      "concurrency_control": "Acquire character locks in deterministic ascending order (min(CharID_A, CharID_B), max(CharID_A, CharID_B)) + single SQL ACID transaction on commit.",
+      "states": [
+        "IDLE",
+        "REQUESTED",
+        "OPEN",
+        "LOCKED_ONE",
+        "LOCKED_BOTH",
+        "COMMITTING",
+        "COMPLETED",
+        "CANCELLED"
+      ],
+      "transitions": [
+        {
+          "from": "IDLE",
+          "event": "trade.request",
+          "guards": [
+            "same_map",
+            "neither_trading",
+            "target.allow_trade",
+            "not_in_combat_or_store"
+          ],
+          "to": "REQUESTED",
+          "ttl_seconds": 30
+        },
+        {
+          "from": "REQUESTED",
+          "event": "trade.accept",
+          "guards": [
+            "pending_request_matches",
+            "same_map",
+            "not_expired"
+          ],
+          "to": "OPEN"
+        },
+        {
+          "from": "REQUESTED",
+          "event": "trade.decline_or_timeout_or_disconnect",
+          "guards": [],
+          "to": "CANCELLED"
+        },
+        {
+          "from": "OPEN",
+          "event": "trade.set_item_or_zed",
+          "guards": [
+            "owner_owns_item_uid",
+            "uid_not_already_escrowed",
+            "0 < qty <= item.count",
+            "0 <= trade_zed <= player.zed"
+          ],
+          "to": "OPEN",
+          "side_effect": "Reserve item UID/qty in trade escrow (read-only to other systems)."
+        },
+        {
+          "from": "OPEN",
+          "event": "trade.lock",
+          "guards": [
+            "session_open"
+          ],
+          "to": "LOCKED_ONE"
+        },
+        {
+          "from": "LOCKED_ONE",
+          "event": "trade.modify_offer",
+          "guards": [],
+          "to": "OPEN",
+          "side_effect": "Reset both lock flags to prevent bait-and-switch."
+        },
+        {
+          "from": "LOCKED_ONE",
+          "event": "trade.lock_second_party",
+          "guards": [
+            "other_party_already_locked"
+          ],
+          "to": "LOCKED_BOTH"
+        },
+        {
+          "from": "LOCKED_BOTH",
+          "event": "trade.commit",
+          "guards": [
+            "reverify_all_escrowed_uids_and_zed",
+            "simulate_inventory_space_for_both_without_mutating",
+            "int64_zed_overflow_check"
+          ],
+          "to": "COMMITTING"
+        },
+        {
+          "from": "COMMITTING",
+          "event": "tx.committed",
+          "guards": [
+            "acid_sql_commit_ok"
+          ],
+          "to": "COMPLETED",
+          "side_effect": "Release escrow, emit atomic inventory+Zed snapshots to both players."
+        },
+        {
+          "from": "COMMITTING",
+          "event": "tx.failed",
+          "guards": [],
+          "to": "CANCELLED",
+          "side_effect": "SQL ROLLBACK + release escrow."
+        },
+        {
+          "from": [
+            "OPEN",
+            "LOCKED_ONE",
+            "LOCKED_BOTH"
+          ],
+          "event": "trade.cancel_or_disconnect_or_map_change",
+          "guards": [],
+          "to": "CANCELLED",
+          "side_effect": "Release all escrow reservations and clear IsTrading on both players."
+        }
+      ],
+      "invariants": [
+        "Conservation of items and Zed: sum(items_A + items_B) and (zed_A + zed_B) before == after.",
+        "Zero partial mutations: inventory space is computed purely before SQL transaction begins (never insert into partner's real inventory to test space).",
+        "Same ItemInstance.UID cannot be added twice or simultaneously used in Warehouse/Store/Auction/Drop/Sell."
+      ]
+    },
+    "Auction": {
+      "opcodes": [
+        327,
+        328,
+        329,
+        330,
+        331,
+        332,
+        333,
+        334,
+        335
+      ],
+      "scope": "WorldServer (cross-channel, SQL-backed)",
+      "concurrency_control": "SQL row lock (`SELECT ... FOR UPDATE`) on auction_listings row inside ACID transaction.",
+      "states": [
+        "ACTIVE",
+        "SOLD_PENDING_ZED",
+        "CANCELLED_PENDING_ITEM",
+        "EXPIRED_PENDING_ITEM",
+        "COMPLETED"
+      ],
+      "transitions": [
+        {
+          "from": "INVENTORY",
+          "event": "auction.register",
+          "guards": [
+            "owner_owns_uid",
+            "0 < qty <= item.count",
+            "price > 0",
+            "not_bound_or_p2w"
+          ],
+          "to": "ACTIVE",
+          "side_effect": "Atomically deduct qty from inventory and insert SQL auction_listings row in escrow."
+        },
+        {
+          "from": "ACTIVE",
+          "event": "auction.purchase_full",
+          "guards": [
+            "buyer_id != seller_id",
+            "qty == listing.qty",
+            "buyer.zed >= listing.unit_price * qty",
+            "buyer_storage_count < 10"
+          ],
+          "to": "SOLD_PENDING_ZED",
+          "side_effect": "Debit server-computed total from buyer, insert buyer auction_storage row, mark listing SOLD_PENDING_ZED."
+        },
+        {
+          "from": "ACTIVE",
+          "event": "auction.purchase_partial",
+          "guards": [
+            "buyer_id != seller_id",
+            "0 < qty < listing.qty",
+            "buyer.zed >= listing.unit_price * qty",
+            "buyer_storage_count < 10"
+          ],
+          "to": "ACTIVE",
+          "side_effect": "Decrement listing.qty, insert NEW sold_receipt row for seller (new ID) + buyer auction_storage row in same TX."
+        },
+        {
+          "from": "ACTIVE",
+          "event": "auction.cancel",
+          "guards": [
+            "requester_id == listing.seller_id",
+            "seller_storage_count < 10"
+          ],
+          "to": "CANCELLED_PENDING_ITEM",
+          "side_effect": "Move listing item to seller auction_storage."
+        },
+        {
+          "from": "ACTIVE",
+          "event": "auction.expire_sweep",
+          "guards": [
+            "now >= listing.expires_at"
+          ],
+          "to": "EXPIRED_PENDING_ITEM",
+          "side_effect": "Move listing item to seller auction_storage."
+        },
+        {
+          "from": "SOLD_PENDING_ZED",
+          "event": "auction.claim_zed",
+          "guards": [
+            "requester_id == listing.seller_id"
+          ],
+          "to": "COMPLETED",
+          "side_effect": "Credit gross - (gross*7)/100 Zed to seller inside TX and mark claimed."
+        },
+        {
+          "from": [
+            "CANCELLED_PENDING_ITEM",
+            "EXPIRED_PENDING_ITEM",
+            "BUYER_STORAGE"
+          ],
+          "event": "auction.receive_item",
+          "guards": [
+            "requester_id == storage.owner_id",
+            "enough_inventory_space"
+          ],
+          "to": "COMPLETED",
+          "side_effect": "Delete storage row and insert into player inventory in same TX."
+        }
+      ],
+      "invariants": [
+        "Every item exists in exactly one place: Inventory OR Active Listing OR AuctionStorage.",
+        "Price is always read from SQL listing row, never from client packet.",
+        "Ownership (seller_id / owner_id) verified on every cancel, zed claim, and storage receive."
+      ]
+    },
+    "PlayerStore": {
+      "opcodes": [
+        189,
+        190,
+        191,
+        192,
+        193,
+        194,
+        195,
+        196,
+        197,
+        200
+      ],
+      "scope": "ChannelServer (Map 994 Open Market)",
+      "concurrency_control": "Per-store mutex + ascending CharID lock on purchase + SQL ACID transaction.",
+      "states": [
+        "CLOSED",
+        "OPEN",
+        "MODIFYING",
+        "CLOSING"
+      ],
+      "transitions": [
+        {
+          "from": "CLOSED",
+          "event": "store.start",
+          "guards": [
+            "player.map_id == 994",
+            "not_trading",
+            "valid_stall_item_1458_or_skin",
+            "all_listed_uids_owned_and_distinct",
+            "0 < qty <= item.count",
+            "unit_price > 0"
+          ],
+          "to": "OPEN",
+          "side_effect": "Move listed UIDs/quantities into StoreEscrow (never construct items from client stats!)."
+        },
+        {
+          "from": "OPEN",
+          "event": "store.modify_begin",
+          "guards": [
+            "requester == owner"
+          ],
+          "to": "MODIFYING",
+          "side_effect": "Reject all incoming purchases with status 4."
+        },
+        {
+          "from": "MODIFYING",
+          "event": "store.reopen",
+          "guards": [
+            "requester == owner",
+            "revalidated_escrow_and_inventory"
+          ],
+          "to": "OPEN"
+        },
+        {
+          "from": "OPEN",
+          "event": "store.purchase",
+          "guards": [
+            "buyer != owner",
+            "same_map_994",
+            "0 <= idx < len(listings)",
+            "0 < qty <= entry.qty",
+            "buyer.zed >= entry.price * qty",
+            "buyer_has_inventory_space"
+          ],
+          "to": "OPEN",
+          "side_effect": "Single ACID TX: debit buyer Zed, credit seller Zed, decrement/remove paired StoreEntry, grant cloned item to buyer."
+        },
+        {
+          "from": [
+            "OPEN",
+            "MODIFYING"
+          ],
+          "event": "store.close_or_disconnect_or_leave_map",
+          "guards": [],
+          "to": "CLOSING",
+          "side_effect": "Return remaining StoreEscrow to owner inventory, remove store from channel registry, broadcast close -> CLOSED."
+        }
+      ],
+      "invariants": [
+        "Store listings store server-side ItemInstance snapshots + price in a single atomic struct (never parallel lists).",
+        "Escrowed items cannot be dropped, traded, enchanted, sold, or warehoused while store is open."
+      ]
+    },
+    "Warehouse": {
+      "opcodes": [
+        101,
+        102,
+        103,
+        242
+      ],
+      "scope": "Account (cross-character, SQL-backed)",
+      "concurrency_control": "Per-AccountID mutex + SQL ACID transaction (prevents concurrent multi-session or crash races).",
+      "states": [
+        "CLOSED",
+        "OPEN",
+        "TRANSFERRING"
+      ],
+      "transitions": [
+        {
+          "from": "CLOSED",
+          "event": "warehouse.open",
+          "guards": [
+            "warehouse_npc_on_map"
+          ],
+          "to": "OPEN"
+        },
+        {
+          "from": "OPEN",
+          "event": "warehouse.deposit_item",
+          "guards": [
+            "0 < qty <= src.count",
+            "0 <= dstSlot < wh.bags*20",
+            "dst_empty_or_same_stackable_with_room"
+          ],
+          "to": "OPEN",
+          "side_effect": "ACID TX: decrement/delete from player_items (NOT warehouse!), add/merge into warehouse_items."
+        },
+        {
+          "from": "OPEN",
+          "event": "warehouse.withdraw_item",
+          "guards": [
+            "0 < qty <= wh_item.count",
+            "0 <= dstSlot < target_bags*20",
+            "dst_container_matches_item_classification",
+            "dst_empty_or_same_stackable_with_room"
+          ],
+          "to": "OPEN",
+          "side_effect": "ACID TX: decrement/delete from warehouse_items, add/merge into player_items."
+        },
+        {
+          "from": "OPEN",
+          "event": "warehouse.move_item",
+          "guards": [
+            "0 <= src,dst < wh.bags*20"
+          ],
+          "to": "OPEN",
+          "side_effect": "Merge or swap inside warehouse_items TX."
+        },
+        {
+          "from": "OPEN",
+          "event": "warehouse.deposit_or_withdraw_zed",
+          "guards": [
+            "amount > 0",
+            "source_balance >= amount",
+            "dest_balance + amount <= max_zed"
+          ],
+          "to": "OPEN",
+          "side_effect": "ACID TX updating character.zed and warehouse.zed atomically."
+        },
+        {
+          "from": "OPEN",
+          "event": "warehouse.close_or_disconnect",
+          "guards": [],
+          "to": "CLOSED"
+        }
+      ],
+      "invariants": [
+        "Warehouse state is persisted in SQL (account_id PK, never Zed as PK!).",
+        "Deposit/withdraw never allows merging mismatched ItemIDs into an occupied slot."
+      ]
+    },
+    "Craft_Cook": {
+      "opcodes": [
+        138,
+        158,
+        160,
+        161,
+        231,
+        232,
+        233
+      ],
+      "scope": "Character (MapRoom / SQL-backed)",
+      "concurrency_control": "Per-character mutex + single SQL ACID transaction per craft/cook execution.",
+      "states": [
+        "IDLE",
+        "VALIDATING",
+        "COMMITTING"
+      ],
+      "transitions": [
+        {
+          "from": "IDLE",
+          "event": "craft.execute",
+          "guards": [
+            "recipe_learned",
+            "recipe_has_valid_craft_result",
+            "player.zed >= 10000",
+            "sum_across_stacks(mat) >= req_cnt for all materials",
+            "output_container_has_space"
+          ],
+          "to": "COMMITTING",
+          "side_effect": "ACID TX: debit 10000 Zed, consume exact materials across stacks (removing 0-count rows), roll rarity via fixed SetRndValues if Equip, insert result, increment mixerLevel -> IDLE."
+        },
+        {
+          "from": "IDLE",
+          "event": "cook.execute",
+          "guards": [
+            "recipe_learned",
+            "sum_across_stacks(ing) >= req_cnt for all ingredients",
+            "etc_container_has_space"
+          ],
+          "to": "COMMITTING",
+          "side_effect": "ACID TX: consume exact ingredients across stacks (removing 0-count rows), insert cooked food -> IDLE."
+        }
+      ],
+      "invariants": [
+        "Materials and Zed are verified and consumed in the same ACID transaction as output creation (zero free-craft dupe).",
+        "Zero-count material stacks are deleted immediately (never left as Count==0 ghosts)."
+      ]
+    }
+  }
+}

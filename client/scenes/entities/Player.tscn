@@ -1,0 +1,45 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/entities/player.gd" id="1_script"]
+[ext_resource type="PackedScene" path="res://scenes/entities/PaperDollAvatar.tscn" id="2_paperdoll"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_body"]
+radius = 14.0
+height = 64.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_attack"]
+size = Vector2(88, 66)
+
+[node name="Player" type="CharacterBody2D"]
+z_index = 8
+collision_layer = 2
+collision_mask = 5
+script = ExtResource("1_script")
+
+[node name="PaperDollAvatar" parent="." instance=ExtResource("2_paperdoll")]
+unique_name_in_owner = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -32)
+shape = SubResource("CapsuleShape2D_body")
+
+[node name="AttackArea" type="Area2D" parent="."]
+unique_name_in_owner = true
+position = Vector2(46, -34)
+collision_layer = 0
+collision_mask = 8
+
+[node name="AttackShape" type="CollisionShape2D" parent="AttackArea"]
+shape = SubResource("RectangleShape2D_attack")
+
+[node name="NameLabel" type="Label" parent="."]
+unique_name_in_owner = true
+offset_left = -70.0
+offset_top = 4.0
+offset_right = 70.0
+offset_bottom = 24.0
+theme_override_colors/font_color = Color(1, 0.96, 0.55, 1)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 11
+text = "Aventureiro"
+horizontal_alignment = 1

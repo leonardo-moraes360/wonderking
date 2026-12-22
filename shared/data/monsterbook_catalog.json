@@ -1,0 +1,819 @@
+{
+  "schema_version": "1.0.0",
+  "anti_p2w_policy": "zero_cash_cards_strict",
+  "unknown_card_path": "res://assets/ui/monsterbook/cards/card_unknown_silhouette.png",
+  "ui_assets": {
+    "mb_book_frame": "res://assets/ui/monsterbook/mb_book_frame.png",
+    "mb_spiral_rings": "res://assets/ui/monsterbook/mb_spiral_rings.png",
+    "mb_btn_close_normal": "res://assets/ui/monsterbook/mb_btn_close_normal.png",
+    "mb_btn_close_hover": "res://assets/ui/monsterbook/mb_btn_close_hover.png",
+    "mb_btn_close_pressed": "res://assets/ui/monsterbook/mb_btn_close_pressed.png",
+    "mb_btn_nav_first": "res://assets/ui/monsterbook/mb_btn_nav_first.png",
+    "mb_btn_nav_first_hover": "res://assets/ui/monsterbook/mb_btn_nav_first_hover.png",
+    "mb_btn_nav_next": "res://assets/ui/monsterbook/mb_btn_nav_next.png",
+    "mb_btn_nav_next_hover": "res://assets/ui/monsterbook/mb_btn_nav_next_hover.png",
+    "mb_btn_nav_prev": "res://assets/ui/monsterbook/mb_btn_nav_prev.png",
+    "mb_btn_nav_prev_hover": "res://assets/ui/monsterbook/mb_btn_nav_prev_hover.png",
+    "mb_btn_nav_last": "res://assets/ui/monsterbook/mb_btn_nav_last.png",
+    "mb_btn_nav_last_hover": "res://assets/ui/monsterbook/mb_btn_nav_last_hover.png",
+    "mb_btn_action_normal": "res://assets/ui/monsterbook/mb_btn_action_normal.png",
+    "mb_btn_action_hover": "res://assets/ui/monsterbook/mb_btn_action_hover.png",
+    "mb_btn_action_pressed": "res://assets/ui/monsterbook/mb_btn_action_pressed.png",
+    "mb_btn_action_disabled": "res://assets/ui/monsterbook/mb_btn_action_disabled.png",
+    "mb_btn_revert_normal": "res://assets/ui/monsterbook/mb_btn_revert_normal.png",
+    "mb_btn_revert_hover": "res://assets/ui/monsterbook/mb_btn_revert_hover.png",
+    "mb_btn_revert_pressed": "res://assets/ui/monsterbook/mb_btn_revert_pressed.png",
+    "mb_card_slot_locked": "res://assets/ui/monsterbook/mb_card_slot_locked.png",
+    "mb_card_slot_unlocked": "res://assets/ui/monsterbook/mb_card_slot_unlocked.png",
+    "mb_card_slot_selected": "res://assets/ui/monsterbook/mb_card_slot_selected.png",
+    "mb_portrait_frame": "res://assets/ui/monsterbook/mb_portrait_frame.png",
+    "mb_tab_active": "res://assets/ui/monsterbook/mb_tab_active.png",
+    "mb_tab_inactive": "res://assets/ui/monsterbook/mb_tab_inactive.png"
+  },
+  "regions_ptbr": [
+    "Elgale",
+    "Fazenda de Elgale",
+    "Circo Paviola",
+    "Praia de Francis",
+    "Floresta dos Cogumelos",
+    "Cratera de Hellen"
+  ],
+  "total_monsters": 14,
+  "classic_3card_sets_count": 7,
+  "card_sets": [
+    {
+      "mob_id": 21,
+      "name_ptbr": "Puma Amarelo",
+      "transform_skill_id": 40,
+      "card_item_ids": [
+        4480,
+        4481,
+        4482
+      ],
+      "card_piece_paths": {
+        "A": "res://assets/ui/monsterbook/cards/card_21_a.png",
+        "B": "res://assets/ui/monsterbook/cards/card_21_b.png",
+        "C": "res://assets/ui/monsterbook/cards/card_21_c.png"
+      }
+    },
+    {
+      "mob_id": 115,
+      "name_ptbr": "Abelha",
+      "transform_skill_id": 69,
+      "card_item_ids": [
+        4503,
+        4504,
+        4505
+      ],
+      "card_piece_paths": {
+        "A": "res://assets/ui/monsterbook/cards/card_115_a.png",
+        "B": "res://assets/ui/monsterbook/cards/card_115_b.png",
+        "C": "res://assets/ui/monsterbook/cards/card_115_c.png"
+      }
+    },
+    {
+      "mob_id": 531,
+      "name_ptbr": "Pônei",
+      "transform_skill_id": 71,
+      "card_item_ids": [
+        4500,
+        4501,
+        4502
+      ],
+      "card_piece_paths": {
+        "A": "res://assets/ui/monsterbook/cards/card_531_a.png",
+        "B": "res://assets/ui/monsterbook/cards/card_531_b.png",
+        "C": "res://assets/ui/monsterbook/cards/card_531_c.png"
+      }
+    },
+    {
+      "mob_id": 24,
+      "name_ptbr": "Chups",
+      "transform_skill_id": 512,
+      "card_item_ids": [
+        4797,
+        4798,
+        4799
+      ],
+      "card_piece_paths": {
+        "A": "res://assets/ui/monsterbook/cards/card_24_a.png",
+        "B": "res://assets/ui/monsterbook/cards/card_24_b.png",
+        "C": "res://assets/ui/monsterbook/cards/card_24_c.png"
+      }
+    },
+    {
+      "mob_id": 106,
+      "name_ptbr": "Chubby",
+      "transform_skill_id": 355,
+      "card_item_ids": [
+        4836,
+        4837,
+        4838
+      ],
+      "card_piece_paths": {
+        "A": "res://assets/ui/monsterbook/cards/card_106_a.png",
+        "B": "res://assets/ui/monsterbook/cards/card_106_b.png",
+        "C": "res://assets/ui/monsterbook/cards/card_106_c.png"
+      }
+    },
+    {
+      "mob_id": 127,
+      "name_ptbr": "Louca",
+      "transform_skill_id": 511,
+      "card_item_ids": [
+        4800,
+        4801,
+        4802
+      ],
+      "card_piece_paths": {
+        "A": "res://assets/ui/monsterbook/cards/card_127_a.png",
+        "B": "res://assets/ui/monsterbook/cards/card_127_b.png",
+        "C": "res://assets/ui/monsterbook/cards/card_127_c.png"
+      }
+    },
+    {
+      "mob_id": 421,
+      "name_ptbr": "Hafen",
+      "transform_skill_id": 106,
+      "card_item_ids": [
+        4518,
+        4519,
+        4520
+      ],
+      "card_piece_paths": {
+        "A": "res://assets/ui/monsterbook/cards/card_421_a.png",
+        "B": "res://assets/ui/monsterbook/cards/card_421_b.png",
+        "C": "res://assets/ui/monsterbook/cards/card_421_c.png"
+      }
+    }
+  ],
+  "monsters": [
+    {
+      "mob_id": 20,
+      "name_ptbr": "Espantalho",
+      "name_en": "Scarecrow",
+      "region_ptbr": "Elgale",
+      "maps": [
+        301
+      ],
+      "level": 1,
+      "hp": 40,
+      "exp": 0,
+      "min_attack": 0,
+      "max_attack": 0,
+      "card_item_id": 0,
+      "card_item_ids": [],
+      "has_card_set": false,
+      "transform_skill_id": 0,
+      "transform_duration": 1800,
+      "required_count": 10,
+      "lore_ptbr": "Boneco de palha erguido no quintal da Casa de Mooke para testar novos aventureiros. Embora não contra-ataque, sua estrutura firme marca o primeiro passo de todo herói em Elgale.",
+      "bonus_stats": {
+        "max_hp": 5,
+        "max_mp": 2,
+        "phys_def": 1,
+        "mastery_tier1_kills": 5,
+        "mastery_tier1_bonus": {
+          "melee": 1,
+          "magic_power": 1
+        },
+        "mastery_full_kills": 10,
+        "mastery_full_bonus": {
+          "max_hp": 10,
+          "phys_def": 2
+        }
+      },
+      "card_art_path": "res://assets/ui/monsterbook/cards/card_20_portrait.png",
+      "card_piece_paths": {},
+      "is_cash_card": false
+    },
+    {
+      "mob_id": 21,
+      "name_ptbr": "Puma Amarelo",
+      "name_en": "Yellow Puma",
+      "region_ptbr": "Elgale",
+      "maps": [
+        302,
+        304,
+        305,
+        306,
+        308,
+        309
+      ],
+      "level": 2,
+      "hp": 35,
+      "exp": 1,
+      "min_attack": 6,
+      "max_attack": 8,
+      "card_item_id": 4480,
+      "card_item_ids": [
+        4480,
+        4481,
+        4482
+      ],
+      "has_card_set": true,
+      "transform_skill_id": 40,
+      "transform_duration": 1800,
+      "required_count": 30,
+      "lore_ptbr": "Na verdade, é o monstro mais fraco além dos Espantalhos. É a criatura mais observada nos campos ao redor da Vila de Elgale, saltitando em bandos animados pela grama.",
+      "bonus_stats": {
+        "max_hp": 5,
+        "max_mp": 2,
+        "phys_def": 1,
+        "mastery_tier1_kills": 5,
+        "mastery_tier1_bonus": {
+          "melee": 1,
+          "magic_power": 1
+        },
+        "mastery_full_kills": 30,
+        "mastery_full_bonus": {
+          "max_hp": 10,
+          "phys_def": 2
+        },
+        "set_complete_bonus": {
+          "max_hp": 15,
+          "max_mp": 5,
+          "melee": 2,
+          "magic_power": 2
+        }
+      },
+      "card_art_path": "res://assets/ui/monsterbook/cards/card_21_portrait.png",
+      "card_piece_paths": {
+        "A": "res://assets/ui/monsterbook/cards/card_21_a.png",
+        "B": "res://assets/ui/monsterbook/cards/card_21_b.png",
+        "C": "res://assets/ui/monsterbook/cards/card_21_c.png"
+      },
+      "is_cash_card": false
+    },
+    {
+      "mob_id": 74,
+      "name_ptbr": "Puma Folha",
+      "name_en": "Leaf Puma",
+      "region_ptbr": "Elgale",
+      "maps": [
+        304,
+        305,
+        306,
+        308
+      ],
+      "level": 3,
+      "hp": 85,
+      "exp": 2,
+      "min_attack": 7,
+      "max_attack": 8,
+      "card_item_id": 0,
+      "card_item_ids": [],
+      "has_card_set": false,
+      "transform_skill_id": 0,
+      "transform_duration": 1800,
+      "required_count": 15,
+      "lore_ptbr": "Um Puma camuflado com uma folha fresca no topo da cabeça. Costuma se esconder entre os arbustos dos Arredores de Elgale para surpreender viajantes distraídos.",
+      "bonus_stats": {
+        "max_hp": 5,
+        "max_mp": 2,
+        "phys_def": 1,
+        "mastery_tier1_kills": 5,
+        "mastery_tier1_bonus": {
+          "melee": 1,
+          "magic_power": 1
+        },
+        "mastery_full_kills": 15,
+        "mastery_full_bonus": {
+          "max_hp": 10,
+          "phys_def": 2
+        }
+      },
+      "card_art_path": "res://assets/ui/monsterbook/cards/card_74_portrait.png",
+      "card_piece_paths": {},
+      "is_cash_card": false
+    },
+    {
+      "mob_id": 63,
+      "name_ptbr": "Puma Azul",
+      "name_en": "Blue Puma",
+      "region_ptbr": "Elgale",
+      "maps": [
+        305,
+        306,
+        307,
+        308,
+        309
+      ],
+      "level": 4,
+      "hp": 98,
+      "exp": 3,
+      "min_attack": 7,
+      "max_attack": 10,
+      "card_item_id": 0,
+      "card_item_ids": [],
+      "has_card_set": false,
+      "transform_skill_id": 0,
+      "transform_duration": 1800,
+      "required_count": 15,
+      "lore_ptbr": "Mais ágil e resistente que o Puma Amarelo, sua coloração azulada brilha sob a luz do sol nos caminhos entre a floresta e a Fazenda de Elgale.",
+      "bonus_stats": {
+        "max_hp": 5,
+        "max_mp": 2,
+        "phys_def": 1,
+        "mastery_tier1_kills": 5,
+        "mastery_tier1_bonus": {
+          "melee": 1,
+          "magic_power": 1
+        },
+        "mastery_full_kills": 15,
+        "mastery_full_bonus": {
+          "max_hp": 10,
+          "phys_def": 2
+        }
+      },
+      "card_art_path": "res://assets/ui/monsterbook/cards/card_63_portrait.png",
+      "card_piece_paths": {},
+      "is_cash_card": false
+    },
+    {
+      "mob_id": 64,
+      "name_ptbr": "Puma Vermelho",
+      "name_en": "Red Puma",
+      "region_ptbr": "Elgale",
+      "maps": [
+        306,
+        307,
+        308,
+        309
+      ],
+      "level": 5,
+      "hp": 150,
+      "exp": 4,
+      "min_attack": 12,
+      "max_attack": 15,
+      "card_item_id": 0,
+      "card_item_ids": [],
+      "has_card_set": false,
+      "transform_skill_id": 0,
+      "transform_duration": 1800,
+      "required_count": 20,
+      "lore_ptbr": "O mais temperamental da família dos Pumas em Elgale. Avança com saltos ferozes e dropa pigmentos rubros valorizados por artesãos locais.",
+      "bonus_stats": {
+        "max_hp": 5,
+        "max_mp": 2,
+        "phys_def": 1,
+        "mastery_tier1_kills": 5,
+        "mastery_tier1_bonus": {
+          "melee": 1,
+          "magic_power": 1
+        },
+        "mastery_full_kills": 20,
+        "mastery_full_bonus": {
+          "max_hp": 10,
+          "phys_def": 2
+        }
+      },
+      "card_art_path": "res://assets/ui/monsterbook/cards/card_64_portrait.png",
+      "card_piece_paths": {},
+      "is_cash_card": false
+    },
+    {
+      "mob_id": 521,
+      "name_ptbr": "Wriggly",
+      "name_en": "Wriggly",
+      "region_ptbr": "Fazenda de Elgale",
+      "maps": [
+        307,
+        309
+      ],
+      "level": 7,
+      "hp": 250,
+      "exp": 6,
+      "min_attack": 11,
+      "max_attack": 14,
+      "card_item_id": 0,
+      "card_item_ids": [],
+      "has_card_set": false,
+      "transform_skill_id": 0,
+      "transform_duration": 1800,
+      "required_count": 20,
+      "lore_ptbr": "Criatura escavadora que infesta os canteiros da Fazenda de Elgale. Seus túneis dão dor de cabeça aos fazendeiros, mas seus rastros revelam raízes raras.",
+      "bonus_stats": {
+        "max_hp": 5,
+        "max_mp": 2,
+        "phys_def": 1,
+        "mastery_tier1_kills": 5,
+        "mastery_tier1_bonus": {
+          "melee": 1,
+          "magic_power": 1
+        },
+        "mastery_full_kills": 20,
+        "mastery_full_bonus": {
+          "max_hp": 10,
+          "phys_def": 2
+        }
+      },
+      "card_art_path": "res://assets/ui/monsterbook/cards/card_521_portrait.png",
+      "card_piece_paths": {},
+      "is_cash_card": false
+    },
+    {
+      "mob_id": 545,
+      "name_ptbr": "Homem-Cenoura",
+      "name_en": "Carrot Man",
+      "region_ptbr": "Fazenda de Elgale",
+      "maps": [
+        307,
+        308,
+        309
+      ],
+      "level": 8,
+      "hp": 300,
+      "exp": 7,
+      "min_attack": 25,
+      "max_attack": 30,
+      "card_item_id": 0,
+      "card_item_ids": [],
+      "has_card_set": false,
+      "transform_skill_id": 0,
+      "transform_duration": 1800,
+      "required_count": 20,
+      "lore_ptbr": "Uma cenoura gigante que ganhou vida própria nas plantações encantadas de Elgale. Apesar da aparência divertida, seus golpes são surpreendentemente pesados para iniciantes.",
+      "bonus_stats": {
+        "max_hp": 5,
+        "max_mp": 2,
+        "phys_def": 1,
+        "mastery_tier1_kills": 5,
+        "mastery_tier1_bonus": {
+          "melee": 1,
+          "magic_power": 1
+        },
+        "mastery_full_kills": 20,
+        "mastery_full_bonus": {
+          "max_hp": 10,
+          "phys_def": 2
+        }
+      },
+      "card_art_path": "res://assets/ui/monsterbook/cards/card_545_portrait.png",
+      "card_piece_paths": {},
+      "is_cash_card": false
+    },
+    {
+      "mob_id": 22,
+      "name_ptbr": "Coelho Amarelo",
+      "name_en": "Yellow Easter",
+      "region_ptbr": "Fazenda de Elgale",
+      "maps": [
+        308
+      ],
+      "level": 8,
+      "hp": 320,
+      "exp": 7,
+      "min_attack": 20,
+      "max_attack": 25,
+      "card_item_id": 0,
+      "card_item_ids": [],
+      "has_card_set": false,
+      "transform_skill_id": 0,
+      "transform_duration": 1800,
+      "required_count": 20,
+      "lore_ptbr": "Saltitante e travesso, aparece nos campos ensolarados da Fazenda II carregando ovos coloridos e fugindo velozmente de aventureiros lentos.",
+      "bonus_stats": {
+        "max_hp": 5,
+        "max_mp": 2,
+        "phys_def": 1,
+        "mastery_tier1_kills": 5,
+        "mastery_tier1_bonus": {
+          "melee": 1,
+          "magic_power": 1
+        },
+        "mastery_full_kills": 20,
+        "mastery_full_bonus": {
+          "max_hp": 10,
+          "phys_def": 2
+        }
+      },
+      "card_art_path": "res://assets/ui/monsterbook/cards/card_22_portrait.png",
+      "card_piece_paths": {},
+      "is_cash_card": false
+    },
+    {
+      "mob_id": 115,
+      "name_ptbr": "Abelha",
+      "name_en": "Bee",
+      "region_ptbr": "Circo Paviola",
+      "maps": [
+        332,
+        333
+      ],
+      "level": 14,
+      "hp": 420,
+      "exp": 17,
+      "min_attack": 33,
+      "max_attack": 37,
+      "card_item_id": 4503,
+      "card_item_ids": [
+        4503,
+        4504,
+        4505
+      ],
+      "has_card_set": true,
+      "transform_skill_id": 69,
+      "transform_duration": 1800,
+      "required_count": 30,
+      "lore_ptbr": "Monstros que habitam uma grande colmeia após o Circo Paviola. Ocupam o posto mais baixo entre as vespas, mas sempre atacam em bando usando seus ferrões afiados.",
+      "bonus_stats": {
+        "max_hp": 5,
+        "max_mp": 2,
+        "phys_def": 1,
+        "mastery_tier1_kills": 5,
+        "mastery_tier1_bonus": {
+          "melee": 1,
+          "magic_power": 1
+        },
+        "mastery_full_kills": 30,
+        "mastery_full_bonus": {
+          "max_hp": 10,
+          "phys_def": 2
+        },
+        "set_complete_bonus": {
+          "max_hp": 15,
+          "max_mp": 5,
+          "melee": 2,
+          "magic_power": 2
+        }
+      },
+      "card_art_path": "res://assets/ui/monsterbook/cards/card_115_portrait.png",
+      "card_piece_paths": {
+        "A": "res://assets/ui/monsterbook/cards/card_115_a.png",
+        "B": "res://assets/ui/monsterbook/cards/card_115_b.png",
+        "C": "res://assets/ui/monsterbook/cards/card_115_c.png"
+      },
+      "is_cash_card": false
+    },
+    {
+      "mob_id": 531,
+      "name_ptbr": "Pônei",
+      "name_en": "Pony",
+      "region_ptbr": "Elgale",
+      "maps": [
+        315,
+        316
+      ],
+      "level": 18,
+      "hp": 716,
+      "exp": 70,
+      "min_attack": 39,
+      "max_attack": 43,
+      "card_item_id": 4500,
+      "card_item_ids": [
+        4500,
+        4501,
+        4502
+      ],
+      "has_card_set": true,
+      "transform_skill_id": 71,
+      "transform_duration": 1800,
+      "required_count": 30,
+      "lore_ptbr": "Habitam o Penhasco do Vento em Elgale. À primeira vista lembram filhotes simpáticos, mas carregam desentupidores presos à cauda e investem sem hesitar.",
+      "bonus_stats": {
+        "max_hp": 5,
+        "max_mp": 2,
+        "phys_def": 1,
+        "mastery_tier1_kills": 5,
+        "mastery_tier1_bonus": {
+          "melee": 1,
+          "magic_power": 1
+        },
+        "mastery_full_kills": 30,
+        "mastery_full_bonus": {
+          "max_hp": 10,
+          "phys_def": 2
+        },
+        "set_complete_bonus": {
+          "max_hp": 15,
+          "max_mp": 5,
+          "melee": 2,
+          "magic_power": 2
+        }
+      },
+      "card_art_path": "res://assets/ui/monsterbook/cards/card_531_portrait.png",
+      "card_piece_paths": {
+        "A": "res://assets/ui/monsterbook/cards/card_531_a.png",
+        "B": "res://assets/ui/monsterbook/cards/card_531_b.png",
+        "C": "res://assets/ui/monsterbook/cards/card_531_c.png"
+      },
+      "is_cash_card": false
+    },
+    {
+      "mob_id": 24,
+      "name_ptbr": "Chups",
+      "name_en": "Chups",
+      "region_ptbr": "Praia de Francis",
+      "maps": [
+        345,
+        346
+      ],
+      "level": 26,
+      "hp": 1000,
+      "exp": 165,
+      "min_attack": 50,
+      "max_attack": 56,
+      "card_item_id": 4797,
+      "card_item_ids": [
+        4797,
+        4798,
+        4799
+      ],
+      "has_card_set": true,
+      "transform_skill_id": 512,
+      "transform_duration": 1800,
+      "required_count": 30,
+      "lore_ptbr": "Costumam ser muito amigáveis com os viajantes na Praia de Francis, mas quando ficam irritados arremessam as maracas que agitavam e aplicam voadoras certeiras.",
+      "bonus_stats": {
+        "max_hp": 5,
+        "max_mp": 2,
+        "phys_def": 1,
+        "mastery_tier1_kills": 5,
+        "mastery_tier1_bonus": {
+          "melee": 1,
+          "magic_power": 1
+        },
+        "mastery_full_kills": 30,
+        "mastery_full_bonus": {
+          "max_hp": 10,
+          "phys_def": 2
+        },
+        "set_complete_bonus": {
+          "max_hp": 15,
+          "max_mp": 5,
+          "melee": 2,
+          "magic_power": 2
+        }
+      },
+      "card_art_path": "res://assets/ui/monsterbook/cards/card_24_portrait.png",
+      "card_piece_paths": {
+        "A": "res://assets/ui/monsterbook/cards/card_24_a.png",
+        "B": "res://assets/ui/monsterbook/cards/card_24_b.png",
+        "C": "res://assets/ui/monsterbook/cards/card_24_c.png"
+      },
+      "is_cash_card": false
+    },
+    {
+      "mob_id": 106,
+      "name_ptbr": "Chubby",
+      "name_en": "Chubby",
+      "region_ptbr": "Praia de Francis",
+      "maps": [
+        348,
+        350
+      ],
+      "level": 32,
+      "hp": 2000,
+      "exp": 238,
+      "min_attack": 145,
+      "max_attack": 170,
+      "card_item_id": 4836,
+      "card_item_ids": [
+        4836,
+        4837,
+        4838
+      ],
+      "has_card_set": true,
+      "transform_skill_id": 355,
+      "transform_duration": 1800,
+      "required_count": 30,
+      "lore_ptbr": "Gaivotas ladras que furtam peixes no Mercado de Peixes de Francis. São tão gananciosas que carregam sacos cheios de peixes nas costas e atacam usando a própria barriga gigante.",
+      "bonus_stats": {
+        "max_hp": 5,
+        "max_mp": 2,
+        "phys_def": 1,
+        "mastery_tier1_kills": 5,
+        "mastery_tier1_bonus": {
+          "melee": 1,
+          "magic_power": 1
+        },
+        "mastery_full_kills": 30,
+        "mastery_full_bonus": {
+          "max_hp": 10,
+          "phys_def": 2
+        },
+        "set_complete_bonus": {
+          "max_hp": 15,
+          "max_mp": 5,
+          "melee": 2,
+          "magic_power": 2
+        }
+      },
+      "card_art_path": "res://assets/ui/monsterbook/cards/card_106_portrait.png",
+      "card_piece_paths": {
+        "A": "res://assets/ui/monsterbook/cards/card_106_a.png",
+        "B": "res://assets/ui/monsterbook/cards/card_106_b.png",
+        "C": "res://assets/ui/monsterbook/cards/card_106_c.png"
+      },
+      "is_cash_card": false
+    },
+    {
+      "mob_id": 127,
+      "name_ptbr": "Louca",
+      "name_en": "Mad Woman",
+      "region_ptbr": "Floresta dos Cogumelos",
+      "maps": [
+        356,
+        357
+      ],
+      "level": 38,
+      "hp": 3700,
+      "exp": 305,
+      "min_attack": 68,
+      "max_attack": 75,
+      "card_item_id": 4800,
+      "card_item_ids": [
+        4800,
+        4801,
+        4802
+      ],
+      "has_card_set": true,
+      "transform_skill_id": 511,
+      "transform_duration": 1800,
+      "required_count": 30,
+      "lore_ptbr": "Transformou-se em monstro pelos efeitos colaterais de uma poção duvidosa que tomou na juventude. Confunde aventureiros com seu olhar hipnótico — evite enfrentá-las em grupo.",
+      "bonus_stats": {
+        "max_hp": 5,
+        "max_mp": 2,
+        "phys_def": 1,
+        "mastery_tier1_kills": 5,
+        "mastery_tier1_bonus": {
+          "melee": 1,
+          "magic_power": 1
+        },
+        "mastery_full_kills": 30,
+        "mastery_full_bonus": {
+          "max_hp": 10,
+          "phys_def": 2
+        },
+        "set_complete_bonus": {
+          "max_hp": 15,
+          "max_mp": 5,
+          "melee": 2,
+          "magic_power": 2
+        }
+      },
+      "card_art_path": "res://assets/ui/monsterbook/cards/card_127_portrait.png",
+      "card_piece_paths": {
+        "A": "res://assets/ui/monsterbook/cards/card_127_a.png",
+        "B": "res://assets/ui/monsterbook/cards/card_127_b.png",
+        "C": "res://assets/ui/monsterbook/cards/card_127_c.png"
+      },
+      "is_cash_card": false
+    },
+    {
+      "mob_id": 421,
+      "name_ptbr": "Hafen",
+      "name_en": "Hafen",
+      "region_ptbr": "Cratera de Hellen",
+      "maps": [
+        410
+      ],
+      "level": 105,
+      "hp": 41418,
+      "exp": 2095,
+      "min_attack": 377,
+      "max_attack": 419,
+      "card_item_id": 4518,
+      "card_item_ids": [
+        4518,
+        4519,
+        4520
+      ],
+      "has_card_set": true,
+      "transform_skill_id": 106,
+      "transform_duration": 1800,
+      "required_count": 30,
+      "lore_ptbr": "O simpático pinguim de cachecol azul que vive na Cratera Gelada, além do Acampamento Yafkun em Hellen. Apesar do ar sonolento, é um oponente de alto nível muito respeitado.",
+      "bonus_stats": {
+        "max_hp": 5,
+        "max_mp": 2,
+        "phys_def": 1,
+        "mastery_tier1_kills": 5,
+        "mastery_tier1_bonus": {
+          "melee": 1,
+          "magic_power": 1
+        },
+        "mastery_full_kills": 30,
+        "mastery_full_bonus": {
+          "max_hp": 10,
+          "phys_def": 2
+        },
+        "set_complete_bonus": {
+          "max_hp": 15,
+          "max_mp": 5,
+          "melee": 2,
+          "magic_power": 2
+        }
+      },
+      "card_art_path": "res://assets/ui/monsterbook/cards/card_421_portrait.png",
+      "card_piece_paths": {
+        "A": "res://assets/ui/monsterbook/cards/card_421_a.png",
+        "B": "res://assets/ui/monsterbook/cards/card_421_b.png",
+        "C": "res://assets/ui/monsterbook/cards/card_421_c.png"
+      },
+      "is_cash_card": false
+    }
+  ]
+}

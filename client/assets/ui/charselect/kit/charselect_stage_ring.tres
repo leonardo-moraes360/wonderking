@@ -1,0 +1,23 @@
+[gd_resource type="SpriteFrames" load_steps=3 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/ui/charselect/kit/charselect_stage_ring_normal.png" id="1"]
+[ext_resource type="Texture2D" path="res://assets/ui/charselect/kit/charselect_stage_ring_selected.png" id="2"]
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1")
+}],
+"loop": false,
+"name": &"normal",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2")
+}],
+"loop": false,
+"name": &"selected",
+"speed": 5.0
+}]

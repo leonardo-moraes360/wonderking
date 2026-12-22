@@ -1,0 +1,120 @@
+{
+  "total_steps": 7,
+  "steps": [
+    {
+      "step": 1,
+      "map_id": 300,
+      "trigger_type": "map_enter",
+      "zone": {
+        "x_min": 0,
+        "x_max": 350,
+        "y_min": 0,
+        "y_max": 825
+      },
+      "text_en": "This is the land of elves, Elpan.",
+      "text_ptbr": "Esta é a terra dos elfos, Elgale.",
+      "text_ptbr_glossary": "Esta é a terra dos elfos, Elpan.",
+      "hint_keys": []
+    },
+    {
+      "step": 2,
+      "map_id": 300,
+      "trigger_type": "move_horizontal",
+      "zone": {
+        "x_min": 220,
+        "x_max": 870,
+        "y_min": 0,
+        "y_max": 825
+      },
+      "text_en": "Please use [←][→] key to follow the road.",
+      "text_ptbr": "Use as teclas [←][→] para seguir o caminho.",
+      "hint_keys": [
+        "←",
+        "→"
+      ]
+    },
+    {
+      "step": 3,
+      "map_id": 300,
+      "trigger_type": "jump",
+      "zone": {
+        "x_min": 870,
+        "x_max": 1226,
+        "y_min": 0,
+        "y_max": 825
+      },
+      "text_en": "Press [↑] to jump.",
+      "text_ptbr": "Pressione [↑] para pular.",
+      "hint_keys": [
+        "↑"
+      ]
+    },
+    {
+      "step": 4,
+      "map_id": 300,
+      "trigger_type": "double_jump",
+      "zone": {
+        "x_min": 1226,
+        "x_max": 1705,
+        "y_min": 0,
+        "y_max": 825
+      },
+      "text_en": "Press [↑] key twice to jump over the obstacle.",
+      "text_ptbr": "Pressione [↑] duas vezes para pular o obstáculo.",
+      "hint_keys": [
+        "↑",
+        "↑"
+      ]
+    },
+    {
+      "step": 5,
+      "map_id": 300,
+      "trigger_type": "drop_down",
+      "zone": {
+        "x_min": 1820,
+        "x_max": 2456,
+        "y_min": 0,
+        "y_max": 480
+      },
+      "text_en": "Press [↓] to go down.",
+      "text_ptbr": "Pressione [↓] para descer.",
+      "hint_keys": [
+        "↓"
+      ]
+    },
+    {
+      "step": 6,
+      "map_id": 300,
+      "trigger_type": "portal",
+      "zone": {
+        "x_min": 2050,
+        "x_max": 2456,
+        "y_min": 480,
+        "y_max": 825
+      },
+      "target_map_id": 301,
+      "text_en": "Press [↑] key to use the portal.",
+      "text_ptbr": "Pressione [↑] para usar o portal.",
+      "hint_keys": [
+        "↑"
+      ]
+    },
+    {
+      "step": 7,
+      "map_id": 301,
+      "trigger_type": "npc_interact",
+      "npc_id": 16,
+      "zone": {
+        "x_min": 0,
+        "x_max": 1400,
+        "y_min": 0,
+        "y_max": 900
+      },
+      "text_en": "Double click on the NPC to receive a quest.",
+      "text_ptbr": "Clique duas vezes no NPC para receber uma missão.",
+      "hint_keys": [
+        "Duplo Clique / E"
+      ]
+    }
+  ]
+}

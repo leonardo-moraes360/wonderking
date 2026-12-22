@@ -1,0 +1,1569 @@
+{
+  "schema_version": 1,
+  "screen": "ChannelSelectScreen",
+  "phase": 1,
+  "viewport": {
+    "width": 1024,
+    "height": 768
+  },
+  "sources": {
+    "channel_dat": "arquivos/clients/wk-us-2010-01/value/1_ChannelSelect.dat",
+    "server_dat": "arquivos/clients/wk-us-2010-01/value/1_ServerSelect.dat",
+    "base_atlas": "render/extracted-2010/ChannelSelectBase_0_XRGB4444.png",
+    "btn_atlas": "render/extracted-2010/ChannelSelectBtn_0_ARGB1555.png"
+  },
+  "shared_with_login": {
+    "reuses_login_bg": true,
+    "reuses_login_logo": true,
+    "logo_offset_vs_login_px": [
+      0,
+      1
+    ],
+    "region_checks": {
+      "top_left_sky": {
+        "diff_px": 0,
+        "total_px": 68400
+      },
+      "top_right_airship": {
+        "diff_px": 0,
+        "total_px": 69120
+      },
+      "bottom_left_house": {
+        "diff_px": 0,
+        "total_px": 19600
+      },
+      "bottom_right_house": {
+        "diff_px": 0,
+        "total_px": 20580
+      }
+    }
+  },
+  "placements": {
+    "background": {
+      "x": 0,
+      "y": 0,
+      "w": 1024,
+      "h": 768,
+      "asset": "login_bg_clean_1024x768"
+    },
+    "logo": {
+      "x": 407,
+      "y": 18,
+      "w": 211,
+      "h": 168,
+      "center": [
+        512.5,
+        102.0
+      ],
+      "asset": "login_logo_wk"
+    },
+    "panel_frame": {
+      "x": 94,
+      "y": 207,
+      "w": 836,
+      "h": 424,
+      "asset": "channel_panel_frame"
+    },
+    "header_pill": {
+      "x": 114,
+      "y": 228,
+      "w": 230,
+      "h": 22,
+      "asset": "channel_header_pill",
+      "nine_patch_margins": {
+        "left": 14,
+        "top": 6,
+        "right": 14,
+        "bottom": 6
+      }
+    },
+    "inner_black_tray": {
+      "x": 113,
+      "y": 268,
+      "w": 798,
+      "h": 291
+    },
+    "channel_grid_tray": {
+      "x": 124,
+      "y": 347,
+      "w": 776,
+      "h": 206
+    },
+    "warning_bar": {
+      "x": 99,
+      "y": 586,
+      "w": 826,
+      "h": 27
+    },
+    "button_dock": {
+      "x": 315,
+      "y": 661,
+      "w": 393,
+      "h": 68,
+      "asset": "channel_button_dock"
+    },
+    "footer_bar": {
+      "x": 0,
+      "y": 749,
+      "w": 1024,
+      "h": 19
+    },
+    "server_tabs": [
+      {
+        "tab_index": 0,
+        "world_id": 1,
+        "key": "F1",
+        "default_name": "Windus",
+        "widget": "channel_tab_windus",
+        "default_open": true,
+        "has_new_badge": true,
+        "rect": {
+          "x": 124,
+          "y": 274,
+          "w": 191,
+          "h": 73
+        },
+        "hit_rect": {
+          "x": 124,
+          "y": 274,
+          "w": 191,
+          "h": 73
+        },
+        "key_label_offset": {
+          "x": 12,
+          "y": 8,
+          "w": 32,
+          "h": 16
+        },
+        "name_label_offset": {
+          "x": 12,
+          "y": 28,
+          "w": 108,
+          "h": 32
+        },
+        "new_badge_offset": {
+          "x": 132,
+          "y": -16,
+          "w": 95,
+          "h": 48
+        }
+      },
+      {
+        "tab_index": 1,
+        "world_id": 2,
+        "key": "F2",
+        "default_name": "Kadopan",
+        "widget": "channel_tab_kadopan",
+        "default_open": true,
+        "has_new_badge": false,
+        "rect": {
+          "x": 319,
+          "y": 274,
+          "w": 191,
+          "h": 73
+        },
+        "hit_rect": {
+          "x": 319,
+          "y": 274,
+          "w": 191,
+          "h": 73
+        },
+        "key_label_offset": {
+          "x": 12,
+          "y": 8,
+          "w": 32,
+          "h": 16
+        },
+        "name_label_offset": {
+          "x": 12,
+          "y": 28,
+          "w": 108,
+          "h": 32
+        },
+        "new_badge_offset": null
+      },
+      {
+        "tab_index": 2,
+        "world_id": 3,
+        "key": "F3",
+        "default_name": "Em breve",
+        "widget": "channel_tab_f3",
+        "default_open": false,
+        "has_new_badge": false,
+        "rect": {
+          "x": 514,
+          "y": 274,
+          "w": 191,
+          "h": 73
+        },
+        "hit_rect": {
+          "x": 514,
+          "y": 274,
+          "w": 191,
+          "h": 73
+        },
+        "key_label_offset": {
+          "x": 12,
+          "y": 8,
+          "w": 32,
+          "h": 16
+        },
+        "name_label_offset": {
+          "x": 12,
+          "y": 28,
+          "w": 108,
+          "h": 32
+        },
+        "new_badge_offset": null
+      },
+      {
+        "tab_index": 3,
+        "world_id": 4,
+        "key": "F4",
+        "default_name": "Em breve",
+        "widget": "channel_tab_f4",
+        "default_open": false,
+        "has_new_badge": false,
+        "rect": {
+          "x": 709,
+          "y": 274,
+          "w": 191,
+          "h": 73
+        },
+        "hit_rect": {
+          "x": 709,
+          "y": 274,
+          "w": 191,
+          "h": 73
+        },
+        "key_label_offset": {
+          "x": 12,
+          "y": 8,
+          "w": 32,
+          "h": 16
+        },
+        "name_label_offset": {
+          "x": 12,
+          "y": 28,
+          "w": 108,
+          "h": 32
+        },
+        "new_badge_offset": null
+      }
+    ],
+    "channel_slots": [
+      {
+        "slot_index": 0,
+        "channel_id": 1,
+        "col": 0,
+        "row": 0,
+        "default_label": "CH.A-01",
+        "rect": {
+          "x": 135,
+          "y": 361,
+          "w": 248,
+          "h": 36
+        },
+        "hit_rect": {
+          "x": 135,
+          "y": 361,
+          "w": 248,
+          "h": 36
+        },
+        "label_offset": {
+          "x": 14,
+          "y": 9,
+          "w": 80,
+          "h": 18
+        },
+        "status_pill_offset": {
+          "x": 100,
+          "y": 10,
+          "w": 138,
+          "h": 16
+        }
+      },
+      {
+        "slot_index": 1,
+        "channel_id": 2,
+        "col": 0,
+        "row": 1,
+        "default_label": "CH.A-02",
+        "rect": {
+          "x": 135,
+          "y": 397,
+          "w": 248,
+          "h": 36
+        },
+        "hit_rect": {
+          "x": 135,
+          "y": 397,
+          "w": 248,
+          "h": 36
+        },
+        "label_offset": {
+          "x": 14,
+          "y": 9,
+          "w": 80,
+          "h": 18
+        },
+        "status_pill_offset": {
+          "x": 100,
+          "y": 10,
+          "w": 138,
+          "h": 16
+        }
+      },
+      {
+        "slot_index": 2,
+        "channel_id": 3,
+        "col": 0,
+        "row": 2,
+        "default_label": "CH.A-03",
+        "rect": {
+          "x": 135,
+          "y": 433,
+          "w": 248,
+          "h": 36
+        },
+        "hit_rect": {
+          "x": 135,
+          "y": 433,
+          "w": 248,
+          "h": 36
+        },
+        "label_offset": {
+          "x": 14,
+          "y": 9,
+          "w": 80,
+          "h": 18
+        },
+        "status_pill_offset": {
+          "x": 100,
+          "y": 10,
+          "w": 138,
+          "h": 16
+        }
+      },
+      {
+        "slot_index": 3,
+        "channel_id": 4,
+        "col": 0,
+        "row": 3,
+        "default_label": "CH.A-04",
+        "rect": {
+          "x": 135,
+          "y": 469,
+          "w": 248,
+          "h": 36
+        },
+        "hit_rect": {
+          "x": 135,
+          "y": 469,
+          "w": 248,
+          "h": 36
+        },
+        "label_offset": {
+          "x": 14,
+          "y": 9,
+          "w": 80,
+          "h": 18
+        },
+        "status_pill_offset": {
+          "x": 100,
+          "y": 10,
+          "w": 138,
+          "h": 16
+        }
+      },
+      {
+        "slot_index": 4,
+        "channel_id": 5,
+        "col": 0,
+        "row": 4,
+        "default_label": "CH.A-05",
+        "rect": {
+          "x": 135,
+          "y": 505,
+          "w": 248,
+          "h": 36
+        },
+        "hit_rect": {
+          "x": 135,
+          "y": 505,
+          "w": 248,
+          "h": 36
+        },
+        "label_offset": {
+          "x": 14,
+          "y": 9,
+          "w": 80,
+          "h": 18
+        },
+        "status_pill_offset": {
+          "x": 100,
+          "y": 10,
+          "w": 138,
+          "h": 16
+        }
+      },
+      {
+        "slot_index": 5,
+        "channel_id": 6,
+        "col": 1,
+        "row": 0,
+        "default_label": "CH.B-01",
+        "rect": {
+          "x": 388,
+          "y": 361,
+          "w": 248,
+          "h": 36
+        },
+        "hit_rect": {
+          "x": 388,
+          "y": 361,
+          "w": 248,
+          "h": 36
+        },
+        "label_offset": {
+          "x": 14,
+          "y": 9,
+          "w": 80,
+          "h": 18
+        },
+        "status_pill_offset": {
+          "x": 100,
+          "y": 10,
+          "w": 138,
+          "h": 16
+        }
+      },
+      {
+        "slot_index": 6,
+        "channel_id": 7,
+        "col": 1,
+        "row": 1,
+        "default_label": "CH.B-02",
+        "rect": {
+          "x": 388,
+          "y": 397,
+          "w": 248,
+          "h": 36
+        },
+        "hit_rect": {
+          "x": 388,
+          "y": 397,
+          "w": 248,
+          "h": 36
+        },
+        "label_offset": {
+          "x": 14,
+          "y": 9,
+          "w": 80,
+          "h": 18
+        },
+        "status_pill_offset": {
+          "x": 100,
+          "y": 10,
+          "w": 138,
+          "h": 16
+        }
+      },
+      {
+        "slot_index": 7,
+        "channel_id": 8,
+        "col": 1,
+        "row": 2,
+        "default_label": "CH.B-03",
+        "rect": {
+          "x": 388,
+          "y": 433,
+          "w": 248,
+          "h": 36
+        },
+        "hit_rect": {
+          "x": 388,
+          "y": 433,
+          "w": 248,
+          "h": 36
+        },
+        "label_offset": {
+          "x": 14,
+          "y": 9,
+          "w": 80,
+          "h": 18
+        },
+        "status_pill_offset": {
+          "x": 100,
+          "y": 10,
+          "w": 138,
+          "h": 16
+        }
+      },
+      {
+        "slot_index": 8,
+        "channel_id": 9,
+        "col": 1,
+        "row": 3,
+        "default_label": "CH.B-04",
+        "rect": {
+          "x": 388,
+          "y": 469,
+          "w": 248,
+          "h": 36
+        },
+        "hit_rect": {
+          "x": 388,
+          "y": 469,
+          "w": 248,
+          "h": 36
+        },
+        "label_offset": {
+          "x": 14,
+          "y": 9,
+          "w": 80,
+          "h": 18
+        },
+        "status_pill_offset": {
+          "x": 100,
+          "y": 10,
+          "w": 138,
+          "h": 16
+        }
+      },
+      {
+        "slot_index": 9,
+        "channel_id": 10,
+        "col": 1,
+        "row": 4,
+        "default_label": "CH.B-05",
+        "rect": {
+          "x": 388,
+          "y": 505,
+          "w": 248,
+          "h": 36
+        },
+        "hit_rect": {
+          "x": 388,
+          "y": 505,
+          "w": 248,
+          "h": 36
+        },
+        "label_offset": {
+          "x": 14,
+          "y": 9,
+          "w": 80,
+          "h": 18
+        },
+        "status_pill_offset": {
+          "x": 100,
+          "y": 10,
+          "w": 138,
+          "h": 16
+        }
+      },
+      {
+        "slot_index": 10,
+        "channel_id": 11,
+        "col": 2,
+        "row": 0,
+        "default_label": "CH.C-01",
+        "rect": {
+          "x": 643,
+          "y": 361,
+          "w": 248,
+          "h": 36
+        },
+        "hit_rect": {
+          "x": 643,
+          "y": 361,
+          "w": 248,
+          "h": 36
+        },
+        "label_offset": {
+          "x": 14,
+          "y": 9,
+          "w": 80,
+          "h": 18
+        },
+        "status_pill_offset": {
+          "x": 100,
+          "y": 10,
+          "w": 138,
+          "h": 16
+        }
+      },
+      {
+        "slot_index": 11,
+        "channel_id": 12,
+        "col": 2,
+        "row": 1,
+        "default_label": "CH.C-02",
+        "rect": {
+          "x": 643,
+          "y": 397,
+          "w": 248,
+          "h": 36
+        },
+        "hit_rect": {
+          "x": 643,
+          "y": 397,
+          "w": 248,
+          "h": 36
+        },
+        "label_offset": {
+          "x": 14,
+          "y": 9,
+          "w": 80,
+          "h": 18
+        },
+        "status_pill_offset": {
+          "x": 100,
+          "y": 10,
+          "w": 138,
+          "h": 16
+        }
+      },
+      {
+        "slot_index": 12,
+        "channel_id": 13,
+        "col": 2,
+        "row": 2,
+        "default_label": "CH.C-03",
+        "rect": {
+          "x": 643,
+          "y": 433,
+          "w": 248,
+          "h": 36
+        },
+        "hit_rect": {
+          "x": 643,
+          "y": 433,
+          "w": 248,
+          "h": 36
+        },
+        "label_offset": {
+          "x": 14,
+          "y": 9,
+          "w": 80,
+          "h": 18
+        },
+        "status_pill_offset": {
+          "x": 100,
+          "y": 10,
+          "w": 138,
+          "h": 16
+        }
+      },
+      {
+        "slot_index": 13,
+        "channel_id": 14,
+        "col": 2,
+        "row": 3,
+        "default_label": "CH.C-04",
+        "rect": {
+          "x": 643,
+          "y": 469,
+          "w": 248,
+          "h": 36
+        },
+        "hit_rect": {
+          "x": 643,
+          "y": 469,
+          "w": 248,
+          "h": 36
+        },
+        "label_offset": {
+          "x": 14,
+          "y": 9,
+          "w": 80,
+          "h": 18
+        },
+        "status_pill_offset": {
+          "x": 100,
+          "y": 10,
+          "w": 138,
+          "h": 16
+        }
+      },
+      {
+        "slot_index": 14,
+        "channel_id": 15,
+        "col": 2,
+        "row": 4,
+        "default_label": "CH.C-05",
+        "rect": {
+          "x": 643,
+          "y": 505,
+          "w": 248,
+          "h": 36
+        },
+        "hit_rect": {
+          "x": 643,
+          "y": 505,
+          "w": 248,
+          "h": 36
+        },
+        "label_offset": {
+          "x": 14,
+          "y": 9,
+          "w": 80,
+          "h": 18
+        },
+        "status_pill_offset": {
+          "x": 100,
+          "y": 10,
+          "w": 138,
+          "h": 16
+        }
+      }
+    ],
+    "dock_buttons_original_dat": {
+      "back": {
+        "x": 432,
+        "y": 673,
+        "w": 79,
+        "h": 44,
+        "src_135": {
+          "x": 0,
+          "y": 44
+        },
+        "asset": "login_btn_yellow"
+      },
+      "enter": {
+        "x": 512,
+        "y": 673,
+        "w": 79,
+        "h": 44,
+        "src_135": {
+          "x": 237,
+          "y": 44
+        },
+        "asset": "login_btn_yellow"
+      }
+    },
+    "dock_buttons_ptbr_3btn_layout": {
+      "back": {
+        "x": 384,
+        "y": 673,
+        "w": 79,
+        "h": 44,
+        "label_ptbr": "Voltar",
+        "asset": "login_btn_yellow"
+      },
+      "refresh": {
+        "x": 472,
+        "y": 673,
+        "w": 79,
+        "h": 44,
+        "label_ptbr": "Atualizar",
+        "asset": "login_btn_yellow"
+      },
+      "enter": {
+        "x": 560,
+        "y": 673,
+        "w": 79,
+        "h": 44,
+        "label_ptbr": "Entrar",
+        "asset": "login_btn_yellow"
+      }
+    }
+  },
+  "authentic_us2010_text_colors": {
+    "header_pill_title": {
+      "hex": "#FFFFFF",
+      "outline_hex": "#111111",
+      "note": "Sampled from 'Server & Channel Window'"
+    },
+    "server_tab_key": {
+      "hex": "#FFFFFF",
+      "outline_hex": "#182838",
+      "note": "F1..F4 top-left tag"
+    },
+    "server_tab_name_normal": {
+      "hex": "#BDE7FF",
+      "outline_hex": "#1C4D7A",
+      "note": "Muted tab label color (varies softly per tab theme)"
+    },
+    "server_tab_name_hover": {
+      "hex": "#FFFFFF",
+      "outline_hex": "#215A8C",
+      "note": "Bright white hovered server name"
+    },
+    "server_tab_name_selected": {
+      "hex": "#FFFFFF",
+      "outline_hex": "#004A9C",
+      "note": "Crisp white selected server name"
+    },
+    "server_tab_soon_disabled": {
+      "hex": "#C8C8C8",
+      "outline_hex": "#2A2A2A",
+      "note": "Em breve disabled tab label"
+    },
+    "channel_label_inactive": {
+      "hex": "#999999",
+      "outline_hex": "#222222",
+      "note": "Sampled from ChannelSelectBase_0 CH.A-01"
+    },
+    "channel_label_active": {
+      "hex": "#F0F0F0",
+      "outline_hex": "#111111",
+      "note": "Sampled from 1_UIsource_135 CH.A-01 active"
+    },
+    "channel_label_selected": {
+      "hex": "#7CF4FF",
+      "outline_hex": "#003048",
+      "note": "Cyan-tinted active highlight matching selected rim"
+    },
+    "status_pill_text": {
+      "hex": "#FFFFFF",
+      "outline_hex": "#1C1C1C",
+      "note": "Sampled from Busy/Normal/Excellent pills"
+    },
+    "warning_bar_text": {
+      "hex": "#FFDD00",
+      "outline_hex": "#3A0600",
+      "note": "Sampled from ChannelSelectBase_0 warning banner (#FFDD00/#FFBB00 on #550000)"
+    },
+    "dock_button_text": {
+      "hex": "#7A1F00",
+      "outline_hex": "#FFE670",
+      "note": "Matches login_btn_yellow classic warm brown-red label"
+    },
+    "badge_new_text": {
+      "hex": "#FFFFFF",
+      "outline_hex": "#CC3800",
+      "note": "Crisp white 'NOVO' centered on pulsing starburst"
+    },
+    "footer_copyright": {
+      "hex": "#FFCC00",
+      "outline_hex": "#111111",
+      "note": "Sampled from #111111 bottom bar"
+    }
+  },
+  "ptbr_copy": {
+    "header_title": "Janela de Servidor e Canal",
+    "warning_text": "O jogo pode ficar instável quando o canal estiver ocupado. Tente usar um canal que não esteja ocupado.",
+    "badge_new": "NOVO",
+    "status_labels": {
+      "excellent": "Excelente",
+      "normal": "Normal",
+      "busy": "Ocupado"
+    },
+    "buttons": {
+      "back": "Voltar",
+      "refresh": "Atualizar",
+      "enter": "Entrar"
+    },
+    "soon_label": "Em breve"
+  },
+  "protocol_mapping": {
+    "list_message": "channel.list",
+    "select_request": "channel.select",
+    "select_response": "channel.selected",
+    "server_item_fields": {
+      "world_id": "Maps to server_tabs[].world_id (1=Windus, 2=Kadopan, 3..4=Em breve)",
+      "name": "Rendered dynamically on server tab left half (never baked in PNG)",
+      "status": "'open' enables interactive normal/hover/selected states; otherwise disabled grayscale",
+      "channels": "Array of up to 15 channels mapped to 3x5 channel_slots grid (Windus=15 A/B/C x 5, Kadopan=5 A x 5)"
+    },
+    "channel_item_fields": {
+      "channel_id": "Passed in channel.select payload alongside world_id",
+      "label": "Rendered in left capsule of channel_slot_btn (e.g. 'CH.A-01' or 'Canal 1')",
+      "status": "Selects channel_status_pill state ('excellent' | 'normal' | 'busy') + PT-BR label",
+      "load": "Optional player count rendered beside/inside status pill ('Excelente (3/100)')",
+      "max_load": "Channel capacity (default 100)"
+    }
+  },
+  "raw_dat_parsed": {
+    "1_ChannelSelect_dat": {
+      "source_file": "arquivos/clients/wk-us-2010-01/value/1_ChannelSelect.dat",
+      "size_bytes": 510,
+      "header": {
+        "id": -2773,
+        "unk1": 0,
+        "origin": [
+          0,
+          0
+        ],
+        "viewport": [
+          0,
+          0
+        ],
+        "record_count": 22,
+        "pad": [
+          0,
+          0,
+          0
+        ]
+      },
+      "records": [
+        {
+          "index": 0,
+          "src": {
+            "x": 0,
+            "y": 292
+          },
+          "flags": 0,
+          "dst": {
+            "x": 135,
+            "y": 361,
+            "w": 248,
+            "h": 36
+          },
+          "hit": {
+            "x": 135,
+            "y": 361,
+            "w": 248,
+            "h": 36
+          }
+        },
+        {
+          "index": 1,
+          "src": {
+            "x": 0,
+            "y": 292
+          },
+          "flags": 0,
+          "dst": {
+            "x": 135,
+            "y": 397,
+            "w": 248,
+            "h": 36
+          },
+          "hit": {
+            "x": 135,
+            "y": 397,
+            "w": 248,
+            "h": 36
+          }
+        },
+        {
+          "index": 2,
+          "src": {
+            "x": 0,
+            "y": 292
+          },
+          "flags": 0,
+          "dst": {
+            "x": 135,
+            "y": 433,
+            "w": 248,
+            "h": 36
+          },
+          "hit": {
+            "x": 135,
+            "y": 433,
+            "w": 248,
+            "h": 36
+          }
+        },
+        {
+          "index": 3,
+          "src": {
+            "x": 0,
+            "y": 292
+          },
+          "flags": 0,
+          "dst": {
+            "x": 135,
+            "y": 469,
+            "w": 248,
+            "h": 36
+          },
+          "hit": {
+            "x": 135,
+            "y": 469,
+            "w": 248,
+            "h": 36
+          }
+        },
+        {
+          "index": 4,
+          "src": {
+            "x": 0,
+            "y": 292
+          },
+          "flags": 0,
+          "dst": {
+            "x": 135,
+            "y": 505,
+            "w": 248,
+            "h": 36
+          },
+          "hit": {
+            "x": 135,
+            "y": 505,
+            "w": 248,
+            "h": 36
+          }
+        },
+        {
+          "index": 5,
+          "src": {
+            "x": 0,
+            "y": 292
+          },
+          "flags": 0,
+          "dst": {
+            "x": 388,
+            "y": 361,
+            "w": 248,
+            "h": 36
+          },
+          "hit": {
+            "x": 388,
+            "y": 361,
+            "w": 248,
+            "h": 36
+          }
+        },
+        {
+          "index": 6,
+          "src": {
+            "x": 0,
+            "y": 292
+          },
+          "flags": 0,
+          "dst": {
+            "x": 388,
+            "y": 397,
+            "w": 248,
+            "h": 36
+          },
+          "hit": {
+            "x": 388,
+            "y": 397,
+            "w": 248,
+            "h": 36
+          }
+        },
+        {
+          "index": 7,
+          "src": {
+            "x": 0,
+            "y": 292
+          },
+          "flags": 0,
+          "dst": {
+            "x": 388,
+            "y": 433,
+            "w": 248,
+            "h": 36
+          },
+          "hit": {
+            "x": 388,
+            "y": 433,
+            "w": 248,
+            "h": 36
+          }
+        },
+        {
+          "index": 8,
+          "src": {
+            "x": 0,
+            "y": 292
+          },
+          "flags": 0,
+          "dst": {
+            "x": 388,
+            "y": 469,
+            "w": 248,
+            "h": 36
+          },
+          "hit": {
+            "x": 388,
+            "y": 469,
+            "w": 248,
+            "h": 36
+          }
+        },
+        {
+          "index": 9,
+          "src": {
+            "x": 0,
+            "y": 292
+          },
+          "flags": 0,
+          "dst": {
+            "x": 388,
+            "y": 505,
+            "w": 248,
+            "h": 36
+          },
+          "hit": {
+            "x": 388,
+            "y": 505,
+            "w": 248,
+            "h": 36
+          }
+        },
+        {
+          "index": 10,
+          "src": {
+            "x": 0,
+            "y": 292
+          },
+          "flags": 0,
+          "dst": {
+            "x": 643,
+            "y": 361,
+            "w": 248,
+            "h": 36
+          },
+          "hit": {
+            "x": 643,
+            "y": 361,
+            "w": 248,
+            "h": 36
+          }
+        },
+        {
+          "index": 11,
+          "src": {
+            "x": 0,
+            "y": 292
+          },
+          "flags": 0,
+          "dst": {
+            "x": 643,
+            "y": 397,
+            "w": 248,
+            "h": 36
+          },
+          "hit": {
+            "x": 643,
+            "y": 397,
+            "w": 248,
+            "h": 36
+          }
+        },
+        {
+          "index": 12,
+          "src": {
+            "x": 0,
+            "y": 292
+          },
+          "flags": 0,
+          "dst": {
+            "x": 643,
+            "y": 433,
+            "w": 248,
+            "h": 36
+          },
+          "hit": {
+            "x": 643,
+            "y": 433,
+            "w": 248,
+            "h": 36
+          }
+        },
+        {
+          "index": 13,
+          "src": {
+            "x": 0,
+            "y": 292
+          },
+          "flags": 0,
+          "dst": {
+            "x": 643,
+            "y": 469,
+            "w": 248,
+            "h": 36
+          },
+          "hit": {
+            "x": 643,
+            "y": 469,
+            "w": 248,
+            "h": 36
+          }
+        },
+        {
+          "index": 14,
+          "src": {
+            "x": 0,
+            "y": 292
+          },
+          "flags": 0,
+          "dst": {
+            "x": 643,
+            "y": 505,
+            "w": 248,
+            "h": 36
+          },
+          "hit": {
+            "x": 643,
+            "y": 505,
+            "w": 248,
+            "h": 36
+          }
+        },
+        {
+          "index": 15,
+          "src": {
+            "x": 0,
+            "y": 902
+          },
+          "flags": 0,
+          "dst": {
+            "x": 758,
+            "y": 425,
+            "w": 275,
+            "h": 36
+          },
+          "hit": {
+            "x": 758,
+            "y": 425,
+            "w": 120,
+            "h": 36
+          }
+        },
+        {
+          "index": 16,
+          "src": {
+            "x": 0,
+            "y": 902
+          },
+          "flags": 0,
+          "dst": {
+            "x": 758,
+            "y": 461,
+            "w": 275,
+            "h": 36
+          },
+          "hit": {
+            "x": 758,
+            "y": 461,
+            "w": 120,
+            "h": 36
+          }
+        },
+        {
+          "index": 17,
+          "src": {
+            "x": 0,
+            "y": 902
+          },
+          "flags": 0,
+          "dst": {
+            "x": 758,
+            "y": 497,
+            "w": 275,
+            "h": 36
+          },
+          "hit": {
+            "x": 758,
+            "y": 497,
+            "w": 120,
+            "h": 36
+          }
+        },
+        {
+          "index": 18,
+          "src": {
+            "x": 0,
+            "y": 902
+          },
+          "flags": 0,
+          "dst": {
+            "x": 758,
+            "y": 533,
+            "w": 275,
+            "h": 36
+          },
+          "hit": {
+            "x": 758,
+            "y": 533,
+            "w": 120,
+            "h": 36
+          }
+        },
+        {
+          "index": 19,
+          "src": {
+            "x": 0,
+            "y": 902
+          },
+          "flags": 0,
+          "dst": {
+            "x": 758,
+            "y": 569,
+            "w": 275,
+            "h": 36
+          },
+          "hit": {
+            "x": 758,
+            "y": 569,
+            "w": 120,
+            "h": 36
+          }
+        },
+        {
+          "index": 20,
+          "src": {
+            "x": 0,
+            "y": 44
+          },
+          "flags": 0,
+          "dst": {
+            "x": 432,
+            "y": 673,
+            "w": 79,
+            "h": 44
+          },
+          "hit": {
+            "x": 432,
+            "y": 673,
+            "w": 79,
+            "h": 44
+          }
+        },
+        {
+          "index": 21,
+          "src": {
+            "x": 237,
+            "y": 44
+          },
+          "flags": 0,
+          "dst": {
+            "x": 512,
+            "y": 673,
+            "w": 79,
+            "h": 44
+          },
+          "hit": {
+            "x": 512,
+            "y": 673,
+            "w": 79,
+            "h": 44
+          }
+        }
+      ]
+    },
+    "1_ServerSelect_dat": {
+      "source_file": "arquivos/clients/wk-us-2010-01/value/1_ServerSelect.dat",
+      "size_bytes": 246,
+      "header": {
+        "id": 2241,
+        "unk1": 0,
+        "origin": [
+          0,
+          0
+        ],
+        "viewport": [
+          1024,
+          768
+        ],
+        "record_count": 10,
+        "pad": [
+          0,
+          0,
+          0
+        ]
+      },
+      "records": [
+        {
+          "index": 0,
+          "src": {
+            "x": 0,
+            "y": 0
+          },
+          "flags": 0,
+          "dst": {
+            "x": 124,
+            "y": 274,
+            "w": 191,
+            "h": 73
+          },
+          "hit": {
+            "x": 124,
+            "y": 274,
+            "w": 191,
+            "h": 73
+          }
+        },
+        {
+          "index": 1,
+          "src": {
+            "x": 0,
+            "y": 73
+          },
+          "flags": 0,
+          "dst": {
+            "x": 319,
+            "y": 274,
+            "w": 191,
+            "h": 73
+          },
+          "hit": {
+            "x": 319,
+            "y": 274,
+            "w": 191,
+            "h": 73
+          }
+        },
+        {
+          "index": 2,
+          "src": {
+            "x": 0,
+            "y": 146
+          },
+          "flags": 0,
+          "dst": {
+            "x": 514,
+            "y": 274,
+            "w": 191,
+            "h": 73
+          },
+          "hit": {
+            "x": 514,
+            "y": 274,
+            "w": 191,
+            "h": 73
+          }
+        },
+        {
+          "index": 3,
+          "src": {
+            "x": 0,
+            "y": 219
+          },
+          "flags": 0,
+          "dst": {
+            "x": 709,
+            "y": 274,
+            "w": 191,
+            "h": 73
+          },
+          "hit": {
+            "x": 709,
+            "y": 274,
+            "w": 191,
+            "h": 73
+          }
+        },
+        {
+          "index": 4,
+          "src": {
+            "x": 0,
+            "y": 0
+          },
+          "flags": 0,
+          "dst": {
+            "x": 124,
+            "y": 274,
+            "w": 191,
+            "h": 73
+          },
+          "hit": {
+            "x": 124,
+            "y": 274,
+            "w": 191,
+            "h": 73
+          }
+        },
+        {
+          "index": 5,
+          "src": {
+            "x": 0,
+            "y": 0
+          },
+          "flags": 0,
+          "dst": {
+            "x": 124,
+            "y": 274,
+            "w": 191,
+            "h": 73
+          },
+          "hit": {
+            "x": 124,
+            "y": 274,
+            "w": 191,
+            "h": 73
+          }
+        },
+        {
+          "index": 6,
+          "src": {
+            "x": 0,
+            "y": 0
+          },
+          "flags": 0,
+          "dst": {
+            "x": 124,
+            "y": 274,
+            "w": 191,
+            "h": 73
+          },
+          "hit": {
+            "x": 124,
+            "y": 274,
+            "w": 191,
+            "h": 73
+          }
+        },
+        {
+          "index": 7,
+          "src": {
+            "x": 0,
+            "y": 0
+          },
+          "flags": 0,
+          "dst": {
+            "x": 124,
+            "y": 274,
+            "w": 191,
+            "h": 73
+          },
+          "hit": {
+            "x": 124,
+            "y": 274,
+            "w": 191,
+            "h": 73
+          }
+        },
+        {
+          "index": 8,
+          "src": {
+            "x": 0,
+            "y": 0
+          },
+          "flags": 0,
+          "dst": {
+            "x": 124,
+            "y": 274,
+            "w": 191,
+            "h": 73
+          },
+          "hit": {
+            "x": 124,
+            "y": 274,
+            "w": 191,
+            "h": 73
+          }
+        },
+        {
+          "index": 9,
+          "src": {
+            "x": 0,
+            "y": 0
+          },
+          "flags": 0,
+          "dst": {
+            "x": 124,
+            "y": 274,
+            "w": 191,
+            "h": 73
+          },
+          "hit": {
+            "x": 124,
+            "y": 274,
+            "w": 191,
+            "h": 73
+          }
+        }
+      ]
+    },
+    "legacy_2009_records_note": "1_ChannelSelect.dat rec[15..19] (src=0,902 -> dst=758,425..569, 275x36) are unused leftovers from the older 2009 1_UIsource_132 vertical layout."
+  }
+}

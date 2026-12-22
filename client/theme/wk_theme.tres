@@ -1,0 +1,265 @@
+[gd_resource type="Theme" load_steps=14 format=3]
+
+[ext_resource type="FontFile" path="res://assets/fonts/ui/NotoSans-Regular.ttf" id="1_font_regular"]
+[ext_resource type="FontFile" path="res://assets/fonts/ui/NotoSans-Bold.ttf" id="2_font_bold"]
+[ext_resource type="FontFile" path="res://assets/fonts/ui/NotoSansDisplay-Bold.ttf" id="3_font_display"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn_normal"]
+content_margin_left = 10.0
+content_margin_top = 6.0
+content_margin_right = 10.0
+content_margin_bottom = 6.0
+bg_color = Color(0.95, 0.76, 0.12, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.55, 0.28, 0.04, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn_hover"]
+content_margin_left = 10.0
+content_margin_top = 6.0
+content_margin_right = 10.0
+content_margin_bottom = 6.0
+bg_color = Color(1, 0.86, 0.3, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.95, 0.95, 0.95, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn_pressed"]
+content_margin_left = 10.0
+content_margin_top = 6.0
+content_margin_right = 10.0
+content_margin_bottom = 6.0
+bg_color = Color(0.8, 0.58, 0.06, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.35, 0.16, 0.02, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn_disabled"]
+content_margin_left = 10.0
+content_margin_top = 6.0
+content_margin_right = 10.0
+content_margin_bottom = 6.0
+bg_color = Color(0.36, 0.36, 0.38, 0.9)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.22, 0.22, 0.24, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_input_normal"]
+content_margin_left = 8.0
+content_margin_top = 4.0
+content_margin_right = 8.0
+content_margin_bottom = 4.0
+bg_color = Color(0.11, 0.11, 0.14, 0.92)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.68, 0.48, 0.18, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_input_focus"]
+content_margin_left = 8.0
+content_margin_top = 4.0
+content_margin_right = 8.0
+content_margin_bottom = 4.0
+bg_color = Color(0.15, 0.15, 0.2, 0.96)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.98, 0.68, 0.18, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_pill_input"]
+content_margin_left = 4.0
+content_margin_top = 0.0
+content_margin_right = 4.0
+content_margin_bottom = 0.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_panel"]
+content_margin_left = 10.0
+content_margin_top = 10.0
+content_margin_right = 10.0
+content_margin_bottom = 10.0
+bg_color = Color(0.0941176, 0.0941176, 0.117647, 0.92)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.847059, 0.313726, 0.109804, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_progress_bg"]
+bg_color = Color(0.12, 0.12, 0.14, 0.92)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.45, 0.42, 0.36, 1)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_modal_input"]
+content_margin_left = 8.0
+content_margin_top = 4.0
+content_margin_right = 8.0
+content_margin_bottom = 4.0
+bg_color = Color(0.08, 0.08, 0.11, 0.96)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.82, 0.56, 0.18, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+
+[resource]
+default_font = ExtResource("1_font_regular")
+default_font_size = 13
+Button/colors/font_color = Color(0.478431, 0.12549, 0, 1)
+Button/colors/font_disabled_color = Color(0.721569, 0.721569, 0.768627, 1)
+Button/colors/font_focus_color = Color(0.360784, 0.0784314, 0, 1)
+Button/colors/font_hover_color = Color(0.360784, 0.0784314, 0, 1)
+Button/colors/font_outline_color = Color(1, 0.909804, 0.541176, 0.65)
+Button/colors/font_pressed_color = Color(0.266667, 0.054902, 0, 1)
+Button/constants/outline_size = 1
+Button/font_sizes/font_size = 13
+Button/fonts/font = ExtResource("2_font_bold")
+Button/styles/disabled = SubResource("StyleBoxFlat_btn_disabled")
+Button/styles/focus = SubResource("StyleBoxFlat_btn_hover")
+Button/styles/hover = SubResource("StyleBoxFlat_btn_hover")
+Button/styles/normal = SubResource("StyleBoxFlat_btn_normal")
+Button/styles/pressed = SubResource("StyleBoxFlat_btn_pressed")
+FooterStatus/base_type = &"Label"
+FooterStatus/colors/font_color = Color(1, 0.8, 0, 1)
+FooterStatus/colors/font_outline_color = Color(0.0705882, 0.0470588, 0.0313726, 0.95)
+FooterStatus/colors/font_shadow_color = Color(0, 0, 0, 0.8)
+FooterStatus/constants/outline_size = 1
+FooterStatus/constants/shadow_offset_x = 0
+FooterStatus/constants/shadow_offset_y = 1
+FooterStatus/font_sizes/font_size = 11
+FooterStatus/fonts/font = ExtResource("2_font_bold")
+Label/colors/font_color = Color(1, 1, 1, 1)
+Label/colors/font_outline_color = Color(0.0705882, 0.0470588, 0.0313726, 0.94)
+Label/colors/font_shadow_color = Color(0, 0, 0, 0.68)
+Label/constants/shadow_offset_x = 0
+Label/constants/shadow_offset_y = 1
+Label/constants/shadow_outline_size = 1
+Label/fonts/font = ExtResource("1_font_regular")
+LineEdit/colors/caret_color = Color(1, 0.8, 0, 1)
+LineEdit/colors/font_color = Color(1, 1, 1, 1)
+LineEdit/colors/font_placeholder_color = Color(0.556863, 0.576471, 0.65098, 0.88)
+LineEdit/colors/font_uneditable_color = Color(0.72, 0.72, 0.76, 0.85)
+LineEdit/colors/selection_color = Color(0.847059, 0.313726, 0.109804, 0.6)
+LineEdit/font_sizes/font_size = 13
+LineEdit/fonts/font = ExtResource("1_font_regular")
+LineEdit/styles/focus = SubResource("StyleBoxFlat_input_focus")
+LineEdit/styles/normal = SubResource("StyleBoxFlat_input_normal")
+LineEdit/styles/read_only = SubResource("StyleBoxFlat_modal_input")
+LoginOkBtnLabel/base_type = &"Label"
+LoginOkBtnLabel/colors/font_color = Color(0.956863, 0.92549, 1, 1)
+LoginOkBtnLabel/colors/font_outline_color = Color(0.168627, 0.0941176, 0.345098, 0.96)
+LoginOkBtnLabel/colors/font_shadow_color = Color(0.0705882, 0.0470588, 0.0313726, 0.85)
+LoginOkBtnLabel/constants/outline_size = 2
+LoginOkBtnLabel/constants/shadow_offset_x = 0
+LoginOkBtnLabel/constants/shadow_offset_y = 1
+LoginOkBtnLabel/constants/shadow_outline_size = 1
+LoginOkBtnLabel/font_sizes/font_size = 13
+LoginOkBtnLabel/fonts/font = ExtResource("2_font_bold")
+LoginPillInput/base_type = &"LineEdit"
+LoginPillInput/colors/caret_color = Color(1, 0.8, 0, 1)
+LoginPillInput/colors/font_color = Color(1, 1, 1, 1)
+LoginPillInput/colors/font_placeholder_color = Color(0.556863, 0.576471, 0.65098, 0.85)
+LoginPillInput/colors/font_uneditable_color = Color(0.76, 0.76, 0.8, 0.75)
+LoginPillInput/colors/selection_color = Color(0.847059, 0.313726, 0.109804, 0.62)
+LoginPillInput/font_sizes/font_size = 12
+LoginPillInput/fonts/font = ExtResource("1_font_regular")
+LoginPillInput/styles/focus = SubResource("StyleBoxEmpty_pill_input")
+LoginPillInput/styles/normal = SubResource("StyleBoxEmpty_pill_input")
+LoginPillInput/styles/read_only = SubResource("StyleBoxEmpty_pill_input")
+LoginPillLabel/base_type = &"Label"
+LoginPillLabel/colors/font_color = Color(0.886275, 0.894118, 0.92549, 1)
+LoginPillLabel/colors/font_outline_color = Color(0.0705882, 0.0470588, 0.0313726, 0.96)
+LoginPillLabel/colors/font_shadow_color = Color(0, 0, 0, 0.8)
+LoginPillLabel/constants/outline_size = 1
+LoginPillLabel/constants/shadow_offset_x = 0
+LoginPillLabel/constants/shadow_offset_y = 1
+LoginPillLabel/font_sizes/font_size = 12
+LoginPillLabel/fonts/font = ExtResource("2_font_bold")
+LoginYellowBtnLabel/base_type = &"Label"
+LoginYellowBtnLabel/colors/font_color = Color(0.478431, 0.12549, 0, 1)
+LoginYellowBtnLabel/colors/font_outline_color = Color(1, 0.909804, 0.541176, 0.72)
+LoginYellowBtnLabel/colors/font_shadow_color = Color(1, 0.937255, 0.682353, 0.5)
+LoginYellowBtnLabel/constants/line_spacing = -2
+LoginYellowBtnLabel/constants/outline_size = 1
+LoginYellowBtnLabel/constants/shadow_offset_x = 0
+LoginYellowBtnLabel/constants/shadow_offset_y = 1
+LoginYellowBtnLabel/font_sizes/font_size = 12
+LoginYellowBtnLabel/fonts/font = ExtResource("2_font_bold")
+PanelContainer/styles/panel = SubResource("StyleBoxFlat_panel")
+PanelHeader/base_type = &"Label"
+PanelHeader/colors/font_color = Color(1, 0.8, 0, 1)
+PanelHeader/colors/font_outline_color = Color(0.0705882, 0.0470588, 0.0313726, 0.96)
+PanelHeader/colors/font_shadow_color = Color(0, 0, 0, 0.75)
+PanelHeader/constants/outline_size = 2
+PanelHeader/constants/shadow_offset_x = 1
+PanelHeader/constants/shadow_offset_y = 1
+PanelHeader/font_sizes/font_size = 14
+PanelHeader/fonts/font = ExtResource("2_font_bold")
+ProgressBar/styles/background = SubResource("StyleBoxFlat_progress_bg")
+RichTextLabel/colors/default_color = Color(0.941176, 0.937255, 0.909804, 1)
+RichTextLabel/colors/font_outline_color = Color(0.0705882, 0.0470588, 0.0313726, 0.92)
+RichTextLabel/colors/font_shadow_color = Color(0, 0, 0, 0.65)
+RichTextLabel/constants/outline_size = 1
+RichTextLabel/constants/shadow_offset_x = 0
+RichTextLabel/constants/shadow_offset_y = 1
+RichTextLabel/font_sizes/bold_font_size = 13
+RichTextLabel/font_sizes/normal_font_size = 13
+RichTextLabel/fonts/bold_font = ExtResource("2_font_bold")
+RichTextLabel/fonts/normal_font = ExtResource("1_font_regular")
+TitleDisplay/base_type = &"Label"
+TitleDisplay/colors/font_color = Color(1, 0.964706, 0.839216, 1)
+TitleDisplay/colors/font_outline_color = Color(0.0705882, 0.0470588, 0.0313726, 0.96)
+TitleDisplay/colors/font_shadow_color = Color(0, 0, 0, 0.8)
+TitleDisplay/constants/outline_size = 2
+TitleDisplay/constants/shadow_offset_x = 1
+TitleDisplay/constants/shadow_offset_y = 2
+TitleDisplay/font_sizes/font_size = 22
+TitleDisplay/fonts/font = ExtResource("3_font_display")

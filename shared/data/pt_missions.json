@@ -1,0 +1,460 @@
+{
+  "meta": {
+    "schema_version": "1.0.0",
+    "primary_source": [
+      "arquivos/clients/wk-us-2010-01/SubSct3.dat",
+      "arquivos/clients/wk-us-2010-01/SubSct4.dat"
+    ],
+    "reference_source": [
+      "arquivos/rage-2016/wk3r-data/SubSct3.dat",
+      "arquivos/rage-2016/wk3r-data/SubSct4.dat"
+    ],
+    "parser_reference": "raw/wk3r-cs/WKDataReader/ValueReader/RoundDataReader.cs:2257-2338",
+    "wk3r_bug_fixed": "RoundDataReader.cs:2295-2302 decompressed SubSct4.dat onto the same MemoryStream used by SubSct3.dat without resetting and sought to 2 + l*680, reading SubSct3 garbage. This extractor decompresses SubSct3 and SubSct4 into independent buffers and reads SubSct4 records at 4 + i*680.",
+    "us_2010_meta": {
+      "subsct3_decompressed_bytes": 5594,
+      "subsct3_records": 2,
+      "subsct4_decompressed_bytes": 1364,
+      "subsct4_records": 2,
+      "merged_count": 2
+    },
+    "wk3r_data_meta": {
+      "subsct3_decompressed_bytes": 8390,
+      "subsct3_records": 3,
+      "subsct4_decompressed_bytes": 2044,
+      "subsct4_records": 3,
+      "merged_count": 3
+    },
+    "note": "US 2010-01 has 2 Part-Time Missions (IDs 1, 9) gated at level 200 (pre-Haechi release lock). wk3r-data has 3 Part-Time Missions (IDs 1, 2, 9) with playable classic level gates (60/69/110); all items, NPC 561 (Way Pointer) and map 566 (Pruneus Lab) referenced by ID 2 already exist in US 2010-01."
+  },
+  "us_2010_pt_missions": [
+    {
+      "id": 1,
+      "name": "Ancient Book Crafting",
+      "map_id": 39,
+      "map_name_canonical": "Francis Town",
+      "map_name_raw": "francis",
+      "from_npc_id": 46,
+      "from_npc_name": "T.R.Z.",
+      "zed": 1000,
+      "exp": 500,
+      "level_gate": {
+        "min_level": 200,
+        "recommended_level": 200,
+        "max_or_time_param": 5,
+        "quest_condition": 0
+      },
+      "items_required": [
+        {
+          "item_id": 5346,
+          "item_name": "Creator's Narration",
+          "amount": 10
+        },
+        {
+          "item_id": 5347,
+          "item_name": "Apocalypse Page",
+          "amount": 10
+        },
+        {
+          "item_id": 5348,
+          "item_name": "Descendant's Note",
+          "amount": 10
+        },
+        {
+          "item_id": 5349,
+          "item_name": "Treason Page",
+          "amount": 10
+        },
+        {
+          "item_id": 5350,
+          "item_name": "Condemnation Page",
+          "amount": 10
+        },
+        {
+          "item_id": 5351,
+          "item_name": "Judgment Page",
+          "amount": 10
+        }
+      ],
+      "items_reward": [
+        {
+          "item_id": 1149,
+          "item_name": "Creation Book",
+          "amount": 1
+        },
+        {
+          "item_id": 1154,
+          "item_name": "Book of Apocalypse",
+          "amount": 1
+        },
+        {
+          "item_id": 1152,
+          "item_name": "Book of Chaos",
+          "amount": 1
+        },
+        {
+          "item_id": 1151,
+          "item_name": "Book of Treason",
+          "amount": 1
+        },
+        {
+          "item_id": 1150,
+          "item_name": "Condemnation Book",
+          "amount": 1
+        },
+        {
+          "item_id": 1153,
+          "item_name": "Book of Judgment",
+          "amount": 1
+        }
+      ],
+      "description": "In order to obtain the key to\nHaechi's Room, you need to\ntake 6 Ancient Books to Wicked\nSun. If you bring 10 pages\nfrom each Ancient Book by\nhunting temple monsters,\nT.R.Z. will craft them into\nAncient Books.",
+      "dialogue_lines": [
+        "Adventurer! Are you going again to Haechi's Room to explore? You",
+        "need a key to enter there like the last time. Of course, Wicked Sun",
+        "will give you one if you bring him 6 Ancient Books. Go to the Temple",
+        "and gather 10 pages from each book by hunting the monsters. Then",
+        "I'll make a book out of them so that you can exchange it for the key.",
+        "You already forgot what kind of monsters you were supposed to hunt?",
+        "Monsters in the library will probably drop the book pages, right?",
+        "I mean, monsters such as Stocandles, Paperstos, or Ghost Lids. Haha!",
+        "You got the items really quickly. If you wait for a while, I'll make",
+        "a book with them. ... Phew, it's done! If you go to Wicked Sun on the",
+        "19th floor of the temple, he will give out the key. If you bring me",
+        "the pages, I'll make the book anytime. Go for it!"
+      ],
+      "level_gate_subsct4": {
+        "min_level": 200,
+        "recommended_level": 200,
+        "max_or_time_param": 5,
+        "quest_condition": 0
+      }
+    },
+    {
+      "id": 9,
+      "name": "Ancient Key",
+      "map_id": 166,
+      "map_name_canonical": "Temple 19F",
+      "map_name_raw": "Temple_19_Floor",
+      "from_npc_id": 79,
+      "from_npc_name": "Wicked Sun",
+      "zed": 1000,
+      "exp": 100,
+      "level_gate": {
+        "min_level": 200,
+        "recommended_level": 200,
+        "max_or_time_param": 5,
+        "quest_condition": 792
+      },
+      "items_required": [
+        {
+          "item_id": 1149,
+          "item_name": "Creation Book",
+          "amount": 1
+        },
+        {
+          "item_id": 1150,
+          "item_name": "Condemnation Book",
+          "amount": 1
+        },
+        {
+          "item_id": 1151,
+          "item_name": "Book of Treason",
+          "amount": 1
+        },
+        {
+          "item_id": 1152,
+          "item_name": "Book of Chaos",
+          "amount": 1
+        },
+        {
+          "item_id": 1153,
+          "item_name": "Book of Judgment",
+          "amount": 1
+        },
+        {
+          "item_id": 1154,
+          "item_name": "Book of Apocalypse",
+          "amount": 1
+        }
+      ],
+      "items_reward": [
+        {
+          "item_id": 3346,
+          "item_name": "Ancient Key",
+          "amount": 1
+        }
+      ],
+      "description": "You need an Ancient Key to go into\nthe Haechi's Room.\nThe manual for the key can be found\nof the Creation Book\n모르는 사람에겐 줄 수 없다고\n말한다\n열쇠의 사용법은\ng창조의 고대서w,\nb계시의 고대서w,\ng후세의 고대서w,\nb반역의 고대서w,\ng단죄의 고대서w,\nb심판의 고대서w,\n총 6권의 책에 자세히\n수록되어 있다.",
+      "dialogue_lines": [
+        "My friends are worried that the the manual for the key might get",
+        "disconnected. They said it's all written in the 6 books of Creation,",
+        "Apocalypse, Descendants, Treason, Condemnation, Judgment. You, the",
+        "adventurer! Can you show me these 6 books? If it is too hard...",
+        "I'll accept a bikini catalog, too. Hing, hing, hing! Then I'll",
+        "trust you with the key!",
+        "If you think it will be too hard to get those books, then it's not",
+        "too late! I already let you know an easy way, you fool! Bi, Ki, Ni,",
+        "Catalog! Hing, hing, hing!",
+        "Huh? You already got all books? Hm... they aren't fake, are they?",
+        "(Wicked Sun who looks uneasy) Well, that's fine! A promise is a",
+        "promise! I'll give you the key. Do you trust me? Hing, hing, hing!",
+        "If it gets too hard, choose an easy way! You know... 'Bikini",
+        "catalog!' Hing, hing, hing!"
+      ],
+      "level_gate_subsct4": {
+        "min_level": 200,
+        "recommended_level": 200,
+        "max_or_time_param": 5,
+        "quest_condition": 792
+      }
+    }
+  ],
+  "wk3r_pt_missions": [
+    {
+      "id": 1,
+      "name": "Ancient Book Crafting",
+      "map_id": 39,
+      "map_name_canonical": "Francis Town",
+      "map_name_raw": "francis",
+      "from_npc_id": 46,
+      "from_npc_name": "T.R.Z.",
+      "zed": 1000,
+      "exp": 500,
+      "level_gate": {
+        "min_level": 69,
+        "recommended_level": 69,
+        "max_or_time_param": 300,
+        "quest_condition": 0
+      },
+      "items_required": [
+        {
+          "item_id": 5346,
+          "item_name": "Creator's Narration",
+          "amount": 10
+        },
+        {
+          "item_id": 5347,
+          "item_name": "Apocalypse Page",
+          "amount": 10
+        },
+        {
+          "item_id": 5348,
+          "item_name": "Descendant's Note",
+          "amount": 10
+        },
+        {
+          "item_id": 5349,
+          "item_name": "Treason Page",
+          "amount": 10
+        },
+        {
+          "item_id": 5350,
+          "item_name": "Condemnation Page",
+          "amount": 10
+        },
+        {
+          "item_id": 5351,
+          "item_name": "Judgment Page",
+          "amount": 10
+        }
+      ],
+      "items_reward": [
+        {
+          "item_id": 1149,
+          "item_name": "Creation Book",
+          "amount": 1
+        },
+        {
+          "item_id": 1154,
+          "item_name": "Book of Apocalypse",
+          "amount": 1
+        },
+        {
+          "item_id": 1152,
+          "item_name": "Book of Chaos",
+          "amount": 1
+        },
+        {
+          "item_id": 1151,
+          "item_name": "Book of Treason",
+          "amount": 1
+        },
+        {
+          "item_id": 1150,
+          "item_name": "Condemnation Book",
+          "amount": 1
+        },
+        {
+          "item_id": 1153,
+          "item_name": "Book of Judgment",
+          "amount": 1
+        }
+      ],
+      "description": "In order to obtain the key to\nHaechi's Room, you need to\ntake 6 Ancient Books to Wicked\nSun. If you bring 10 pages\nfrom each Ancient Book by\nhunting temple monsters,\nT.R.Z. will craft them into\nAncient Books.",
+      "dialogue_lines": [
+        "Adventurer! Are you going again to Haechi's Room to explore? You",
+        "need a key to enter there like the last time. Of course, Wicked Sun",
+        "will give you one if you bring him 6 Ancient Books. Go to the Temple",
+        "and gather 10 pages from each book by hunting the monsters. Then",
+        "I'll make a book out of them so that you can exchange it for the key.",
+        "You already forgot what kind of monsters you were supposed to hunt?",
+        "Monsters in the library will probably drop the book pages, right?",
+        "I mean, monsters such as Stocandles, Paperstos, or Ghost Lids. Haha!",
+        "You got the items really quickly. If you wait for a while, I'll make",
+        "a book with them. ... Phew, it's done! If you go to Wicked Sun on the",
+        "19th floor of the temple, he will give out the key. If you bring me",
+        "the pages, I'll make the book anytime. Go for it!"
+      ],
+      "level_gate_subsct4": {
+        "min_level": 69,
+        "recommended_level": 69,
+        "max_or_time_param": 300,
+        "quest_condition": 0
+      }
+    },
+    {
+      "id": 2,
+      "name": "The marvelous pattern",
+      "map_id": 566,
+      "map_name_canonical": "Pruneus Lab",
+      "map_name_raw": "프루네우스실험",
+      "from_npc_id": 561,
+      "from_npc_name": "Way Pointer",
+      "zed": 1500,
+      "exp": 150,
+      "level_gate": {
+        "min_level": 120,
+        "recommended_level": 110,
+        "max_or_time_param": 120,
+        "quest_condition": 0
+      },
+      "items_required": [
+        {
+          "item_id": 4529,
+          "item_name": "Wind Symbol",
+          "amount": 3
+        },
+        {
+          "item_id": 4530,
+          "item_name": "Earth Symbol",
+          "amount": 1
+        },
+        {
+          "item_id": 4531,
+          "item_name": "Fire Symbol",
+          "amount": 2
+        },
+        {
+          "item_id": 4532,
+          "item_name": "Water Symbol",
+          "amount": 1
+        }
+      ],
+      "items_reward": [
+        {
+          "item_id": 4527,
+          "item_name": "Way Starter",
+          "amount": 1
+        }
+      ],
+      "description": "<<Looking at celestial compass...>>\nThe symbols engraved on guidpost\nlooks similar to those found near\nthe lab. Let`s gather the symbols\nagain and load them to the\nWay Starter.\n---------------------------------\nWind Symbol - Surgery Room\nEarth Symbol - Restaurant\nWater Symbol - Warehouse\nFire Symbol - Lab",
+      "dialogue_lines": [
+        "What a strange symbols... Wait.  They look very familiar!  That's",
+        "right.  These are the symbols I collected from each room. Maybe I",
+        "should place them on this compass.",
+        "The more I look at it, I am more certain that this is it!  I should",
+        "hurry and get the pieces and put them in this celestial compass.",
+        "There's gotta be a clue!",
+        "<<Once four symbols are input, the compass starts to spin with loud",
+        "roaring sound. >> Ah!! Those four symbols combined into one!  This",
+        "got to be the key to Pruneus' room!"
+      ],
+      "level_gate_subsct4": {
+        "min_level": 120,
+        "recommended_level": 110,
+        "max_or_time_param": 120,
+        "quest_condition": 0
+      }
+    },
+    {
+      "id": 9,
+      "name": "Ancient Key",
+      "map_id": 166,
+      "map_name_canonical": "Temple 19F",
+      "map_name_raw": "Temple_19_Floor",
+      "from_npc_id": 79,
+      "from_npc_name": "Wicked Sun",
+      "zed": 1000,
+      "exp": 100,
+      "level_gate": {
+        "min_level": 80,
+        "recommended_level": 60,
+        "max_or_time_param": 300,
+        "quest_condition": 0
+      },
+      "items_required": [
+        {
+          "item_id": 1149,
+          "item_name": "Creation Book",
+          "amount": 1
+        },
+        {
+          "item_id": 1150,
+          "item_name": "Condemnation Book",
+          "amount": 1
+        },
+        {
+          "item_id": 1151,
+          "item_name": "Book of Treason",
+          "amount": 1
+        },
+        {
+          "item_id": 1152,
+          "item_name": "Book of Chaos",
+          "amount": 1
+        },
+        {
+          "item_id": 1153,
+          "item_name": "Book of Judgment",
+          "amount": 1
+        },
+        {
+          "item_id": 1154,
+          "item_name": "Book of Apocalypse",
+          "amount": 1
+        }
+      ],
+      "items_reward": [
+        {
+          "item_id": 3346,
+          "item_name": "Ancient Key",
+          "amount": 1
+        }
+      ],
+      "description": "You need an Ancient Key to go into\nthe Haechi's Room. Wick Sun has\nthe key, but he says he can`t give\nit to someone who doesn`t\nknow how to use it.\nThe manual for the key\ncan be found in 6 volumes\nof ancient books",
+      "dialogue_lines": [
+        "My friends are worried that the the manual for the key might get",
+        "disconnected. They said it's all written in the 6 books of Creation,",
+        "Apocalypse, Descendants, Treason, Condemnation, Judgment. You, the",
+        "adventurer! Can you show me these 6 books? If it is too hard...",
+        "I'll accept a bikini catalog, too. Hing, hing, hing! Then I'll",
+        "trust you with the key!",
+        "If you think it will be too hard to get those books, then it's not",
+        "too late! I already let you know an easy way, you fool! Bi, Ki, Ni,",
+        "Catalog! Hing, hing, hing!",
+        "Huh? You already got all books? Hm... they aren't fake, are they?",
+        "(Wicked Sun who looks uneasy) Well, that's fine! A promise is a",
+        "promise! I'll give you the key. Do you trust me? Hing, hing, hing!",
+        "If it gets too hard, choose an easy way! You know... 'Bikini",
+        "catalog!' Hing, hing, hing!"
+      ],
+      "level_gate_subsct4": {
+        "min_level": 80,
+        "recommended_level": 60,
+        "max_or_time_param": 300,
+        "quest_condition": 0
+      }
+    }
+  ]
+}

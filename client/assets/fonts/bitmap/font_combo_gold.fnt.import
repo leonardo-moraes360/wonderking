@@ -1,0 +1,17 @@
+[remap]
+
+importer="font_data_bmfont"
+type="FontFile"
+uid="uid://bu665fvc44lhp"
+path="res://.godot/imported/font_combo_gold.fnt-d9f8d72d92726e30e7aa094bad66b761.fontdata"
+
+[deps]
+
+source_file="res://assets/fonts/bitmap/font_combo_gold.fnt"
+dest_files=["res://.godot/imported/font_combo_gold.fnt-d9f8d72d92726e30e7aa094bad66b761.fontdata"]
+
+[params]
+
+fallbacks=[]
+compress=true
+scaling_mode=2

@@ -1,0 +1,16 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/monster_book_window.gd" id="1_mbwin"]
+
+[node name="MonsterBookWindow" type="Control"]
+visible = false
+texture_filter = 2
+custom_minimum_size = Vector2(860, 590)
+layout_mode = 3
+anchors_preset = 0
+offset_left = 82.0
+offset_top = 56.0
+offset_right = 942.0
+offset_bottom = 646.0
+mouse_filter = 0
+script = ExtResource("1_mbwin")

@@ -1,0 +1,50 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://scripts/entities/npc_entity.gd" id="1_script"]
+[ext_resource type="SpriteFrames" path="res://assets/npcs/npc_mooke_idle.tres" id="2_npc"]
+[ext_resource type="SpriteFrames" path="res://assets/ui/hud/kit/hud_quest_markers.tres" id="3_marker"]
+[ext_resource type="Texture2D" path="res://assets/ui/hud/hud_prompt_click.png" id="4_prompt"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_npc"]
+size = Vector2(76, 134)
+
+[node name="NpcEntity" type="Area2D"]
+collision_layer = 16
+collision_mask = 0
+script = ExtResource("1_script")
+
+[node name="NpcSprite" type="AnimatedSprite2D" parent="."]
+unique_name_in_owner = true
+position = Vector2(0, -44)
+sprite_frames = ExtResource("2_npc")
+animation = &"idle"
+
+[node name="QuestMarker" type="AnimatedSprite2D" parent="."]
+unique_name_in_owner = true
+texture_filter = 2
+position = Vector2(0, -106)
+scale = Vector2(0.5, 0.5)
+sprite_frames = ExtResource("3_marker")
+animation = &"available"
+
+[node name="PromptSprite" type="Sprite2D" parent="."]
+unique_name_in_owner = true
+visible = false
+position = Vector2(0, -142)
+texture = ExtResource("4_prompt")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -67)
+shape = SubResource("RectangleShape2D_npc")
+
+[node name="NameLabel" type="Label" parent="."]
+unique_name_in_owner = true
+offset_left = -64.0
+offset_top = 4.0
+offset_right = 64.0
+offset_bottom = 24.0
+theme_override_colors/font_color = Color(0.55, 1, 0.62, 1)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 12
+text = "Mooke"
+horizontal_alignment = 1

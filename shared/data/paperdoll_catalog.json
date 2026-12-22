@@ -1,0 +1,736 @@
+{
+  "schema_version": 1,
+  "source": "arquivos/clients/wk-us-2010-01/value/{characterdata_1.dat,wearitemdataSum.dat}",
+  "native_facing": 1,
+  "texture_filter": "Nearest",
+  "frame_size": [
+    112,
+    112
+  ],
+  "feet_anchor_px": [
+    56,
+    94
+  ],
+  "sprite_local_offset": [
+    0,
+    -38
+  ],
+  "layers_z_order": [
+    {
+      "name": "WeaponBack",
+      "z_index": 0,
+      "wk_h3": [
+        3
+      ]
+    },
+    {
+      "name": "HairBack",
+      "z_index": 1,
+      "wk_h3": [
+        5
+      ]
+    },
+    {
+      "name": "Body",
+      "z_index": 2,
+      "wk_h3": [
+        7
+      ]
+    },
+    {
+      "name": "Shoes",
+      "z_index": 3,
+      "wk_h3": [
+        8
+      ]
+    },
+    {
+      "name": "Bottom",
+      "z_index": 4,
+      "wk_h3": [
+        11
+      ]
+    },
+    {
+      "name": "Face",
+      "z_index": 5,
+      "wk_h3": [
+        13
+      ]
+    },
+    {
+      "name": "Shirt",
+      "z_index": 6,
+      "wk_h3": [
+        18
+      ]
+    },
+    {
+      "name": "HairFront",
+      "z_index": 7,
+      "wk_h3": [
+        20,
+        21
+      ]
+    },
+    {
+      "name": "WeaponFront",
+      "z_index": 8,
+      "wk_h3": [
+        26
+      ]
+    }
+  ],
+  "animations": {
+    "1h": {
+      "stance": "stance",
+      "walk": "walk",
+      "run": "run",
+      "jump": "jump",
+      "crouch": "crouch"
+    },
+    "bow": {
+      "stance": "stance_bow",
+      "walk": "walk_bow",
+      "run": "run_bow",
+      "jump": "jump_bow",
+      "crouch": "crouch_bow"
+    }
+  },
+  "body": {
+    "tres": "res://assets/player/paperdoll/body/body.tres",
+    "png": "res://assets/player/paperdoll/body/body.png"
+  },
+  "class_defaults": {
+    "1": {
+      "class_id": 1,
+      "key": "swordsman",
+      "name_ptbr": "Espadachim",
+      "starter_weapon_id": 70,
+      "hair_ids": {
+        "male": [
+          1,
+          2,
+          3
+        ],
+        "female": [
+          4,
+          5,
+          6
+        ]
+      },
+      "face_ids": {
+        "male": [
+          25,
+          26,
+          27
+        ],
+        "female": [
+          28,
+          29,
+          30
+        ]
+      }
+    },
+    "2": {
+      "class_id": 2,
+      "key": "mage",
+      "name_ptbr": "Mago",
+      "starter_weapon_id": 150,
+      "hair_ids": {
+        "male": [
+          7,
+          8,
+          9
+        ],
+        "female": [
+          10,
+          11,
+          12
+        ]
+      },
+      "face_ids": {
+        "male": [
+          31,
+          32,
+          33
+        ],
+        "female": [
+          34,
+          35,
+          36
+        ]
+      }
+    },
+    "3": {
+      "class_id": 3,
+      "key": "thief",
+      "name_ptbr": "Ladino",
+      "starter_weapon_id": 218,
+      "hair_ids": {
+        "male": [
+          13,
+          14,
+          15
+        ],
+        "female": [
+          16,
+          17,
+          18
+        ]
+      },
+      "face_ids": {
+        "male": [
+          37,
+          38,
+          39
+        ],
+        "female": [
+          40,
+          41,
+          42
+        ]
+      }
+    },
+    "4": {
+      "class_id": 4,
+      "key": "scout",
+      "name_ptbr": "Batedor",
+      "starter_weapon_id": 299,
+      "hair_ids": {
+        "male": [
+          19,
+          20,
+          21
+        ],
+        "female": [
+          22,
+          23,
+          24
+        ]
+      },
+      "face_ids": {
+        "male": [
+          43,
+          44,
+          45
+        ],
+        "female": [
+          46,
+          47,
+          48
+        ]
+      }
+    }
+  },
+  "gender_clothing": {
+    "1": {
+      "gender_key": "male",
+      "shirt_ids": [
+        49,
+        50,
+        51
+      ],
+      "bottom_ids": [
+        58,
+        59,
+        60
+      ],
+      "shoe_ids": [
+        61,
+        62,
+        63
+      ]
+    },
+    "2": {
+      "gender_key": "female",
+      "shirt_ids": [
+        52,
+        53,
+        54
+      ],
+      "bottom_ids": [
+        55,
+        56,
+        57
+      ],
+      "shoe_ids": [
+        64,
+        65,
+        66
+      ]
+    }
+  },
+  "hair": {
+    "1": {
+      "item_id": 1,
+      "name": "Heroic Red Mane",
+      "gender": 1,
+      "front_tres": "res://assets/player/paperdoll/hair/hair_1_front.tres",
+      "back_tres": "res://assets/player/paperdoll/hair/hair_1_back.tres"
+    },
+    "2": {
+      "item_id": 2,
+      "name": "Heroic Brown Mane",
+      "gender": 1,
+      "front_tres": "res://assets/player/paperdoll/hair/hair_2_front.tres",
+      "back_tres": "res://assets/player/paperdoll/hair/hair_2_back.tres"
+    },
+    "3": {
+      "item_id": 3,
+      "name": "Heroic Dark Mane",
+      "gender": 1,
+      "front_tres": "res://assets/player/paperdoll/hair/hair_3_front.tres",
+      "back_tres": "res://assets/player/paperdoll/hair/hair_3_back.tres"
+    },
+    "4": {
+      "item_id": 4,
+      "name": "Red Tousled Bun",
+      "gender": 2,
+      "front_tres": "res://assets/player/paperdoll/hair/hair_4_front.tres",
+      "back_tres": "res://assets/player/paperdoll/hair/hair_4_back.tres"
+    },
+    "5": {
+      "item_id": 5,
+      "name": "Blond Tousled Bun",
+      "gender": 2,
+      "front_tres": "res://assets/player/paperdoll/hair/hair_5_front.tres",
+      "back_tres": "res://assets/player/paperdoll/hair/hair_5_back.tres"
+    },
+    "6": {
+      "item_id": 6,
+      "name": "Dark Tousled Bun",
+      "gender": 2,
+      "front_tres": "res://assets/player/paperdoll/hair/hair_6_front.tres",
+      "back_tres": "res://assets/player/paperdoll/hair/hair_6_back.tres"
+    },
+    "7": {
+      "item_id": 7,
+      "name": "Red Curled Coif",
+      "gender": 1,
+      "front_tres": "res://assets/player/paperdoll/hair/hair_7_front.tres",
+      "back_tres": "res://assets/player/paperdoll/hair/hair_7_back.tres"
+    },
+    "8": {
+      "item_id": 8,
+      "name": "Blond Curled Coif",
+      "gender": 1,
+      "front_tres": "res://assets/player/paperdoll/hair/hair_8_front.tres",
+      "back_tres": "res://assets/player/paperdoll/hair/hair_8_back.tres"
+    },
+    "9": {
+      "item_id": 9,
+      "name": "Green Curled Coif",
+      "gender": 1,
+      "front_tres": "res://assets/player/paperdoll/hair/hair_9_front.tres",
+      "back_tres": "res://assets/player/paperdoll/hair/hair_9_back.tres"
+    },
+    "10": {
+      "item_id": 10,
+      "name": "Joyous Red Locks",
+      "gender": 2,
+      "front_tres": "res://assets/player/paperdoll/hair/hair_10_front.tres",
+      "back_tres": "res://assets/player/paperdoll/hair/hair_10_back.tres"
+    },
+    "11": {
+      "item_id": 11,
+      "name": "Joyous Blond Locks",
+      "gender": 2,
+      "front_tres": "res://assets/player/paperdoll/hair/hair_11_front.tres",
+      "back_tres": "res://assets/player/paperdoll/hair/hair_11_back.tres"
+    },
+    "12": {
+      "item_id": 12,
+      "name": "Joyous Violet Locks",
+      "gender": 2,
+      "front_tres": "res://assets/player/paperdoll/hair/hair_12_front.tres",
+      "back_tres": "res://assets/player/paperdoll/hair/hair_12_back.tres"
+    },
+    "13": {
+      "item_id": 13,
+      "name": "Chaotic Red Mane",
+      "gender": 1,
+      "front_tres": "res://assets/player/paperdoll/hair/hair_13_front.tres",
+      "back_tres": "res://assets/player/paperdoll/hair/hair_13_back.tres"
+    },
+    "14": {
+      "item_id": 14,
+      "name": "Chaotic Brown Mane",
+      "gender": 1,
+      "front_tres": "res://assets/player/paperdoll/hair/hair_14_front.tres",
+      "back_tres": "res://assets/player/paperdoll/hair/hair_14_back.tres"
+    },
+    "15": {
+      "item_id": 15,
+      "name": "Chaotic Black Mane",
+      "gender": 1,
+      "front_tres": "res://assets/player/paperdoll/hair/hair_15_front.tres",
+      "back_tres": "res://assets/player/paperdoll/hair/hair_15_back.tres"
+    },
+    "16": {
+      "item_id": 16,
+      "name": "Auburn Obi Bun",
+      "gender": 2,
+      "front_tres": "res://assets/player/paperdoll/hair/hair_16_front.tres",
+      "back_tres": ""
+    },
+    "17": {
+      "item_id": 17,
+      "name": "Black Obi Bun",
+      "gender": 2,
+      "front_tres": "res://assets/player/paperdoll/hair/hair_17_front.tres",
+      "back_tres": ""
+    },
+    "18": {
+      "item_id": 18,
+      "name": "Blond Obi Bun",
+      "gender": 2,
+      "front_tres": "res://assets/player/paperdoll/hair/hair_18_front.tres",
+      "back_tres": ""
+    },
+    "19": {
+      "item_id": 19,
+      "name": "Blond Debonair Hair",
+      "gender": 1,
+      "front_tres": "res://assets/player/paperdoll/hair/hair_19_front.tres",
+      "back_tres": "res://assets/player/paperdoll/hair/hair_19_back.tres"
+    },
+    "20": {
+      "item_id": 20,
+      "name": "Dark Debonair Hair",
+      "gender": 1,
+      "front_tres": "res://assets/player/paperdoll/hair/hair_20_front.tres",
+      "back_tres": "res://assets/player/paperdoll/hair/hair_20_back.tres"
+    },
+    "21": {
+      "item_id": 21,
+      "name": "Brown Debonair Hair",
+      "gender": 1,
+      "front_tres": "res://assets/player/paperdoll/hair/hair_21_front.tres",
+      "back_tres": "res://assets/player/paperdoll/hair/hair_21_back.tres"
+    },
+    "22": {
+      "item_id": 22,
+      "name": "Modest Red Locks",
+      "gender": 2,
+      "front_tres": "res://assets/player/paperdoll/hair/hair_22_front.tres",
+      "back_tres": "res://assets/player/paperdoll/hair/hair_22_back.tres"
+    },
+    "23": {
+      "item_id": 23,
+      "name": "Modest Green Locks",
+      "gender": 2,
+      "front_tres": "res://assets/player/paperdoll/hair/hair_23_front.tres",
+      "back_tres": "res://assets/player/paperdoll/hair/hair_23_back.tres"
+    },
+    "24": {
+      "item_id": 24,
+      "name": "Modest Brown Locks",
+      "gender": 2,
+      "front_tres": "res://assets/player/paperdoll/hair/hair_24_front.tres",
+      "back_tres": "res://assets/player/paperdoll/hair/hair_24_back.tres"
+    }
+  },
+  "face": {
+    "25": {
+      "item_id": 25,
+      "name": "Quick Brown Eyes",
+      "gender": 1,
+      "tres": "res://assets/player/paperdoll/face/face_25.tres"
+    },
+    "26": {
+      "item_id": 26,
+      "name": "Quick Blue Eyes",
+      "gender": 1,
+      "tres": "res://assets/player/paperdoll/face/face_26.tres"
+    },
+    "27": {
+      "item_id": 27,
+      "name": "Quick Violet Eyes",
+      "gender": 1,
+      "tres": "res://assets/player/paperdoll/face/face_27.tres"
+    },
+    "28": {
+      "item_id": 28,
+      "name": "Astute Brown Eyes",
+      "gender": 2,
+      "tres": "res://assets/player/paperdoll/face/face_28.tres"
+    },
+    "29": {
+      "item_id": 29,
+      "name": "Astute Blue Eyes",
+      "gender": 2,
+      "tres": "res://assets/player/paperdoll/face/face_29.tres"
+    },
+    "30": {
+      "item_id": 30,
+      "name": "Astute Violet Eyes",
+      "gender": 2,
+      "tres": "res://assets/player/paperdoll/face/face_30.tres"
+    },
+    "31": {
+      "item_id": 31,
+      "name": "Loyal Brown Eyes",
+      "gender": 1,
+      "tres": "res://assets/player/paperdoll/face/face_31.tres"
+    },
+    "32": {
+      "item_id": 32,
+      "name": "Loyal Violet Eyes",
+      "gender": 1,
+      "tres": "res://assets/player/paperdoll/face/face_32.tres"
+    },
+    "33": {
+      "item_id": 33,
+      "name": "Loyal Green Eyes",
+      "gender": 1,
+      "tres": "res://assets/player/paperdoll/face/face_33.tres"
+    },
+    "34": {
+      "item_id": 34,
+      "name": "Honest Brown Eyes",
+      "gender": 2,
+      "tres": "res://assets/player/paperdoll/face/face_34.tres"
+    },
+    "35": {
+      "item_id": 35,
+      "name": "Honest Green Eyes",
+      "gender": 2,
+      "tres": "res://assets/player/paperdoll/face/face_35.tres"
+    },
+    "36": {
+      "item_id": 36,
+      "name": "Honest Violet Eyes",
+      "gender": 2,
+      "tres": "res://assets/player/paperdoll/face/face_36.tres"
+    },
+    "37": {
+      "item_id": 37,
+      "name": "Stern Red Eyes",
+      "gender": 1,
+      "tres": "res://assets/player/paperdoll/face/face_37.tres"
+    },
+    "38": {
+      "item_id": 38,
+      "name": "Stern Brown Eyes",
+      "gender": 1,
+      "tres": "res://assets/player/paperdoll/face/face_38.tres"
+    },
+    "39": {
+      "item_id": 39,
+      "name": "Stern Violet Eyes",
+      "gender": 1,
+      "tres": "res://assets/player/paperdoll/face/face_39.tres"
+    },
+    "40": {
+      "item_id": 40,
+      "name": "Ascetic Red Eyes",
+      "gender": 2,
+      "tres": "res://assets/player/paperdoll/face/face_40.tres"
+    },
+    "41": {
+      "item_id": 41,
+      "name": "Ascetic Violet Eyes",
+      "gender": 2,
+      "tres": "res://assets/player/paperdoll/face/face_41.tres"
+    },
+    "42": {
+      "item_id": 42,
+      "name": "Ascetic Brown Eyes",
+      "gender": 2,
+      "tres": "res://assets/player/paperdoll/face/face_42.tres"
+    },
+    "43": {
+      "item_id": 43,
+      "name": "Warm Brown Eyes",
+      "gender": 1,
+      "tres": "res://assets/player/paperdoll/face/face_43.tres"
+    },
+    "44": {
+      "item_id": 44,
+      "name": "Warm Hazel Eyes",
+      "gender": 1,
+      "tres": "res://assets/player/paperdoll/face/face_44.tres"
+    },
+    "45": {
+      "item_id": 45,
+      "name": "Warm Blue Eyes",
+      "gender": 1,
+      "tres": "res://assets/player/paperdoll/face/face_45.tres"
+    },
+    "46": {
+      "item_id": 46,
+      "name": "Kind Brown Eyes",
+      "gender": 2,
+      "tres": "res://assets/player/paperdoll/face/face_46.tres"
+    },
+    "47": {
+      "item_id": 47,
+      "name": "Kind Green Eyes",
+      "gender": 2,
+      "tres": "res://assets/player/paperdoll/face/face_47.tres"
+    },
+    "48": {
+      "item_id": 48,
+      "name": "Kind Blue Eyes",
+      "gender": 2,
+      "tres": "res://assets/player/paperdoll/face/face_48.tres"
+    }
+  },
+  "shirt": {
+    "49": {
+      "item_id": 49,
+      "name": "Camiseta Inicial (Cinza)",
+      "gender": 1,
+      "tres": "res://assets/player/paperdoll/shirt/shirt_49.tres"
+    },
+    "50": {
+      "item_id": 50,
+      "name": "Camiseta Inicial (Verde)",
+      "gender": 1,
+      "tres": "res://assets/player/paperdoll/shirt/shirt_50.tres"
+    },
+    "51": {
+      "item_id": 51,
+      "name": "Camiseta Inicial (Branca)",
+      "gender": 1,
+      "tres": "res://assets/player/paperdoll/shirt/shirt_51.tres"
+    },
+    "52": {
+      "item_id": 52,
+      "name": "Camiseta Inicial (Amarela)",
+      "gender": 2,
+      "tres": "res://assets/player/paperdoll/shirt/shirt_52.tres"
+    },
+    "53": {
+      "item_id": 53,
+      "name": "Camiseta Inicial (Rosa)",
+      "gender": 2,
+      "tres": "res://assets/player/paperdoll/shirt/shirt_53.tres"
+    },
+    "54": {
+      "item_id": 54,
+      "name": "Camiseta Inicial (Azul)",
+      "gender": 2,
+      "tres": "res://assets/player/paperdoll/shirt/shirt_54.tres"
+    }
+  },
+  "bottom": {
+    "55": {
+      "item_id": 55,
+      "name": "Saia Curta (A)",
+      "gender": 2,
+      "tres": "res://assets/player/paperdoll/bottom/bottom_55.tres"
+    },
+    "56": {
+      "item_id": 56,
+      "name": "Saia Curta (B)",
+      "gender": 2,
+      "tres": "res://assets/player/paperdoll/bottom/bottom_56.tres"
+    },
+    "57": {
+      "item_id": 57,
+      "name": "Saia Curta (C)",
+      "gender": 2,
+      "tres": "res://assets/player/paperdoll/bottom/bottom_57.tres"
+    },
+    "58": {
+      "item_id": 58,
+      "name": "Short de Algodão (Oliva)",
+      "gender": 1,
+      "tres": "res://assets/player/paperdoll/bottom/bottom_58.tres"
+    },
+    "59": {
+      "item_id": 59,
+      "name": "Short de Algodão (Marrom)",
+      "gender": 1,
+      "tres": "res://assets/player/paperdoll/bottom/bottom_59.tres"
+    },
+    "60": {
+      "item_id": 60,
+      "name": "Short de Algodão (Azul)",
+      "gender": 1,
+      "tres": "res://assets/player/paperdoll/bottom/bottom_60.tres"
+    }
+  },
+  "shoes": {
+    "61": {
+      "item_id": 61,
+      "name": "Chinelo de Couro",
+      "gender": 1,
+      "tres": "res://assets/player/paperdoll/shoes/shoes_61.tres"
+    },
+    "62": {
+      "item_id": 62,
+      "name": "Chinelo de Couro (B)",
+      "gender": 1,
+      "tres": "res://assets/player/paperdoll/shoes/shoes_62.tres"
+    },
+    "63": {
+      "item_id": 63,
+      "name": "Chinelo de Couro (C)",
+      "gender": 1,
+      "tres": "res://assets/player/paperdoll/shoes/shoes_63.tres"
+    },
+    "64": {
+      "item_id": 64,
+      "name": "Shoes 64",
+      "gender": 2,
+      "tres": "res://assets/player/paperdoll/shoes/shoes_64.tres"
+    },
+    "65": {
+      "item_id": 65,
+      "name": "Shoes 65",
+      "gender": 2,
+      "tres": "res://assets/player/paperdoll/shoes/shoes_65.tres"
+    },
+    "66": {
+      "item_id": 66,
+      "name": "Shoes 66",
+      "gender": 2,
+      "tres": "res://assets/player/paperdoll/shoes/shoes_66.tres"
+    }
+  },
+  "weapon": {
+    "70": {
+      "item_id": 70,
+      "slug": "wooden_club",
+      "name": "Clava de Madeira",
+      "class_id": 1,
+      "pose": "1h",
+      "attack_anim": "attack_1h",
+      "front_tres": "res://assets/player/paperdoll/weapon/weapon_70_front.tres",
+      "back_tres": ""
+    },
+    "150": {
+      "item_id": 150,
+      "slug": "shabby_staff",
+      "name": "Cajado Gasto",
+      "class_id": 2,
+      "pose": "1h",
+      "attack_anim": "attack_1h",
+      "front_tres": "res://assets/player/paperdoll/weapon/weapon_150_front.tres",
+      "back_tres": ""
+    },
+    "218": {
+      "item_id": 218,
+      "slug": "rusty_dagger",
+      "name": "Adaga Enferrujada",
+      "class_id": 3,
+      "pose": "1h",
+      "attack_anim": "attack_dagger",
+      "front_tres": "res://assets/player/paperdoll/weapon/weapon_218_front.tres",
+      "back_tres": "res://assets/player/paperdoll/weapon/weapon_218_back.tres"
+    },
+    "299": {
+      "item_id": 299,
+      "slug": "shabby_bow",
+      "name": "Arco Gasto",
+      "class_id": 4,
+      "pose": "bow",
+      "attack_anim": "attack_bow",
+      "front_tres": "res://assets/player/paperdoll/weapon/weapon_299_front.tres",
+      "back_tres": ""
+    }
+  }
+}

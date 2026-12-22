@@ -1,0 +1,3630 @@
+{
+  "meta": {
+    "schema_version": "1.0.0",
+    "sources": [
+      "raw/wk3r-cs/ProjectInfinity/ProjectInfinity.Classes/Player.cs",
+      "raw/wk3r-cs/ProjectInfinity/ProjectInfinity.Classes/Job.cs",
+      "raw/wk3r-cs/ProjectInfinity/ProjectInfinity.Root/Handling.cs",
+      "raw/wk3r-cs/ProjectInfinity/ProjectInfinity.Root/PacketCreator.cs",
+      "raw/wk3r-cs/WKDataReader/ValueReader/RoundDataReader.cs",
+      "arquivos/clients/wk-us-2010-01/value/basecharacterstatdata.dat",
+      "shared/data/maps_index.json",
+      "shared/data/maps/map_*.json",
+      "shared/data/quests_subsct.json"
+    ],
+    "anti_p2w_policy": {
+      "exp_rate_classic": 1.0,
+      "wk3r_4x_exp_rejected": true,
+      "max_job_tier": 3,
+      "job4_excluded": true,
+      "cash_equip_stats_excluded": true,
+      "item_mall_map_999_excluded": true
+    }
+  },
+  "initial_stats_by_job1": [
+    {
+      "job1_id": 1,
+      "class_name": "Swordsman",
+      "name_kr": "검사",
+      "player_cs": {
+        "str": 13,
+        "dex": 9,
+        "int": 3,
+        "luk": 5,
+        "vit": 17,
+        "wis": 5
+      },
+      "basecharacterstatdata_us2010": {
+        "str": 13,
+        "dex": 9,
+        "int": 3,
+        "vit": 17,
+        "luk": 5,
+        "wis": 6
+      },
+      "base_speed_dat": 2.8,
+      "base_jump_dat": 14.5,
+      "stat_diffs_vs_player_cs": {
+        "wis": {
+          "player_cs": 5,
+          "basecharacterstatdata": 6
+        }
+      }
+    },
+    {
+      "job1_id": 2,
+      "class_name": "Mage",
+      "name_kr": "마법사",
+      "player_cs": {
+        "str": 6,
+        "dex": 6,
+        "int": 14,
+        "luk": 3,
+        "vit": 15,
+        "wis": 11
+      },
+      "basecharacterstatdata_us2010": {
+        "str": 6,
+        "dex": 6,
+        "int": 14,
+        "vit": 16,
+        "luk": 3,
+        "wis": 11
+      },
+      "base_speed_dat": 2.8,
+      "base_jump_dat": 14.5,
+      "stat_diffs_vs_player_cs": {
+        "vit": {
+          "player_cs": 15,
+          "basecharacterstatdata": 16
+        }
+      }
+    },
+    {
+      "job1_id": 3,
+      "class_name": "Thief",
+      "name_kr": "도적",
+      "player_cs": {
+        "str": 7,
+        "dex": 11,
+        "int": 5,
+        "luk": 9,
+        "vit": 15,
+        "wis": 6
+      },
+      "basecharacterstatdata_us2010": {
+        "str": 7,
+        "dex": 11,
+        "int": 5,
+        "vit": 15,
+        "luk": 9,
+        "wis": 6
+      },
+      "base_speed_dat": 2.9,
+      "base_jump_dat": 14.5,
+      "stat_diffs_vs_player_cs": {}
+    },
+    {
+      "job1_id": 4,
+      "class_name": "Scout",
+      "name_kr": "아처",
+      "player_cs": {
+        "str": 6,
+        "dex": 13,
+        "int": 8,
+        "luk": 6,
+        "vit": 15,
+        "wis": 7
+      },
+      "basecharacterstatdata_us2010": {
+        "str": 6,
+        "dex": 13,
+        "int": 8,
+        "vit": 15,
+        "luk": 5,
+        "wis": 7
+      },
+      "base_speed_dat": 2.8,
+      "base_jump_dat": 14.5,
+      "stat_diffs_vs_player_cs": {
+        "luk": {
+          "player_cs": 6,
+          "basecharacterstatdata": 5
+        }
+      }
+    }
+  ],
+  "basecharacterstatdata_audit": {
+    "exists_in_us2010": true,
+    "exists_in_wk3r": true,
+    "source": "arquivos/clients/wk-us-2010-01/value/basecharacterstatdata.dat",
+    "format": "XOR 0xC5, 9B header + 28 * 428B fixed records (same 428B struct family as basepetstatdata.dat)",
+    "total_records": 28,
+    "classic_records_tier1_to_3": 20,
+    "excluded_tier4_records": 8,
+    "wk3r_binary_diffs": [
+      {
+        "job_id": 4,
+        "us2010_stats": {
+          "str": 6,
+          "dex": 13,
+          "int": 8,
+          "vit": 15,
+          "luk": 5,
+          "wis": 7
+        },
+        "wk3r_stats": {
+          "str": 6,
+          "dex": 13,
+          "int": 8,
+          "vit": 8,
+          "luk": 5,
+          "wis": 7
+        },
+        "note": "wk3r-data reduces Scout (job 4) VIT from 15 to 8; US 2010-01 has VIT=15 matching Player.cs."
+      }
+    ],
+    "records": [
+      {
+        "job_id": 1,
+        "tier": 1,
+        "excluded_wk3_job4": false,
+        "name_kr": "검사",
+        "initial_stats": {
+          "str": 13,
+          "dex": 9,
+          "int": 3,
+          "vit": 17,
+          "luk": 5,
+          "wis": 6
+        },
+        "base_speed": 2.8,
+        "base_jump": 14.5,
+        "raw_physics_params": [
+          0,
+          0,
+          1,
+          40,
+          26,
+          20,
+          1,
+          45,
+          31,
+          25,
+          0,
+          0,
+          0,
+          0,
+          1,
+          3,
+          28
+        ],
+        "desc_kr": "월드의 주인공인 료는 어머니로부터 어렴풋이 당대 최고 검사였던 아버지에 대한 얘기를 듣곤 했다. \r\n어느세 16살이 된 료는 아버지의 길을 찾아가고 싶어 했고, 못다이룬 꿈을 대신 이루고자 모험의 길을 선택 하게 되는데.."
+      },
+      {
+        "job_id": 2,
+        "tier": 1,
+        "excluded_wk3_job4": false,
+        "name_kr": "마법사",
+        "initial_stats": {
+          "str": 6,
+          "dex": 6,
+          "int": 14,
+          "vit": 16,
+          "luk": 3,
+          "wis": 11
+        },
+        "base_speed": 2.8,
+        "base_jump": 14.5,
+        "raw_physics_params": [
+          0,
+          0,
+          1,
+          40,
+          26,
+          20,
+          1,
+          45,
+          37,
+          25,
+          0,
+          0,
+          0,
+          0,
+          1,
+          2,
+          15
+        ],
+        "desc_kr": "자신이 지니고 있는 신비한 능력에 많은 사람들이 놀라고, 자신도 이러한 능력의 끝이 어딘지 알고 싶어 계속된 연구를 하는데.."
+      },
+      {
+        "job_id": 3,
+        "tier": 1,
+        "excluded_wk3_job4": false,
+        "name_kr": "도적",
+        "initial_stats": {
+          "str": 7,
+          "dex": 11,
+          "int": 5,
+          "vit": 15,
+          "luk": 9,
+          "wis": 6
+        },
+        "base_speed": 2.9,
+        "base_jump": 14.5,
+        "raw_physics_params": [
+          0,
+          0,
+          1,
+          40,
+          26,
+          20,
+          1,
+          45,
+          31,
+          25,
+          0,
+          0,
+          0,
+          0,
+          1,
+          3,
+          15
+        ],
+        "desc_kr": "플로라의 평화에 위협이 되는 마귀들의 본진을 습격하는 이름없는\r\n닌자."
+      },
+      {
+        "job_id": 4,
+        "tier": 1,
+        "excluded_wk3_job4": false,
+        "name_kr": "아처",
+        "initial_stats": {
+          "str": 6,
+          "dex": 13,
+          "int": 8,
+          "vit": 15,
+          "luk": 5,
+          "wis": 7
+        },
+        "base_speed": 2.8,
+        "base_jump": 14.5,
+        "raw_physics_params": [
+          0,
+          0,
+          1,
+          40,
+          26,
+          20,
+          1,
+          45,
+          31,
+          25,
+          0,
+          0,
+          0,
+          0,
+          1,
+          3,
+          15
+        ],
+        "desc_kr": "알려지지 않은 어느 알려지지 않은 숲. 나는 특별했다. \r\n그냥 밖이 알고 싶다."
+      },
+      {
+        "job_id": 5,
+        "tier": 2,
+        "excluded_wk3_job4": false,
+        "name_kr": "워리어",
+        "param_slot_32": 35
+      },
+      {
+        "job_id": 6,
+        "tier": 2,
+        "excluded_wk3_job4": false,
+        "name_kr": "나이트",
+        "param_slot_32": 30
+      },
+      {
+        "job_id": 7,
+        "tier": 2,
+        "excluded_wk3_job4": false,
+        "name_kr": "세인트",
+        "param_slot_32": 0
+      },
+      {
+        "job_id": 8,
+        "tier": 2,
+        "excluded_wk3_job4": false,
+        "name_kr": "메지션",
+        "param_slot_32": 0
+      },
+      {
+        "job_id": 9,
+        "tier": 2,
+        "excluded_wk3_job4": false,
+        "name_kr": "로그",
+        "param_slot_32": 18
+      },
+      {
+        "job_id": 10,
+        "tier": 2,
+        "excluded_wk3_job4": false,
+        "name_kr": "닌자",
+        "param_slot_32": 0
+      },
+      {
+        "job_id": 11,
+        "tier": 2,
+        "excluded_wk3_job4": false,
+        "name_kr": "헌터",
+        "param_slot_32": 0
+      },
+      {
+        "job_id": 12,
+        "tier": 2,
+        "excluded_wk3_job4": false,
+        "name_kr": "스카우트",
+        "param_slot_32": 0
+      },
+      {
+        "job_id": 13,
+        "tier": 3,
+        "excluded_wk3_job4": false,
+        "name_kr": "버서커",
+        "param_slot_32": 0
+      },
+      {
+        "job_id": 14,
+        "tier": 3,
+        "excluded_wk3_job4": false,
+        "name_kr": "홀리나이트",
+        "param_slot_32": 0
+      },
+      {
+        "job_id": 15,
+        "tier": 3,
+        "excluded_wk3_job4": false,
+        "name_kr": "프리스트",
+        "param_slot_32": 0
+      },
+      {
+        "job_id": 16,
+        "tier": 3,
+        "excluded_wk3_job4": false,
+        "name_kr": "다크위자드",
+        "param_slot_32": 0
+      },
+      {
+        "job_id": 17,
+        "tier": 3,
+        "excluded_wk3_job4": false,
+        "name_kr": "조커",
+        "param_slot_32": 0
+      },
+      {
+        "job_id": 18,
+        "tier": 3,
+        "excluded_wk3_job4": false,
+        "name_kr": "닌자마스터",
+        "param_slot_32": 0
+      },
+      {
+        "job_id": 19,
+        "tier": 3,
+        "excluded_wk3_job4": false,
+        "name_kr": "레인저",
+        "param_slot_32": 0
+      },
+      {
+        "job_id": 20,
+        "tier": 3,
+        "excluded_wk3_job4": false,
+        "name_kr": "엘란",
+        "param_slot_32": 0
+      },
+      {
+        "job_id": 21,
+        "tier": 4,
+        "excluded_wk3_job4": true,
+        "name_kr": "제노사이더",
+        "param_slot_32": 0
+      },
+      {
+        "job_id": 22,
+        "tier": 4,
+        "excluded_wk3_job4": true,
+        "name_kr": "템플나이트",
+        "param_slot_32": 0
+      },
+      {
+        "job_id": 23,
+        "tier": 4,
+        "excluded_wk3_job4": true,
+        "name_kr": "엑소시스터",
+        "param_slot_32": 0
+      },
+      {
+        "job_id": 24,
+        "tier": 4,
+        "excluded_wk3_job4": true,
+        "name_kr": "소서리스",
+        "param_slot_32": 0
+      },
+      {
+        "job_id": 25,
+        "tier": 4,
+        "excluded_wk3_job4": true,
+        "name_kr": "캡틴",
+        "param_slot_32": 0
+      },
+      {
+        "job_id": 26,
+        "tier": 4,
+        "excluded_wk3_job4": true,
+        "name_kr": "쉐도우어택커",
+        "param_slot_32": 0
+      },
+      {
+        "job_id": 27,
+        "tier": 4,
+        "excluded_wk3_job4": true,
+        "name_kr": "스트라이더",
+        "param_slot_32": 0
+      },
+      {
+        "job_id": 28,
+        "tier": 4,
+        "excluded_wk3_job4": true,
+        "name_kr": "비스트키퍼",
+        "param_slot_32": 0
+      }
+    ]
+  },
+  "stat_allocation_and_levelup": {
+    "source_ref": "Player.cs:1558-1563, 1682-1699; Handling.cs:3628-3673",
+    "bonus_stats_per_level": 5,
+    "skill_points_per_level": 2,
+    "full_hp_mp_restore_on_levelup": true,
+    "stat_index_map": {
+      "0": "str",
+      "1": "dex",
+      "2": "int",
+      "3": "vit",
+      "4": "luk",
+      "5": "wis"
+    },
+    "validation_rules": [
+      "Validate stat_index in 0..5 BEFORE decrementing bonus_stats (fixes Handling.cs:3637-3664 burn bug).",
+      "Require player.BonusStats > 0.",
+      "Recalculate derived stats and sync Player_Info1 immediately."
+    ]
+  },
+  "derived_stat_formulas": {
+    "source_ref": "Player.cs:298-500, 1789-2012",
+    "per_job1_multipliers": {
+      "1": {
+        "class_name": "Swordsman",
+        "hp_per_level": 20.0,
+        "hp_per_vit": 5.75,
+        "mp_per_level": 8.0,
+        "mp_per_wis": 3.4,
+        "melee_per_str": 0.4,
+        "melee_per_luk": 0.0,
+        "ranged_per_dex": 0.0,
+        "ranged_per_luk": 0.0,
+        "hit_per_dex": 4.2,
+        "magic_power_per_int": 0.55,
+        "evasion_per_luk": 1.35,
+        "crit_per_luk": 0.25,
+        "phys_def_per_vit": 0.11,
+        "elem_dmg_per_magic_power": 0.4,
+        "elem_def_per_magic_power": 0.1,
+        "elem_def_per_wis": 0.045
+      },
+      "2": {
+        "class_name": "Mage",
+        "hp_per_level": 12.0,
+        "hp_per_vit": 3.45,
+        "mp_per_level": 16.0,
+        "mp_per_wis": 3.6,
+        "melee_per_str": 0.3,
+        "melee_per_luk": 0.0,
+        "ranged_per_dex": 0.0,
+        "ranged_per_luk": 0.0,
+        "hit_per_dex": 6.2,
+        "magic_power_per_int": 0.85,
+        "evasion_per_luk": 1.35,
+        "crit_per_luk": 0.25,
+        "phys_def_per_vit": 0.04,
+        "elem_dmg_per_magic_power": 0.4,
+        "elem_def_per_magic_power": 0.1,
+        "elem_def_per_wis": 0.29
+      },
+      "3": {
+        "class_name": "Thief",
+        "hp_per_level": 13.0,
+        "hp_per_vit": 4.55,
+        "mp_per_level": 12.0,
+        "mp_per_wis": 3.4,
+        "melee_per_str": 0.0,
+        "melee_per_luk": 0.3,
+        "ranged_per_dex": 0.0,
+        "ranged_per_luk": 0.15,
+        "hit_per_dex": 4.2,
+        "magic_power_per_int": 0.55,
+        "evasion_per_luk": 1.5,
+        "crit_per_luk": 0.25,
+        "phys_def_per_vit": 0.04,
+        "elem_dmg_per_magic_power": 0.4,
+        "elem_def_per_magic_power": 0.1,
+        "elem_def_per_wis": 0.065
+      },
+      "4": {
+        "class_name": "Scout",
+        "hp_per_level": 12.0,
+        "hp_per_vit": 4.55,
+        "mp_per_level": 15.0,
+        "mp_per_wis": 3.5,
+        "melee_per_str": 0.0,
+        "melee_per_luk": 0.0,
+        "ranged_per_dex": 0.25,
+        "ranged_per_luk": 0.0,
+        "hit_per_dex": 3.0,
+        "magic_power_per_int": 0.55,
+        "evasion_per_luk": 1.35,
+        "crit_per_luk": 0.25,
+        "phys_def_per_vit": 0.1,
+        "elem_dmg_per_magic_power": 0.4,
+        "elem_def_per_magic_power": 0.1,
+        "elem_def_per_wis": 0.055
+      }
+    },
+    "common_constants": {
+      "base_speed": 2.8,
+      "base_jump": 14.5,
+      "thief_speed_in_basecharacterstatdata": 2.9,
+      "player_ctor_yvel_discrepancy": 16.0,
+      "base_hp_regen_formula": "uint16(VIT + Level * 1.2)",
+      "base_mp_regen_formula": "uint16(WIS + Level * 1.2)",
+      "final_regen_formula": "uint16((BaseRegen + flat_bonus) * (pct_bonus <= 0 ? 1 : (pct_bonus / 100) + 1))"
+    },
+    "formulas": {
+      "BaseMaxHP": "uint16(hp_per_level * Level + hp_per_vit * VIT)",
+      "BaseMaxMP": "uint16(mp_per_level * Level + mp_per_wis * WIS)",
+      "BaseMelee": "int16(melee_per_str * STR + melee_per_luk * LUK)",
+      "BaseRanged": "int16(ranged_per_dex * DEX + ranged_per_luk * LUK)",
+      "BaseHit": "int16(hit_per_dex * DEX)",
+      "BaseMagicPower": "int16(magic_power_per_int * INT)",
+      "BaseEvasion": "int16(evasion_per_luk * LUK)",
+      "BaseCrit": "int16(0.25 * LUK)",
+      "BasePhysDef": "int16(phys_def_per_vit * VIT)",
+      "BaseElemDmg": "int16(0.4 * BaseMagicPower)",
+      "BaseElemDef": "int16(0.1 * BaseMagicPower + elem_def_per_wis * WIS)"
+    },
+    "calculate_stats_go_fixes": [
+      "NEVER read stats from CashEquiped items (anti-P2W).",
+      "Do NOT double-add Dexterity from passive skills/buffs (fixes Player.cs:1932-1933, 1958-1959).",
+      "Actually apply passive/buff STR/DEX/INT/WIS bonuses to effective stats before derived calculation (fixes discarded num/num2/num3 at Player.cs:1979-2003).",
+      "Apply equipment base stat bonuses (statStr..statLuk, hit_rate) and all AddOption 1..10 + enchant item.Level curve.",
+      "Consistent speed bonus scaling between passives and buffs (fixes arbitrary *5f at Player.cs:1956).",
+      "Remove expired buffs in reverse loop / filter and immediately send stats snapshot update (fixes UpdateBuff Player.cs:1777-1787).",
+      "Clamp Health <= MaxHealth and Mana <= MaxMana after recalculation."
+    ]
+  },
+  "exp_table": {
+    "source_ref": "RoundDataReader.cs:1081-1221; Player.cs:199, 1486-1504",
+    "max_level": 141,
+    "entry_count": 141,
+    "level_count": 141,
+    "transition_count": 140,
+    "level_up_formula": "exp_needed(Lv) = cumulative[Lv] - cumulative[Lv - 1]  (for Lv in 1..140)",
+    "max_level_cap_rule": "At Level >= 141 (Level > 140), clamp Experience and do not increment Level (matches Player.cs:199 and fixes ArgumentOutOfRangeException at Player.cs:1491).",
+    "docs22_erratum": "RoundDataReader.cs:1080 is `EXPTable = new List<long>();` followed by 141 `EXPTable.Add(...)` calls on lines 1081..1221 (indices 0..140, yielding 140 transitions Lv 1->2 .. Lv 140->141 and max_level=141).",
+    "cumulative": [
+      0,
+      6,
+      21,
+      51,
+      96,
+      188,
+      320,
+      552,
+      910,
+      1448,
+      2173,
+      3008,
+      4058,
+      5238,
+      6758,
+      8770,
+      11696,
+      16506,
+      24410,
+      34922,
+      46936,
+      61153,
+      77966,
+      97264,
+      119568,
+      145194,
+      174703,
+      211287,
+      261273,
+      322294,
+      381953,
+      443399,
+      512943,
+      589023,
+      673052,
+      765413,
+      866441,
+      976418,
+      1095574,
+      1229484,
+      1372243,
+      1519518,
+      1677199,
+      1844721,
+      2025079,
+      2218173,
+      2417492,
+      2623461,
+      2836792,
+      3054047,
+      3505184,
+      4016357,
+      4602219,
+      5229335,
+      5878823,
+      6567059,
+      7294896,
+      8063220,
+      8872941,
+      9725001,
+      10620371,
+      11560054,
+      12545086,
+      13576537,
+      14655512,
+      15753979,
+      16897587,
+      18087189,
+      19323662,
+      20607903,
+      21940838,
+      23323415,
+      24756609,
+      26241420,
+      27778878,
+      29427624,
+      31015985,
+      32653178,
+      34339925,
+      36221273,
+      37789488,
+      39388634,
+      41100418,
+      42849665,
+      44619128,
+      46351291,
+      48114749,
+      49909637,
+      51736128,
+      53594437,
+      55484825,
+      57407602,
+      59363130,
+      61351828,
+      63375172,
+      65431403,
+      67522726,
+      69649515,
+      71812519,
+      74012559,
+      76250536,
+      78527434,
+      80844318,
+      83394347,
+      86130552,
+      89102766,
+      92153528,
+      95285592,
+      98501875,
+      101805459,
+      105199602,
+      108687744,
+      112273516,
+      115960746,
+      119753468,
+      123905230,
+      128190530,
+      132615151,
+      137185181,
+      141907033,
+      146179647,
+      150292916,
+      154515564,
+      158852178,
+      163307604,
+      167886973,
+      172595735,
+      177329395,
+      182160627,
+      187131517,
+      192209083,
+      197356711,
+      202575931,
+      208011385,
+      213602954,
+      219374115,
+      225335230,
+      231497545,
+      237873264,
+      244475627,
+      254475627
+    ],
+    "levels": [
+      {
+        "level": 1,
+        "cumulative_start": 0,
+        "cumulative_end": 6,
+        "exp_to_next": 6,
+        "is_max_level": false
+      },
+      {
+        "level": 2,
+        "cumulative_start": 6,
+        "cumulative_end": 21,
+        "exp_to_next": 15,
+        "is_max_level": false
+      },
+      {
+        "level": 3,
+        "cumulative_start": 21,
+        "cumulative_end": 51,
+        "exp_to_next": 30,
+        "is_max_level": false
+      },
+      {
+        "level": 4,
+        "cumulative_start": 51,
+        "cumulative_end": 96,
+        "exp_to_next": 45,
+        "is_max_level": false
+      },
+      {
+        "level": 5,
+        "cumulative_start": 96,
+        "cumulative_end": 188,
+        "exp_to_next": 92,
+        "is_max_level": false
+      },
+      {
+        "level": 6,
+        "cumulative_start": 188,
+        "cumulative_end": 320,
+        "exp_to_next": 132,
+        "is_max_level": false
+      },
+      {
+        "level": 7,
+        "cumulative_start": 320,
+        "cumulative_end": 552,
+        "exp_to_next": 232,
+        "is_max_level": false
+      },
+      {
+        "level": 8,
+        "cumulative_start": 552,
+        "cumulative_end": 910,
+        "exp_to_next": 358,
+        "is_max_level": false
+      },
+      {
+        "level": 9,
+        "cumulative_start": 910,
+        "cumulative_end": 1448,
+        "exp_to_next": 538,
+        "is_max_level": false
+      },
+      {
+        "level": 10,
+        "cumulative_start": 1448,
+        "cumulative_end": 2173,
+        "exp_to_next": 725,
+        "is_max_level": false
+      },
+      {
+        "level": 11,
+        "cumulative_start": 2173,
+        "cumulative_end": 3008,
+        "exp_to_next": 835,
+        "is_max_level": false
+      },
+      {
+        "level": 12,
+        "cumulative_start": 3008,
+        "cumulative_end": 4058,
+        "exp_to_next": 1050,
+        "is_max_level": false
+      },
+      {
+        "level": 13,
+        "cumulative_start": 4058,
+        "cumulative_end": 5238,
+        "exp_to_next": 1180,
+        "is_max_level": false
+      },
+      {
+        "level": 14,
+        "cumulative_start": 5238,
+        "cumulative_end": 6758,
+        "exp_to_next": 1520,
+        "is_max_level": false
+      },
+      {
+        "level": 15,
+        "cumulative_start": 6758,
+        "cumulative_end": 8770,
+        "exp_to_next": 2012,
+        "is_max_level": false
+      },
+      {
+        "level": 16,
+        "cumulative_start": 8770,
+        "cumulative_end": 11696,
+        "exp_to_next": 2926,
+        "is_max_level": false
+      },
+      {
+        "level": 17,
+        "cumulative_start": 11696,
+        "cumulative_end": 16506,
+        "exp_to_next": 4810,
+        "is_max_level": false
+      },
+      {
+        "level": 18,
+        "cumulative_start": 16506,
+        "cumulative_end": 24410,
+        "exp_to_next": 7904,
+        "is_max_level": false
+      },
+      {
+        "level": 19,
+        "cumulative_start": 24410,
+        "cumulative_end": 34922,
+        "exp_to_next": 10512,
+        "is_max_level": false
+      },
+      {
+        "level": 20,
+        "cumulative_start": 34922,
+        "cumulative_end": 46936,
+        "exp_to_next": 12014,
+        "is_max_level": false
+      },
+      {
+        "level": 21,
+        "cumulative_start": 46936,
+        "cumulative_end": 61153,
+        "exp_to_next": 14217,
+        "is_max_level": false
+      },
+      {
+        "level": 22,
+        "cumulative_start": 61153,
+        "cumulative_end": 77966,
+        "exp_to_next": 16813,
+        "is_max_level": false
+      },
+      {
+        "level": 23,
+        "cumulative_start": 77966,
+        "cumulative_end": 97264,
+        "exp_to_next": 19298,
+        "is_max_level": false
+      },
+      {
+        "level": 24,
+        "cumulative_start": 97264,
+        "cumulative_end": 119568,
+        "exp_to_next": 22304,
+        "is_max_level": false
+      },
+      {
+        "level": 25,
+        "cumulative_start": 119568,
+        "cumulative_end": 145194,
+        "exp_to_next": 25626,
+        "is_max_level": false
+      },
+      {
+        "level": 26,
+        "cumulative_start": 145194,
+        "cumulative_end": 174703,
+        "exp_to_next": 29509,
+        "is_max_level": false
+      },
+      {
+        "level": 27,
+        "cumulative_start": 174703,
+        "cumulative_end": 211287,
+        "exp_to_next": 36584,
+        "is_max_level": false
+      },
+      {
+        "level": 28,
+        "cumulative_start": 211287,
+        "cumulative_end": 261273,
+        "exp_to_next": 49986,
+        "is_max_level": false
+      },
+      {
+        "level": 29,
+        "cumulative_start": 261273,
+        "cumulative_end": 322294,
+        "exp_to_next": 61021,
+        "is_max_level": false
+      },
+      {
+        "level": 30,
+        "cumulative_start": 322294,
+        "cumulative_end": 381953,
+        "exp_to_next": 59659,
+        "is_max_level": false
+      },
+      {
+        "level": 31,
+        "cumulative_start": 381953,
+        "cumulative_end": 443399,
+        "exp_to_next": 61446,
+        "is_max_level": false
+      },
+      {
+        "level": 32,
+        "cumulative_start": 443399,
+        "cumulative_end": 512943,
+        "exp_to_next": 69544,
+        "is_max_level": false
+      },
+      {
+        "level": 33,
+        "cumulative_start": 512943,
+        "cumulative_end": 589023,
+        "exp_to_next": 76080,
+        "is_max_level": false
+      },
+      {
+        "level": 34,
+        "cumulative_start": 589023,
+        "cumulative_end": 673052,
+        "exp_to_next": 84029,
+        "is_max_level": false
+      },
+      {
+        "level": 35,
+        "cumulative_start": 673052,
+        "cumulative_end": 765413,
+        "exp_to_next": 92361,
+        "is_max_level": false
+      },
+      {
+        "level": 36,
+        "cumulative_start": 765413,
+        "cumulative_end": 866441,
+        "exp_to_next": 101028,
+        "is_max_level": false
+      },
+      {
+        "level": 37,
+        "cumulative_start": 866441,
+        "cumulative_end": 976418,
+        "exp_to_next": 109977,
+        "is_max_level": false
+      },
+      {
+        "level": 38,
+        "cumulative_start": 976418,
+        "cumulative_end": 1095574,
+        "exp_to_next": 119156,
+        "is_max_level": false
+      },
+      {
+        "level": 39,
+        "cumulative_start": 1095574,
+        "cumulative_end": 1229484,
+        "exp_to_next": 133910,
+        "is_max_level": false
+      },
+      {
+        "level": 40,
+        "cumulative_start": 1229484,
+        "cumulative_end": 1372243,
+        "exp_to_next": 142759,
+        "is_max_level": false
+      },
+      {
+        "level": 41,
+        "cumulative_start": 1372243,
+        "cumulative_end": 1519518,
+        "exp_to_next": 147275,
+        "is_max_level": false
+      },
+      {
+        "level": 42,
+        "cumulative_start": 1519518,
+        "cumulative_end": 1677199,
+        "exp_to_next": 157681,
+        "is_max_level": false
+      },
+      {
+        "level": 43,
+        "cumulative_start": 1677199,
+        "cumulative_end": 1844721,
+        "exp_to_next": 167522,
+        "is_max_level": false
+      },
+      {
+        "level": 44,
+        "cumulative_start": 1844721,
+        "cumulative_end": 2025079,
+        "exp_to_next": 180358,
+        "is_max_level": false
+      },
+      {
+        "level": 45,
+        "cumulative_start": 2025079,
+        "cumulative_end": 2218173,
+        "exp_to_next": 193094,
+        "is_max_level": false
+      },
+      {
+        "level": 46,
+        "cumulative_start": 2218173,
+        "cumulative_end": 2417492,
+        "exp_to_next": 199319,
+        "is_max_level": false
+      },
+      {
+        "level": 47,
+        "cumulative_start": 2417492,
+        "cumulative_end": 2623461,
+        "exp_to_next": 205969,
+        "is_max_level": false
+      },
+      {
+        "level": 48,
+        "cumulative_start": 2623461,
+        "cumulative_end": 2836792,
+        "exp_to_next": 213331,
+        "is_max_level": false
+      },
+      {
+        "level": 49,
+        "cumulative_start": 2836792,
+        "cumulative_end": 3054047,
+        "exp_to_next": 217255,
+        "is_max_level": false
+      },
+      {
+        "level": 50,
+        "cumulative_start": 3054047,
+        "cumulative_end": 3505184,
+        "exp_to_next": 451137,
+        "is_max_level": false
+      },
+      {
+        "level": 51,
+        "cumulative_start": 3505184,
+        "cumulative_end": 4016357,
+        "exp_to_next": 511173,
+        "is_max_level": false
+      },
+      {
+        "level": 52,
+        "cumulative_start": 4016357,
+        "cumulative_end": 4602219,
+        "exp_to_next": 585862,
+        "is_max_level": false
+      },
+      {
+        "level": 53,
+        "cumulative_start": 4602219,
+        "cumulative_end": 5229335,
+        "exp_to_next": 627116,
+        "is_max_level": false
+      },
+      {
+        "level": 54,
+        "cumulative_start": 5229335,
+        "cumulative_end": 5878823,
+        "exp_to_next": 649488,
+        "is_max_level": false
+      },
+      {
+        "level": 55,
+        "cumulative_start": 5878823,
+        "cumulative_end": 6567059,
+        "exp_to_next": 688236,
+        "is_max_level": false
+      },
+      {
+        "level": 56,
+        "cumulative_start": 6567059,
+        "cumulative_end": 7294896,
+        "exp_to_next": 727837,
+        "is_max_level": false
+      },
+      {
+        "level": 57,
+        "cumulative_start": 7294896,
+        "cumulative_end": 8063220,
+        "exp_to_next": 768324,
+        "is_max_level": false
+      },
+      {
+        "level": 58,
+        "cumulative_start": 8063220,
+        "cumulative_end": 8872941,
+        "exp_to_next": 809721,
+        "is_max_level": false
+      },
+      {
+        "level": 59,
+        "cumulative_start": 8872941,
+        "cumulative_end": 9725001,
+        "exp_to_next": 852060,
+        "is_max_level": false
+      },
+      {
+        "level": 60,
+        "cumulative_start": 9725001,
+        "cumulative_end": 10620371,
+        "exp_to_next": 895370,
+        "is_max_level": false
+      },
+      {
+        "level": 61,
+        "cumulative_start": 10620371,
+        "cumulative_end": 11560054,
+        "exp_to_next": 939683,
+        "is_max_level": false
+      },
+      {
+        "level": 62,
+        "cumulative_start": 11560054,
+        "cumulative_end": 12545086,
+        "exp_to_next": 985032,
+        "is_max_level": false
+      },
+      {
+        "level": 63,
+        "cumulative_start": 12545086,
+        "cumulative_end": 13576537,
+        "exp_to_next": 1031451,
+        "is_max_level": false
+      },
+      {
+        "level": 64,
+        "cumulative_start": 13576537,
+        "cumulative_end": 14655512,
+        "exp_to_next": 1078975,
+        "is_max_level": false
+      },
+      {
+        "level": 65,
+        "cumulative_start": 14655512,
+        "cumulative_end": 15753979,
+        "exp_to_next": 1098467,
+        "is_max_level": false
+      },
+      {
+        "level": 66,
+        "cumulative_start": 15753979,
+        "cumulative_end": 16897587,
+        "exp_to_next": 1143608,
+        "is_max_level": false
+      },
+      {
+        "level": 67,
+        "cumulative_start": 16897587,
+        "cumulative_end": 18087189,
+        "exp_to_next": 1189602,
+        "is_max_level": false
+      },
+      {
+        "level": 68,
+        "cumulative_start": 18087189,
+        "cumulative_end": 19323662,
+        "exp_to_next": 1236473,
+        "is_max_level": false
+      },
+      {
+        "level": 69,
+        "cumulative_start": 19323662,
+        "cumulative_end": 20607903,
+        "exp_to_next": 1284241,
+        "is_max_level": false
+      },
+      {
+        "level": 70,
+        "cumulative_start": 20607903,
+        "cumulative_end": 21940838,
+        "exp_to_next": 1332935,
+        "is_max_level": false
+      },
+      {
+        "level": 71,
+        "cumulative_start": 21940838,
+        "cumulative_end": 23323415,
+        "exp_to_next": 1382577,
+        "is_max_level": false
+      },
+      {
+        "level": 72,
+        "cumulative_start": 23323415,
+        "cumulative_end": 24756609,
+        "exp_to_next": 1433194,
+        "is_max_level": false
+      },
+      {
+        "level": 73,
+        "cumulative_start": 24756609,
+        "cumulative_end": 26241420,
+        "exp_to_next": 1484811,
+        "is_max_level": false
+      },
+      {
+        "level": 74,
+        "cumulative_start": 26241420,
+        "cumulative_end": 27778878,
+        "exp_to_next": 1537458,
+        "is_max_level": false
+      },
+      {
+        "level": 75,
+        "cumulative_start": 27778878,
+        "cumulative_end": 29427624,
+        "exp_to_next": 1648746,
+        "is_max_level": false
+      },
+      {
+        "level": 76,
+        "cumulative_start": 29427624,
+        "cumulative_end": 31015985,
+        "exp_to_next": 1588361,
+        "is_max_level": false
+      },
+      {
+        "level": 77,
+        "cumulative_start": 31015985,
+        "cumulative_end": 32653178,
+        "exp_to_next": 1637193,
+        "is_max_level": false
+      },
+      {
+        "level": 78,
+        "cumulative_start": 32653178,
+        "cumulative_end": 34339925,
+        "exp_to_next": 1686747,
+        "is_max_level": false
+      },
+      {
+        "level": 79,
+        "cumulative_start": 34339925,
+        "cumulative_end": 36221273,
+        "exp_to_next": 1881348,
+        "is_max_level": false
+      },
+      {
+        "level": 80,
+        "cumulative_start": 36221273,
+        "cumulative_end": 37789488,
+        "exp_to_next": 1568215,
+        "is_max_level": false
+      },
+      {
+        "level": 81,
+        "cumulative_start": 37789488,
+        "cumulative_end": 39388634,
+        "exp_to_next": 1599146,
+        "is_max_level": false
+      },
+      {
+        "level": 82,
+        "cumulative_start": 39388634,
+        "cumulative_end": 41100418,
+        "exp_to_next": 1711784,
+        "is_max_level": false
+      },
+      {
+        "level": 83,
+        "cumulative_start": 41100418,
+        "cumulative_end": 42849665,
+        "exp_to_next": 1749247,
+        "is_max_level": false
+      },
+      {
+        "level": 84,
+        "cumulative_start": 42849665,
+        "cumulative_end": 44619128,
+        "exp_to_next": 1769463,
+        "is_max_level": false
+      },
+      {
+        "level": 85,
+        "cumulative_start": 44619128,
+        "cumulative_end": 46351291,
+        "exp_to_next": 1732163,
+        "is_max_level": false
+      },
+      {
+        "level": 86,
+        "cumulative_start": 46351291,
+        "cumulative_end": 48114749,
+        "exp_to_next": 1763458,
+        "is_max_level": false
+      },
+      {
+        "level": 87,
+        "cumulative_start": 48114749,
+        "cumulative_end": 49909637,
+        "exp_to_next": 1794888,
+        "is_max_level": false
+      },
+      {
+        "level": 88,
+        "cumulative_start": 49909637,
+        "cumulative_end": 51736128,
+        "exp_to_next": 1826491,
+        "is_max_level": false
+      },
+      {
+        "level": 89,
+        "cumulative_start": 51736128,
+        "cumulative_end": 53594437,
+        "exp_to_next": 1858309,
+        "is_max_level": false
+      },
+      {
+        "level": 90,
+        "cumulative_start": 53594437,
+        "cumulative_end": 55484825,
+        "exp_to_next": 1890388,
+        "is_max_level": false
+      },
+      {
+        "level": 91,
+        "cumulative_start": 55484825,
+        "cumulative_end": 57407602,
+        "exp_to_next": 1922777,
+        "is_max_level": false
+      },
+      {
+        "level": 92,
+        "cumulative_start": 57407602,
+        "cumulative_end": 59363130,
+        "exp_to_next": 1955528,
+        "is_max_level": false
+      },
+      {
+        "level": 93,
+        "cumulative_start": 59363130,
+        "cumulative_end": 61351828,
+        "exp_to_next": 1988698,
+        "is_max_level": false
+      },
+      {
+        "level": 94,
+        "cumulative_start": 61351828,
+        "cumulative_end": 63375172,
+        "exp_to_next": 2023344,
+        "is_max_level": false
+      },
+      {
+        "level": 95,
+        "cumulative_start": 63375172,
+        "cumulative_end": 65431403,
+        "exp_to_next": 2056231,
+        "is_max_level": false
+      },
+      {
+        "level": 96,
+        "cumulative_start": 65431403,
+        "cumulative_end": 67522726,
+        "exp_to_next": 2091323,
+        "is_max_level": false
+      },
+      {
+        "level": 97,
+        "cumulative_start": 67522726,
+        "cumulative_end": 69649515,
+        "exp_to_next": 2126789,
+        "is_max_level": false
+      },
+      {
+        "level": 98,
+        "cumulative_start": 69649515,
+        "cumulative_end": 71812519,
+        "exp_to_next": 2163004,
+        "is_max_level": false
+      },
+      {
+        "level": 99,
+        "cumulative_start": 71812519,
+        "cumulative_end": 74012559,
+        "exp_to_next": 2200040,
+        "is_max_level": false
+      },
+      {
+        "level": 100,
+        "cumulative_start": 74012559,
+        "cumulative_end": 76250536,
+        "exp_to_next": 2237977,
+        "is_max_level": false
+      },
+      {
+        "level": 101,
+        "cumulative_start": 76250536,
+        "cumulative_end": 78527434,
+        "exp_to_next": 2276898,
+        "is_max_level": false
+      },
+      {
+        "level": 102,
+        "cumulative_start": 78527434,
+        "cumulative_end": 80844318,
+        "exp_to_next": 2316884,
+        "is_max_level": false
+      },
+      {
+        "level": 103,
+        "cumulative_start": 80844318,
+        "cumulative_end": 83394347,
+        "exp_to_next": 2550029,
+        "is_max_level": false
+      },
+      {
+        "level": 104,
+        "cumulative_start": 83394347,
+        "cumulative_end": 86130552,
+        "exp_to_next": 2736205,
+        "is_max_level": false
+      },
+      {
+        "level": 105,
+        "cumulative_start": 86130552,
+        "cumulative_end": 89102766,
+        "exp_to_next": 2972214,
+        "is_max_level": false
+      },
+      {
+        "level": 106,
+        "cumulative_start": 89102766,
+        "cumulative_end": 92153528,
+        "exp_to_next": 3050762,
+        "is_max_level": false
+      },
+      {
+        "level": 107,
+        "cumulative_start": 92153528,
+        "cumulative_end": 95285592,
+        "exp_to_next": 3132064,
+        "is_max_level": false
+      },
+      {
+        "level": 108,
+        "cumulative_start": 95285592,
+        "cumulative_end": 98501875,
+        "exp_to_next": 3216283,
+        "is_max_level": false
+      },
+      {
+        "level": 109,
+        "cumulative_start": 98501875,
+        "cumulative_end": 101805459,
+        "exp_to_next": 3303584,
+        "is_max_level": false
+      },
+      {
+        "level": 110,
+        "cumulative_start": 101805459,
+        "cumulative_end": 105199602,
+        "exp_to_next": 3394143,
+        "is_max_level": false
+      },
+      {
+        "level": 111,
+        "cumulative_start": 105199602,
+        "cumulative_end": 108687744,
+        "exp_to_next": 3488142,
+        "is_max_level": false
+      },
+      {
+        "level": 112,
+        "cumulative_start": 108687744,
+        "cumulative_end": 112273516,
+        "exp_to_next": 3585772,
+        "is_max_level": false
+      },
+      {
+        "level": 113,
+        "cumulative_start": 112273516,
+        "cumulative_end": 115960746,
+        "exp_to_next": 3687230,
+        "is_max_level": false
+      },
+      {
+        "level": 114,
+        "cumulative_start": 115960746,
+        "cumulative_end": 119753468,
+        "exp_to_next": 3792722,
+        "is_max_level": false
+      },
+      {
+        "level": 115,
+        "cumulative_start": 119753468,
+        "cumulative_end": 123905230,
+        "exp_to_next": 4151762,
+        "is_max_level": false
+      },
+      {
+        "level": 116,
+        "cumulative_start": 123905230,
+        "cumulative_end": 128190530,
+        "exp_to_next": 4285300,
+        "is_max_level": false
+      },
+      {
+        "level": 117,
+        "cumulative_start": 128190530,
+        "cumulative_end": 132615151,
+        "exp_to_next": 4424621,
+        "is_max_level": false
+      },
+      {
+        "level": 118,
+        "cumulative_start": 132615151,
+        "cumulative_end": 137185181,
+        "exp_to_next": 4570030,
+        "is_max_level": false
+      },
+      {
+        "level": 119,
+        "cumulative_start": 137185181,
+        "cumulative_end": 141907033,
+        "exp_to_next": 4721852,
+        "is_max_level": false
+      },
+      {
+        "level": 120,
+        "cumulative_start": 141907033,
+        "cumulative_end": 146179647,
+        "exp_to_next": 4272614,
+        "is_max_level": false
+      },
+      {
+        "level": 121,
+        "cumulative_start": 146179647,
+        "cumulative_end": 150292916,
+        "exp_to_next": 4113269,
+        "is_max_level": false
+      },
+      {
+        "level": 122,
+        "cumulative_start": 150292916,
+        "cumulative_end": 154515564,
+        "exp_to_next": 4222648,
+        "is_max_level": false
+      },
+      {
+        "level": 123,
+        "cumulative_start": 154515564,
+        "cumulative_end": 158852178,
+        "exp_to_next": 4336614,
+        "is_max_level": false
+      },
+      {
+        "level": 124,
+        "cumulative_start": 158852178,
+        "cumulative_end": 163307604,
+        "exp_to_next": 4455426,
+        "is_max_level": false
+      },
+      {
+        "level": 125,
+        "cumulative_start": 163307604,
+        "cumulative_end": 167886973,
+        "exp_to_next": 4579369,
+        "is_max_level": false
+      },
+      {
+        "level": 126,
+        "cumulative_start": 167886973,
+        "cumulative_end": 172595735,
+        "exp_to_next": 4708762,
+        "is_max_level": false
+      },
+      {
+        "level": 127,
+        "cumulative_start": 172595735,
+        "cumulative_end": 177329395,
+        "exp_to_next": 4733660,
+        "is_max_level": false
+      },
+      {
+        "level": 128,
+        "cumulative_start": 177329395,
+        "cumulative_end": 182160627,
+        "exp_to_next": 4831232,
+        "is_max_level": false
+      },
+      {
+        "level": 129,
+        "cumulative_start": 182160627,
+        "cumulative_end": 187131517,
+        "exp_to_next": 4970890,
+        "is_max_level": false
+      },
+      {
+        "level": 130,
+        "cumulative_start": 187131517,
+        "cumulative_end": 192209083,
+        "exp_to_next": 5077566,
+        "is_max_level": false
+      },
+      {
+        "level": 131,
+        "cumulative_start": 192209083,
+        "cumulative_end": 197356711,
+        "exp_to_next": 5147628,
+        "is_max_level": false
+      },
+      {
+        "level": 132,
+        "cumulative_start": 197356711,
+        "cumulative_end": 202575931,
+        "exp_to_next": 5219220,
+        "is_max_level": false
+      },
+      {
+        "level": 133,
+        "cumulative_start": 202575931,
+        "cumulative_end": 208011385,
+        "exp_to_next": 5435454,
+        "is_max_level": false
+      },
+      {
+        "level": 134,
+        "cumulative_start": 208011385,
+        "cumulative_end": 213602954,
+        "exp_to_next": 5591569,
+        "is_max_level": false
+      },
+      {
+        "level": 135,
+        "cumulative_start": 213602954,
+        "cumulative_end": 219374115,
+        "exp_to_next": 5771161,
+        "is_max_level": false
+      },
+      {
+        "level": 136,
+        "cumulative_start": 219374115,
+        "cumulative_end": 225335230,
+        "exp_to_next": 5961115,
+        "is_max_level": false
+      },
+      {
+        "level": 137,
+        "cumulative_start": 225335230,
+        "cumulative_end": 231497545,
+        "exp_to_next": 6162315,
+        "is_max_level": false
+      },
+      {
+        "level": 138,
+        "cumulative_start": 231497545,
+        "cumulative_end": 237873264,
+        "exp_to_next": 6375719,
+        "is_max_level": false
+      },
+      {
+        "level": 139,
+        "cumulative_start": 237873264,
+        "cumulative_end": 244475627,
+        "exp_to_next": 6602363,
+        "is_max_level": false
+      },
+      {
+        "level": 140,
+        "cumulative_start": 244475627,
+        "cumulative_end": 254475627,
+        "exp_to_next": 10000000,
+        "is_max_level": false
+      },
+      {
+        "level": 141,
+        "cumulative_start": 254475627,
+        "cumulative_end": null,
+        "exp_to_next": null,
+        "is_max_level": true
+      }
+    ]
+  },
+  "exp_level_delta_curve": {
+    "source_ref": "Handling.cs:3954-4022",
+    "rate_multiplier": 1.0,
+    "wk3r_rejected_rate": 4.0,
+    "delta_formula": "delta = player.Level - mob.Level",
+    "min_exp_if_mob_exp_gt_0": 1,
+    "solo_bands": [
+      {
+        "delta_min": -14,
+        "delta_max": 4,
+        "multiplier": 1.0,
+        "label": "full_exp"
+      },
+      {
+        "delta_min": 5,
+        "delta_max": 9,
+        "multiplier": 0.8,
+        "label": "overlevel_mild"
+      },
+      {
+        "delta_min": 10,
+        "delta_max": 14,
+        "multiplier": 0.5,
+        "label": "overlevel_heavy"
+      },
+      {
+        "delta_min": null,
+        "delta_max": -15,
+        "multiplier": 0.2,
+        "label": "underlevel_extreme"
+      },
+      {
+        "delta_min": 15,
+        "delta_max": null,
+        "multiplier": 0.2,
+        "label": "overlevel_extreme"
+      }
+    ],
+    "party_rules_canonical_fixed": {
+      "same_map_only": true,
+      "use_individual_member_delta": true,
+      "killer_bonus_multiplier": 0.2,
+      "member_share_by_individual_delta": [
+        {
+          "delta_min": -14,
+          "delta_max": 4,
+          "multiplier": 0.65
+        },
+        {
+          "delta_min": 5,
+          "delta_max": 9,
+          "multiplier": 0.4
+        },
+        {
+          "delta_min": 10,
+          "delta_max": 14,
+          "multiplier": 0.3
+        },
+        {
+          "delta_min": null,
+          "delta_max": -15,
+          "multiplier": 0.05
+        },
+        {
+          "delta_min": 15,
+          "delta_max": null,
+          "multiplier": 0.05
+        }
+      ],
+      "wk3r_bugs_fixed": [
+        "Handling.cs:3994 checked dead branch `delta >= -14 && delta <= -10` instead of `10..14` (killer got 0 EXP).",
+        "Handling.cs:3968-3983 inverted delta signs for party members and reused killer's delta.",
+        "Handling.cs:3970 passed member share as `extraEXP` to GainExp(1, share), which ignored extraEXP (members got 1*4=4 EXP).",
+        "Handling.cs:3965 threw NRE when a party member was on another map."
+      ]
+    }
+  },
+  "hp_mp_regen": {
+    "source_ref": "Player.cs:1516-1556; basemagicdata.dat SID 41",
+    "standing": {
+      "hp_interval_sec": 25,
+      "mp_interval_sec": 30
+    },
+    "resting": {
+      "buff_skill_id": 41,
+      "buff_skill_name": "Rest",
+      "skill_type": 25,
+      "hp_interval_sec": 5,
+      "mp_interval_sec": 8,
+      "cancelled_on_hit_or_action": true,
+      "cancel_opcode_legacy": "99 Cancel_Buff / RestInterrupt"
+    },
+    "go_lifecycle_rule": "Drive HP/MP regen from the MapRoom tick loop (not per-player detached goroutines) so disconnect never leaks zombie tickers (fixes Player.cs:1555)."
+  },
+  "job_tree_classic": {
+    "max_tier": 3,
+    "job4_excluded": true,
+    "tier_requirements": {
+      "tier1": {
+        "min_level": 1,
+        "source": "Character creation (Job1 in 1..4)"
+      },
+      "tier2": {
+        "min_level": 30,
+        "us2010_dat_available_level": 30,
+        "trigger_opcode_legacy": "142 RequestJobChange(1)",
+        "finish_quest_ids": [
+          44,
+          55,
+          58,
+          64
+        ],
+        "start_quest_ids": [
+          43,
+          52,
+          57,
+          59
+        ]
+      },
+      "tier3": {
+        "classic_policy_min_level": 60,
+        "us2010_dat_available_level": 80,
+        "level_note": "AGENTS.md / docs/22 target classic Job3 progression at Lv 60, while US 2010-01 SubSct1.dat sets available_level=80 on Faithful Road quests (492..531). Go server should read min_level from configuration (default 60 classic or 80 US-2010 faithful).",
+        "trigger_opcode_legacy": "142 RequestJobChange(2)",
+        "finish_quest_ids": [
+          496,
+          501,
+          506,
+          511,
+          516,
+          521,
+          526,
+          531
+        ],
+        "start_quest_ids": [
+          492,
+          497,
+          502,
+          507,
+          512,
+          517,
+          522,
+          527
+        ]
+      }
+    },
+    "server_validation_rules": [
+      "Reject any tier >= 3 (Job4 / fourthjob) unconditionally.",
+      "Validate current tier (tier=1 requires Job2==0; tier=2 requires Job2!=0 and Job3==0).",
+      "Validate player.Level >= required_level.",
+      "Validate prerequisite final quest (44/55/58/64 for Job2; 496/501/506/511/516/521/526/531 for Job3) is completed.",
+      "Validate requested target job_id belongs to the exact allowed branch of the player's current Job1/Job2."
+    ],
+    "classes": [
+      {
+        "job_id": 1,
+        "name": "Swordsman",
+        "name_kr": "검사",
+        "job_cs_name": "Swordsman",
+        "tier2_quest_chain": [
+          {
+            "quest_id": 43,
+            "name": "1st Adv. I: Swordsman",
+            "map_id": 39,
+            "dat_level": 30,
+            "dat_available_level": 30,
+            "quest_id_condition": 0,
+            "from_npc_id": 44,
+            "from_npc_name": "Automan",
+            "to_npc_id": 89,
+            "to_npc_name": "Zerald"
+          },
+          {
+            "quest_id": 44,
+            "name": "1st Adv. II: Swordsman",
+            "map_id": 380,
+            "dat_level": 30,
+            "dat_available_level": 30,
+            "quest_id_condition": 43,
+            "from_npc_id": 89,
+            "from_npc_name": "Zerald",
+            "to_npc_id": 89,
+            "to_npc_name": "Zerald"
+          }
+        ],
+        "tier2_start_quest_id": 43,
+        "tier2_finish_quest_id": 44,
+        "advances_to_job2": [
+          {
+            "job_id": 5,
+            "name": "Warrior",
+            "name_kr": "워리어",
+            "job_cs_name": "Warrior",
+            "tier3_start_quest_id": 497,
+            "tier3_finish_quest_id": 501,
+            "tier3_quest_chain": [
+              {
+                "quest_id": 497,
+                "name": "Faithful Road: Warrior",
+                "map_id": 203,
+                "dat_level": 80,
+                "dat_available_level": 80,
+                "quest_id_condition": 0,
+                "from_npc_id": 93,
+                "from_npc_name": "Lauren",
+                "to_npc_id": 89,
+                "to_npc_name": "Zerald"
+              },
+              {
+                "quest_id": 498,
+                "name": "Faithful Road: Warrior",
+                "map_id": 380,
+                "dat_level": 80,
+                "dat_available_level": 80,
+                "quest_id_condition": 497,
+                "from_npc_id": 89,
+                "from_npc_name": "Zerald",
+                "to_npc_id": 89,
+                "to_npc_name": "Zerald"
+              },
+              {
+                "quest_id": 499,
+                "name": "Faithful Road: Warrior",
+                "map_id": 380,
+                "dat_level": 80,
+                "dat_available_level": 80,
+                "quest_id_condition": 498,
+                "from_npc_id": 89,
+                "from_npc_name": "Zerald",
+                "to_npc_id": 89,
+                "to_npc_name": "Zerald"
+              },
+              {
+                "quest_id": 500,
+                "name": "Faithful Road: Warrior",
+                "map_id": 380,
+                "dat_level": 80,
+                "dat_available_level": 80,
+                "quest_id_condition": 499,
+                "from_npc_id": 89,
+                "from_npc_name": "Zerald",
+                "to_npc_id": 89,
+                "to_npc_name": "Zerald"
+              },
+              {
+                "quest_id": 501,
+                "name": "Faithful Road: Warrior",
+                "map_id": 380,
+                "dat_level": 80,
+                "dat_available_level": 80,
+                "quest_id_condition": 500,
+                "from_npc_id": 89,
+                "from_npc_name": "Zerald",
+                "to_npc_id": 93,
+                "to_npc_name": "Lauren"
+              }
+            ],
+            "advances_to_job3": {
+              "job_id": 13,
+              "name": "Berserker",
+              "name_kr": "버서커",
+              "job_cs_name": "Berserker"
+            }
+          },
+          {
+            "job_id": 6,
+            "name": "Knight",
+            "name_kr": "나이트",
+            "job_cs_name": "Knight",
+            "tier3_start_quest_id": 492,
+            "tier3_finish_quest_id": 496,
+            "tier3_quest_chain": [
+              {
+                "quest_id": 492,
+                "name": "Faithful Road: Knight",
+                "map_id": 203,
+                "dat_level": 80,
+                "dat_available_level": 80,
+                "quest_id_condition": 0,
+                "from_npc_id": 93,
+                "from_npc_name": "Lauren",
+                "to_npc_id": 89,
+                "to_npc_name": "Zerald"
+              },
+              {
+                "quest_id": 493,
+                "name": "Faithful Road: Knight",
+                "map_id": 380,
+                "dat_level": 80,
+                "dat_available_level": 80,
+                "quest_id_condition": 492,
+                "from_npc_id": 89,
+                "from_npc_name": "Zerald",
+                "to_npc_id": 89,
+                "to_npc_name": "Zerald"
+              },
+              {
+                "quest_id": 494,
+                "name": "Faithful Road: Knight",
+                "map_id": 380,
+                "dat_level": 80,
+                "dat_available_level": 80,
+                "quest_id_condition": 493,
+                "from_npc_id": 89,
+                "from_npc_name": "Zerald",
+                "to_npc_id": 89,
+                "to_npc_name": "Zerald"
+              },
+              {
+                "quest_id": 495,
+                "name": "Faithful Road: Knight",
+                "map_id": 380,
+                "dat_level": 80,
+                "dat_available_level": 80,
+                "quest_id_condition": 494,
+                "from_npc_id": 89,
+                "from_npc_name": "Zerald",
+                "to_npc_id": 89,
+                "to_npc_name": "Zerald"
+              },
+              {
+                "quest_id": 496,
+                "name": "Faithful Road: Knight",
+                "map_id": 380,
+                "dat_level": 80,
+                "dat_available_level": 80,
+                "quest_id_condition": 495,
+                "from_npc_id": 89,
+                "from_npc_name": "Zerald",
+                "to_npc_id": 93,
+                "to_npc_name": "Lauren"
+              }
+            ],
+            "advances_to_job3": {
+              "job_id": 14,
+              "name": "Paladin",
+              "name_kr": "홀리나이트",
+              "job_cs_name": "Pladin",
+              "job_cs_note": "Typo 'Pladin' in Job.cs:19."
+            }
+          }
+        ]
+      },
+      {
+        "job_id": 2,
+        "name": "Mage",
+        "name_kr": "마법사",
+        "job_cs_name": "Mage",
+        "tier2_quest_chain": [
+          {
+            "quest_id": 52,
+            "name": "1st Adv. I: Mage",
+            "map_id": 39,
+            "dat_level": 30,
+            "dat_available_level": 30,
+            "quest_id_condition": 0,
+            "from_npc_id": 44,
+            "from_npc_name": "Automan",
+            "to_npc_id": 90,
+            "to_npc_name": "Kashia"
+          },
+          {
+            "quest_id": 55,
+            "name": "1st Adv. II: Mage",
+            "map_id": 125,
+            "dat_level": 30,
+            "dat_available_level": 30,
+            "quest_id_condition": 52,
+            "from_npc_id": 90,
+            "from_npc_name": "Kashia",
+            "to_npc_id": 90,
+            "to_npc_name": "Kashia"
+          }
+        ],
+        "tier2_start_quest_id": 52,
+        "tier2_finish_quest_id": 55,
+        "advances_to_job2": [
+          {
+            "job_id": 7,
+            "name": "Priest",
+            "name_kr": "세인트",
+            "job_cs_name": "Priest",
+            "tier3_start_quest_id": 527,
+            "tier3_finish_quest_id": 531,
+            "tier3_quest_chain": [
+              {
+                "quest_id": 527,
+                "name": "Faithful Road: Priest",
+                "map_id": 203,
+                "dat_level": 80,
+                "dat_available_level": 80,
+                "quest_id_condition": 0,
+                "from_npc_id": 93,
+                "from_npc_name": "Lauren",
+                "to_npc_id": 90,
+                "to_npc_name": "Kashia"
+              },
+              {
+                "quest_id": 528,
+                "name": "Faithful Road: Priest",
+                "map_id": 125,
+                "dat_level": 80,
+                "dat_available_level": 80,
+                "quest_id_condition": 527,
+                "from_npc_id": 90,
+                "from_npc_name": "Kashia",
+                "to_npc_id": 90,
+                "to_npc_name": "Kashia"
+              },
+              {
+                "quest_id": 529,
+                "name": "Faithful Road: Priest",
+                "map_id": 125,
+                "dat_level": 80,
+                "dat_available_level": 80,
+                "quest_id_condition": 528,
+                "from_npc_id": 90,
+                "from_npc_name": "Kashia",
+                "to_npc_id": 90,
+                "to_npc_name": "Kashia"
+              },
+              {
+                "quest_id": 530,
+                "name": "Faithful Road: Priest",
+                "map_id": 125,
+                "dat_level": 80,
+                "dat_available_level": 80,
+                "quest_id_condition": 529,
+                "from_npc_id": 90,
+                "from_npc_name": "Kashia",
+                "to_npc_id": 90,
+                "to_npc_name": "Kashia"
+              },
+              {
+                "quest_id": 531,
+                "name": "Faithful Road: Priest",
+                "map_id": 125,
+                "dat_level": 80,
+                "dat_available_level": 80,
+                "quest_id_condition": 530,
+                "from_npc_id": 90,
+                "from_npc_name": "Kashia",
+                "to_npc_id": 93,
+                "to_npc_name": "Lauren"
+              }
+            ],
+            "advances_to_job3": {
+              "job_id": 15,
+              "name": "Saint",
+              "name_kr": "프리스트",
+              "job_cs_name": "Saint",
+              "kr_localization_note": "KR swaps Priest/Saint labels between IDs 7 and 15; US skills/quests confirm 7=Priest -> 15=Saint."
+            }
+          },
+          {
+            "job_id": 8,
+            "name": "Wizard",
+            "name_kr": "메지션",
+            "job_cs_name": "Wizard",
+            "tier3_start_quest_id": 522,
+            "tier3_finish_quest_id": 526,
+            "tier3_quest_chain": [
+              {
+                "quest_id": 522,
+                "name": "Faithful Road: Wizard",
+                "map_id": 203,
+                "dat_level": 80,
+                "dat_available_level": 80,
+                "quest_id_condition": 0,
+                "from_npc_id": 93,
+                "from_npc_name": "Lauren",
+                "to_npc_id": 90,
+                "to_npc_name": "Kashia"
+              },
+              {
+                "quest_id": 523,
+                "name": "Faithful Road: Wizard",
+                "map_id": 125,
+                "dat_level": 80,
+                "dat_available_level": 80,
+                "quest_id_condition": 522,
+                "from_npc_id": 90,
+                "from_npc_name": "Kashia",
+                "to_npc_id": 90,
+                "to_npc_name": "Kashia"
+              },
+              {
+                "quest_id": 524,
+                "name": "Faithful Road: Wizard",
+                "map_id": 125,
+                "dat_level": 80,
+                "dat_available_level": 80,
+                "quest_id_condition": 523,
+                "from_npc_id": 90,
+                "from_npc_name": "Kashia",
+                "to_npc_id": 90,
+                "to_npc_name": "Kashia"
+              },
+              {
+                "quest_id": 525,
+                "name": "Faithful Road: Wizard",
+                "map_id": 125,
+                "dat_level": 80,
+                "dat_available_level": 80,
+                "quest_id_condition": 524,
+                "from_npc_id": 90,
+                "from_npc_name": "Kashia",
+                "to_npc_id": 90,
+                "to_npc_name": "Kashia"
+              },
+              {
+                "quest_id": 526,
+                "name": "Faithful Road: Wizard",
+                "map_id": 125,
+                "dat_level": 80,
+                "dat_available_level": 80,
+                "quest_id_condition": 525,
+                "from_npc_id": 90,
+                "from_npc_name": "Kashia",
+                "to_npc_id": 93,
+                "to_npc_name": "Lauren"
+              }
+            ],
+            "advances_to_job3": {
+              "job_id": 16,
+              "name": "Warlock",
+              "name_kr": "다크위자드",
+              "job_cs_name": "Warlock"
+            }
+          }
+        ]
+      },
+      {
+        "job_id": 3,
+        "name": "Thief",
+        "name_kr": "도적",
+        "job_cs_name": "Thief",
+        "tier2_quest_chain": [
+          {
+            "quest_id": 59,
+            "name": "1st Adv. I: Thief",
+            "map_id": 39,
+            "dat_level": 30,
+            "dat_available_level": 30,
+            "quest_id_condition": 0,
+            "from_npc_id": 44,
+            "from_npc_name": "Automan",
+            "to_npc_id": 92,
+            "to_npc_name": "Luke"
+          },
+          {
+            "quest_id": 64,
+            "name": "1st Adv. II: Thief",
+            "map_id": 386,
+            "dat_level": 30,
+            "dat_available_level": 30,
+            "quest_id_condition": 59,
+            "from_npc_id": 92,
+            "from_npc_name": "Luke",
+            "to_npc_id": 92,
+            "to_npc_name": "Luke"
+          }
+        ],
+        "tier2_start_quest_id": 59,
+        "tier2_finish_quest_id": 64,
+        "advances_to_job2": [
+          {
+            "job_id": 9,
+            "name": "Rogue",
+            "name_kr": "로그",
+            "job_cs_name": "Rogue",
+            "tier3_start_quest_id": 507,
+            "tier3_finish_quest_id": 511,
+            "tier3_quest_chain": [
+              {
+                "quest_id": 507,
+                "name": "Faithful Road: Rogue",
+                "map_id": 203,
+                "dat_level": 80,
+                "dat_available_level": 80,
+                "quest_id_condition": 0,
+                "from_npc_id": 93,
+                "from_npc_name": "Lauren",
+                "to_npc_id": 92,
+                "to_npc_name": "Luke"
+              },
+              {
+                "quest_id": 508,
+                "name": "Faithful Road: Rogue",
+                "map_id": 386,
+                "dat_level": 80,
+                "dat_available_level": 80,
+                "quest_id_condition": 507,
+                "from_npc_id": 92,
+                "from_npc_name": "Luke",
+                "to_npc_id": 92,
+                "to_npc_name": "Luke"
+              },
+              {
+                "quest_id": 509,
+                "name": "Faithful Road: Rogue",
+                "map_id": 386,
+                "dat_level": 80,
+                "dat_available_level": 80,
+                "quest_id_condition": 508,
+                "from_npc_id": 92,
+                "from_npc_name": "Luke",
+                "to_npc_id": 324,
+                "to_npc_name": "Yaf"
+              },
+              {
+                "quest_id": 510,
+                "name": "Faithful Road: Rogue",
+                "map_id": 386,
+                "dat_level": 80,
+                "dat_available_level": 80,
+                "quest_id_condition": 509,
+                "from_npc_id": 92,
+                "from_npc_name": "Luke",
+                "to_npc_id": 92,
+                "to_npc_name": "Luke"
+              },
+              {
+                "quest_id": 511,
+                "name": "Faithful Road: Rogue",
+                "map_id": 386,
+                "dat_level": 80,
+                "dat_available_level": 80,
+                "quest_id_condition": 510,
+                "from_npc_id": 92,
+                "from_npc_name": "Luke",
+                "to_npc_id": 93,
+                "to_npc_name": "Lauren"
+              }
+            ],
+            "advances_to_job3": {
+              "job_id": 17,
+              "name": "Knave",
+              "name_kr": "조커",
+              "job_cs_name": "Knave"
+            }
+          },
+          {
+            "job_id": 10,
+            "name": "Ninja",
+            "name_kr": "닌자",
+            "job_cs_name": "Ninja",
+            "tier3_start_quest_id": 502,
+            "tier3_finish_quest_id": 506,
+            "tier3_quest_chain": [
+              {
+                "quest_id": 502,
+                "name": "Faithful Road: Ninja",
+                "map_id": 203,
+                "dat_level": 80,
+                "dat_available_level": 80,
+                "quest_id_condition": 0,
+                "from_npc_id": 93,
+                "from_npc_name": "Lauren",
+                "to_npc_id": 92,
+                "to_npc_name": "Luke"
+              },
+              {
+                "quest_id": 503,
+                "name": "Faithful Road: Ninja",
+                "map_id": 386,
+                "dat_level": 80,
+                "dat_available_level": 80,
+                "quest_id_condition": 502,
+                "from_npc_id": 92,
+                "from_npc_name": "Luke",
+                "to_npc_id": 92,
+                "to_npc_name": "Luke"
+              },
+              {
+                "quest_id": 504,
+                "name": "Faithful Road: Ninja",
+                "map_id": 386,
+                "dat_level": 80,
+                "dat_available_level": 80,
+                "quest_id_condition": 503,
+                "from_npc_id": 92,
+                "from_npc_name": "Luke",
+                "to_npc_id": 324,
+                "to_npc_name": "Yaf"
+              },
+              {
+                "quest_id": 505,
+                "name": "Faithful Road: Ninja",
+                "map_id": 386,
+                "dat_level": 80,
+                "dat_available_level": 80,
+                "quest_id_condition": 504,
+                "from_npc_id": 92,
+                "from_npc_name": "Luke",
+                "to_npc_id": 92,
+                "to_npc_name": "Luke"
+              },
+              {
+                "quest_id": 506,
+                "name": "Faithful Road: Ninja",
+                "map_id": 386,
+                "dat_level": 80,
+                "dat_available_level": 80,
+                "quest_id_condition": 505,
+                "from_npc_id": 92,
+                "from_npc_name": "Luke",
+                "to_npc_id": 93,
+                "to_npc_name": "Lauren"
+              }
+            ],
+            "advances_to_job3": {
+              "job_id": 18,
+              "name": "Assassin",
+              "name_kr": "닌자마스터",
+              "job_cs_name": "Assassin"
+            }
+          }
+        ]
+      },
+      {
+        "job_id": 4,
+        "name": "Scout",
+        "name_kr": "아처",
+        "job_cs_name": "Scout",
+        "tier2_quest_chain": [
+          {
+            "quest_id": 57,
+            "name": "1st Adv. I: Scout",
+            "map_id": 39,
+            "dat_level": 30,
+            "dat_available_level": 30,
+            "quest_id_condition": 0,
+            "from_npc_id": 44,
+            "from_npc_name": "Automan",
+            "to_npc_id": 91,
+            "to_npc_name": "Wolf"
+          },
+          {
+            "quest_id": 58,
+            "name": "1st Adv. II: Scout",
+            "map_id": 170,
+            "dat_level": 30,
+            "dat_available_level": 30,
+            "quest_id_condition": 57,
+            "from_npc_id": 91,
+            "from_npc_name": "Wolf",
+            "to_npc_id": 91,
+            "to_npc_name": "Wolf"
+          }
+        ],
+        "tier2_start_quest_id": 57,
+        "tier2_finish_quest_id": 58,
+        "advances_to_job2": [
+          {
+            "job_id": 11,
+            "name": "Archer",
+            "name_kr": "헌터",
+            "job_cs_name": "Gunner",
+            "job_cs_swap_warning": "Job.cs mislabels ID 11 as 'Gunner' and ID 12 as 'Archer'. basemagicdata.dat (Bow Mastery / Multi-Shots / Eagle Summon on req_job=11) and PacketCreator.cs:795 (quest 512 'Faithful Road: Archer' requires Job2==11) prove ID 11 = Archer.",
+            "tier3_start_quest_id": 512,
+            "tier3_finish_quest_id": 516,
+            "tier3_quest_chain": [
+              {
+                "quest_id": 512,
+                "name": "Faithful Road: Archer",
+                "map_id": 203,
+                "dat_level": 80,
+                "dat_available_level": 80,
+                "quest_id_condition": 0,
+                "from_npc_id": 93,
+                "from_npc_name": "Lauren",
+                "to_npc_id": 91,
+                "to_npc_name": "Wolf"
+              },
+              {
+                "quest_id": 513,
+                "name": "Faithful Road: Archer",
+                "map_id": 170,
+                "dat_level": 80,
+                "dat_available_level": 80,
+                "quest_id_condition": 512,
+                "from_npc_id": 91,
+                "from_npc_name": "Wolf",
+                "to_npc_id": 91,
+                "to_npc_name": "Wolf"
+              },
+              {
+                "quest_id": 514,
+                "name": "Faithful Road: Archer",
+                "map_id": 170,
+                "dat_level": 80,
+                "dat_available_level": 80,
+                "quest_id_condition": 513,
+                "from_npc_id": 91,
+                "from_npc_name": "Wolf",
+                "to_npc_id": 91,
+                "to_npc_name": "Wolf"
+              },
+              {
+                "quest_id": 515,
+                "name": "Faithful Road: Archer",
+                "map_id": 170,
+                "dat_level": 80,
+                "dat_available_level": 80,
+                "quest_id_condition": 514,
+                "from_npc_id": 91,
+                "from_npc_name": "Wolf",
+                "to_npc_id": 91,
+                "to_npc_name": "Wolf"
+              },
+              {
+                "quest_id": 516,
+                "name": "Faithful Road: Archer",
+                "map_id": 170,
+                "dat_level": 80,
+                "dat_available_level": 80,
+                "quest_id_condition": 515,
+                "from_npc_id": 91,
+                "from_npc_name": "Wolf",
+                "to_npc_id": 93,
+                "to_npc_name": "Lauren"
+              }
+            ],
+            "advances_to_job3": {
+              "job_id": 20,
+              "name": "Ranger",
+              "name_kr": "엘란",
+              "job_cs_name": "Ranger",
+              "skill_verification": "req_job=20 has Arrow Shower, Cross Eagle, Azure Wolf, Beast Mastery (bow branch)."
+            }
+          },
+          {
+            "job_id": 12,
+            "name": "Gunner",
+            "name_kr": "스카우트",
+            "job_cs_name": "Archer",
+            "job_cs_swap_warning": "basemagicdata.dat (Gun Mastery / Trap Mastery / Explosive Bullet on req_job=12) and PacketCreator.cs:795 (quest 517 'Faithful Road: Gunner' requires Job2==12) prove ID 12 = Gunner.",
+            "tier3_start_quest_id": 517,
+            "tier3_finish_quest_id": 521,
+            "tier3_quest_chain": [
+              {
+                "quest_id": 517,
+                "name": "Faithful Road: Gunner",
+                "map_id": 203,
+                "dat_level": 80,
+                "dat_available_level": 80,
+                "quest_id_condition": 0,
+                "from_npc_id": 93,
+                "from_npc_name": "Lauren",
+                "to_npc_id": 91,
+                "to_npc_name": "Wolf"
+              },
+              {
+                "quest_id": 518,
+                "name": "Faithful Road: Gunner",
+                "map_id": 170,
+                "dat_level": 80,
+                "dat_available_level": 80,
+                "quest_id_condition": 517,
+                "from_npc_id": 91,
+                "from_npc_name": "Wolf",
+                "to_npc_id": 91,
+                "to_npc_name": "Wolf"
+              },
+              {
+                "quest_id": 519,
+                "name": "Faithful Road: Gunner",
+                "map_id": 170,
+                "dat_level": 80,
+                "dat_available_level": 80,
+                "quest_id_condition": 518,
+                "from_npc_id": 91,
+                "from_npc_name": "Wolf",
+                "to_npc_id": 91,
+                "to_npc_name": "Wolf"
+              },
+              {
+                "quest_id": 520,
+                "name": "Faithful Road: Gunner",
+                "map_id": 170,
+                "dat_level": 80,
+                "dat_available_level": 80,
+                "quest_id_condition": 519,
+                "from_npc_id": 91,
+                "from_npc_name": "Wolf",
+                "to_npc_id": 91,
+                "to_npc_name": "Wolf"
+              },
+              {
+                "quest_id": 521,
+                "name": "Faithful Road: Gunner",
+                "map_id": 170,
+                "dat_level": 80,
+                "dat_available_level": 80,
+                "quest_id_condition": 520,
+                "from_npc_id": 91,
+                "from_npc_name": "Wolf",
+                "to_npc_id": 93,
+                "to_npc_name": "Lauren"
+              }
+            ],
+            "advances_to_job3": {
+              "job_id": 19,
+              "name": "Gunslinger",
+              "name_kr": "레인저",
+              "job_cs_name": "Gunslinger",
+              "skill_verification": "req_job=19 has One Shot One Kill, Deadly Fire, Wild Shot, Machine Research (gun branch)."
+            }
+          }
+        ]
+      }
+    ],
+    "excluded_tier4_jobs": [
+      {
+        "job_id": 21,
+        "job_cs_name": "Juggernaut",
+        "name_kr": "제노사이더",
+        "excluded_reason": "AGENTS.md §1 anti-P2W/WK3 policy forbids Job4 / fourthjob."
+      },
+      {
+        "job_id": 22,
+        "job_cs_name": "Temple_Knight",
+        "name_kr": "템플나이트",
+        "excluded_reason": "AGENTS.md §1 anti-P2W/WK3 policy forbids Job4 / fourthjob."
+      },
+      {
+        "job_id": 23,
+        "job_cs_name": "Exorcist",
+        "name_kr": "엑소시스터",
+        "excluded_reason": "AGENTS.md §1 anti-P2W/WK3 policy forbids Job4 / fourthjob."
+      },
+      {
+        "job_id": 24,
+        "job_cs_name": "Necromancer",
+        "name_kr": "소서리스",
+        "excluded_reason": "AGENTS.md §1 anti-P2W/WK3 policy forbids Job4 / fourthjob."
+      },
+      {
+        "job_id": 25,
+        "job_cs_name": "Raider",
+        "name_kr": "캡틴",
+        "excluded_reason": "AGENTS.md §1 anti-P2W/WK3 policy forbids Job4 / fourthjob."
+      },
+      {
+        "job_id": 26,
+        "job_cs_name": "Nightstalker",
+        "name_kr": "쉐도우어택커",
+        "excluded_reason": "AGENTS.md §1 anti-P2W/WK3 policy forbids Job4 / fourthjob."
+      },
+      {
+        "job_id": 27,
+        "job_cs_name": "Sharpshooter",
+        "name_kr": "스트라이더",
+        "excluded_reason": "AGENTS.md §1 anti-P2W/WK3 policy forbids Job4 / fourthjob."
+      },
+      {
+        "job_id": 28,
+        "job_cs_name": "Beast_Keeper",
+        "name_kr": "비스트키퍼",
+        "excluded_reason": "AGENTS.md §1 anti-P2W/WK3 policy forbids Job4 / fourthjob."
+      }
+    ]
+  },
+  "hardcoded_quest_hooks": [
+    {
+      "quest_id": 4,
+      "quest_name": "Let's look at the info!",
+      "source_ref": "Handling.cs:1154-1165 (npcQuestTutorial, op 355)",
+      "effect": "Grants item 4414 (qty 1) once if player has active Quest 4 and does not yet own item 4414."
+    },
+    {
+      "quest_id": 9,
+      "quest_name": "Mining Guide II",
+      "source_ref": "Player.cs:1636 (MiningTicker)",
+      "effect": "61% chance per 30s mining tick to award quest item 1392 while Quest 9 is active."
+    }
+  ],
+  "mission_maps": {
+    "exact_mission_map_count": 15,
+    "mission_maps": [
+      {
+        "map_id": 10,
+        "name": "[Mission Map]",
+        "respawn_map_id": 39,
+        "respawn_map_name": "Francis Town",
+        "spawn_count": 65,
+        "portal_count": 1,
+        "entry_portals": [
+          {
+            "source_map_id": 109,
+            "source_map_name": "North Lab 9F",
+            "quest_id_condition": 247
+          }
+        ]
+      },
+      {
+        "map_id": 11,
+        "name": "[Mission Map]",
+        "respawn_map_id": 39,
+        "respawn_map_name": "Francis Town",
+        "spawn_count": 1,
+        "portal_count": 1,
+        "entry_portals": [
+          {
+            "source_map_id": 39,
+            "source_map_name": "Francis Town",
+            "quest_id_condition": 44
+          },
+          {
+            "source_map_id": 6,
+            "source_map_name": "Elgaill Training Field I",
+            "quest_id_condition": 12
+          }
+        ]
+      },
+      {
+        "map_id": 16,
+        "name": "[Mission Map]",
+        "respawn_map_id": 323,
+        "respawn_map_name": "Paviola Circus",
+        "spawn_count": 20,
+        "portal_count": 1,
+        "entry_portals": [
+          {
+            "source_map_id": 18,
+            "source_map_name": "Beehive I",
+            "quest_id_condition": 18
+          },
+          {
+            "source_map_id": 350,
+            "source_map_name": "Beehive Entrance",
+            "quest_id_condition": 96
+          }
+        ]
+      },
+      {
+        "map_id": 17,
+        "name": "[Mission Map]",
+        "respawn_map_id": 323,
+        "respawn_map_name": "Paviola Circus",
+        "spawn_count": 17,
+        "portal_count": 1,
+        "entry_portals": [
+          {
+            "source_map_id": 15,
+            "source_map_name": "Beehive IV",
+            "quest_id_condition": 19
+          },
+          {
+            "source_map_id": 354,
+            "source_map_name": "Beehive IV",
+            "quest_id_condition": 97
+          }
+        ]
+      },
+      {
+        "map_id": 27,
+        "name": "[Mission Map]",
+        "respawn_map_id": 39,
+        "respawn_map_name": "Francis Town",
+        "spawn_count": 52,
+        "portal_count": 1,
+        "entry_portals": []
+      },
+      {
+        "map_id": 41,
+        "name": "[Mission Map]",
+        "respawn_map_id": 303,
+        "respawn_map_name": "Elgaill Town",
+        "spawn_count": 6,
+        "portal_count": 1,
+        "entry_portals": [
+          {
+            "source_map_id": 30,
+            "source_map_name": "Elgaill Training Field II",
+            "quest_id_condition": 6
+          },
+          {
+            "source_map_id": 319,
+            "source_map_name": "Elgaill Hill III",
+            "quest_id_condition": 80
+          }
+        ]
+      },
+      {
+        "map_id": 45,
+        "name": "[Mission Map]",
+        "respawn_map_id": 303,
+        "respawn_map_name": "Elgaill Town",
+        "spawn_count": 17,
+        "portal_count": 1,
+        "entry_portals": [
+          {
+            "source_map_id": 319,
+            "source_map_name": "Elgaill Hill III",
+            "quest_id_condition": 83
+          },
+          {
+            "source_map_id": 77,
+            "source_map_name": "South Elgaill Forest",
+            "quest_id_condition": 26
+          }
+        ]
+      },
+      {
+        "map_id": 46,
+        "name": "[Mission Map]",
+        "respawn_map_id": 39,
+        "respawn_map_name": "Francis Town",
+        "spawn_count": 8,
+        "portal_count": 1,
+        "entry_portals": [
+          {
+            "source_map_id": 43,
+            "source_map_name": "Francis Lighthouse",
+            "quest_id_condition": 134
+          }
+        ]
+      },
+      {
+        "map_id": 47,
+        "name": "[Mission Map]",
+        "respawn_map_id": 39,
+        "respawn_map_name": "Francis Town",
+        "spawn_count": 10,
+        "portal_count": 1,
+        "entry_portals": [
+          {
+            "source_map_id": 122,
+            "source_map_name": "Indigenous Product Store",
+            "quest_id_condition": 144
+          }
+        ]
+      },
+      {
+        "map_id": 141,
+        "name": "[Mission Map]",
+        "respawn_map_id": 37,
+        "respawn_map_name": "Francis Dock I",
+        "spawn_count": 96,
+        "portal_count": 2,
+        "entry_portals": [
+          {
+            "source_map_id": 118,
+            "source_map_name": "Wreck",
+            "quest_id_condition": 211
+          },
+          {
+            "source_map_id": 54,
+            "source_map_name": "Wreck",
+            "quest_id_condition": 156
+          }
+        ]
+      },
+      {
+        "map_id": 148,
+        "name": "[Mission Map]",
+        "respawn_map_id": 57,
+        "respawn_map_name": "Hellen Town",
+        "spawn_count": 1,
+        "portal_count": 1,
+        "entry_portals": [
+          {
+            "source_map_id": 150,
+            "source_map_name": "Dordar",
+            "quest_id_condition": 0
+          },
+          {
+            "source_map_id": 172,
+            "source_map_name": "Road to Lamupel II",
+            "quest_id_condition": 0
+          }
+        ]
+      },
+      {
+        "map_id": 149,
+        "name": "[Mission Map]",
+        "respawn_map_id": 37,
+        "respawn_map_name": "Francis Dock I",
+        "spawn_count": 1,
+        "portal_count": 1,
+        "entry_portals": [
+          {
+            "source_map_id": 119,
+            "source_map_name": "Whale Grave I",
+            "quest_id_condition": 0
+          }
+        ]
+      },
+      {
+        "map_id": 181,
+        "name": "[Mission Map]",
+        "respawn_map_id": 39,
+        "respawn_map_name": "Francis Town",
+        "spawn_count": 50,
+        "portal_count": 1,
+        "entry_portals": [
+          {
+            "source_map_id": 132,
+            "source_map_name": "Mushroom Hill III",
+            "quest_id_condition": 174
+          }
+        ]
+      },
+      {
+        "map_id": 182,
+        "name": "[Mission Map]",
+        "respawn_map_id": 57,
+        "respawn_map_name": "Hellen Town",
+        "spawn_count": 9,
+        "portal_count": 1,
+        "entry_portals": [
+          {
+            "source_map_id": 157,
+            "source_map_name": "Hellen Kunta Square I",
+            "quest_id_condition": 226
+          }
+        ]
+      },
+      {
+        "map_id": 183,
+        "name": "[Mission Map]",
+        "respawn_map_id": 57,
+        "respawn_map_name": "Hellen Town",
+        "spawn_count": 32,
+        "portal_count": 1,
+        "entry_portals": [
+          {
+            "source_map_id": 212,
+            "source_map_name": "Everwood Lumberyard IV",
+            "quest_id_condition": 632
+          }
+        ]
+      }
+    ],
+    "additional_mission_named_maps": [
+      {
+        "map_id": 180,
+        "name": "[Mission]",
+        "respawn_map_id": 57,
+        "respawn_map_name": "Hellen Town",
+        "spawn_count": 12,
+        "portal_count": 1,
+        "entry_portals": [
+          {
+            "source_map_id": 57,
+            "source_map_name": "Hellen Town",
+            "quest_id_condition": 295
+          }
+        ]
+      }
+    ],
+    "all_is_mission_map_portals_count": 41,
+    "all_is_mission_map_portals": [
+      {
+        "source_map_id": 109,
+        "source_map_name": "North Lab 9F",
+        "target_map_id": 10,
+        "target_map_name": "[Mission Map]",
+        "quest_id_condition": 247,
+        "x": 506,
+        "y": 2438
+      },
+      {
+        "source_map_id": 118,
+        "source_map_name": "Wreck",
+        "target_map_id": 141,
+        "target_map_name": "[Mission Map]",
+        "quest_id_condition": 211,
+        "x": 816,
+        "y": 1490
+      },
+      {
+        "source_map_id": 119,
+        "source_map_name": "Whale Grave I",
+        "target_map_id": 149,
+        "target_map_name": "[Mission Map]",
+        "quest_id_condition": 0,
+        "x": 478,
+        "y": 1698
+      },
+      {
+        "source_map_id": 122,
+        "source_map_name": "Indigenous Product Store",
+        "target_map_id": 47,
+        "target_map_name": "[Mission Map]",
+        "quest_id_condition": 144,
+        "x": 1878,
+        "y": 544
+      },
+      {
+        "source_map_id": 132,
+        "source_map_name": "Mushroom Hill III",
+        "target_map_id": 181,
+        "target_map_name": "[Mission Map]",
+        "quest_id_condition": 174,
+        "x": 1347,
+        "y": 1002
+      },
+      {
+        "source_map_id": 15,
+        "source_map_name": "Beehive IV",
+        "target_map_id": 17,
+        "target_map_name": "[Mission Map]",
+        "quest_id_condition": 19,
+        "x": 2606,
+        "y": 2142
+      },
+      {
+        "source_map_id": 150,
+        "source_map_name": "Dordar",
+        "target_map_id": 148,
+        "target_map_name": "[Mission Map]",
+        "quest_id_condition": 0,
+        "x": 1864,
+        "y": 522
+      },
+      {
+        "source_map_id": 157,
+        "source_map_name": "Hellen Kunta Square I",
+        "target_map_id": 182,
+        "target_map_name": "[Mission Map]",
+        "quest_id_condition": 226,
+        "x": 766,
+        "y": 348
+      },
+      {
+        "source_map_id": 172,
+        "source_map_name": "Road to Lamupel II",
+        "target_map_id": 148,
+        "target_map_name": "[Mission Map]",
+        "quest_id_condition": 0,
+        "x": 4572,
+        "y": 2648
+      },
+      {
+        "source_map_id": 18,
+        "source_map_name": "Beehive I",
+        "target_map_id": 16,
+        "target_map_name": "[Mission Map]",
+        "quest_id_condition": 18,
+        "x": 1563,
+        "y": 788
+      },
+      {
+        "source_map_id": 203,
+        "source_map_name": "Hellen Office",
+        "target_map_id": 58,
+        "target_map_name": "Hellen",
+        "quest_id_condition": 0,
+        "x": 2299,
+        "y": 980
+      },
+      {
+        "source_map_id": 212,
+        "source_map_name": "Everwood Lumberyard IV",
+        "target_map_id": 183,
+        "target_map_name": "[Mission Map]",
+        "quest_id_condition": 632,
+        "x": 3066,
+        "y": 797
+      },
+      {
+        "source_map_id": 267,
+        "source_map_name": "",
+        "target_map_id": 0,
+        "target_map_name": "",
+        "quest_id_condition": 0,
+        "x": 1117,
+        "y": 181
+      },
+      {
+        "source_map_id": 30,
+        "source_map_name": "Elgaill Training Field II",
+        "target_map_id": 41,
+        "target_map_name": "[Mission Map]",
+        "quest_id_condition": 6,
+        "x": 2177,
+        "y": 1478
+      },
+      {
+        "source_map_id": 319,
+        "source_map_name": "Elgaill Hill III",
+        "target_map_id": 41,
+        "target_map_name": "[Mission Map]",
+        "quest_id_condition": 80,
+        "x": 837,
+        "y": 855
+      },
+      {
+        "source_map_id": 319,
+        "source_map_name": "Elgaill Hill III",
+        "target_map_id": 45,
+        "target_map_name": "[Mission Map]",
+        "quest_id_condition": 83,
+        "x": 4104,
+        "y": 818
+      },
+      {
+        "source_map_id": 320,
+        "source_map_name": "Elgaill Hill IV",
+        "target_map_id": 396,
+        "target_map_name": "Puma Habitat",
+        "quest_id_condition": 108,
+        "x": 7198,
+        "y": 874
+      },
+      {
+        "source_map_id": 339,
+        "source_map_name": "WonderPlus Meadow I",
+        "target_map_id": 397,
+        "target_map_name": "Forest of Control I",
+        "quest_id_condition": 0,
+        "x": 1900,
+        "y": 554
+      },
+      {
+        "source_map_id": 341,
+        "source_map_name": "WonderPlus Meadow III",
+        "target_map_id": 921,
+        "target_map_name": "Fenced-off Ground",
+        "quest_id_condition": 213,
+        "x": 876,
+        "y": 1259
+      },
+      {
+        "source_map_id": 350,
+        "source_map_name": "Beehive Entrance",
+        "target_map_id": 16,
+        "target_map_name": "[Mission Map]",
+        "quest_id_condition": 96,
+        "x": 747,
+        "y": 377
+      },
+      {
+        "source_map_id": 354,
+        "source_map_name": "Beehive IV",
+        "target_map_id": 17,
+        "target_map_name": "[Mission Map]",
+        "quest_id_condition": 97,
+        "x": 2606,
+        "y": 2142
+      },
+      {
+        "source_map_id": 358,
+        "source_map_name": "East Wind",
+        "target_map_id": 65,
+        "target_map_name": "Place of No Wind",
+        "quest_id_condition": 130,
+        "x": 5028,
+        "y": 1131
+      },
+      {
+        "source_map_id": 365,
+        "source_map_name": "Francis Docks II",
+        "target_map_id": 922,
+        "target_map_name": "Seaside Arena",
+        "quest_id_condition": 222,
+        "x": 1021,
+        "y": 883
+      },
+      {
+        "source_map_id": 365,
+        "source_map_name": "Francis Docks II",
+        "target_map_id": 920,
+        "target_map_name": "Beach Arena",
+        "quest_id_condition": 220,
+        "x": 1336,
+        "y": 709
+      },
+      {
+        "source_map_id": 369,
+        "source_map_name": "Temple Roof",
+        "target_map_id": 59,
+        "target_map_name": "Francis",
+        "quest_id_condition": 0,
+        "x": 1535,
+        "y": 631
+      },
+      {
+        "source_map_id": 381,
+        "source_map_name": "Cactus Forest I",
+        "target_map_id": 900,
+        "target_map_name": "[Event]",
+        "quest_id_condition": 141,
+        "x": 3042,
+        "y": 397
+      },
+      {
+        "source_map_id": 387,
+        "source_map_name": "Night Market II",
+        "target_map_id": 398,
+        "target_map_name": "Scoundrel's Barricades",
+        "quest_id_condition": 202,
+        "x": 3798,
+        "y": 1247
+      },
+      {
+        "source_map_id": 39,
+        "source_map_name": "Francis Town",
+        "target_map_id": 11,
+        "target_map_name": "[Mission Map]",
+        "quest_id_condition": 44,
+        "x": 3560,
+        "y": 1017
+      },
+      {
+        "source_map_id": 39,
+        "source_map_name": "Francis Town",
+        "target_map_id": 991,
+        "target_map_name": "[Guild War]",
+        "quest_id_condition": 0,
+        "x": 1824,
+        "y": 444
+      },
+      {
+        "source_map_id": 399,
+        "source_map_name": "Battlefield",
+        "target_map_id": 991,
+        "target_map_name": "[Guild War]",
+        "quest_id_condition": 0,
+        "x": 819,
+        "y": 554
+      },
+      {
+        "source_map_id": 43,
+        "source_map_name": "Francis Lighthouse",
+        "target_map_id": 46,
+        "target_map_name": "[Mission Map]",
+        "quest_id_condition": 134,
+        "x": 3844,
+        "y": 877
+      },
+      {
+        "source_map_id": 44,
+        "source_map_name": "Temple Entrance",
+        "target_map_id": 59,
+        "target_map_name": "Francis",
+        "quest_id_condition": 0,
+        "x": 1052,
+        "y": 219
+      },
+      {
+        "source_map_id": 54,
+        "source_map_name": "Wreck",
+        "target_map_id": 141,
+        "target_map_name": "[Mission Map]",
+        "quest_id_condition": 156,
+        "x": 160,
+        "y": 1976
+      },
+      {
+        "source_map_id": 566,
+        "source_map_name": "Pruneus Lab",
+        "target_map_id": 580,
+        "target_map_name": "Pruneus Room",
+        "quest_id_condition": 713,
+        "x": 3939,
+        "y": 3649
+      },
+      {
+        "source_map_id": 566,
+        "source_map_name": "Pruneus Lab",
+        "target_map_id": 580,
+        "target_map_name": "Pruneus Room",
+        "quest_id_condition": 0,
+        "x": 3851,
+        "y": 3699
+      },
+      {
+        "source_map_id": 57,
+        "source_map_name": "Hellen Town",
+        "target_map_id": 180,
+        "target_map_name": "[Mission]",
+        "quest_id_condition": 295,
+        "x": 4889,
+        "y": 1341
+      },
+      {
+        "source_map_id": 6,
+        "source_map_name": "Elgaill Training Field I",
+        "target_map_id": 11,
+        "target_map_name": "[Mission Map]",
+        "quest_id_condition": 12,
+        "x": 2031,
+        "y": 996
+      },
+      {
+        "source_map_id": 60,
+        "source_map_name": "Top Tier of Temple",
+        "target_map_id": 167,
+        "target_map_name": "Abeldras' Nest",
+        "quest_id_condition": 0,
+        "x": 591,
+        "y": 359
+      },
+      {
+        "source_map_id": 66,
+        "source_map_name": "Wind Cave IV",
+        "target_map_id": 65,
+        "target_map_name": "Place of No Wind",
+        "quest_id_condition": 30,
+        "x": 5028,
+        "y": 1131
+      },
+      {
+        "source_map_id": 77,
+        "source_map_name": "South Elgaill Forest",
+        "target_map_id": 45,
+        "target_map_name": "[Mission Map]",
+        "quest_id_condition": 26,
+        "x": 891,
+        "y": 944
+      },
+      {
+        "source_map_id": 901,
+        "source_map_name": "[Event Map]",
+        "target_map_id": 900,
+        "target_map_name": "[Event]",
+        "quest_id_condition": 0,
+        "x": 721,
+        "y": 292
+      }
+    ],
+    "instance_rules": {
+      "mob_respawn_enabled": false,
+      "source_ref": "Map.cs:89 (`MapName == \"[Mission Map]\"` disables respawn)",
+      "party_shared_instance": true,
+      "validate_portal_quest_id_condition": true,
+      "cleanup_when_empty": true,
+      "wk3r_bugs_to_avoid": [
+        "Handling.cs:651-668: party loop without break instantiated multiple Map objects per member.",
+        "Map.cs:69,89: dead mobs stay in NPCsToSpawn forever while respawn is disabled, keeping Active=true permanently (memory/goroutine leak).",
+        "Portal.cs:39 / RoundDataReader.cs:1897: questIdCondition was loaded but never checked in MapChange."
+      ]
+    }
+  },
+  "death_and_revive": {
+    "source_ref": "Handling.cs:3767-3808, 4025-4033; RoundDataReader.cs:1922; Map.cs:104-110",
+    "player_death_rules": {
+      "broadcast_death_once": true,
+      "wk3r_double_death_bug": "Handling.cs:3778 and 3801 both broadcast PlayerDeath (op 51).",
+      "clear_mob_targets_on_player_death_or_leave": true
+    },
+    "player_revive_rules": {
+      "require_health_equals_zero": true,
+      "ignore_client_map_id": true,
+      "destination_source": "current_map.header.respawn_map_id (fallback 39 Francis Town if 0; tutorial 300-302 respawns at (50, 390))",
+      "restore_hp_percent": 100,
+      "restore_mp_percent": 100,
+      "wk3r_exploit_fixed": "Handling.cs:4025-4033 trusted client mapid without checking Health==0 (arbitrary global teleport + full heal)."
+    },
+    "mob_combat_respawn": {
+      "respawn_seconds": 60,
+      "disabled_on_mission_maps": true,
+      "reset_position_to_spawn": true,
+      "clear_target_on_respawn": true,
+      "note": "6000s in Map.cs:316 only triggers on GM /kill and /killall, never in normal combat (Handling.cs:3769 sets 60f)."
+    },
+    "respawn_map_id_summary": {
+      "total_parsed_maps": 402,
+      "maps_with_valid_respawn_map_id": 400,
+      "maps_with_zero_respawn_map_id": [
+        {
+          "map_id": 300,
+          "name": "Tutorial"
+        },
+        {
+          "map_id": 35,
+          "name": "Dierona Temple"
+        }
+      ],
+      "fallback_respawn_map_id": 39,
+      "fallback_respawn_map_name": "Francis Town",
+      "tutorial_maps_override": {
+        "map_ids": [
+          300,
+          301,
+          302
+        ],
+        "spawn_x": 50,
+        "spawn_y": 390,
+        "source_ref": "Handling.cs:643-647, 703-707"
+      },
+      "top_respawn_hubs": [
+        {
+          "respawn_map_id": 39,
+          "map_name": "Francis Town",
+          "maps_pointing_here": 96
+        },
+        {
+          "respawn_map_id": 57,
+          "map_name": "Hellen Town",
+          "maps_pointing_here": 76
+        },
+        {
+          "respawn_map_id": 5,
+          "map_name": "Elgaill Town",
+          "maps_pointing_here": 60
+        },
+        {
+          "respawn_map_id": 303,
+          "map_name": "Elgaill Town",
+          "maps_pointing_here": 40
+        },
+        {
+          "respawn_map_id": 222,
+          "map_name": "Yafkun Campsite",
+          "maps_pointing_here": 32
+        },
+        {
+          "respawn_map_id": 385,
+          "map_name": "WonderPlus",
+          "maps_pointing_here": 32
+        },
+        {
+          "respawn_map_id": 323,
+          "map_name": "Paviola Circus",
+          "maps_pointing_here": 28
+        },
+        {
+          "respawn_map_id": 37,
+          "map_name": "Francis Dock I",
+          "maps_pointing_here": 18
+        },
+        {
+          "respawn_map_id": 197,
+          "map_name": "Nagpha Swamp",
+          "maps_pointing_here": 16
+        },
+        {
+          "respawn_map_id": 0,
+          "map_name": "",
+          "maps_pointing_here": 2
+        },
+        {
+          "respawn_map_id": 301,
+          "map_name": "Mooke's House",
+          "maps_pointing_here": 2
+        }
+      ]
+    }
+  },
+  "audit_notes": {
+    "npcs_json": {
+      "status": "INTACT_ALL_20_DROPS_VERIFIED_STEP4_FIXED",
+      "us2010_count": 652,
+      "npcs_json_count": 652,
+      "wk3r_count": 657,
+      "wk3r_extra_npc_ids": [
+        676,
+        677,
+        678,
+        679,
+        680
+      ],
+      "truncated_20th_drop_count_us2010": 0,
+      "num4_bug_analysis": "RoundDataReader.cs:2207 initialized num4=4 instead of 0 and added a compensating ReadUInt32() at L2220, which shifted DropChances/DropAmount by +4B whenever num_drops==20. Previously extract_game_data.py:718 clamped nd=min(num_drops, 19), truncating the 20th drop slot on NPC 153 (Haechi: item 1903 @ 40%) and NPC 196 (Ore: item 1126 in US10 / item 396 @ 80% in wk3r). FIXED (Step 4): extract_game_data.py now reads nd=min(num_drops, 20) directly at fixed offsets o+208/o+288/o+368, preserving all 20 drops on both NPC 153 and NPC 196 without any +4B shift.",
+      "affected_npcs_us2010": [
+        {
+          "npc_id": 153,
+          "name": "Haechi",
+          "num_drops": 20,
+          "missing_20th_drop": {
+            "item_id": 1903,
+            "item_name": "µå·¡°ï 6¼º¾Ë",
+            "chance": 40,
+            "amount": 1
+          },
+          "drops_in_npcs_json": 20
+        },
+        {
+          "npc_id": 196,
+          "name": "Ore",
+          "num_drops": 20,
+          "missing_20th_drop": {
+            "item_id": 1126,
+            "item_name": "Gold Bar",
+            "chance": 0,
+            "amount": 1
+          },
+          "drops_in_npcs_json": 20
+        }
+      ],
+      "affected_npcs_wk3r": [
+        {
+          "npc_id": 153,
+          "name": "Haechi",
+          "num_drops": 20,
+          "missing_20th_drop": {
+            "item_id": 1903,
+            "item_name": "µå·¡°ï 6¼º¾Ë",
+            "chance": 40,
+            "amount": 1
+          },
+          "drops_in_npcs_json": 20
+        },
+        {
+          "npc_id": 196,
+          "name": "Ore",
+          "num_drops": 20,
+          "missing_20th_drop": {
+            "item_id": 396,
+            "item_name": "Ruby Ore",
+            "chance": 80,
+            "amount": 1
+          },
+          "drops_in_npcs_json": 20
+        }
+      ]
+    },
+    "skills_json": {
+      "status": "INTACT_ALL_OFFSETS_VERIFIED",
+      "us2010_count": 724,
+      "skills_json_count": 724,
+      "wk3r_count": 575,
+      "in_us2010_not_wk3r": 153,
+      "in_wk3r_not_us2010": [
+        496,
+        497,
+        498,
+        499
+      ],
+      "wk3r_only_note": "IDs 496..499 are Korean seasonal event food buffs, not class skills.",
+      "max_req_job": 20,
+      "job4_skills_present": false,
+      "rest_skill_sid_41_verified": true,
+      "offset_verification": "All 19 header/tail offsets and 94 level-scaling arrays match RoundDataReader.cs:1567-1803 exactly."
+    },
+    "quests_subsct_json": {
+      "status": "MAPS_INTACT_AND_SUBSCT1_CLEAN_STEP4_FIXED",
+      "us_subsct1_chunks": 50,
+      "us_merged_quests": 697,
+      "contains_mission_gifts_inline": true,
+      "inline_mission_gifts_count": 697,
+      "inline_mission_gifts_missing_fields": [
+        "choose_items amounts (o+62..o+78)",
+        "mission_map_unlock_id (trailing cnt*16B table)",
+        "wk3r 26 extra gift records (649..696)"
+      ],
+      "contains_part_time_quests": true,
+      "inline_part_time_count": 2,
+      "maps_120_166_994_399_skipped": false,
+      "maps_120_166_994_399_details": {
+        "120": {
+          "present_in_quests_subsct": true,
+          "quest_count": 0,
+          "dialogue_marker_count": 1
+        },
+        "166": {
+          "present_in_quests_subsct": true,
+          "quest_count": 0,
+          "dialogue_marker_count": 2
+        },
+        "994": {
+          "present_in_quests_subsct": true,
+          "quest_count": 0,
+          "dialogue_marker_count": 2
+        },
+        "399": {
+          "present_in_quests_subsct": true,
+          "quest_count": 0,
+          "dialogue_marker_count": 5
+        }
+      },
+      "why_rounddatareader_skipped_them": "Chunks 120, 166, 994, 399 contain 0 quest blocks (03 C1) and only NPC dialogue blocks (03 C0). RoundDataReader.Work() L2407 loops without EOF check until finding 03 C1, so it crashed on those 4 maps. extract_game_data.py did NOT skip them and extracted their NPC dialogues cleanly.",
+      "subsct2_fallback_pollution_count": 0,
+      "subsct2_fallback_polluted_quests": [],
+      "deliver_item_pollution_count": 0,
+      "deliver_item_polluted_quests": [],
+      "cdcd_52685_occurrences_count": 0,
+      "subsct2_fallback_bug_note": "FIXED (Step 4): extract_game_data.py now trusts SubSct1 whenever a quest exists in SubSct1 (even when items_required/monsters_required is legitimately []) and gates SubSct2[572:574] deliver_item_id on delivery_quest==true, reducing SubSct2 ASCII/0xCDCD (52685) pollution from 7 quests in req lists (Q9, Q96, Q625, Q626, Q628, Q630, Q639) and 8 non-delivery quests in deliver_item_id (Q4, Q9, Q96, Q625, Q626, Q628, Q630, Q639) to 0 (preserving 61/61 valid delivery quests). Go loader contract remains: always trust SubSct1 when present (matching RoundDataReader.cs:2563-2569)."
+    }
+  }
+}

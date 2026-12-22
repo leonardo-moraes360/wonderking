@@ -1,0 +1,67 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://scripts/entities/scarecrow_mob.gd" id="1_script"]
+[ext_resource type="SpriteFrames" path="res://assets/npcs/mob_scarecrow_anim.tres" id="2_frames"]
+[ext_resource type="FontFile" path="res://assets/fonts/bitmap/font_dmg_normal.fnt" id="3_font_dmg_normal"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_mob"]
+size = Vector2(68, 98)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_mob_hp"]
+bg_color = Color(0.9, 0.2, 0.16, 1)
+
+[node name="ScarecrowMob" type="Area2D"]
+collision_layer = 8
+collision_mask = 0
+script = ExtResource("1_script")
+
+[node name="MobSprite" type="AnimatedSprite2D" parent="."]
+unique_name_in_owner = true
+position = Vector2(0, -56)
+sprite_frames = ExtResource("2_frames")
+animation = &"idle"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+unique_name_in_owner = true
+position = Vector2(0, -49)
+shape = SubResource("RectangleShape2D_mob")
+
+[node name="HpBar" type="ProgressBar" parent="."]
+unique_name_in_owner = true
+offset_left = -36.0
+offset_top = -114.0
+offset_right = 36.0
+offset_bottom = -104.0
+theme_override_styles/fill = SubResource("StyleBoxFlat_mob_hp")
+max_value = 40.0
+value = 40.0
+show_percentage = false
+
+[node name="NameLabel" type="Label" parent="."]
+unique_name_in_owner = true
+offset_left = -64.0
+offset_top = 4.0
+offset_right = 64.0
+offset_bottom = 24.0
+theme_override_colors/font_color = Color(1, 0.85, 0.65, 1)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 11
+text = "Espantalho (Nv.1)"
+horizontal_alignment = 1
+
+[node name="HitLabel" type="Label" parent="."]
+unique_name_in_owner = true
+visible = false
+texture_filter = 1
+offset_left = -52.0
+offset_top = -134.0
+offset_right = 52.0
+offset_bottom = -98.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0)
+theme_override_constants/outline_size = 0
+theme_override_fonts/font = ExtResource("3_font_dmg_normal")
+theme_override_font_sizes/font_size = 32
+text = "15"
+horizontal_alignment = 1
+vertical_alignment = 1

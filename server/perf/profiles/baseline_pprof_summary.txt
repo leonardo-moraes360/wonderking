@@ -1,0 +1,553 @@
+=== BASELINE PPROF SUMMARY ===
+
+>>> [broadcast] CPU -top -cum (top 15) <<<
+File: world.test
+Build ID: 5e31991e25f3157fa0e3086e393cdb6174c8690e
+Type: cpu
+Time: 2026-12-21 15:41:13 -03
+Duration: 1.68s, Total samples = 1.94s (115.43%)
+Showing nodes accounting for 0.44s, 22.68% of 1.94s total
+Showing top 15 nodes out of 178
+      flat  flat%   sum%        cum   cum%
+     0.01s  0.52%  0.52%      1.59s 81.96%  wonder-world/server/internal/world.(*MapRoom).run
+         0     0%  0.52%      1.55s 79.90%  wonder-world/server/internal/world.(*MapRoom).broadcastExcept
+         0     0%  0.52%      1.55s 79.90%  wonder-world/server/internal/world.(*MapRoom).safeExec
+         0     0%  0.52%      1.55s 79.90%  wonder-world/server/internal/world.BenchmarkMapRoomBroadcastFanout_50Players.func2.(*MapRoom).HandleMove.1
+     0.01s  0.52%  1.03%      1.53s 78.87%  wonder-world/server/internal/world.(*Session).Send
+         0     0%  1.03%      1.41s 72.68%  wonder-world/server/internal/protocol.MarshalEnvelope
+     0.02s  1.03%  2.06%      1.36s 70.10%  encoding/json.Marshal
+     0.01s  0.52%  2.58%      1.24s 63.92%  encoding/json.(*encodeState).marshal
+         0     0%  2.58%      1.21s 62.37%  encoding/json.(*encodeState).reflectValue
+     0.08s  4.12%  6.70%      1.19s 61.34%  encoding/json.structEncoder.encode
+         0     0%  6.70%      0.56s 28.87%  encoding/json.condAddrEncoder.encode
+         0     0%  6.70%      0.56s 28.87%  encoding/json.marshalerEncoder
+     0.29s 14.95% 21.65%      0.52s 26.80%  encoding/json.appendCompact
+     0.02s  1.03% 22.68%      0.29s 14.95%  encoding/json.floatEncoder.encode
+         0     0% 22.68%      0.24s 12.37%  internal/strconv.AppendFloat (inline)
+>>> [broadcast] MEM -alloc_space (top 12) <<<
+File: world.test
+Build ID: 5e31991e25f3157fa0e3086e393cdb6174c8690e
+Type: alloc_space
+Time: 2026-12-21 15:41:14 -03
+Showing nodes accounting for 630.68MB, 98.41% of 640.84MB total
+Dropped 76 nodes (cum <= 3.20MB)
+Showing top 12 nodes out of 35
+      flat  flat%   sum%        cum   cum%
+  490.56MB 76.55% 76.55%   491.06MB 76.63%  encoding/json.Marshal
+      92MB 14.36% 90.91%   583.06MB 90.98%  wonder-world/server/internal/protocol.MarshalEnvelope
+   15.73MB  2.45% 93.36%    15.73MB  2.45%  os.readFileContents
+   11.85MB  1.85% 95.21%    11.85MB  1.85%  reflect.growslice
+    5.02MB  0.78% 95.99%     5.02MB  0.78%  runtime.mallocgc
+       5MB  0.78% 96.77%        5MB  0.78%  wonder-world/server/internal/world.(*MapRoom).Do (inline)
+    3.51MB  0.55% 97.32%    32.55MB  5.08%  wonder-world/server/internal/data.loadCanonicalBundle
+    3.50MB  0.55% 97.87%     8.50MB  1.33%  wonder-world/server/internal/world.(*MapRoom).HandleMove
+    3.50MB  0.55% 98.41%   586.56MB 91.53%  wonder-world/server/internal/world.BenchmarkMapRoomBroadcastFanout_50Players.func2.(*MapRoom).HandleMove.1
+         0     0% 98.41%    12.35MB  1.93%  encoding/json.(*decodeState).array
+         0     0% 98.41%    13.86MB  2.16%  encoding/json.(*decodeState).object
+         0     0% 98.41%    13.86MB  2.16%  encoding/json.(*decodeState).unmarshal
+>>> [broadcast] MEM -alloc_objects (top 12) <<<
+File: world.test
+Build ID: 5e31991e25f3157fa0e3086e393cdb6174c8690e
+Type: alloc_objects
+Time: 2026-12-21 15:41:14 -03
+Showing nodes accounting for 6495877, 98.70% of 6581504 total
+Dropped 85 nodes (cum <= 32907)
+Showing top 12 nodes out of 26
+      flat  flat%   sum%        cum   cum%
+   4311302 65.51% 65.51%    4311410 65.51%  encoding/json.Marshal
+   2009862 30.54% 96.04%    6321272 96.05%  wonder-world/server/internal/protocol.MarshalEnvelope
+     46816  0.71% 96.76%      46816  0.71%  wonder-world/server/internal/world.(*MapRoom).Do (inline)
+     45878   0.7% 97.45%    6367150 96.74%  wonder-world/server/internal/world.BenchmarkMapRoomBroadcastFanout_50Players.func2.(*MapRoom).HandleMove.1
+     38232  0.58% 98.03%      85048  1.29%  wonder-world/server/internal/world.(*MapRoom).HandleMove
+     34627  0.53% 98.56%      34627  0.53%  runtime.mallocgc
+      7671  0.12% 98.68%      55304  0.84%  wonder-world/server/internal/data.loadCanonicalBundle
+      1489 0.023% 98.70%      37534  0.57%  runtime/pprof.newProfileBuilder
+         0     0% 98.70%      35209  0.53%  encoding/json.(*decodeState).array
+         0     0% 98.70%      47127  0.72%  encoding/json.(*decodeState).object
+         0     0% 98.70%      47127  0.72%  encoding/json.(*decodeState).unmarshal
+         0     0% 98.70%      47127  0.72%  encoding/json.(*decodeState).value
+
+>>> [tick] CPU -top -cum (top 15) <<<
+File: world.test
+Build ID: 5e31991e25f3157fa0e3086e393cdb6174c8690e
+Type: cpu
+Time: 2026-12-21 15:41:14 -03
+Duration: 1.30s, Total samples = 1.63s (125.16%)
+Showing nodes accounting for 0.70s, 42.94% of 1.63s total
+Showing top 15 nodes out of 123
+      flat  flat%   sum%        cum   cum%
+     0.01s  0.61%  0.61%      1.14s 69.94%  wonder-world/server/internal/world.(*MapRoom).run
+         0     0%  0.61%      0.99s 60.74%  wonder-world/server/internal/world.(*MapRoom).safeExec
+     0.06s  3.68%  4.29%      0.99s 60.74%  wonder-world/server/internal/world.(*MapRoom).tick
+         0     0%  4.29%      0.99s 60.74%  wonder-world/server/internal/world.BenchmarkMapRoomTick_100Players_100Mobs.(*MapRoom).TickAt.func2
+     0.38s 23.31% 27.61%      0.67s 41.10%  wonder-world/server/internal/world.(*MapRoom).tickPlayerLocked
+         0     0% 27.61%      0.31s 19.02%  runtime.schedule
+     0.01s  0.61% 28.22%      0.30s 18.40%  runtime.findRunnable
+         0     0% 28.22%      0.26s 15.95%  runtime.mcall
+         0     0% 28.22%      0.25s 15.34%  runtime.park_m
+     0.19s 11.66% 39.88%      0.19s 11.66%  runtime.futex
+     0.04s  2.45% 42.33%      0.18s 11.04%  runtime.mapIterNext
+         0     0% 42.33%      0.17s 10.43%  runtime.stopm
+         0     0% 42.33%      0.17s 10.43%  testing.(*B).runN
+     0.01s  0.61% 42.94%      0.17s 10.43%  wonder-world/server/internal/world.BenchmarkMapRoomTick_100Players_100Mobs
+         0     0% 42.94%      0.16s  9.82%  runtime.mPark (inline)
+>>> [tick] MEM -alloc_space (top 12) <<<
+File: world.test
+Build ID: 5e31991e25f3157fa0e3086e393cdb6174c8690e
+Type: alloc_space
+Time: 2026-12-21 15:41:16 -03
+Showing nodes accounting for 85.04MB, 96.04% of 88.54MB total
+Showing top 12 nodes out of 79
+      flat  flat%   sum%        cum   cum%
+   21.50MB 24.28% 24.28%    21.50MB 24.28%  wonder-world/server/internal/world.(*MapRoom).Do (inline)
+   16.43MB 18.56% 42.84%    16.43MB 18.56%  reflect.growslice
+   16.14MB 18.23% 61.07%    16.14MB 18.23%  os.readFileContents
+    9.75MB 11.01% 72.08%    13.77MB 15.56%  wonder-world/server/internal/world.newBenchSession
+    5.50MB  6.21% 78.29%       27MB 30.50%  wonder-world/server/internal/world.(*MapRoom).TickAt
+    4.51MB  5.10% 83.39%     4.51MB  5.10%  runtime.mallocgc
+    4.02MB  4.55% 87.94%     4.02MB  4.55%  wonder-world/server/internal/world.newSession (inline)
+    2.50MB  2.82% 90.76%    38.04MB 42.96%  wonder-world/server/internal/data.loadCanonicalBundle
+       2MB  2.26% 93.02%        2MB  2.26%  encoding/json.(*decodeState).literalStore
+    1.16MB  1.31% 94.33%     1.16MB  1.31%  runtime/pprof.StartCPUProfile
+    0.88MB     1% 95.32%     1.52MB  1.71%  compress/flate.NewWriter
+    0.64MB  0.72% 96.04%     0.64MB  0.72%  compress/flate.(*compressor).init
+>>> [tick] MEM -alloc_objects (top 12) <<<
+File: world.test
+Build ID: 5e31991e25f3157fa0e3086e393cdb6174c8690e
+Type: alloc_objects
+Time: 2026-12-21 15:41:16 -03
+Showing nodes accounting for 582297, 99.81% of 583395 total
+Dropped 28 nodes (cum <= 2916)
+Showing top 12 nodes out of 51
+      flat  flat%   sum%        cum   cum%
+    201310 34.51% 34.51%     201310 34.51%  wonder-world/server/internal/world.(*MapRoom).Do (inline)
+    120154 20.60% 55.10%     321464 55.10%  wonder-world/server/internal/world.(*MapRoom).TickAt
+     87725 15.04% 70.14%      87725 15.04%  reflect.growslice
+     52975  9.08% 79.22%      52975  9.08%  encoding/json.(*decodeState).literalStore
+     34594  5.93% 85.15%      34594  5.93%  runtime.mallocgc
+     32768  5.62% 90.77%      37429  6.42%  wonder-world/server/internal/world.(*MapRoom).run
+     21845  3.74% 94.51%     165822 28.42%  encoding/json.(*decodeState).object
+     10923  1.87% 96.38%      10923  1.87%  testing.(*B).ResetTimer
+      7624  1.31% 97.69%     173514 29.74%  wonder-world/server/internal/data.loadCanonicalBundle
+      5461  0.94% 98.63%       5461  0.94%  runtime/pprof.allFrames
+      3641  0.62% 99.25%       4661   0.8%  wonder-world/server/internal/world.makeBenchPlayerEntity
+      3277  0.56% 99.81%       3277  0.56%  encoding/json.typeFields
+
+>>> [snapshot] CPU -top -cum (top 15) <<<
+File: world.test
+Build ID: 5e31991e25f3157fa0e3086e393cdb6174c8690e
+Type: cpu
+Time: 2026-12-21 15:41:16 -03
+Duration: 1.25s, Total samples = 1470ms (117.96%)
+Showing nodes accounting for 610ms, 41.50% of 1470ms total
+Showing top 15 nodes out of 155
+      flat  flat%   sum%        cum   cum%
+         0     0%     0%     1210ms 82.31%  testing.(*B).runN
+         0     0%     0%     1210ms 82.31%  wonder-world/server/internal/world.BenchmarkBuildSnapshot_50Players_50Mobs
+         0     0%     0%     1120ms 76.19%  testing.(*B).launch
+         0     0%     0%     1110ms 75.51%  encoding/json.Marshal
+         0     0%     0%     1110ms 75.51%  wonder-world/server/internal/protocol.MarshalEnvelope
+         0     0%     0%     1070ms 72.79%  encoding/json.(*encodeState).marshal
+         0     0%     0%     1070ms 72.79%  encoding/json.(*encodeState).reflectValue
+      50ms  3.40%  3.40%     1070ms 72.79%  encoding/json.structEncoder.encode
+     400ms 27.21% 30.61%      740ms 50.34%  encoding/json.appendCompact
+         0     0% 30.61%      740ms 50.34%  encoding/json.condAddrEncoder.encode
+         0     0% 30.61%      740ms 50.34%  encoding/json.marshalerEncoder
+         0     0% 30.61%      330ms 22.45%  encoding/json.arrayEncoder.encode
+         0     0% 30.61%      330ms 22.45%  encoding/json.sliceEncoder.encode
+     160ms 10.88% 41.50%      160ms 10.88%  encoding/json.stateInString
+         0     0% 41.50%      150ms 10.20%  runtime.systemstack
+>>> [snapshot] MEM -alloc_space (top 12) <<<
+File: world.test
+Build ID: 5e31991e25f3157fa0e3086e393cdb6174c8690e
+Type: alloc_space
+Time: 2026-12-21 15:41:17 -03
+Showing nodes accounting for 634.43MB, 96.20% of 659.51MB total
+Dropped 71 nodes (cum <= 3.30MB)
+Showing top 12 nodes out of 45
+      flat  flat%   sum%        cum   cum%
+  416.65MB 63.18% 63.18%   421.19MB 63.86%  encoding/json.Marshal
+   74.67MB 11.32% 74.50%   108.17MB 16.40%  wonder-world/server/internal/world.(*MapRoom).snapshotOthers
+   54.42MB  8.25% 82.75%    55.42MB  8.40%  wonder-world/server/internal/world.(*MapRoom).snapshotNPCs
+   17.50MB  2.65% 85.40%       33MB  5.00%  wonder-world/server/internal/world.(*PlayerEntity).toRemoteState
+      16MB  2.43% 87.83%       16MB  2.43%  wonder-world/server/internal/world.activeBuffsToProtocol
+   15.74MB  2.39% 90.21%    15.74MB  2.39%  os.readFileContents
+   14.32MB  2.17% 92.39%    14.32MB  2.17%  reflect.growslice
+    7.50MB  1.14% 93.52%   465.75MB 70.62%  wonder-world/server/internal/world.BenchmarkBuildSnapshot_50Players_50Mobs
+    5.51MB  0.83% 94.36%     7.01MB  1.06%  wonder-world/server/internal/world.(*MapRoom).snapshotDrops
+    5.02MB  0.76% 95.12%     5.02MB  0.76%  runtime.mallocgc
+    4.10MB  0.62% 95.74%     5.11MB  0.77%  wonder-world/server/internal/world.newBenchSession
+       3MB  0.46% 96.20%    34.52MB  5.23%  wonder-world/server/internal/data.loadCanonicalBundle
+>>> [snapshot] MEM -alloc_objects (top 12) <<<
+File: world.test
+Build ID: 5e31991e25f3157fa0e3086e393cdb6174c8690e
+Type: alloc_objects
+Time: 2026-12-21 15:41:17 -03
+Showing nodes accounting for 1297553, 92.14% of 1408316 total
+Dropped 75 nodes (cum <= 7041)
+Showing top 12 nodes out of 41
+      flat  flat%   sum%        cum   cum%
+    524303 37.23% 37.23%     524303 37.23%  wonder-world/server/internal/world.activeBuffsToProtocol
+    382310 27.15% 64.38%     890229 63.21%  wonder-world/server/internal/world.(*PlayerEntity).toRemoteState
+     60076  4.27% 68.64%     135445  9.62%  wonder-world/server/internal/world.(*PlayerEntity).toSelfState
+     45877  3.26% 71.90%      45877  3.26%  wonder-world/server/internal/world.itemInstancesToProtocol
+     43692  3.10% 75.00%      75187  5.34%  internal/reflectlite.Swapper
+     43691  3.10% 78.10%      43691  3.10%  reflect.unsafe_New
+     36694  2.61% 80.71%     223341 15.86%  wonder-world/server/internal/world.BenchmarkBuildSnapshot_50Players_50Mobs
+     34916  2.48% 83.19%      34916  2.48%  reflect.growslice
+     32768  2.33% 85.52%      65536  4.65%  encoding/json.(*decodeState).literalStore
+     31676  2.25% 87.76%      51338  3.65%  wonder-world/server/internal/world.(*MapRoom).buildQuestProgressList
+     31495  2.24% 90.00%      31495  2.24%  internal/reflectlite.unsafe_New
+     30055  2.13% 92.14%     931207 66.12%  wonder-world/server/internal/world.(*MapRoom).snapshotOthers
+
+>>> [party] CPU -top -cum (top 15) <<<
+File: world.test
+Build ID: 5e31991e25f3157fa0e3086e393cdb6174c8690e
+Type: cpu
+Time: 2026-12-21 15:41:17 -03
+Duration: 1.42s, Total samples = 1670ms (117.57%)
+Showing nodes accounting for 0, 0% of 1670ms total
+Showing top 15 nodes out of 382
+      flat  flat%   sum%        cum   cum%
+         0     0%     0%     1220ms 73.05%  wonder-world/server/internal/world.(*MapRoom).killMobLocked
+         0     0%     0%     1220ms 73.05%  wonder-world/server/internal/world.(*MapRoom).run
+         0     0%     0%     1220ms 73.05%  wonder-world/server/internal/world.(*MapRoom).safeExec
+         0     0%     0%     1220ms 73.05%  wonder-world/server/internal/world.BenchmarkPartyExpSplit_4Players.func2
+         0     0%     0%     1200ms 71.86%  wonder-world/server/internal/world.(*World).partyExpSplitHook
+         0     0%     0%     1180ms 70.66%  wonder-world/server/internal/store.(*Store).SaveCharacter
+         0     0%     0%     1170ms 70.06%  wonder-world/server/internal/store.(*Store).withWriteTx
+         0     0%     0%     1140ms 68.26%  database/sql.withLock
+         0     0%     0%     1100ms 65.87%  wonder-world/server/internal/store.(*Store).SaveCharacter.func1
+         0     0%     0%      930ms 55.69%  database/sql.(*DB).execDC
+         0     0%     0%      930ms 55.69%  database/sql.(*DB).execDC.func2
+         0     0%     0%      930ms 55.69%  database/sql.(*Tx).ExecContext
+         0     0%     0%      910ms 54.49%  database/sql.ctxDriverExec
+         0     0%     0%      910ms 54.49%  modernc.org/sqlite.(*conn).ExecContext
+         0     0%     0%      910ms 54.49%  modernc.org/sqlite.(*conn).exec
+>>> [party] MEM -alloc_space (top 12) <<<
+File: world.test
+Build ID: 5e31991e25f3157fa0e3086e393cdb6174c8690e
+Type: alloc_space
+Time: 2026-12-21 15:41:18 -03
+Showing nodes accounting for 324.18MB, 90.12% of 359.73MB total
+Dropped 63 nodes (cum <= 1.80MB)
+Showing top 12 nodes out of 85
+      flat  flat%   sum%        cum   cum%
+     192MB 53.37% 53.37%   192.50MB 53.51%  golang.org/x/crypto/argon2.initBlocks
+   28.02MB  7.79% 61.16%    28.52MB  7.93%  database/sql.driverArgsConnLocked
+   26.52MB  7.37% 68.54%    26.52MB  7.37%  wonder-world/server/internal/store.cloneItemInstances (inline)
+   18.03MB  5.01% 73.55%    19.53MB  5.43%  wonder-world/server/internal/world.collectEquipBonuses
+   15.19MB  4.22% 77.77%    15.19MB  4.22%  os.readFileContents
+   10.89MB  3.03% 80.80%    10.89MB  3.03%  reflect.growslice
+    8.51MB  2.37% 83.16%    52.02MB 14.46%  wonder-world/server/internal/store.syncCharacterItemsTx
+    6.50MB  1.81% 84.97%        7MB  1.95%  encoding/json.Marshal
+    5.50MB  1.53% 86.50%     5.50MB  1.53%  modernc.org/sqlite.newStmt
+    5.02MB  1.40% 87.89%     5.02MB  1.40%  runtime.mallocgc
+    4.50MB  1.25% 89.15%    21.02MB  5.84%  wonder-world/server/internal/store.(*Character).Clone
+    3.50MB  0.97% 90.12%    32.08MB  8.92%  wonder-world/server/internal/data.loadCanonicalBundle
+>>> [party] MEM -alloc_objects (top 12) <<<
+File: world.test
+Build ID: 5e31991e25f3157fa0e3086e393cdb6174c8690e
+Type: alloc_objects
+Time: 2026-12-21 15:41:18 -03
+Showing nodes accounting for 1364687, 75.66% of 1803642 total
+Dropped 63 nodes (cum <= 9018)
+Showing top 12 nodes out of 85
+      flat  flat%   sum%        cum   cum%
+    215925 11.97% 11.97%     981227 54.40%  wonder-world/server/internal/store.syncCharacterItemsTx
+    196611 10.90% 22.87%     196611 10.90%  modernc.org/sqlite.newResult
+    196609 10.90% 33.77%     196609 10.90%  database/sql.(*Rows).close
+    131073  7.27% 41.04%     131073  7.27%  database/sql.(*Tx).grabConn
+    120154  6.66% 47.70%     120154  6.66%  modernc.org/sqlite.newStmt
+     98305  5.45% 53.15%      98305  5.45%  internal/bytealg.MakeNoZero
+     98305  5.45% 58.60%      98305  5.45%  modernc.org/sqlite.(*conn).bind
+     83337  4.62% 63.22%     116105  6.44%  database/sql.driverArgsConnLocked
+     65537  3.63% 66.86%      78645  4.36%  context.WithCancel
+     58705  3.25% 70.11%      58813  3.26%  encoding/json.Marshal
+     50973  2.83% 72.94%      50973  2.83%  modernc.org/sqlite.newRows
+     49153  2.73% 75.66%     514790 28.54%  database/sql.(*DB).execDC
+
+>>> [save] CPU -top -cum (top 15) <<<
+File: store.test
+Build ID: 6cf6d85787ecb3620dac119d8bc51756c8aa58c8
+Type: cpu
+Time: 2026-12-21 15:41:19 -03
+Duration: 1.44s, Total samples = 1650ms (114.89%)
+Showing nodes accounting for 0, 0% of 1650ms total
+Showing top 15 nodes out of 408
+      flat  flat%   sum%        cum   cum%
+         0     0%     0%     1390ms 84.24%  testing.(*B).runN
+         0     0%     0%     1390ms 84.24%  wonder-world/server/internal/store.BenchmarkStoreSaveCharacterProgress
+         0     0%     0%     1300ms 78.79%  testing.(*B).launch
+         0     0%     0%     1300ms 78.79%  wonder-world/server/internal/store.(*Store).withWriteTx
+         0     0%     0%     1290ms 78.18%  wonder-world/server/internal/store.(*Store).SaveCharacter
+         0     0%     0%     1290ms 78.18%  wonder-world/server/internal/store.(*Store).SaveCharacterProgress (inline)
+         0     0%     0%     1230ms 74.55%  database/sql.withLock
+         0     0%     0%     1230ms 74.55%  wonder-world/server/internal/store.(*Store).SaveCharacter.func1
+         0     0%     0%     1110ms 67.27%  database/sql.(*DB).execDC
+         0     0%     0%     1110ms 67.27%  database/sql.(*Tx).ExecContext
+         0     0%     0%     1080ms 65.45%  database/sql.(*DB).execDC.func2
+         0     0%     0%     1070ms 64.85%  database/sql.ctxDriverExec
+         0     0%     0%     1070ms 64.85%  modernc.org/sqlite.(*conn).ExecContext
+         0     0%     0%     1070ms 64.85%  modernc.org/sqlite.(*conn).exec
+         0     0%     0%      820ms 49.70%  modernc.org/sqlite.(*conn).newStmtContext
+>>> [save] MEM -alloc_space (top 12) <<<
+File: store.test
+Build ID: 6cf6d85787ecb3620dac119d8bc51756c8aa58c8
+Type: alloc_space
+Time: 2026-12-21 15:41:20 -03
+Showing nodes accounting for 261.37MB, 89.48% of 292.11MB total
+Dropped 27 nodes (cum <= 1.46MB)
+Showing top 12 nodes out of 98
+      flat  flat%   sum%        cum   cum%
+     144MB 49.30% 49.30%      144MB 49.30%  golang.org/x/crypto/argon2.initBlocks
+   33.01MB 11.30% 60.60%    33.01MB 11.30%  database/sql.driverArgsConnLocked
+   21.52MB  7.37% 67.97%    21.52MB  7.37%  wonder-world/server/internal/store.cloneItemInstances (inline)
+   16.09MB  5.51% 73.47%    16.09MB  5.51%  os.readFileContents
+   12.72MB  4.35% 77.83%    12.72MB  4.35%  reflect.growslice
+   10.50MB  3.60% 81.42%    20.51MB  7.02%  wonder-world/server/internal/store.(*Character).Clone
+    7.51MB  2.57% 83.99%    44.53MB 15.24%  wonder-world/server/internal/store.syncCharacterItemsTx
+    3.50MB  1.20% 85.19%    34.23MB 11.72%  wonder-world/server/internal/data.loadCanonicalBundle
+    3.50MB  1.20% 86.39%     3.50MB  1.20%  modernc.org/sqlite.newStmt
+    3.01MB  1.03% 87.42%     3.01MB  1.03%  runtime.mallocgc
+       3MB  1.03% 88.45%     5.50MB  1.88%  encoding/json.mapEncoder.encode
+       3MB  1.03% 89.48%    43.01MB 14.73%  database/sql.(*DB).execDC
+>>> [save] MEM -alloc_objects (top 12) <<<
+File: store.test
+Build ID: 6cf6d85787ecb3620dac119d8bc51756c8aa58c8
+Type: alloc_objects
+Time: 2026-12-21 15:41:20 -03
+Showing nodes accounting for 1334285, 72.21% of 1847810 total
+Dropped 40 nodes (cum <= 9239)
+Showing top 12 nodes out of 85
+      flat  flat%   sum%        cum   cum%
+    163842  8.87%  8.87%     163842  8.87%  reflect.unsafe_New
+    147458  7.98% 16.85%     147458  7.98%  modernc.org/sqlite.(*conn).bind
+    139379  7.54% 24.39%     139379  7.54%  database/sql.driverArgsConnLocked
+    131074  7.09% 31.48%     131074  7.09%  database/sql.(*Tx).grabConn
+    131073  7.09% 38.58%     131073  7.09%  modernc.org/sqlite.newResult
+    101821  5.51% 44.09%     654032 35.39%  wonder-world/server/internal/store.syncCharacterItemsTx
+    101000  5.47% 49.55%     126039  6.82%  wonder-world/server/internal/store.(*Character).Clone
+     98306  5.32% 54.87%     559908 30.30%  database/sql.(*DB).execDC
+     84398  4.57% 59.44%      84398  4.57%  reflect.growslice
+     83013  4.49% 63.93%      83013  4.49%  encoding/json.(*decodeState).literalStore
+     76461  4.14% 68.07%      76461  4.14%  modernc.org/sqlite.newStmt
+     76460  4.14% 72.21%     481968 26.08%  wonder-world/server/internal/store.syncCharacterQuestsTx
+
+>>> [get] CPU -top -cum (top 15) <<<
+File: store.test
+Build ID: 6cf6d85787ecb3620dac119d8bc51756c8aa58c8
+Type: cpu
+Time: 2026-12-21 15:41:20 -03
+Duration: 2.13s, Total samples = 2.46s (115.64%)
+Showing nodes accounting for 0.03s, 1.22% of 2.46s total
+Dropped 179 nodes (cum <= 0.01s)
+Showing top 15 nodes out of 247
+      flat  flat%   sum%        cum   cum%
+         0     0%     0%      2.06s 83.74%  testing.(*B).runN
+         0     0%     0%      2.06s 83.74%  wonder-world/server/internal/store.BenchmarkStoreGetCharacter
+         0     0%     0%      1.97s 80.08%  testing.(*B).launch
+         0     0%     0%      1.94s 78.86%  wonder-world/server/internal/store.(*Store).GetCharacter
+     0.02s  0.81%  0.81%      1.59s 64.63%  wonder-world/server/internal/store.(*Store).loadCharacterFromRow
+         0     0%  0.81%      1.37s 55.69%  database/sql.withLock
+         0     0%  0.81%      1.08s 43.90%  database/sql.(*DB).QueryContext
+         0     0%  0.81%      1.08s 43.90%  database/sql.(*DB).QueryContext.func1
+         0     0%  0.81%      1.08s 43.90%  database/sql.(*DB).query
+     0.01s  0.41%  1.22%      1.08s 43.90%  database/sql.(*DB).queryDC
+         0     0%  1.22%      1.08s 43.90%  database/sql.(*DB).retry
+         0     0%  1.22%      1.07s 43.50%  database/sql.(*DB).queryDC.func1
+         0     0%  1.22%      1.07s 43.50%  database/sql.ctxDriverQuery
+         0     0%  1.22%      1.07s 43.50%  modernc.org/sqlite.(*conn).QueryContext
+         0     0%  1.22%      1.07s 43.50%  modernc.org/sqlite.(*conn).query
+>>> [get] MEM -alloc_space (top 12) <<<
+File: store.test
+Build ID: 6cf6d85787ecb3620dac119d8bc51756c8aa58c8
+Type: alloc_space
+Time: 2026-12-21 15:41:22 -03
+Showing nodes accounting for 646.53MB, 88.61% of 729.64MB total
+Dropped 81 nodes (cum <= 3.65MB)
+Showing top 12 nodes out of 69
+      flat  flat%   sum%        cum   cum%
+     192MB 26.31% 26.31%   192.50MB 26.38%  golang.org/x/crypto/argon2.initBlocks
+  154.58MB 21.19% 47.50%   429.17MB 58.82%  wonder-world/server/internal/store.(*Store).loadCharacterFromRow
+   69.52MB  9.53% 57.03%    84.02MB 11.52%  modernc.org/sqlite.newRows
+   56.56MB  7.75% 64.78%    56.56MB  7.75%  wonder-world/server/internal/store.cloneItemInstances (inline)
+   43.01MB  5.89% 70.67%    43.01MB  5.89%  reflect.mapassign_faststr0
+   27.50MB  3.77% 74.44%   107.23MB 14.70%  encoding/json.Unmarshal
+   21.50MB  2.95% 77.39%   117.53MB 16.11%  database/sql.(*DB).queryDC
+   21.01MB  2.88% 80.27%    42.01MB  5.76%  database/sql.(*Rows).nextLocked
+   17.50MB  2.40% 82.67%    49.03MB  6.72%  wonder-world/server/internal/store.deriveLegacyFromItems
+   16.84MB  2.31% 84.98%    16.84MB  2.31%  os.readFileContents
+   14.50MB  1.99% 86.96%    14.50MB  1.99%  modernc.org/libc.GoString
+      12MB  1.64% 88.61%       12MB  1.64%  reflect.makemap
+>>> [get] MEM -alloc_objects (top 12) <<<
+File: store.test
+Build ID: 6cf6d85787ecb3620dac119d8bc51756c8aa58c8
+Type: alloc_objects
+Time: 2026-12-21 15:41:22 -03
+Showing nodes accounting for 6054277, 83.05% of 7290181 total
+Dropped 77 nodes (cum <= 36450)
+Showing top 12 nodes out of 73
+      flat  flat%   sum%        cum   cum%
+   1819128 24.95% 24.95%    5934906 81.41%  wonder-world/server/internal/store.(*Store).loadCharacterFromRow
+    950286 13.04% 37.99%     950286 13.04%  modernc.org/libc.GoString
+    655369  8.99% 46.98%    1245202 17.08%  modernc.org/sqlite.(*rows).value
+    589833  8.09% 55.07%     589833  8.09%  modernc.org/sqlite.(*conn).columnText
+    496136  6.81% 61.87%    1446422 19.84%  modernc.org/sqlite.newRows
+    285370  3.91% 65.79%     437953  6.01%  wonder-world/server/internal/store.deriveLegacyFromItems
+    262156  3.60% 69.38%     262156  3.60%  reflect.makemap
+    229379  3.15% 72.53%     229379  3.15%  reflect.unsafe_New
+    216815  2.97% 75.51%     216815  2.97%  reflect.mapassign_faststr0
+    200275  2.75% 78.25%    1388423 19.05%  encoding/json.Unmarshal
+    196611  2.70% 80.95%     196611  2.70%  encoding/json.(*scanner).pushParseState
+    152919  2.10% 83.05%     991537 13.60%  encoding/json.(*decodeState).object
+
+>>> [conc] CPU -top -cum (top 15) <<<
+File: store.test
+Build ID: 6cf6d85787ecb3620dac119d8bc51756c8aa58c8
+Type: cpu
+Time: 2026-12-21 15:41:22 -03
+Duration: 1.46s, Total samples = 2.25s (153.96%)
+Showing nodes accounting for 0.03s, 1.33% of 2.25s total
+Dropped 173 nodes (cum <= 0.01s)
+Showing top 15 nodes out of 292
+      flat  flat%   sum%        cum   cum%
+         0     0%     0%      1.77s 78.67%  testing.(*B).RunParallel.func1
+         0     0%     0%      1.77s 78.67%  wonder-world/server/internal/store.BenchmarkStoreConcurrentReadsAndWrites.func1
+         0     0%     0%      1.55s 68.89%  database/sql.withLock
+         0     0%     0%      1.18s 52.44%  wonder-world/server/internal/store.(*Store).SaveCharacter
+         0     0%     0%      1.18s 52.44%  wonder-world/server/internal/store.(*Store).SaveCharacterProgress (inline)
+         0     0%     0%      1.16s 51.56%  wonder-world/server/internal/store.(*Store).withWriteTx
+         0     0%     0%      1.09s 48.44%  wonder-world/server/internal/store.(*Store).SaveCharacter.func1
+         0     0%     0%      1.03s 45.78%  modernc.org/sqlite.(*conn).newStmtContext
+         0     0%     0%      1.03s 45.78%  modernc.org/sqlite.newStmt
+         0     0%     0%      1.02s 45.33%  modernc.org/sqlite/lib._sqlite3LockAndPrepare
+         0     0%     0%      1.02s 45.33%  modernc.org/sqlite/lib._sqlite3Prepare
+     0.02s  0.89%  0.89%      1.01s 44.89%  modernc.org/sqlite/lib._sqlite3RunParser
+     0.01s  0.44%  1.33%         1s 44.44%  modernc.org/sqlite.(*conn).prepareV3
+         0     0%  1.33%      0.99s 44.00%  database/sql.(*DB).execDC
+         0     0%  1.33%      0.99s 44.00%  database/sql.(*DB).execDC.func2
+>>> [conc] MEM -alloc_space (top 12) <<<
+File: store.test
+Build ID: 6cf6d85787ecb3620dac119d8bc51756c8aa58c8
+Type: alloc_space
+Time: 2026-12-21 15:41:24 -03
+Showing nodes accounting for 389.14MB, 81.35% of 478.35MB total
+Dropped 88 nodes (cum <= 2.39MB)
+Showing top 12 nodes out of 97
+      flat  flat%   sum%        cum   cum%
+     192MB 40.14% 40.14%      192MB 40.14%  golang.org/x/crypto/argon2.initBlocks
+   53.56MB 11.20% 51.33%   145.59MB 30.44%  wonder-world/server/internal/store.(*Store).loadCharacterFromRow
+   34.04MB  7.12% 58.45%    34.04MB  7.12%  wonder-world/server/internal/store.cloneItemInstances (inline)
+   18.01MB  3.76% 62.21%    18.01MB  3.76%  database/sql.driverArgsConnLocked
+   16.50MB  3.45% 65.66%    24.50MB  5.12%  modernc.org/sqlite.newRows
+   15.75MB  3.29% 68.96%    15.75MB  3.29%  os.readFileContents
+   11.76MB  2.46% 71.42%    11.76MB  2.46%  reflect.growslice
+   11.50MB  2.40% 73.82%    11.50MB  2.40%  reflect.mapassign_faststr0
+      10MB  2.09% 75.91%    17.51MB  3.66%  wonder-world/server/internal/store.(*Character).Clone
+    9.50MB  1.99% 77.90%    42.76MB  8.94%  encoding/json.Unmarshal
+    8.51MB  1.78% 79.68%    32.02MB  6.69%  wonder-world/server/internal/store.syncCharacterItemsTx
+       8MB  1.67% 81.35%        8MB  1.67%  modernc.org/libc.GoString
+>>> [conc] MEM -alloc_objects (top 12) <<<
+File: store.test
+Build ID: 6cf6d85787ecb3620dac119d8bc51756c8aa58c8
+Type: alloc_objects
+Time: 2026-12-21 15:41:24 -03
+Showing nodes accounting for 2984737, 66.78% of 4469820 total
+Dropped 83 nodes (cum <= 22349)
+Showing top 12 nodes out of 102
+      flat  flat%   sum%        cum   cum%
+    563753 12.61% 12.61%    2198059 49.18%  wonder-world/server/internal/store.(*Store).loadCharacterFromRow
+    524296 11.73% 24.34%     524296 11.73%  modernc.org/libc.GoString
+    393220  8.80% 33.14%     557062 12.46%  modernc.org/sqlite.(*rows).value
+    231407  5.18% 38.32%     610520 13.66%  wonder-world/server/internal/store.syncCharacterItemsTx
+    196611  4.40% 42.72%     196611  4.40%  reflect.unsafe_New
+    185688  4.15% 46.87%     545894 12.21%  encoding/json.(*decodeState).object
+    163842  3.67% 50.53%     163842  3.67%  modernc.org/sqlite.(*conn).columnText
+    163842  3.67% 54.20%     163842  3.67%  modernc.org/sqlite.newResult
+    163841  3.67% 57.87%     163841  3.67%  database/sql.(*Tx).grabConn
+    136090  3.04% 60.91%     660386 14.77%  modernc.org/sqlite.newRows
+    131074  2.93% 63.84%     131074  2.93%  modernc.org/sqlite.(*conn).bind
+    131073  2.93% 66.78%     131073  2.93%  database/sql.(*Rows).close
+
+>>> [dataload] CPU -top -cum (top 15) <<<
+File: data.test
+Build ID: d3f2a3d5513e05957b4da102829ff8a571f7243c
+Type: cpu
+Time: 2026-12-21 15:41:24 -03
+Duration: 1.39s, Total samples = 1.52s (109.64%)
+Showing nodes accounting for 0.99s, 65.13% of 1.52s total
+Showing top 15 nodes out of 110
+      flat  flat%   sum%        cum   cum%
+         0     0%     0%      1.42s 93.42%  testing.(*B).runN
+         0     0%     0%      1.42s 93.42%  wonder-world/server/internal/data.BenchmarkDataLoadWarm
+         0     0%     0%      1.42s 93.42%  wonder-world/server/internal/data.Load
+         0     0%     0%      1.36s 89.47%  wonder-world/server/internal/data.readJSON
+         0     0%     0%      1.35s 88.82%  encoding/json.Unmarshal
+         0     0%     0%      1.33s 87.50%  testing.(*B).launch
+     0.40s 26.32% 26.32%      0.70s 46.05%  encoding/json.checkValid
+     0.02s  1.32% 27.63%      0.65s 42.76%  encoding/json.(*decodeState).object
+         0     0% 27.63%      0.65s 42.76%  encoding/json.(*decodeState).unmarshal
+         0     0% 27.63%      0.65s 42.76%  encoding/json.(*decodeState).value
+     0.33s 21.71% 49.34%      0.51s 33.55%  encoding/json.(*decodeState).skip
+         0     0% 49.34%      0.14s  9.21%  encoding/json.(*decodeState).array
+     0.12s  7.89% 57.24%      0.13s  8.55%  encoding/json.stateEndValue
+     0.11s  7.24% 64.47%      0.11s  7.24%  encoding/json.stateInString
+     0.01s  0.66% 65.13%      0.11s  7.24%  wonder-world/server/internal/data.loadCanonicalBundle
+>>> [dataload] MEM -alloc_space (top 12) <<<
+File: data.test
+Build ID: d3f2a3d5513e05957b4da102829ff8a571f7243c
+Type: alloc_space
+Time: 2026-12-21 15:41:25 -03
+Showing nodes accounting for 388.19MB, 97.17% of 399.49MB total
+Dropped 47 nodes (cum <= 2MB)
+Showing top 12 nodes out of 55
+      flat  flat%   sum%        cum   cum%
+  303.63MB 76.00% 76.00%   303.63MB 76.00%  os.readFileContents
+   41.03MB 10.27% 86.27%    41.03MB 10.27%  reflect.growslice
+       7MB  1.75% 88.03%        7MB  1.75%  encoding/json.(*decodeState).literalStore
+    6.50MB  1.63% 89.65%   393.68MB 98.54%  wonder-world/server/internal/data.Load
+    5.50MB  1.38% 91.03%     5.50MB  1.38%  reflect.mapassign_faststr0
+    5.50MB  1.38% 92.41%     8.50MB  2.13%  os.statNolog
+       5MB  1.25% 93.66%        5MB  1.25%  internal/bytealg.MakeNoZero
+    3.51MB  0.88% 94.54%     3.51MB  0.88%  runtime.mallocgc
+    3.50MB  0.88% 95.42%     3.50MB  0.88%  syscall.ByteSliceFromString
+    2.51MB  0.63% 96.04%    39.02MB  9.77%  wonder-world/server/internal/data.loadCanonicalBundle
+    2.50MB  0.63% 96.67%    57.53MB 14.40%  encoding/json.(*decodeState).object
+       2MB   0.5% 97.17%        2MB   0.5%  encoding/json.(*scanner).pushParseState
+>>> [dataload] MEM -alloc_objects (top 12) <<<
+File: data.test
+Build ID: d3f2a3d5513e05957b4da102829ff8a571f7243c
+Type: alloc_objects
+Time: 2026-12-21 15:41:25 -03
+Showing nodes accounting for 794532, 93.31% of 851455 total
+Dropped 33 nodes (cum <= 4257)
+Showing top 12 nodes out of 69
+      flat  flat%   sum%        cum   cum%
+    192640 22.62% 22.62%     192640 22.62%  reflect.growslice
+    167119 19.63% 42.25%     167119 19.63%  encoding/json.(*decodeState).literalStore
+     81921  9.62% 51.87%      81921  9.62%  encoding/json.(*scanner).pushParseState
+     78958  9.27% 61.15%      78958  9.27%  internal/bytealg.MakeNoZero
+     65538  7.70% 68.84%      65538  7.70%  syscall.ByteSliceFromString
+     54615  6.41% 75.26%     478294 56.17%  encoding/json.(*decodeState).object
+     51167  6.01% 81.27%     849867 99.81%  wonder-world/server/internal/data.Load
+     39322  4.62% 85.89%      39322  4.62%  reflect.unsafe_New
+     27731  3.26% 89.14%      82346  9.67%  os.statNolog
+     13675  1.61% 90.75%      13675  1.61%  reflect.mapassign_faststr0
+     10923  1.28% 92.03%     571138 67.08%  encoding/json.Unmarshal
+     10923  1.28% 93.31%      10923  1.28%  reflect.makemap
+
+>>> [conc] MUTEX -top (top 15) <<<
+File: store.test
+Build ID: 6cf6d85787ecb3620dac119d8bc51756c8aa58c8
+Type: delay
+Time: 2026-12-21 15:41:24 -03
+Showing nodes accounting for 28.39s, 100% of 28.39s total
+Dropped 452 nodes (cum <= 0.14s)
+      flat  flat%   sum%        cum   cum%
+    28.39s   100%   100%     28.39s   100%  sync.(*Mutex).Unlock
+         0     0%   100%     28.39s   100%  testing.(*B).RunParallel.func1
+         0     0%   100%     28.38s   100%  wonder-world/server/internal/store.(*Store).SaveCharacter
+         0     0%   100%     28.38s   100%  wonder-world/server/internal/store.(*Store).SaveCharacterProgress (inline)
+         0     0%   100%     28.38s   100%  wonder-world/server/internal/store.(*Store).withWriteTx
+         0     0%   100%     28.39s   100%  wonder-world/server/internal/store.BenchmarkStoreConcurrentReadsAndWrites.func1

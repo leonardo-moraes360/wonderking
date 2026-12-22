@@ -1,0 +1,17 @@
+[remap]
+
+importer="font_data_bmfont"
+type="FontFile"
+uid="uid://cupopm6v6ma8s"
+path="res://.godot/imported/font_dmg_mp.fnt-136117feefcf09a055391badecad57c0.fontdata"
+
+[deps]
+
+source_file="res://assets/fonts/bitmap/font_dmg_mp.fnt"
+dest_files=["res://.godot/imported/font_dmg_mp.fnt-136117feefcf09a055391badecad57c0.fontdata"]
+
+[params]
+
+fallbacks=[]
+compress=true
+scaling_mode=2

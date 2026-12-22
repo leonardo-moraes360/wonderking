@@ -1,0 +1,33 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/world/tutorial_world.gd" id="1_script"]
+[ext_resource type="PackedScene" path="res://scenes/ui/Hud.tscn" id="2_hud"]
+
+[node name="TutorialWorld" type="Node2D"]
+script = ExtResource("1_script")
+
+[node name="ParallaxBackground" type="ParallaxBackground" parent="."]
+
+[node name="ParallaxFar" type="ParallaxLayer" parent="ParallaxBackground"]
+unique_name_in_owner = true
+
+[node name="ParallaxMid" type="ParallaxLayer" parent="ParallaxBackground"]
+unique_name_in_owner = true
+
+[node name="MapTilesRoot" type="Node2D" parent="."]
+unique_name_in_owner = true
+
+[node name="MapPropsRoot" type="Node2D" parent="."]
+unique_name_in_owner = true
+
+[node name="FootholdsRoot" type="Node2D" parent="."]
+unique_name_in_owner = true
+
+[node name="PortalsRoot" type="Node2D" parent="."]
+unique_name_in_owner = true
+
+[node name="EntitiesRoot" type="Node2D" parent="."]
+unique_name_in_owner = true
+
+[node name="Hud" parent="." instance=ExtResource("2_hud")]
+unique_name_in_owner = true

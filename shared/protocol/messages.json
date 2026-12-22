@@ -1,0 +1,3032 @@
+{
+  "protocol_version": "1.2.1",
+  "compatible_versions": ["1.0.0", "1.1.0", "1.2.0", "1.2.1"],
+  "transport": "websocket",
+  "encoding": "json",
+  "endpoint": "/ws",
+  "envelope": {
+    "type": "string (namespace.action)",
+    "seq": "integer (monotonic per sender, >= 1; server echoes client seq on direct replies or uses 0 for async pushes)",
+    "payload": "object (JSON object; {} when empty)"
+  },
+  "enums": {
+    "auth_error_code": {
+      "0": "ok",
+      "1": "account_not_exist",
+      "2": "wrong_password"
+    },
+    "class_id": {
+      "1": "Espadachim (Swordsman)",
+      "2": "Mago (Mage)",
+      "3": "Ladino (Thief)",
+      "4": "Batedor (Scout)"
+    },
+    "gender": {
+      "1": "Masculino",
+      "2": "Feminino"
+    },
+    "channel_status": {
+      "excellent": "Excelente",
+      "normal": "Normal",
+      "busy": "Ocupado"
+    },
+    "quest_status": [
+      "available",
+      "active",
+      "completed"
+    ],
+    "stat_index": {
+      "0": "str",
+      "1": "dex",
+      "2": "int",
+      "3": "vit",
+      "4": "luck",
+      "5": "wis"
+    },
+    "inventory_container": {
+      "0": "Equipped",
+      "1": "CosmeticWardrobe (zero combat stats, anti-P2W)",
+      "2": "Equip",
+      "3": "Etc",
+      "5": "Warehouse",
+      "6": "GiftBox"
+    },
+    "party_loot_mode": {
+      "0": "ffa",
+      "1": "round_robin",
+      "2": "random",
+      "3": "leader_only"
+    },
+    "party_payment_mode": {
+      "0": "split",
+      "1": "picker"
+    },
+    "friend_relation_type": {
+      "1": "friend",
+      "2": "blocked"
+    },
+    "guild_rank": {
+      "1": "Member",
+      "2": "Senior",
+      "3": "Elder",
+      "4": "ViceMaster",
+      "5": "Master"
+    },
+    "trade_status": [
+      "requested",
+      "open",
+      "locked_one",
+      "locked_both",
+      "completed",
+      "cancelled"
+    ],
+    "enchant_outcome": [
+      "success",
+      "fail",
+      "broken"
+    ],
+    "auction_status": [
+      "active",
+      "sold",
+      "cancelled",
+      "expired"
+    ],
+    "pstore_status": [
+      "open",
+      "closed"
+    ],
+    "pvp_room_status": [
+      "waiting",
+      "countdown",
+      "in_progress",
+      "ended",
+      "closed"
+    ],
+    "pvp_mode": [
+      "duel",
+      "ffa",
+      "team"
+    ],
+    "gvg_status": [
+      "challengable",
+      "considering_challenge",
+      "standby",
+      "in_progress",
+      "ended",
+      "cancelled"
+    ]
+  },
+  "messages": {
+    "auth.login": {
+      "direction": "C->S",
+      "legacy_opcode": 11,
+      "description": "Autentica conta com usuário e senha em texto claro (servidor valida via Argon2i t=2, m=16384, p=2, len=16).",
+      "payload": {
+        "username": "string",
+        "password": "string"
+      },
+      "example": {
+        "username": "dummy",
+        "password": "dummy"
+      }
+    },
+    "auth.login_ok": {
+      "direction": "S->C",
+      "legacy_opcode": 12,
+      "description": "Resposta de autenticação bem-sucedida. Servidor envia channel.list em seguida (ou inclui servers aqui).",
+      "payload": {
+        "code": "int (0)",
+        "account_id": "int",
+        "username": "string",
+        "is_gm": "bool",
+        "servers": "ServerInfo[]"
+      },
+      "example": {
+        "code": 0,
+        "account_id": 2,
+        "username": "dummy",
+        "is_gm": false,
+        "servers": [
+          {
+            "world_id": 1,
+            "name": "Windus",
+            "status": "open",
+            "channels": [
+              {"channel_id": 1, "label": "CH.A-01", "load": 5, "max_load": 100, "status": "excellent"}
+            ]
+          }
+        ]
+      }
+    },
+    "auth.error": {
+      "direction": "S->C",
+      "legacy_opcode": 12,
+      "description": "Erro de autenticação (code 1=account_not_exist, 2=wrong_password).",
+      "payload": {
+        "code": "int (1 | 2)",
+        "reason": "string (account_not_exist | wrong_password)",
+        "message": "string (PT-BR)"
+      },
+      "example": {
+        "code": 2,
+        "reason": "wrong_password",
+        "message": "Senha incorreta."
+      }
+    },
+    "channel.list": {
+      "direction": "bidirectional",
+      "legacy_opcode": 12,
+      "description": "C->S solicita lista atualizada de servidores/canais ({}); S->C retorna lista de servidores e canais.",
+      "request_payload": {},
+      "response_payload": {
+        "servers": "ServerInfo[]"
+      },
+      "example": {
+        "servers": [
+          {
+            "world_id": 1,
+            "name": "Windus",
+            "status": "open",
+            "channels": [
+              {"channel_id": 1, "label": "CH.A-01", "load": 3, "max_load": 100, "status": "excellent"},
+              {"channel_id": 2, "label": "CH.A-02", "load": 1, "max_load": 100, "status": "excellent"}
+            ]
+          },
+          {
+            "world_id": 2,
+            "name": "Kadopan",
+            "status": "open",
+            "channels": [
+              {"channel_id": 1, "label": "CH.A-01", "load": 0, "max_load": 100, "status": "excellent"}
+            ]
+          }
+        ]
+      }
+    },
+    "channel.select": {
+      "direction": "C->S",
+      "legacy_opcode": 13,
+      "description": "Seleciona servidor (world_id) e canal (channel_id).",
+      "payload": {
+        "world_id": "int",
+        "channel_id": "int"
+      },
+      "example": {
+        "world_id": 1,
+        "channel_id": 1
+      }
+    },
+    "channel.selected": {
+      "direction": "S->C",
+      "legacy_opcode": 13,
+      "description": "Confirma seleção de canal e retorna os slots de personagem da conta (servidor também pode emitir char.list).",
+      "payload": {
+        "world_id": "int",
+        "world_name": "string",
+        "channel_id": "int",
+        "channel_label": "string",
+        "max_slots": "int (3)",
+        "characters": "CharacterSummary[]"
+      },
+      "example": {
+        "world_id": 1,
+        "world_name": "Windus",
+        "channel_id": 1,
+        "channel_label": "CH.A-01",
+        "max_slots": 3,
+        "characters": []
+      }
+    },
+    "char.list": {
+      "direction": "bidirectional",
+      "legacy_opcode": 13,
+      "description": "C->S solicita lista de personagens ({}); S->C retorna até 3 slots de personagem da conta.",
+      "request_payload": {},
+      "response_payload": {
+        "max_slots": "int (3)",
+        "characters": "CharacterSummary[]"
+      },
+      "example": {
+        "max_slots": 3,
+        "characters": [
+          {
+            "char_id": 1,
+            "slot": 0,
+            "name": "Aventureiro",
+            "class_id": 1,
+            "class_name": "Espadachim",
+            "gender": 1,
+            "level": 1,
+            "exp": 0,
+            "max_exp": 100,
+            "hp": 117,
+            "max_hp": 117,
+            "mp": 25,
+            "max_mp": 25,
+            "zed": 0,
+            "map_id": 300,
+            "x": 150,
+            "y": 604,
+            "stats": {"str": 13, "dex": 9, "int": 3, "vit": 17, "luck": 5, "wis": 5},
+            "equipped": [49, 58, 70, 1, 25],
+            "appearance": {"hair_id": 1, "face_id": 25, "shirt_id": 49, "bottom_id": 58}
+          }
+        ]
+      }
+    },
+    "char.check_name": {
+      "direction": "C->S",
+      "legacy_opcode": 14,
+      "description": "Verifica se um nome de personagem está disponível (case-insensitive, 2..16 caracteres).",
+      "payload": {
+        "name": "string"
+      },
+      "example": {
+        "name": "Aventureiro"
+      }
+    },
+    "char.check_name_result": {
+      "direction": "S->C",
+      "legacy_opcode": 14,
+      "description": "Resultado da verificação de nome (code 0=disponível, 1=em uso, 2=inválido).",
+      "payload": {
+        "name": "string",
+        "available": "bool",
+        "code": "int (0=ok, 1=taken, 2=invalid)",
+        "message": "string (PT-BR)"
+      },
+      "example": {
+        "name": "Aventureiro",
+        "available": true,
+        "code": 0,
+        "message": "Nome disponível!"
+      }
+    },
+    "char.create": {
+      "direction": "C->S",
+      "legacy_opcode": 15,
+      "description": "Cria personagem no slot (0..2). Servidor valida unicidade de nome, slot livre, class_id (1..4) e gender (1..2).",
+      "payload": {
+        "slot": "int (0..2)",
+        "name": "string",
+        "class_id": "int (1=Espadachim, 2=Mago, 3=Ladino, 4=Batedor)",
+        "gender": "int (1=Masculino, 2=Feminino)",
+        "hair_index": "int (0..2)",
+        "face_index": "int (0..2)",
+        "shirt_index": "int (0..2)",
+        "bottom_index": "int (0..2)"
+      },
+      "example": {
+        "slot": 0,
+        "name": "Aventureiro",
+        "class_id": 1,
+        "gender": 1,
+        "hair_index": 0,
+        "face_index": 0,
+        "shirt_index": 0,
+        "bottom_index": 0
+      }
+    },
+    "char.created": {
+      "direction": "S->C",
+      "legacy_opcode": 15,
+      "description": "Confirma criação do personagem (ou ok=false com error em caso de nome duplicado/slot ocupado).",
+      "payload": {
+        "ok": "bool",
+        "character": "CharacterSummary | null",
+        "error": "string (opcional)"
+      },
+      "example": {
+        "ok": true,
+        "character": {
+          "char_id": 1,
+          "slot": 0,
+          "name": "Aventureiro",
+          "class_id": 1,
+          "class_name": "Espadachim",
+          "gender": 1,
+          "level": 1,
+          "exp": 0,
+          "max_exp": 100,
+          "hp": 117,
+          "max_hp": 117,
+          "mp": 25,
+          "max_mp": 25,
+          "zed": 0,
+          "map_id": 300,
+          "x": 150,
+          "y": 604,
+          "stats": {"str": 13, "dex": 9, "int": 3, "vit": 17, "luck": 5, "wis": 5},
+          "equipped": [49, 58, 70, 1, 25],
+          "appearance": {"hair_id": 1, "face_id": 25, "shirt_id": 49, "bottom_id": 58}
+        }
+      }
+    },
+    "char.delete": {
+      "direction": "C->S",
+      "legacy_opcode": 16,
+      "description": "Exclui personagem pertencente à conta ativa.",
+      "payload": {
+        "slot": "int (0..2)",
+        "name": "string"
+      },
+      "example": {
+        "slot": 0,
+        "name": "Aventureiro"
+      }
+    },
+    "char.deleted": {
+      "direction": "S->C",
+      "legacy_opcode": 16,
+      "description": "Confirma exclusão do personagem.",
+      "payload": {
+        "ok": "bool",
+        "slot": "int",
+        "name": "string",
+        "error": "string (opcional)"
+      },
+      "example": {
+        "ok": true,
+        "slot": 0,
+        "name": "Aventureiro"
+      }
+    },
+    "char.select": {
+      "direction": "C->S",
+      "legacy_opcode": 17,
+      "description": "Seleciona personagem para iniciar o jogo (Fase 2 -> Fase 4 Loading).",
+      "payload": {
+        "slot": "int (0..2)",
+        "name": "string"
+      },
+      "example": {
+        "slot": 0,
+        "name": "Aventureiro"
+      }
+    },
+    "char.selected": {
+      "direction": "S->C",
+      "legacy_opcode": 17,
+      "description": "Autoriza entrada no mundo com o personagem selecionado.",
+      "payload": {
+        "ok": "bool",
+        "char_id": "int",
+        "name": "string",
+        "map_id": "int",
+        "error": "string (opcional)"
+      },
+      "example": {
+        "ok": true,
+        "char_id": 1,
+        "name": "Aventureiro",
+        "map_id": 300
+      }
+    },
+    "world.enter": {
+      "direction": "C->S",
+      "legacy_opcode": 25,
+      "description": "Sinaliza que o client concluiu a transição de loading e está pronto para entrar no mapa.",
+      "payload": {
+        "char_name": "string (opcional se char.select já foi aceito na sessão)"
+      },
+      "example": {
+        "char_name": "Aventureiro"
+      }
+    },
+    "world.snapshot": {
+      "direction": "S->C (unicast)",
+      "legacy_opcode": 25,
+      "description": "Snapshot autoritativo inicial do mapa ao entrar (ou trocar de mapa): jogador local, outros jogadores, NPCs/mobs, drops, etapa do tutorial, quests e aviso.",
+      "payload": {
+        "map_id": "int",
+        "map_name": "string",
+        "self": "PlayerState",
+        "players": "RemotePlayerState[]",
+        "npcs": "NpcInstanceState[]",
+        "drops": "DropState[]",
+        "tutorial_step": "int (1..7, ou 8=concluído)",
+        "quests": "QuestProgress[]",
+        "notice": "string"
+      },
+      "example": {
+        "map_id": 300,
+        "map_name": "Floresta de Elgale (Tutorial)",
+        "self": {
+          "in_game_id": 500,
+          "char_id": 1,
+          "name": "Aventureiro",
+          "class_id": 1,
+          "class_name": "Espadachim",
+          "gender": 1,
+          "level": 1,
+          "exp": 0,
+          "max_exp": 100,
+          "hp": 117,
+          "max_hp": 117,
+          "mp": 25,
+          "max_mp": 25,
+          "zed": 0,
+          "x": 150,
+          "y": 604,
+          "vx": 0.0,
+          "vy": 0.0,
+          "facing": 1,
+          "stats": {"str": 13, "dex": 9, "int": 3, "vit": 17, "luck": 5, "wis": 5},
+          "equipped": [49, 58, 70, 1, 25],
+          "inventory": [{"item_id": 49, "amount": 1}, {"item_id": 58, "amount": 1}, {"item_id": 70, "amount": 1}]
+        },
+        "players": [],
+        "npcs": [],
+        "drops": [],
+        "tutorial_step": 1,
+        "quests": [],
+        "notice": "Bem-vindo a Wonder World! Explore a Floresta de Elgale."
+      }
+    },
+    "player.appear": {
+      "direction": "S->C (broadcast)",
+      "legacy_opcode": 40,
+      "description": "Emitido para todos os outros jogadores do mapa quando um jogador entra no mapa.",
+      "payload": {
+        "in_game_id": "int",
+        "char_id": "int",
+        "name": "string",
+        "class_id": "int",
+        "gender": "int",
+        "level": "int",
+        "x": "float",
+        "y": "float",
+        "vx": "float",
+        "vy": "float",
+        "facing": "int (-1 | 1)",
+        "equipped": "int[]",
+        "guild_id": "int (0=sem guilda)",
+        "pvp_level": "int (0)"
+      },
+      "example": {
+        "in_game_id": 501,
+        "char_id": 2,
+        "name": "DummyTest",
+        "class_id": 1,
+        "gender": 1,
+        "level": 1,
+        "x": 150,
+        "y": 604,
+        "vx": 2.8,
+        "vy": 0.0,
+        "facing": 1,
+        "equipped": [49, 58, 70, 1, 25],
+        "guild_id": 0,
+        "pvp_level": 0
+      }
+    },
+    "player.leave": {
+      "direction": "S->C (broadcast)",
+      "legacy_opcode": 41,
+      "description": "Emitido para todos os outros jogadores do mapa quando um jogador desconecta ou troca de mapa.",
+      "payload": {
+        "in_game_id": "int"
+      },
+      "example": {
+        "in_game_id": 501
+      }
+    },
+    "player.move": {
+      "direction": "bidirectional (C->S intent, S->C broadcast to others)",
+      "legacy_opcode": 26,
+      "description": "Atualiza posição do jogador no servidor e retransmite para outros jogadores no mesmo mapa (não ecoa ao remetente).",
+      "payload": {
+        "in_game_id": "int (preenchido pelo servidor no broadcast)",
+        "x": "float",
+        "y": "float",
+        "vx": "float",
+        "vy": "float",
+        "facing": "int (-1 | 1)",
+        "state": "string (idle | walk | run | crouch | jump)",
+        "is_sit": "bool"
+      },
+      "example": {
+        "in_game_id": 501,
+        "x": 320.0,
+        "y": 604.0,
+        "vx": 160.0,
+        "vy": 0.0,
+        "facing": 1,
+        "state": "walk",
+        "is_sit": false
+      }
+    },
+    "player.jump": {
+      "direction": "bidirectional (C->S intent, S->C broadcast to others)",
+      "legacy_opcode": 29,
+      "description": "Registra pulo simples ou pulo duplo e retransmite para outros jogadores no mesmo mapa.",
+      "payload": {
+        "in_game_id": "int (preenchido pelo servidor no broadcast)",
+        "x": "float",
+        "y": "float",
+        "facing": "int (-1 | 1)",
+        "double_jump": "bool"
+      },
+      "example": {
+        "in_game_id": 501,
+        "x": 920.0,
+        "y": 509.0,
+        "facing": 1,
+        "double_jump": false
+      }
+    },
+    "player.dash": {
+      "direction": "bidirectional (C->S intent, S->C double broadcast: player.dash + player.move)",
+      "legacy_opcode": 187,
+      "description": "Dash-teleporte fiel ao doc 21 §5.4: atualiza X/Y autoritativos do jogador no servidor e emite DOIS broadcasts aos outros jogadores do mapa (player.dash seguido de player.move na nova posição).",
+      "payload": {
+        "in_game_id": "int (preenchido pelo servidor no broadcast)",
+        "direction": "int (-1 | 1)",
+        "x": "float",
+        "y": "float",
+        "flag": "int"
+      },
+      "example": {
+        "in_game_id": 501,
+        "direction": 1,
+        "x": 440.0,
+        "y": 604.0,
+        "flag": 1
+      }
+    },
+    "player.attack": {
+      "direction": "bidirectional (C->S intent, S->C broadcast to others)",
+      "legacy_opcode": 28,
+      "description": "Executa animação de ataque básico e retransmite aos outros jogadores no mapa.",
+      "payload": {
+        "in_game_id": "int (preenchido pelo servidor no broadcast)",
+        "x": "float",
+        "y": "float",
+        "facing": "int (-1 | 1)",
+        "attack_type": "string (melee | ranged | magic)"
+      },
+      "example": {
+        "in_game_id": 501,
+        "x": 2050.0,
+        "y": 671.0,
+        "facing": 1,
+        "attack_type": "melee"
+      }
+    },
+    "map.change": {
+      "direction": "C->S",
+      "legacy_opcode": 60,
+      "description": "Solicita transição para target_map_id. Servidor valida se existe portal com end_id == target_map_id no mapa atual.",
+      "payload": {
+        "target_map_id": "int"
+      },
+      "example": {
+        "target_map_id": 301
+      }
+    },
+    "map.changed": {
+      "direction": "S->C (unicast)",
+      "legacy_opcode": 60,
+      "description": "Confirma troca de mapa válida e envia novo estado completo (seguido ou contendo snapshot do mapa destino). Em caso de portal inválido, retorna ok=false mantendo a sessão viva.",
+      "payload": {
+        "ok": "bool",
+        "from_map_id": "int",
+        "map_id": "int",
+        "map_name": "string",
+        "x": "float",
+        "y": "float",
+        "players": "RemotePlayerState[]",
+        "npcs": "NpcInstanceState[]",
+        "drops": "DropState[]",
+        "tutorial_step": "int",
+        "map_meta": "MapChangedMeta | null (opcional, v1.2.1)",
+        "error": "string (opcional)"
+      },
+      "example": {
+        "ok": true,
+        "from_map_id": 300,
+        "map_id": 301,
+        "map_name": "Casa de Mooke (Campo de Treinamento)",
+        "x": 114.0,
+        "y": 489.0,
+        "players": [],
+        "npcs": [],
+        "drops": [],
+        "tutorial_step": 7
+      }
+    },
+    "npc.talk": {
+      "direction": "C->S",
+      "legacy_opcode": 84,
+      "description": "Inicia diálogo com NPC no mapa atual (ex: 16=Mooke, 17=Eddie). Resposta é SEMPRE unicast (nunca broadcast, doc 21 §5.3).",
+      "payload": {
+        "npc_id": "int",
+        "object_id": "int (opcional)"
+      },
+      "example": {
+        "npc_id": 16,
+        "object_id": 9
+      }
+    },
+    "npc.dialog": {
+      "direction": "S->C (unicast only)",
+      "legacy_opcode": 84,
+      "description": "Resposta privada (unicast) com falas PT-BR do NPC e missões disponíveis/ativas/concluíveis.",
+      "payload": {
+        "npc_id": "int",
+        "object_id": "int",
+        "npc_name": "string",
+        "portrait": "string",
+        "greeting": "string",
+        "lines": "string[]",
+        "quests": "NpcQuestOffer[]",
+        "warper_routes": "WarperRouteOption[] (opcional, v1.2.1 para NPCs Wapi)"
+      },
+      "example": {
+        "npc_id": 16,
+        "object_id": 9,
+        "npc_name": "Mooke",
+        "portrait": "res://assets/npcs/npc_mooke_portrait.png",
+        "greeting": "Bem-vindo à Ilha de Elgale! Hora de começar a aventura!",
+        "lines": ["Ah! Você é um aventureiro novato?"],
+        "quests": [
+          {
+            "quest_id": 1,
+            "name": "Aceite a missão!",
+            "status": "available",
+            "can_accept": true,
+            "can_complete": false,
+            "summary": "Mooke está ensinando como aceitar e concluir missões em Elgale.",
+            "dialog": ["Certo! Para receber missões, primeiro clique no nome da missão desejada."],
+            "progress": 0,
+            "required": 1
+          }
+        ]
+      }
+    },
+    "quest.accept": {
+      "direction": "C->S",
+      "legacy_opcode": 91,
+      "description": "Aceita uma missão oferecida por um NPC do mapa atual.",
+      "payload": {
+        "quest_id": "int",
+        "npc_id": "int"
+      },
+      "example": {
+        "quest_id": 1,
+        "npc_id": 16
+      }
+    },
+    "quest.complete": {
+      "direction": "C->S",
+      "legacy_opcode": 92,
+      "description": "Entrega/conclui missão ativa cujos objetivos foram atingidos, concedendo Zed, EXP e itens.",
+      "payload": {
+        "quest_id": "int",
+        "npc_id": "int",
+        "choice_index": "int (opcional, índice em choose_items de mission_gifts.json)"
+      },
+      "example": {
+        "quest_id": 1,
+        "npc_id": 16
+      }
+    },
+    "quest.state": {
+      "direction": "S->C (unicast)",
+      "legacy_opcode": 91,
+      "description": "Atualiza estado de uma missão (accepted/progress/completed) e recompensas aplicadas.",
+      "payload": {
+        "quest_id": "int",
+        "name": "string",
+        "status": "string (available | active | completed)",
+        "progress": "int",
+        "required": "int",
+        "rewards_granted": {
+          "zed": "int",
+          "exp": "int",
+          "items": "ItemStack[]"
+        }
+      },
+      "example": {
+        "quest_id": 4,
+        "name": "Confirmação de Loa",
+        "status": "completed",
+        "progress": 1,
+        "required": 1,
+        "rewards_granted": {
+          "zed": 100,
+          "exp": 15,
+          "items": [{"item_id": 4414, "amount": 1}]
+        }
+      }
+    },
+    "mob.damage": {
+      "direction": "C->S",
+      "legacy_opcode": 46,
+      "description": "Intenção de atingir um monstro no mapa atual. Servidor calcula dano autoritativo, reduz HP e processa morte/EXP/respawn.",
+      "payload": {
+        "object_id": "int",
+        "skill_id": "int (0=ataque básico)"
+      },
+      "example": {
+        "object_id": 1,
+        "skill_id": 0
+      }
+    },
+    "mob.damaged": {
+      "direction": "S->C (broadcast)",
+      "legacy_opcode": 46,
+      "description": "Broadcast para o mapa quando um monstro recebe dano.",
+      "payload": {
+        "object_id": "int",
+        "mob_id": "int",
+        "attacker_in_game_id": "int",
+        "damage": "int",
+        "hp": "int",
+        "max_hp": "int",
+        "is_crit": "bool"
+      },
+      "example": {
+        "object_id": 1,
+        "mob_id": 20,
+        "attacker_in_game_id": 500,
+        "damage": 15,
+        "hp": 25,
+        "max_hp": 40,
+        "is_crit": false
+      }
+    },
+    "mob.die": {
+      "direction": "S->C (broadcast)",
+      "legacy_opcode": 43,
+      "description": "Broadcast para o mapa quando o HP de um monstro chega a 0.",
+      "payload": {
+        "object_id": "int",
+        "mob_id": "int",
+        "killer_in_game_id": "int"
+      },
+      "example": {
+        "object_id": 1,
+        "mob_id": 20,
+        "killer_in_game_id": 500
+      }
+    },
+    "mob.respawn": {
+      "direction": "S->C (broadcast)",
+      "legacy_opcode": 42,
+      "description": "Broadcast para o mapa quando um monstro reaparece com HP cheio no seu foothold real (nunca X=0).",
+      "payload": {
+        "object_id": "int",
+        "mob_id": "int",
+        "name": "string",
+        "role": "string (mob | npc)",
+        "x": "float",
+        "y": "float",
+        "hp": "int",
+        "max_hp": "int"
+      },
+      "example": {
+        "object_id": 1,
+        "mob_id": 20,
+        "name": "Espantalho",
+        "role": "mob",
+        "x": 2860.0,
+        "y": 671.0,
+        "hp": 40,
+        "max_hp": 40
+      }
+    },
+    "player.exp": {
+      "direction": "S->C (unicast)",
+      "legacy_opcode": 50,
+      "description": "Notifica ganho de EXP e eventual subida de nível exclusivamente (unicast) para o jogador.",
+      "payload": {
+        "gained": "int",
+        "exp": "int",
+        "max_exp": "int",
+        "level": "int",
+        "leveled_up": "bool",
+        "zed": "int"
+      },
+      "example": {
+        "gained": 10,
+        "exp": 10,
+        "max_exp": 100,
+        "level": 1,
+        "leveled_up": false,
+        "zed": 200
+      }
+    },
+    "chat.send": {
+      "direction": "C->S",
+      "legacy_opcode": 61,
+      "description": "Envia mensagem de chat no formato canônico '<Nick> : <Mensagem>' (confirmado em WonderKing.exe::C_MainInterfaceChatting::InPutText_EnterUp, doc 21 §5.1): o prefixo é o nickname do personagem local; textos SEM separador exato ' : ' são descartados silenciosamente; comandos GM conhecidos (/ents, /spawn, /killall) após ' : ' são executados e suprimidos (não viram chat); comandos desconhecidos após ' : ' são retransmitidos como chat normal.",
+      "payload": {
+        "text": "string"
+      },
+      "example": {
+        "text": "Aventureiro : Olá, Elgale!"
+      }
+    },
+    "chat.message": {
+      "direction": "S->C (broadcast)",
+      "legacy_opcode": 61,
+      "description": "Retransmite mensagem de chat válida a todos os jogadores no mapa (incluindo ou excluindo remetente conforme canal; recomenda-se enviar a todos no mapa inclusive remetente para confirmação visual imediata).",
+      "payload": {
+        "sender_in_game_id": "int",
+        "sender_name": "string",
+        "text": "string"
+      },
+      "example": {
+        "sender_in_game_id": 500,
+        "sender_name": "Aventureiro",
+        "text": "Aventureiro : Olá, Elgale!"
+      }
+    },
+    "tutorial.progress": {
+      "direction": "C->S",
+      "legacy_opcode": null,
+      "description": "Reporta conclusão/atingimento de uma etapa do tutorial (1..7) para validação e persistência autoritativa.",
+      "payload": {
+        "step": "int (1..7)"
+      },
+      "example": {
+        "step": 2
+      }
+    },
+    "tutorial.state": {
+      "direction": "S->C (unicast)",
+      "legacy_opcode": null,
+      "description": "Estado autoritativo atual do tutorial (etapa atual 1..7, texto PT-BR e flag completed quando > 7).",
+      "payload": {
+        "current_step": "int (1..8)",
+        "completed": "bool",
+        "text_ptbr": "string"
+      },
+      "example": {
+        "current_step": 3,
+        "completed": false,
+        "text_ptbr": "Pressione [↑] para pular."
+      }
+    },
+    "ping": {
+      "direction": "bidirectional",
+      "legacy_opcode": 106,
+      "description": "Keep-alive / medição de latência.",
+      "payload": {
+        "timestamp_ms": "int64 (opcional)"
+      },
+      "example": {
+        "timestamp_ms": 1700000000000
+      }
+    },
+    "pong": {
+      "direction": "bidirectional",
+      "legacy_opcode": 106,
+      "description": "Resposta ao ping.",
+      "payload": {
+        "timestamp_ms": "int64 (ecoado)"
+      },
+      "example": {
+        "timestamp_ms": 1700000000000
+      }
+    },
+    "notice": {
+      "direction": "S->C (unicast or broadcast)",
+      "legacy_opcode": 199,
+      "description": "Mensagem de sistema / aviso global / saída de comandos GM (ex.: /ents).",
+      "payload": {
+        "level": "string (info | warn | gm)",
+        "lines": "string[]",
+        "message": "string"
+      },
+      "example": {
+        "level": "info",
+        "lines": ["Bem-vindo a Wonder World!"],
+        "message": "Bem-vindo a Wonder World!"
+      }
+    },
+    "player.alloc_stat": {
+      "direction": "C->S",
+      "legacy_opcode": 67,
+      "since": "1.1.0",
+      "description": "Aloca pontos de BonusStats em um atributo base (0=STR, 1=DEX, 2=INT, 3=VIT, 4=LUK, 5=WIS). Servidor valida stat_index in [0..5] e bonus_stats >= amount antes de decrementar.",
+      "payload": {
+        "stat_index": "int (0..5)",
+        "amount": "int (opcional, padrão 1)"
+      },
+      "example": {
+        "stat_index": 0,
+        "amount": 1
+      }
+    },
+    "player.alloc_skill": {
+      "direction": "C->S",
+      "legacy_opcode": 72,
+      "since": "1.1.0",
+      "description": "Aloca SkillPoints para aprender ou evoluir uma skill clássica (valida skill_id em skills.json, pré-requisitos, max_level e skill_points >= sp_cost antes de mutar).",
+      "payload": {
+        "skill_id": "int"
+      },
+      "example": {
+        "skill_id": 585
+      }
+    },
+    "player.skill": {
+      "direction": "bidirectional (C->S cast intent, S->C broadcast to map)",
+      "legacy_opcode": 30,
+      "since": "1.1.0",
+      "description": "Conjura skill aprendida (valida skill_id+skill_level exatos, anti-spoofing de in_game_id, MP >= mana_cost e cooldown server-side). Aplica buffs/cura quando aplicável e retransmite broadcast com HP/MP atualizados.",
+      "payload": {
+        "in_game_id": "int",
+        "skill_id": "int",
+        "skill_level": "int",
+        "facing": "int (-1 | 1)",
+        "x": "float",
+        "y": "float",
+        "target_object_id": "int (opcional)",
+        "target_in_game_id": "int (opcional)",
+        "hp": "int (opcional, preenchido pelo servidor)",
+        "max_hp": "int (opcional, preenchido pelo servidor)",
+        "mp": "int (opcional, preenchido pelo servidor)",
+        "max_mp": "int (opcional, preenchido pelo servidor)",
+        "error": "string (opcional)"
+      },
+      "example": {
+        "in_game_id": 500,
+        "skill_id": 585,
+        "skill_level": 1,
+        "facing": 1,
+        "x": 320.0,
+        "y": 604.0,
+        "hp": 117,
+        "max_hp": 117,
+        "mp": 17,
+        "max_mp": 25
+      }
+    },
+    "player.rest": {
+      "direction": "C->S",
+      "legacy_opcode": 71,
+      "since": "1.1.0",
+      "description": "Alterna estado de descanso (buff Rest SID 41: acelera regen de 25s/30s para 5s/8s; cancelado automaticamente ao mover, atacar ou sofrer dano).",
+      "payload": {
+        "resting": "bool"
+      },
+      "example": {
+        "resting": true
+      }
+    },
+    "player.revive": {
+      "direction": "C->S",
+      "legacy_opcode": 52,
+      "since": "1.1.0",
+      "description": "Solicita revive autoritativo após morte (exige HP == 0). Não aceita map_id do cliente; servidor resolve destino exclusivamente via RespawnMapID do mapa atual.",
+      "payload": {},
+      "example": {}
+    },
+    "player.stats_update": {
+      "direction": "S->C (unicast)",
+      "legacy_opcode": 59,
+      "since": "1.1.0",
+      "description": "Atualização autoritativa de stats base, derivados, HP/MP, BonusStats, SkillPoints, skills aprendidas, buffs ativos e estado de descanso.",
+      "payload": {
+        "ok": "bool",
+        "in_game_id": "int",
+        "level": "int",
+        "job_tier": "int (1..3)",
+        "job_id": "int",
+        "hp": "int",
+        "max_hp": "int",
+        "mp": "int",
+        "max_mp": "int",
+        "stats": "Stats",
+        "bonus_stats": "int",
+        "skill_points": "int",
+        "derived": "DerivedStatsState",
+        "skills": "SkillEntry[] (opcional)",
+        "buffs": "BuffState[] (opcional)",
+        "is_resting": "bool",
+        "error": "string (opcional)"
+      },
+      "example": {
+        "ok": true,
+        "in_game_id": 500,
+        "level": 2,
+        "job_tier": 1,
+        "job_id": 1,
+        "hp": 137,
+        "max_hp": 137,
+        "mp": 33,
+        "max_mp": 33,
+        "stats": {"str": 14, "dex": 9, "int": 3, "vit": 17, "luck": 5, "wis": 5},
+        "bonus_stats": 4,
+        "skill_points": 2,
+        "derived": {
+          "effective_stats": {"str": 14, "dex": 9, "int": 3, "vit": 17, "luck": 5, "wis": 5},
+          "melee": 5,
+          "min_melee": 5,
+          "max_melee": 5,
+          "ranged": 0,
+          "min_ranged": 0,
+          "max_ranged": 0,
+          "hit": 37,
+          "magic_power": 1,
+          "evasion": 6,
+          "crit": 1,
+          "phys_def": 1,
+          "elem_dmg": 0,
+          "elem_def": 0,
+          "speed": 2.8,
+          "jump": 14.5,
+          "hp_regen": 19,
+          "mp_regen": 7
+        },
+        "skills": [{"skill_id": 585, "level": 1}],
+        "buffs": [],
+        "is_resting": false
+      }
+    },
+    "player.buff_update": {
+      "direction": "S->C (broadcast)",
+      "legacy_opcode": 71,
+      "since": "1.1.0",
+      "description": "Notifica aplicação, renovação, expiração ou cancelamento de buffs de um jogador no mapa.",
+      "payload": {
+        "in_game_id": "int",
+        "action": "string (applied | refreshed | expired | cancelled)",
+        "buff": "BuffState | null (opcional)",
+        "buffs": "BuffState[]"
+      },
+      "example": {
+        "in_game_id": 500,
+        "action": "applied",
+        "buff": {"skill_id": 41, "level": 1, "remaining_ms": 1000000, "duration_ms": 1000000},
+        "buffs": [{"skill_id": 41, "level": 1, "remaining_ms": 1000000, "duration_ms": 1000000}]
+      }
+    },
+    "player.death": {
+      "direction": "S->C (broadcast)",
+      "legacy_opcode": 51,
+      "since": "1.1.0",
+      "description": "Broadcast único quando o HP de um jogador chega a 0 (corrige broadcast duplicado do legado) e limpa o jogador do Target de todos os mobs.",
+      "payload": {
+        "in_game_id": "int",
+        "killer_object_id": "int (opcional)",
+        "killer_in_game_id": "int (opcional)",
+        "respawn_map_id": "int"
+      },
+      "example": {
+        "in_game_id": 500,
+        "killer_object_id": 1,
+        "respawn_map_id": 300
+      }
+    },
+    "player.revived": {
+      "direction": "S->C (unicast or broadcast)",
+      "legacy_opcode": 52,
+      "since": "1.1.0",
+      "description": "Confirma revive autoritativo no RespawnMapID com HP/MP restaurados a 100% (ou ok=false se jogador não estiver morto).",
+      "payload": {
+        "ok": "bool",
+        "in_game_id": "int",
+        "map_id": "int",
+        "x": "float",
+        "y": "float",
+        "hp": "int",
+        "max_hp": "int",
+        "mp": "int",
+        "max_mp": "int",
+        "error": "string (opcional)"
+      },
+      "example": {
+        "ok": true,
+        "in_game_id": 500,
+        "map_id": 300,
+        "x": 150.0,
+        "y": 604.0,
+        "hp": 117,
+        "max_hp": 117,
+        "mp": 25,
+        "max_mp": 25
+      }
+    },
+    "drop.spawn": {
+      "direction": "S->C (broadcast)",
+      "legacy_opcode": 44,
+      "since": "1.1.0",
+      "description": "Broadcast quando um item ou Zed (435) surge no chão do mapa (respeitando filtro anti-P2W, TTRO=30s e TTL=90s).",
+      "payload": {
+        "object_id": "int",
+        "item_id": "int",
+        "amount": "int",
+        "x": "float",
+        "y": "float",
+        "owner_in_game_id": "int (opcional)",
+        "party_id": "int64 (opcional)",
+        "ttro_seconds": "int (opcional, padrão 30)",
+        "ttl_seconds": "int (opcional, padrão 90)"
+      },
+      "example": {
+        "object_id": 10,
+        "item_id": 435,
+        "amount": 25,
+        "x": 2860.0,
+        "y": 667.0,
+        "owner_in_game_id": 500,
+        "ttro_seconds": 30,
+        "ttl_seconds": 90
+      }
+    },
+    "drop.pickup": {
+      "direction": "bidirectional (C->S intent, S->C broadcast/unicast)",
+      "legacy_opcode": 49,
+      "since": "1.1.0",
+      "description": "C->S solicita coleta de drop no mapa (valida distância <= 160px, posse TTRO 30s, modo de loot da party e espaço de inventário). S->C confirma coleta atômica (ou ok=false unicast em erro).",
+      "request_payload": {
+        "object_id": "int"
+      },
+      "response_payload": {
+        "ok": "bool",
+        "object_id": "int",
+        "picker_in_game_id": "int",
+        "item_id": "int",
+        "amount": "int",
+        "is_zed": "bool (opcional)",
+        "zed": "int64 (opcional)",
+        "item": "ItemInstanceState | null (opcional)",
+        "error": "string (opcional)"
+      },
+      "example": {
+        "ok": true,
+        "object_id": 10,
+        "picker_in_game_id": 500,
+        "item_id": 435,
+        "amount": 25,
+        "is_zed": true,
+        "zed": 125
+      }
+    },
+    "drop.disappear": {
+      "direction": "S->C (broadcast)",
+      "legacy_opcode": 45,
+      "since": "1.1.0",
+      "description": "Broadcast quando um drop é removido do chão por expiração de TTL (90s) ou coleta.",
+      "payload": {
+        "object_id": "int",
+        "reason": "string (expired | picked_up)"
+      },
+      "example": {
+        "object_id": 10,
+        "reason": "expired"
+      }
+    },
+    "inventory.equip": {
+      "direction": "C->S",
+      "legacy_opcode": 53,
+      "since": "1.1.0",
+      "description": "Equipa item de Equip(2)/Etc(3) em Equipped(0) ou CosmeticWardrobe(1, zero stats). Valida class_req (Job1..3), sex, level_req e slot_no/slot_no2; rejeita container 4 (Cash).",
+      "payload": {
+        "uid": "int64 (opcional)",
+        "from_container": "int (2 | 3)",
+        "from_slot": "int",
+        "target_slot": "int",
+        "cosmetic": "bool (opcional, true para CosmeticWardrobe container 1)"
+      },
+      "example": {
+        "uid": 101,
+        "from_container": 2,
+        "from_slot": 0,
+        "target_slot": 3,
+        "cosmetic": false
+      }
+    },
+    "inventory.unequip": {
+      "direction": "C->S",
+      "legacy_opcode": 54,
+      "since": "1.1.0",
+      "description": "Remove equipamento de Equipped(0) ou CosmeticWardrobe(1) para slot livre na bag correspondente.",
+      "payload": {
+        "uid": "int64 (opcional)",
+        "from_container": "int (0 | 1)",
+        "from_slot": "int",
+        "target_slot": "int (opcional, -1 para primeiro slot livre)"
+      },
+      "example": {
+        "uid": 101,
+        "from_container": 0,
+        "from_slot": 3,
+        "target_slot": 0
+      }
+    },
+    "inventory.move": {
+      "direction": "C->S",
+      "legacy_opcode": 55,
+      "since": "1.1.0",
+      "description": "Move, troca ou faz merge de stacks (respeitando max_stack >= 1) dentro de Equip(2) ou Etc(3). Container 4 (Cash) é rejeitado.",
+      "payload": {
+        "container": "int (2 | 3)",
+        "from_slot": "int",
+        "to_slot": "int"
+      },
+      "example": {
+        "container": 3,
+        "from_slot": 0,
+        "to_slot": 1
+      }
+    },
+    "inventory.use": {
+      "direction": "C->S",
+      "legacy_opcode": 63,
+      "since": "1.1.0",
+      "description": "Consome item utilizável (poções, comida ou Event_Gift sanitizada em anti_p2w_exclusions.json). Valida que o item no slot corresponde ao item_id e bloqueia caixas/itens excluídos.",
+      "payload": {
+        "uid": "int64 (opcional)",
+        "container": "int (3)",
+        "slot": "int",
+        "item_id": "int (opcional)"
+      },
+      "example": {
+        "uid": 205,
+        "container": 3,
+        "slot": 2,
+        "item_id": 5026
+      }
+    },
+    "inventory.drop": {
+      "direction": "C->S",
+      "legacy_opcode": 56,
+      "since": "1.1.0",
+      "description": "Larga item (suportando stack parcial 0 < amount <= count) ou Zed (zed_amount > 0, validando saldo) no chão do mapa atual.",
+      "payload": {
+        "uid": "int64 (opcional)",
+        "container": "int (2 | 3)",
+        "slot": "int",
+        "amount": "int",
+        "zed_amount": "int64 (opcional, > 0 para dropar Zed 435)"
+      },
+      "example": {
+        "uid": 205,
+        "container": 3,
+        "slot": 2,
+        "amount": 1
+      }
+    },
+    "inventory.update": {
+      "direction": "S->C (unicast)",
+      "legacy_opcode": 53,
+      "since": "1.1.0",
+      "description": "Snapshot autoritativo do inventário normalizado (ItemInstanceState[]), resumo equipado (compatível v1.0.0) e saldo de Zed após qualquer operação de item/loja/economia.",
+      "payload": {
+        "ok": "bool",
+        "reason": "string (opcional)",
+        "zed": "int64",
+        "equipped": "int[]",
+        "items": "ItemInstanceState[]",
+        "granted_items": "ItemStack[] (opcional)",
+        "error": "string (opcional)"
+      },
+      "example": {
+        "ok": true,
+        "reason": "equip",
+        "zed": 500,
+        "equipped": [49, 58, 70, 1, 25],
+        "items": [
+          {"uid": 101, "item_id": 70, "container": 0, "slot": 3, "count": 1, "enchant_level": 0, "rare_type": 0}
+        ]
+      }
+    },
+    "shop.buy": {
+      "direction": "C->S",
+      "legacy_opcode": 65,
+      "since": "1.1.0",
+      "description": "Compra item de um dos 29 mercadores NPC presentes no mapa atual (rejeita os 8 NPCs Wapi warper). Servidor resolve item_id, preço e lote exclusivamente de shops.json e debita Zed em transação ACID.",
+      "payload": {
+        "npc_id": "int",
+        "shop_index": "int",
+        "quantity": "int (> 0)"
+      },
+      "example": {
+        "npc_id": 373,
+        "shop_index": 0,
+        "quantity": 1
+      }
+    },
+    "shop.sell": {
+      "direction": "C->S",
+      "legacy_opcode": 66,
+      "since": "1.1.0",
+      "description": "Vende item de Equip(2) ou Etc(3) para mercador NPC no mapa atual (Etc=20 Zed/un; Equip=Round((lvl*(lvl-1)+30)/10)*10), validando 0 < quantity <= count.",
+      "payload": {
+        "npc_id": "int",
+        "uid": "int64 (opcional)",
+        "container": "int (2 | 3)",
+        "slot": "int",
+        "quantity": "int (> 0)"
+      },
+      "example": {
+        "npc_id": 373,
+        "uid": 205,
+        "container": 3,
+        "slot": 0,
+        "quantity": 5
+      }
+    },
+    "warper.use": {
+      "direction": "C->S",
+      "legacy_opcode": 252,
+      "since": "1.1.0",
+      "description": "Teleporta usando um dos 8 NPCs Wapi presentes no mapa atual. Servidor resolve dest_map_id e cost_zed exclusivamente de warper_routes.json[npc_id][route_index] e debita Zed atomicamente antes de emitir map.changed.",
+      "payload": {
+        "npc_id": "int",
+        "route_index": "int"
+      },
+      "example": {
+        "npc_id": 442,
+        "route_index": 0
+      }
+    },
+    "quest.abandon": {
+      "direction": "C->S",
+      "legacy_opcode": 88,
+      "since": "1.1.0",
+      "description": "Abandona uma missão atualmente ativa (status == active), respondendo com quest.state.",
+      "payload": {
+        "quest_id": "int"
+      },
+      "example": {
+        "quest_id": 2
+      }
+    },
+    "job.change": {
+      "direction": "C->S",
+      "legacy_opcode": 143,
+      "since": "1.1.0",
+      "description": "Solicita promoção de classe clássica (Job1->Job2 Lv30, Job2->Job3 Lv60) validando árvore de classe (11=Archer->20=Ranger, 12=Gunner->19=Gunslinger), nível e quest concluída. Rejeita estritamente tier >= 4 ou target_job_id >= 21 (Job4 proibido).",
+      "payload": {
+        "target_tier": "int (2 | 3)",
+        "target_job_id": "int (5..20)",
+        "npc_id": "int (opcional)"
+      },
+      "example": {
+        "target_tier": 2,
+        "target_job_id": 5,
+        "npc_id": 89
+      }
+    },
+    "job.changed": {
+      "direction": "S->C (unicast or broadcast)",
+      "legacy_opcode": 142,
+      "since": "1.1.0",
+      "description": "Confirma promoção de classe clássica (ou ok=false com error em caso de pré-requisito ausente ou tentativa de Job4).",
+      "payload": {
+        "ok": "bool",
+        "in_game_id": "int",
+        "class_id": "int",
+        "job_tier": "int (1..3)",
+        "job_id": "int (1..20)",
+        "job_name": "string",
+        "error": "string (opcional)"
+      },
+      "example": {
+        "ok": true,
+        "in_game_id": 500,
+        "class_id": 1,
+        "job_tier": 2,
+        "job_id": 5,
+        "job_name": "Warrior"
+      }
+    },
+    "pt_mission.accept": {
+      "direction": "C->S",
+      "legacy_opcode": 178,
+      "since": "1.1.0",
+      "description": "Aceita uma Part-Time Mission canônica (pt_missions.json / SubSct3+4) validando nível e NPC.",
+      "payload": {
+        "mission_id": "int",
+        "npc_id": "int (opcional)"
+      },
+      "example": {
+        "mission_id": 1,
+        "npc_id": 46
+      }
+    },
+    "pt_mission.complete": {
+      "direction": "C->S",
+      "legacy_opcode": 180,
+      "since": "1.1.0",
+      "description": "Conclui uma Part-Time Mission ativa consumindo atomicamente os itens requeridos antes de entregar Zed, EXP e recompensas.",
+      "payload": {
+        "mission_id": "int",
+        "npc_id": "int (opcional)"
+      },
+      "example": {
+        "mission_id": 1,
+        "npc_id": 46
+      }
+    },
+    "pt_mission.update": {
+      "direction": "S->C (unicast)",
+      "legacy_opcode": 181,
+      "since": "1.1.0",
+      "description": "Atualiza estado/lista/recompensas de Part-Time Missions persistidas em character_pt_missions.",
+      "payload": {
+        "ok": "bool",
+        "mission": "PTMissionEntry | null (opcional)",
+        "missions": "PTMissionEntry[] (opcional)",
+        "rewards_granted": "RewardsGranted | null (opcional)",
+        "error": "string (opcional)"
+      },
+      "example": {
+        "ok": true,
+        "mission": {"mission_id": 1, "name": "Ancient Book Crafting", "status": "active", "progress": 0, "required": 6}
+      }
+    },
+    "trade.request": {
+      "direction": "C->S",
+      "legacy_opcode": 79,
+      "since": "1.1.0",
+      "description": "Solicita troca P2P com outro jogador presente no mesmo mapa (FSM: requested -> open -> locked_one -> locked_both -> completed | cancelled).",
+      "payload": {
+        "target_in_game_id": "int"
+      },
+      "example": {
+        "target_in_game_id": 501
+      }
+    },
+    "trade.respond": {
+      "direction": "C->S",
+      "legacy_opcode": 79,
+      "since": "1.1.0",
+      "description": "Aceita ou recusa solicitação de troca P2P pendente (TTL 30s).",
+      "payload": {
+        "trade_id": "int64 (opcional)",
+        "from_in_game_id": "int (opcional)",
+        "accept": "bool"
+      },
+      "example": {
+        "trade_id": 1,
+        "from_in_game_id": 500,
+        "accept": true
+      }
+    },
+    "trade.offer": {
+      "direction": "C->S",
+      "legacy_opcode": 80,
+      "since": "1.1.0",
+      "description": "Adiciona/remove item por UID em escrow ou ajusta Zed ofertado (0 <= zed <= saldo). Alterar oferta em locked_one retorna ambos para open.",
+      "payload": {
+        "trade_id": "int64 (opcional)",
+        "add_item_uid": "int64 (opcional)",
+        "add_count": "int (opcional)",
+        "remove_item_uid": "int64 (opcional)",
+        "zed": "int64 | null (opcional)"
+      },
+      "example": {
+        "trade_id": 1,
+        "add_item_uid": 101,
+        "add_count": 1,
+        "zed": 500
+      }
+    },
+    "trade.lock": {
+      "direction": "C->S",
+      "legacy_opcode": 81,
+      "since": "1.1.0",
+      "description": "Trava a própria oferta na troca P2P (open -> locked_one -> locked_both).",
+      "payload": {
+        "trade_id": "int64 (opcional)"
+      },
+      "example": {
+        "trade_id": 1
+      }
+    },
+    "trade.confirm": {
+      "direction": "C->S",
+      "legacy_opcode": 82,
+      "since": "1.1.0",
+      "description": "Confirma a execução atômica da troca após locked_both. Quando ambos confirmam, servidor simula espaço e executa CommitTrade em transação SQLite ACID única.",
+      "payload": {
+        "trade_id": "int64 (opcional)"
+      },
+      "example": {
+        "trade_id": 1
+      }
+    },
+    "trade.cancel": {
+      "direction": "C->S",
+      "legacy_opcode": 81,
+      "since": "1.1.0",
+      "description": "Cancela troca P2P ativa e libera todos os itens em escrow (também acionado automaticamente em disconnect, morte ou troca de mapa).",
+      "payload": {
+        "trade_id": "int64 (opcional)"
+      },
+      "example": {
+        "trade_id": 1
+      }
+    },
+    "trade.state": {
+      "direction": "S->C (unicast to participants)",
+      "legacy_opcode": 80,
+      "since": "1.1.0",
+      "description": "Snapshot autoritativo do estado atual da máquina de estados de troca P2P enviado aos participantes.",
+      "payload": {
+        "ok": "bool",
+        "trade_id": "int64",
+        "status": "string (requested | open | locked_one | locked_both | completed | cancelled)",
+        "initiator": "TradeSideState | null (opcional)",
+        "partner": "TradeSideState | null (opcional)",
+        "reason": "string (opcional)",
+        "error": "string (opcional)"
+      },
+      "example": {
+        "ok": true,
+        "trade_id": 1,
+        "status": "open",
+        "initiator": {"char_id": 1, "in_game_id": 500, "name": "Aventureiro", "zed": 500, "items": [], "locked": false, "confirmed": false},
+        "partner": {"char_id": 2, "in_game_id": 501, "name": "DummyTest", "zed": 0, "items": [], "locked": false, "confirmed": false}
+      }
+    },
+    "warehouse.list": {
+      "direction": "C->S",
+      "legacy_opcode": 101,
+      "since": "1.1.0",
+      "description": "Consulta itens e Zed do baú compartilhado da conta (AccountID).",
+      "payload": {
+        "npc_id": "int (opcional)"
+      },
+      "example": {
+        "npc_id": 16
+      }
+    },
+    "warehouse.deposit": {
+      "direction": "C->S",
+      "legacy_opcode": 102,
+      "since": "1.1.0",
+      "description": "Deposita item por UID (0 < count <= stack) ou Zed (> 0) no baú compartilhado da conta em transação SQLite ACID com lock por AccountID.",
+      "payload": {
+        "npc_id": "int (opcional)",
+        "item_uid": "int64 (opcional)",
+        "count": "int (opcional)",
+        "target_slot": "int (opcional)",
+        "zed": "int64 (opcional)"
+      },
+      "example": {
+        "item_uid": 205,
+        "count": 5,
+        "zed": 1000
+      }
+    },
+    "warehouse.withdraw": {
+      "direction": "C->S",
+      "legacy_opcode": 103,
+      "since": "1.1.0",
+      "description": "Retira item por UID ou Zed (> 0) do baú compartilhado da conta em transação SQLite ACID com lock por AccountID.",
+      "payload": {
+        "npc_id": "int (opcional)",
+        "item_uid": "int64 (opcional)",
+        "count": "int (opcional)",
+        "target_slot": "int (opcional)",
+        "zed": "int64 (opcional)"
+      },
+      "example": {
+        "item_uid": 901,
+        "count": 5,
+        "zed": 1000
+      }
+    },
+    "warehouse.state": {
+      "direction": "S->C (unicast)",
+      "legacy_opcode": 101,
+      "since": "1.1.0",
+      "description": "Estado autoritativo do baú compartilhado da conta (itens, warehouse_zed, player_zed e capacidade).",
+      "payload": {
+        "ok": "bool",
+        "account_id": "int",
+        "max_slots": "int",
+        "warehouse_zed": "int64",
+        "player_zed": "int64",
+        "items": "ItemInstanceState[]",
+        "error": "string (opcional)"
+      },
+      "example": {
+        "ok": true,
+        "account_id": 2,
+        "max_slots": 20,
+        "warehouse_zed": 1000,
+        "player_zed": 4000,
+        "items": [
+          {"uid": 901, "item_id": 391, "container": 5, "slot": 0, "count": 5, "enchant_level": 0, "rare_type": 0}
+        ]
+      }
+    },
+    "item.enchant": {
+      "direction": "C->S",
+      "legacy_opcode": 154,
+      "since": "1.1.0",
+      "description": "Aprimora equipamento não-equipado (+0..+9 -> máx +10) consumindo pedra válida tipo 50 (arma) ou 51 (armadura). Proteção anti-underflow em +0/+1 e 20% de quebra apenas em +5..+9.",
+      "payload": {
+        "target_item_uid": "int64",
+        "stone_item_uid": "int64"
+      },
+      "example": {
+        "target_item_uid": 101,
+        "stone_item_uid": 305
+      }
+    },
+    "item.enchant_result": {
+      "direction": "S->C (unicast)",
+      "legacy_opcode": 154,
+      "since": "1.1.0",
+      "description": "Resultado autoritativo do aprimoramento (success | fail | broken), níveis antes/depois (sempre >= 0) e estado final do item.",
+      "payload": {
+        "ok": "bool",
+        "target_item_uid": "int64",
+        "item_id": "int",
+        "outcome": "string (success | fail | broken)",
+        "old_level": "int",
+        "new_level": "int",
+        "destroyed": "bool",
+        "item": "ItemInstanceState | null (opcional)",
+        "error": "string (opcional)"
+      },
+      "example": {
+        "ok": true,
+        "target_item_uid": 101,
+        "item_id": 70,
+        "outcome": "success",
+        "old_level": 0,
+        "new_level": 1,
+        "destroyed": false,
+        "item": {"uid": 101, "item_id": 70, "container": 2, "slot": 0, "count": 1, "enchant_level": 1, "rare_type": 0}
+      }
+    },
+    "craft.make": {
+      "direction": "C->S",
+      "legacy_opcode": 138,
+      "since": "1.1.0",
+      "description": "Executa receita de Craft (10.000 Zed) ou Cook (0 Zed) validando e consumindo materiais de todos os stacks do inventário em transação ACID única.",
+      "payload": {
+        "mode": "string (craft | cook)",
+        "recipe_item_id": "int",
+        "npc_id": "int (opcional)"
+      },
+      "example": {
+        "mode": "craft",
+        "recipe_item_id": 70
+      }
+    },
+    "craft.result": {
+      "direction": "S->C (unicast)",
+      "legacy_opcode": 138,
+      "since": "1.1.0",
+      "description": "Resultado do Craft/Cook incluindo item criado (com SetRndValues em Equip), Zed gasto/restante e mixer_level.",
+      "payload": {
+        "ok": "bool",
+        "mode": "string (craft | cook)",
+        "recipe_item_id": "int",
+        "result_item": "ItemInstanceState | null (opcional)",
+        "zed_spent": "int64",
+        "zed": "int64",
+        "mixer_level": "int (opcional)",
+        "error": "string (opcional)"
+      },
+      "example": {
+        "ok": true,
+        "mode": "craft",
+        "recipe_item_id": 70,
+        "result_item": {"uid": 410, "item_id": 70, "container": 2, "slot": 1, "count": 1, "enchant_level": 0, "rare_type": 1},
+        "zed_spent": 10000,
+        "zed": 5000,
+        "mixer_level": 2
+      }
+    },
+    "mining.gather": {
+      "direction": "C->S",
+      "legacy_opcode": 345,
+      "since": "1.1.0",
+      "description": "Inicia/para ou executa coleta de mineração no mapa 890 ([Mining Site]) exigindo picareta clássica 436 (exclui 4351/4475 e exclui Wonder Stone 4352).",
+      "payload": {
+        "action": "string (gather | start | stop)",
+        "node_id": "int (opcional)"
+      },
+      "example": {
+        "action": "gather",
+        "node_id": 1
+      }
+    },
+    "mining.result": {
+      "direction": "S->C (unicast)",
+      "legacy_opcode": 345,
+      "since": "1.1.0",
+      "description": "Retorna minérios coletados (incluindo item 1392 se Quest 9 ativa) e estado ativo da mineração.",
+      "payload": {
+        "ok": "bool",
+        "active": "bool",
+        "gathered": "ItemStack[] (opcional)",
+        "error": "string (opcional)"
+      },
+      "example": {
+        "ok": true,
+        "active": true,
+        "gathered": [{"item_id": 391, "amount": 1}]
+      }
+    },
+    "chat.whisper": {
+      "direction": "bidirectional (C->S send, S->C deliver/confirm)",
+      "legacy_opcode": 139,
+      "since": "1.1.0",
+      "description": "Mensagem privada cross-channel. Respeita blocklist e retorna erro real se o destinatário estiver offline ou bloqueado.",
+      "payload": {
+        "to_name": "string",
+        "from_name": "string (opcional, preenchido pelo servidor)",
+        "from_in_game_id": "int (opcional, preenchido pelo servidor)",
+        "message": "string",
+        "ok": "bool | null (opcional)",
+        "error": "string (opcional)"
+      },
+      "example": {
+        "to_name": "DummyTest",
+        "from_name": "Aventureiro",
+        "from_in_game_id": 500,
+        "message": "Vamos fazer party?",
+        "ok": true
+      }
+    },
+    "chat.party": {
+      "direction": "bidirectional (C->S send, S->C broadcast to party)",
+      "legacy_opcode": 174,
+      "since": "1.1.0",
+      "description": "Chat exclusivo do grupo ativo (#). Servidor força identidade do remetente e retransmite a todos os membros da party.",
+      "payload": {
+        "sender_in_game_id": "int (opcional, preenchido pelo servidor)",
+        "sender_name": "string (opcional, preenchido pelo servidor)",
+        "message": "string",
+        "error": "string (opcional)"
+      },
+      "example": {
+        "sender_in_game_id": 500,
+        "sender_name": "Aventureiro",
+        "message": "Todos prontos para o boss?"
+      }
+    },
+    "chat.guild": {
+      "direction": "bidirectional (C->S send, S->C broadcast cross-channel to guild)",
+      "legacy_opcode": 224,
+      "since": "1.1.0",
+      "description": "Chat cross-channel da guilda (@). Servidor valida filiação e retransmite a todos os membros online da guilda.",
+      "payload": {
+        "guild_id": "int64 (opcional, preenchido pelo servidor)",
+        "sender_char_id": "int (opcional, preenchido pelo servidor)",
+        "sender_name": "string (opcional, preenchido pelo servidor)",
+        "message": "string",
+        "error": "string (opcional)"
+      },
+      "example": {
+        "guild_id": 1,
+        "sender_char_id": 1,
+        "sender_name": "Aventureiro",
+        "message": "Bem-vindos à guilda!"
+      }
+    },
+    "party.invite": {
+      "direction": "C->S",
+      "legacy_opcode": 125,
+      "since": "1.1.0",
+      "description": "Convida jogador para grupo (máximo 4 membros, TTL 30s; líder pode convidar novos membros até completar 4).",
+      "payload": {
+        "target_in_game_id": "int (opcional)",
+        "target_name": "string (opcional)"
+      },
+      "example": {
+        "target_in_game_id": 501,
+        "target_name": "DummyTest"
+      }
+    },
+    "party.respond": {
+      "direction": "C->S",
+      "legacy_opcode": 126,
+      "since": "1.1.0",
+      "description": "Aceita ou recusa convite de party pendente.",
+      "payload": {
+        "party_id": "int64 (opcional)",
+        "inviter_char_id": "int (opcional)",
+        "accept": "bool"
+      },
+      "example": {
+        "party_id": 1,
+        "inviter_char_id": 1,
+        "accept": true
+      }
+    },
+    "party.leave": {
+      "direction": "C->S",
+      "legacy_opcode": 127,
+      "since": "1.1.0",
+      "description": "Sai da party atual sem dissolver o grupo enquanto restarem >= 2 membros (rotaciona líder se necessário).",
+      "payload": {},
+      "example": {}
+    },
+    "party.kick": {
+      "direction": "C->S",
+      "legacy_opcode": 127,
+      "since": "1.1.0",
+      "description": "Líder da party expulsa membro pelo target_char_id.",
+      "payload": {
+        "target_char_id": "int"
+      },
+      "example": {
+        "target_char_id": 2
+      }
+    },
+    "party.transfer": {
+      "direction": "C->S",
+      "legacy_opcode": 240,
+      "since": "1.1.0",
+      "description": "Líder transfere liderança da party para outro membro.",
+      "payload": {
+        "target_char_id": "int"
+      },
+      "example": {
+        "target_char_id": 2
+      }
+    },
+    "party.loot_mode": {
+      "direction": "C->S",
+      "legacy_opcode": 128,
+      "since": "1.1.0",
+      "description": "Líder altera modo de distribuição de drops (0=FFA, 1=RoundRobin, 2=Random, 3=LeaderOnly) e Zed (0=Split, 1=Picker).",
+      "payload": {
+        "drops_method": "int (0..3)",
+        "payment_method": "int (0..1)"
+      },
+      "example": {
+        "drops_method": 1,
+        "payment_method": 0
+      }
+    },
+    "party.state": {
+      "direction": "S->C (unicast or party broadcast)",
+      "legacy_opcode": 175,
+      "since": "1.1.0",
+      "description": "Snapshot autoritativo da party (membros com HP/MP/nível/mapa sincronizados, líder, modos de loot e convite pendente).",
+      "payload": {
+        "ok": "bool",
+        "event": "string (opcional)",
+        "party_id": "int64",
+        "leader_char_id": "int",
+        "drops_method": "int (0..3)",
+        "payment_method": "int (0..1)",
+        "members": "PartyMemberState[]",
+        "pending_invite": "PartyInviteInfo | null (opcional)",
+        "error": "string (opcional)"
+      },
+      "example": {
+        "ok": true,
+        "event": "joined",
+        "party_id": 1,
+        "leader_char_id": 1,
+        "drops_method": 0,
+        "payment_method": 0,
+        "members": [
+          {"char_id": 1, "in_game_id": 500, "name": "Aventureiro", "class_id": 1, "level": 10, "map_id": 301, "hp": 250, "max_hp": 250, "mp": 80, "max_mp": 80, "online": true}
+        ]
+      }
+    },
+    "party.forum_post": {
+      "direction": "C->S",
+      "legacy_opcode": 368,
+      "since": "1.1.0",
+      "description": "Registra ou remove anúncio no Party Forum (exige líder da party e member_count < 4; ID monotônico global).",
+      "payload": {
+        "action": "string (register | remove)",
+        "title": "string",
+        "min_level": "int (opcional)",
+        "max_level": "int (opcional)",
+        "map_id": "int (opcional)"
+      },
+      "example": {
+        "action": "register",
+        "title": "Caçada em Elgale!",
+        "min_level": 1,
+        "max_level": 20,
+        "map_id": 301
+      }
+    },
+    "party.forum_list": {
+      "direction": "C->S",
+      "legacy_opcode": 368,
+      "since": "1.1.0",
+      "description": "Lista anúncios ativos do Party Forum no canal (com filtros opcionais por mapa/nível).",
+      "payload": {
+        "map_id": "int (opcional, 0=todos)",
+        "min_level": "int (opcional)",
+        "max_level": "int (opcional)"
+      },
+      "example": {
+        "map_id": 0
+      }
+    },
+    "party.forum_state": {
+      "direction": "S->C (unicast)",
+      "legacy_opcode": 368,
+      "since": "1.1.0",
+      "description": "Lista autoritativa de anúncios ativos do Party Forum.",
+      "payload": {
+        "ok": "bool",
+        "listings": "PartyForumListing[]",
+        "error": "string (opcional)"
+      },
+      "example": {
+        "ok": true,
+        "listings": [
+          {"listing_id": 1, "party_id": 1, "leader_char_id": 1, "leader_name": "Aventureiro", "title": "Caçada em Elgale!", "map_id": 301, "min_level": 1, "max_level": 20, "member_count": 1, "max_members": 4}
+        ]
+      }
+    },
+    "friend.invite": {
+      "direction": "C->S",
+      "legacy_opcode": 166,
+      "since": "1.1.0",
+      "description": "Envia pedido de amizade cross-channel por nome (rejeita auto-amizade e bloqueados).",
+      "payload": {
+        "target_name": "string"
+      },
+      "example": {
+        "target_name": "DummyTest"
+      }
+    },
+    "friend.respond": {
+      "direction": "C->S",
+      "legacy_opcode": 166,
+      "since": "1.1.0",
+      "description": "Aceita ou recusa pedido de amizade pendente (persiste relação bidirecional em SQLite ACID).",
+      "payload": {
+        "from_char_id": "int (opcional)",
+        "from_name": "string (opcional)",
+        "accept": "bool"
+      },
+      "example": {
+        "from_char_id": 1,
+        "from_name": "Aventureiro",
+        "accept": true
+      }
+    },
+    "friend.remove": {
+      "direction": "C->S",
+      "legacy_opcode": 169,
+      "since": "1.1.0",
+      "description": "Remove amizade de forma bidirecional e atômica no SQL.",
+      "payload": {
+        "target_char_id": "int (opcional)",
+        "target_name": "string (opcional)"
+      },
+      "example": {
+        "target_char_id": 2
+      }
+    },
+    "friend.block": {
+      "direction": "C->S",
+      "legacy_opcode": 169,
+      "since": "1.1.0",
+      "description": "Bloqueia ou desbloqueia um personagem (impede whispers e convites).",
+      "payload": {
+        "target_char_id": "int (opcional)",
+        "target_name": "string (opcional)",
+        "blocked": "bool"
+      },
+      "example": {
+        "target_name": "Spammer",
+        "blocked": true
+      }
+    },
+    "friend.list": {
+      "direction": "C->S",
+      "legacy_opcode": 167,
+      "since": "1.1.0",
+      "description": "Solicita lista persistida de amigos e bloqueados com presença online real.",
+      "payload": {},
+      "example": {}
+    },
+    "friend.state": {
+      "direction": "S->C (unicast)",
+      "legacy_opcode": 167,
+      "since": "1.1.0",
+      "description": "Estado autoritativo da lista de amigos, bloqueados e convites pendentes (online=true quando conectado).",
+      "payload": {
+        "ok": "bool",
+        "event": "string (opcional)",
+        "friends": "FriendEntry[]",
+        "blocked": "FriendEntry[] (opcional)",
+        "pending_invite": "FriendInviteInfo | null (opcional)",
+        "error": "string (opcional)"
+      },
+      "example": {
+        "ok": true,
+        "event": "list",
+        "friends": [
+          {"char_id": 2, "name": "DummyTest", "relation_type": 1, "online": true, "channel_id": 1, "map_id": 300, "class_id": 1, "level": 1}
+        ]
+      }
+    },
+    "friend.status": {
+      "direction": "S->C (unicast push)",
+      "legacy_opcode": 170,
+      "since": "1.1.0",
+      "description": "Notificação em tempo real quando um amigo entra/sai do jogo ou troca de mapa/canal.",
+      "payload": {
+        "char_id": "int",
+        "name": "string",
+        "online": "bool",
+        "channel_id": "int (opcional)",
+        "map_id": "int (opcional)",
+        "class_id": "int (opcional)",
+        "level": "int (opcional)"
+      },
+      "example": {
+        "char_id": 2,
+        "name": "DummyTest",
+        "online": true,
+        "channel_id": 1,
+        "map_id": 300,
+        "class_id": 1,
+        "level": 1
+      }
+    },
+    "guild.create": {
+      "direction": "C->S",
+      "legacy_opcode": 205,
+      "since": "1.1.0",
+      "description": "Cria guilda cross-channel validando e consumindo item 1675 (Guild Union Stone), nome único case-insensitive (2..16 chars) e ausência de guilda prévia em transação ACID.",
+      "payload": {
+        "name": "string",
+        "notice": "string (opcional)"
+      },
+      "example": {
+        "name": "OrdemElgale",
+        "notice": "Unidos por Elgale!"
+      }
+    },
+    "guild.invite": {
+      "direction": "C->S",
+      "legacy_opcode": 207,
+      "since": "1.1.0",
+      "description": "Convida jogador cross-channel para a guilda (requer permissão de rank RBAC).",
+      "payload": {
+        "target_name": "string"
+      },
+      "example": {
+        "target_name": "DummyTest"
+      }
+    },
+    "guild.respond": {
+      "direction": "C->S",
+      "legacy_opcode": 208,
+      "since": "1.1.0",
+      "description": "Aceita ou recusa convite pendente de guilda.",
+      "payload": {
+        "guild_id": "int64 (opcional)",
+        "accept": "bool"
+      },
+      "example": {
+        "guild_id": 1,
+        "accept": true
+      }
+    },
+    "guild.leave": {
+      "direction": "C->S",
+      "legacy_opcode": 210,
+      "since": "1.1.0",
+      "description": "Sai voluntariamente da guilda (Master deve transferir liderança ou dissolver antes).",
+      "payload": {},
+      "example": {}
+    },
+    "guild.expel": {
+      "direction": "C->S",
+      "legacy_opcode": 211,
+      "since": "1.1.0",
+      "description": "Expulsa membro de rank inferior da guilda (RBAC por GuildRank).",
+      "payload": {
+        "target_char_id": "int"
+      },
+      "example": {
+        "target_char_id": 2
+      }
+    },
+    "guild.promote": {
+      "direction": "C->S",
+      "legacy_opcode": 216,
+      "since": "1.1.0",
+      "description": "Promove ou rebaixa membro entre ranks 1..4 (rank 5 Master apenas via guild.transfer).",
+      "payload": {
+        "target_char_id": "int",
+        "new_rank": "int (1..4)"
+      },
+      "example": {
+        "target_char_id": 2,
+        "new_rank": 3
+      }
+    },
+    "guild.transfer": {
+      "direction": "C->S",
+      "legacy_opcode": 218,
+      "since": "1.1.0",
+      "description": "Master transfere liderança (rank 5) da guilda para outro membro em transação ACID.",
+      "payload": {
+        "target_char_id": "int"
+      },
+      "example": {
+        "target_char_id": 2
+      }
+    },
+    "guild.disband": {
+      "direction": "C->S",
+      "legacy_opcode": 213,
+      "since": "1.1.0",
+      "description": "Master dissolve a guilda removendo atomicamente do SQLite e do registro World em memória.",
+      "payload": {},
+      "example": {}
+    },
+    "guild.state": {
+      "direction": "S->C (unicast or guild broadcast)",
+      "legacy_opcode": 223,
+      "since": "1.1.0",
+      "description": "Estado autoritativo da guilda cross-channel com roster completo (online + offline), aviso, emblema e convite pendente.",
+      "payload": {
+        "ok": "bool",
+        "event": "string (opcional)",
+        "guild_id": "int64",
+        "name": "string",
+        "leader_char_id": "int",
+        "notice": "string (opcional)",
+        "emblem": "string (opcional)",
+        "members": "GuildMemberState[]",
+        "pending_invite": "GuildInviteInfo | null (opcional)",
+        "error": "string (opcional)"
+      },
+      "example": {
+        "ok": true,
+        "event": "created",
+        "guild_id": 1,
+        "name": "OrdemElgale",
+        "leader_char_id": 1,
+        "notice": "Unidos por Elgale!",
+        "members": [
+          {"char_id": 1, "name": "Aventureiro", "rank": 5, "class_id": 1, "level": 30, "online": true, "channel_id": 1, "map_id": 301}
+        ]
+      }
+    },
+    "pet.summon": {
+      "direction": "C->S",
+      "legacy_opcode": 116,
+      "since": "1.1.0",
+      "description": "Invoca um pet não-P2W pertencente ao personagem (exige satiety > 0).",
+      "payload": {
+        "pet_uid": "int64"
+      },
+      "example": {
+        "pet_uid": 1
+      }
+    },
+    "pet.dismiss": {
+      "direction": "C->S",
+      "legacy_opcode": 117,
+      "since": "1.1.0",
+      "description": "Recolhe o pet ativo atual.",
+      "payload": {},
+      "example": {}
+    },
+    "pet.feed": {
+      "direction": "C->S",
+      "legacy_opcode": 122,
+      "since": "1.1.0",
+      "description": "Alimenta pet usando exclusivamente item 3934 (Pet Food, +20 saciedade até o cap 100). Rejeita estritamente 4479 (Super Pet Food P2W).",
+      "payload": {
+        "pet_uid": "int64",
+        "food_item_uid": "int64 (opcional)",
+        "food_item_id": "int (3934)"
+      },
+      "example": {
+        "pet_uid": 1,
+        "food_item_id": 3934
+      }
+    },
+    "pet.loot": {
+      "direction": "C->S",
+      "legacy_opcode": 118,
+      "since": "1.1.0",
+      "description": "Auto-loot via pet ativo (valida pet invocado com saciedade > 0, distância e posse TTRO do drop).",
+      "payload": {
+        "drop_object_id": "int"
+      },
+      "example": {
+        "drop_object_id": 10
+      }
+    },
+    "pet.state": {
+      "direction": "S->C (unicast or broadcast)",
+      "legacy_opcode": 116,
+      "since": "1.1.0",
+      "description": "Estado autoritativo do pet ativo e/ou coleção de pets do personagem (saciedade, nível, experiência e evolução).",
+      "payload": {
+        "ok": "bool",
+        "event": "string (opcional)",
+        "owner_in_game_id": "int",
+        "active_pet": "PetStateInfo | null (opcional)",
+        "pets": "PetStateInfo[] (opcional)",
+        "error": "string (opcional)"
+      },
+      "example": {
+        "ok": true,
+        "event": "summoned",
+        "owner_in_game_id": 500,
+        "active_pet": {"uid": 1, "pet_item_id": 3933, "pet_id": 10, "name": "Black Draco", "level": 1, "exp": 0, "satiety": 80, "max_satiety": 100, "is_active": true}
+      }
+    },
+    "auction.list": {
+      "direction": "C->S",
+      "legacy_opcode": 327,
+      "since": "1.2.0",
+      "description": "Lista anúncios ativos da Casa de Leilões cross-channel com paginação real e filtros opcionais por item_id ou busca textual.",
+      "payload": {
+        "page": "int (opcional, padrão 1)",
+        "page_size": "int (opcional, padrão 20)",
+        "item_id": "int (opcional, 0=todos)",
+        "query": "string (opcional)"
+      },
+      "example": {
+        "page": 1,
+        "page_size": 20,
+        "item_id": 70,
+        "query": "Clava"
+      }
+    },
+    "auction.create": {
+      "direction": "C->S",
+      "legacy_opcode": 328,
+      "since": "1.2.0",
+      "description": "Anuncia item real por item_uid em escrow ACID na Casa de Leilões (taxa de 7% sobre venda, expiração padrão 72h, rejeita itens P2W ou container 4).",
+      "payload": {
+        "item_uid": "int64",
+        "count": "int (> 0)",
+        "price_zed": "int64 (> 0)",
+        "duration_hours": "int (opcional, padrão 72)"
+      },
+      "example": {
+        "item_uid": 101,
+        "count": 1,
+        "price_zed": 5000,
+        "duration_hours": 72
+      }
+    },
+    "auction.buy": {
+      "direction": "C->S",
+      "legacy_opcode": 329,
+      "since": "1.2.0",
+      "description": "Compra anúncio ativo por listing_id em transação ACID anti-race. Preço é sempre lido do servidor (nunca do cliente); taxa de 7% aplicada sobre o repasse ao vendedor.",
+      "payload": {
+        "listing_id": "int64"
+      },
+      "example": {
+        "listing_id": 1
+      }
+    },
+    "auction.cancel": {
+      "direction": "C->S",
+      "legacy_opcode": 330,
+      "since": "1.2.0",
+      "description": "Cancela anúncio ativo (validando seller_char_id == requester) e devolve o item ao vendedor em transação ACID.",
+      "payload": {
+        "listing_id": "int64"
+      },
+      "example": {
+        "listing_id": 1
+      }
+    },
+    "auction.state": {
+      "direction": "S->C (unicast)",
+      "legacy_opcode": 327,
+      "since": "1.2.0",
+      "description": "Resposta autoritativa da Casa de Leilões com página de anúncios, total, taxa canônica (7%) e resultado da operação.",
+      "payload": {
+        "ok": "bool",
+        "event": "string (opcional)",
+        "listings": "AuctionListingState[]",
+        "page": "int",
+        "page_size": "int",
+        "total": "int",
+        "fee_rate_pct": "int (7)",
+        "error": "string (opcional)"
+      },
+      "example": {
+        "ok": true,
+        "event": "list",
+        "listings": [
+          {
+            "listing_id": 1,
+            "seller_char_id": 1,
+            "seller_name": "Aventureiro",
+            "item_id": 70,
+            "count": 1,
+            "enchant_level": 2,
+            "rare_type": 1,
+            "price_zed": 5000,
+            "fee_paid": 350,
+            "status": "active",
+            "created_at": 1700000000,
+            "expires_at": 1700259200
+          }
+        ],
+        "page": 1,
+        "page_size": 20,
+        "total": 1,
+        "fee_rate_pct": 7
+      }
+    },
+    "mail.list": {
+      "direction": "C->S",
+      "legacy_opcode": 361,
+      "since": "1.2.0",
+      "description": "Lista mensagens de correio recebidas (incluindo entregas offline e anexos pendentes).",
+      "payload": {
+        "page": "int (opcional)",
+        "page_size": "int (opcional)"
+      },
+      "example": {}
+    },
+    "mail.send": {
+      "direction": "C->S",
+      "legacy_opcode": 362,
+      "since": "1.2.0",
+      "description": "Envia correio cross-channel com suporte a destinatário offline e anexo opcional de Zed e/ou item em transação ACID única.",
+      "payload": {
+        "to_name": "string",
+        "subject": "string",
+        "body": "string",
+        "zed_amount": "int64 (opcional, >= 0)",
+        "item_uid": "int64 (opcional)",
+        "item_count": "int (opcional)"
+      },
+      "example": {
+        "to_name": "DummyTest",
+        "subject": "Presente de Elgale",
+        "body": "Aqui está sua recompensa!",
+        "zed_amount": 1000,
+        "item_uid": 205,
+        "item_count": 2
+      }
+    },
+    "mail.read": {
+      "direction": "C->S",
+      "legacy_opcode": 363,
+      "since": "1.2.0",
+      "description": "Marca mensagem de correio como lida (validando destinatário).",
+      "payload": {
+        "mail_id": "int64"
+      },
+      "example": {
+        "mail_id": 1
+      }
+    },
+    "mail.claim": {
+      "direction": "C->S",
+      "legacy_opcode": 364,
+      "since": "1.2.0",
+      "description": "Resgata anexos (Zed e/ou item) de uma mensagem exatamente 1 vez em transação ACID (anti-dupe: is_claimed 0 -> 1).",
+      "payload": {
+        "mail_id": "int64"
+      },
+      "example": {
+        "mail_id": 1
+      }
+    },
+    "mail.delete": {
+      "direction": "C->S",
+      "legacy_opcode": 365,
+      "since": "1.2.0",
+      "description": "Exclui mensagem de correio do destinatário (recusa exclusão caso exista anexo não resgatado).",
+      "payload": {
+        "mail_id": "int64"
+      },
+      "example": {
+        "mail_id": 1
+      }
+    },
+    "mail.state": {
+      "direction": "S->C (unicast)",
+      "legacy_opcode": 361,
+      "since": "1.2.0",
+      "description": "Snapshot autoritativo da caixa de entrada do jogador com contagem de não lidas e status da operação.",
+      "payload": {
+        "ok": "bool",
+        "event": "string (opcional)",
+        "messages": "MailMessageState[]",
+        "unread_count": "int",
+        "error": "string (opcional)"
+      },
+      "example": {
+        "ok": true,
+        "event": "list",
+        "messages": [
+          {
+            "mail_id": 1,
+            "sender_char_id": 1,
+            "sender_name": "Aventureiro",
+            "recipient_char_id": 2,
+            "subject": "Presente de Elgale",
+            "body": "Aqui está sua recompensa!",
+            "zed_amount": 1000,
+            "item": {"uid": 205, "item_id": 391, "container": 3, "slot": 0, "count": 2, "enchant_level": 0, "rare_type": 0},
+            "is_read": false,
+            "is_claimed": false,
+            "created_at": 1700000000
+          }
+        ],
+        "unread_count": 1
+      }
+    },
+    "pstore.open": {
+      "direction": "C->S",
+      "legacy_opcode": 189,
+      "since": "1.2.0",
+      "description": "Abre loja pessoal (PlayerStore) exclusivamente no mapa 994 (Open Market, taxa 0%) colocando ItemInstance.UIDs reais em escrow ACID.",
+      "payload": {
+        "title": "string",
+        "items": "PStoreOpenItem[] ({item_uid, count, price_zed})"
+      },
+      "example": {
+        "title": "Mercadinho de Elgale",
+        "items": [
+          {"item_uid": 101, "count": 1, "price_zed": 2500}
+        ]
+      }
+    },
+    "pstore.close": {
+      "direction": "C->S",
+      "legacy_opcode": 190,
+      "since": "1.2.0",
+      "description": "Fecha a loja pessoal ativa e devolve todos os itens restantes em escrow ao inventário do dono em transação ACID.",
+      "payload": {},
+      "example": {}
+    },
+    "pstore.list": {
+      "direction": "C->S",
+      "legacy_opcode": 191,
+      "since": "1.2.0",
+      "description": "Lista lojas pessoais abertas no mapa 994 (Open Market) do canal atual.",
+      "payload": {},
+      "example": {}
+    },
+    "pstore.view": {
+      "direction": "C->S",
+      "legacy_opcode": 192,
+      "since": "1.2.0",
+      "description": "Consulta os itens e preços unitários de uma loja pessoal aberta por store_id.",
+      "payload": {
+        "store_id": "int64"
+      },
+      "example": {
+        "store_id": 1
+      }
+    },
+    "pstore.buy": {
+      "direction": "C->S",
+      "legacy_opcode": 193,
+      "since": "1.2.0",
+      "description": "Compra item de uma loja pessoal (taxa 0%, preço resolvido no servidor) debitando comprador, creditando dono e transferindo item real em transação ACID.",
+      "payload": {
+        "store_id": "int64",
+        "store_item_id": "int64",
+        "count": "int (> 0)"
+      },
+      "example": {
+        "store_id": 1,
+        "store_item_id": 10,
+        "count": 1
+      }
+    },
+    "pstore.state": {
+      "direction": "S->C (unicast or map 994 broadcast)",
+      "legacy_opcode": 194,
+      "since": "1.2.0",
+      "description": "Estado autoritativo da loja pessoal selecionada e/ou catálogo de lojas abertas no mapa 994.",
+      "payload": {
+        "ok": "bool",
+        "event": "string (opcional)",
+        "store": "PStoreStateInfo | null (opcional)",
+        "stores": "PStoreStateInfo[] (opcional)",
+        "error": "string (opcional)"
+      },
+      "example": {
+        "ok": true,
+        "event": "opened",
+        "store": {
+          "store_id": 1,
+          "owner_char_id": 1,
+          "owner_in_game_id": 500,
+          "owner_name": "Aventureiro",
+          "title": "Mercadinho de Elgale",
+          "map_id": 994,
+          "x": 420.0,
+          "y": 512.0,
+          "status": "open",
+          "items": [
+            {"store_item_id": 10, "item_uid": 101, "item_id": 70, "count": 1, "price_zed": 2500, "enchant_level": 0, "rare_type": 0}
+          ]
+        }
+      }
+    },
+    "pvp.create": {
+      "direction": "C->S",
+      "legacy_opcode": 382,
+      "since": "1.2.0",
+      "description": "Cria sala PvP autoritativa sobre WebSocket (UDP 11050 abolido) com validação de título, senha opcional, lotação e modo.",
+      "payload": {
+        "title": "string",
+        "password": "string (opcional)",
+        "max_players": "int (2..8)",
+        "mode": "string (duel | ffa | team)"
+      },
+      "example": {
+        "title": "Duelo Justo 1v1",
+        "password": "elga",
+        "max_players": 2,
+        "mode": "duel"
+      }
+    },
+    "pvp.join": {
+      "direction": "C->S",
+      "legacy_opcode": 383,
+      "since": "1.2.0",
+      "description": "Entra em sala PvP aberta validando senha (quando protegida) e lotação máxima.",
+      "payload": {
+        "room_id": "int64",
+        "password": "string (opcional)"
+      },
+      "example": {
+        "room_id": 1,
+        "password": "elga"
+      }
+    },
+    "pvp.leave": {
+      "direction": "C->S",
+      "legacy_opcode": 389,
+      "since": "1.2.0",
+      "description": "Sai da sala/arena PvP atual (cleanup também executado automaticamente no disconnect).",
+      "payload": {},
+      "example": {}
+    },
+    "pvp.ready": {
+      "direction": "C->S",
+      "legacy_opcode": 390,
+      "since": "1.2.0",
+      "description": "Marca ou desmarca estado de pronto individual por jogador (corrige bug legado onde 1 jogador chegava a ReadyCount >= 2 sozinho).",
+      "payload": {
+        "ready": "bool"
+      },
+      "example": {
+        "ready": true
+      }
+    },
+    "pvp.start": {
+      "direction": "C->S",
+      "legacy_opcode": 391,
+      "since": "1.2.0",
+      "description": "Anfitrião inicia a partida PvP quando todos os participantes estão prontos, instanciando a arena 989 sobre WebSocket.",
+      "payload": {},
+      "example": {}
+    },
+    "pvp.hit": {
+      "direction": "C->S",
+      "legacy_opcode": null,
+      "since": "1.2.0",
+      "description": "Intenção autoritativa de acerto PvP sobre WebSocket (substitui integralmente o protocolo legado UDP 11050). Servidor calcula dano, placar e condição de vitória.",
+      "payload": {
+        "target_in_game_id": "int",
+        "skill_id": "int (0=ataque básico)"
+      },
+      "example": {
+        "target_in_game_id": 501,
+        "skill_id": 0
+      }
+    },
+    "pvp.state": {
+      "direction": "S->C (unicast or room broadcast)",
+      "legacy_opcode": 419,
+      "since": "1.2.0",
+      "description": "Snapshot autoritativo da sala/partida PvP, lista de salas, placar em tempo real, status da FSM e vencedor.",
+      "payload": {
+        "ok": "bool",
+        "event": "string (opcional)",
+        "room": "PvPRoomState | null (opcional)",
+        "rooms": "PvPRoomState[] (opcional)",
+        "scores": "PvPScoreEntry[] (opcional)",
+        "status": "string (waiting | countdown | in_progress | ended | closed)",
+        "winner_in_game_id": "int (opcional)",
+        "error": "string (opcional)"
+      },
+      "example": {
+        "ok": true,
+        "event": "match_ended",
+        "room": {
+          "room_id": 1,
+          "title": "Duelo Justo 1v1",
+          "has_password": true,
+          "host_char_id": 1,
+          "max_players": 2,
+          "mode": "duel",
+          "status": "ended",
+          "arena_map_id": 989,
+          "players": [
+            {"char_id": 1, "in_game_id": 500, "name": "Aventureiro", "class_id": 1, "level": 30, "hp": 420, "max_hp": 500, "ready": true, "team": 1},
+            {"char_id": 2, "in_game_id": 501, "name": "DummyTest", "class_id": 2, "level": 30, "hp": 0, "max_hp": 360, "ready": true, "team": 2}
+          ]
+        },
+        "scores": [
+          {"char_id": 1, "in_game_id": 500, "name": "Aventureiro", "kills": 1, "deaths": 0, "damage": 360},
+          {"char_id": 2, "in_game_id": 501, "name": "DummyTest", "kills": 0, "deaths": 1, "damage": 80}
+        ],
+        "status": "ended",
+        "winner_in_game_id": 500
+      }
+    },
+    "pvp.rank": {
+      "direction": "bidirectional (C->S query, S->C ranking and leaderboard)",
+      "legacy_opcode": 420,
+      "since": "1.2.0",
+      "description": "C->S consulta patente PvP pessoal (24 patentes: 1=Dualer..24=WonderKing) e leaderboard; S->C retorna pontos, W/L/D, patente atual e ranking.",
+      "request_payload": {
+        "char_id": "int (opcional)",
+        "limit": "int (opcional)"
+      },
+      "response_payload": {
+        "ok": "bool",
+        "points": "int",
+        "wins": "int",
+        "losses": "int",
+        "draws": "int",
+        "rank_level": "int (1..24)",
+        "rank_name": "string",
+        "leaderboard": "PvPLeaderboardEntry[] (opcional)",
+        "error": "string (opcional)"
+      },
+      "example": {
+        "ok": true,
+        "points": 120,
+        "wins": 5,
+        "losses": 1,
+        "draws": 0,
+        "rank_level": 2,
+        "rank_name": "Gladiator",
+        "leaderboard": [
+          {"char_id": 1, "name": "Aventureiro", "points": 120, "wins": 5, "losses": 1, "draws": 0, "rank_level": 2, "rank_name": "Gladiator"}
+        ]
+      }
+    },
+    "gvg.challenge": {
+      "direction": "C->S",
+      "legacy_opcode": 302,
+      "since": "1.2.0",
+      "description": "Desafia outra guilda para Guerra de Guildas (GvG) autoritativa sobre WebSocket no escopo cross-channel (exige rank >= 4 ViceMaster/Master).",
+      "payload": {
+        "target_guild_id": "int64"
+      },
+      "example": {
+        "target_guild_id": 2
+      }
+    },
+    "gvg.respond": {
+      "direction": "C->S",
+      "legacy_opcode": 303,
+      "since": "1.2.0",
+      "description": "Aceita ou recusa desafio de GvG pendente (exige rank >= 4 na guilda desafiada).",
+      "payload": {
+        "match_id": "int64",
+        "accept": "bool"
+      },
+      "example": {
+        "match_id": 1,
+        "accept": true
+      }
+    },
+    "gvg.state": {
+      "direction": "S->C (unicast or guild broadcast)",
+      "legacy_opcode": 310,
+      "since": "1.2.0",
+      "description": "Estado autoritativo da partida GvG (guildas participantes, placar, status da FSM e guilda vencedora persistida em gvg_records).",
+      "payload": {
+        "ok": "bool",
+        "event": "string (opcional)",
+        "match_id": "int64",
+        "guild_a_id": "int64",
+        "guild_b_id": "int64",
+        "score_a": "int",
+        "score_b": "int",
+        "status": "string (challengable | considering_challenge | standby | in_progress | ended | cancelled)",
+        "winner_guild_id": "int64 (opcional)",
+        "error": "string (opcional)"
+      },
+      "example": {
+        "ok": true,
+        "event": "match_ended",
+        "match_id": 1,
+        "guild_a_id": 1,
+        "guild_b_id": 2,
+        "score_a": 10,
+        "score_b": 7,
+        "status": "ended",
+        "winner_guild_id": 1
+      }
+    },
+    "monsterbook.list": {
+      "direction": "C->S",
+      "legacy_opcode": 358,
+      "since": "1.2.0",
+      "description": "Consulta catálogo data-driven de monstros desbloqueados no Monster Book do personagem e transformação ativa.",
+      "payload": {},
+      "example": {}
+    },
+    "monsterbook.transform": {
+      "direction": "C->S",
+      "legacy_opcode": 359,
+      "since": "1.2.0",
+      "description": "Transforma o personagem em um mob desbloqueado no Monster Book data-driven (não restrito a Yellow Puma 21) ou envia mob_id=0 para reverter.",
+      "payload": {
+        "mob_id": "int (0 para reverter)"
+      },
+      "example": {
+        "mob_id": 21
+      }
+    },
+    "monsterbook.state": {
+      "direction": "S->C (unicast or broadcast)",
+      "legacy_opcode": 358,
+      "since": "1.2.0",
+      "description": "Estado autoritativo do Monster Book (mobs desbloqueados em character_monsterbook, cartas A/B/C registradas em character_monsterbook_cards, bônus passivo acumulado e mob_id transformado atual).",
+      "payload": {
+        "ok": "bool",
+        "event": "string (opcional)",
+        "unlocked_mobs": "MonsterBookEntry[] (inclui cards_collected e cards_required em v1.2.1)",
+        "transformed_mob_id": "int (0=normal)",
+        "registered_cards": "int[] (opcional, v1.2.1)",
+        "passive_bonus": "MonsterBookPassiveBonusState | null (opcional, v1.2.1)",
+        "error": "string (opcional)"
+      },
+      "example": {
+        "ok": true,
+        "event": "transformed",
+        "unlocked_mobs": [
+          {
+            "mob_id": 21,
+            "name": "Yellow Puma",
+            "kills": 3,
+            "unlocked_at": 1700000000,
+            "cards_collected": [4480, 4481, 4482],
+            "cards_required": [4480, 4481, 4482]
+          }
+        ],
+        "transformed_mob_id": 21,
+        "registered_cards": [4480, 4481, 4482],
+        "passive_bonus": {
+          "max_hp": 30,
+          "min_atk": 2,
+          "max_atk": 4,
+          "str": 1
+        }
+      }
+    },
+    "wonderpuzzle.submit": {
+      "direction": "C->S",
+      "legacy_opcode": 288,
+      "since": "1.2.0",
+      "description": "Submete resposta de uma rodada do WonderPuzzle (mapa 998) para validação estritamente server-side (tabela fechada de recompensas, resgate idempotente).",
+      "payload": {
+        "puzzle_id": "int",
+        "answer_indices": "int[]"
+      },
+      "example": {
+        "puzzle_id": 1,
+        "answer_indices": [0, 2, 1]
+      }
+    },
+    "wonderpuzzle.state": {
+      "direction": "S->C (unicast)",
+      "legacy_opcode": 289,
+      "since": "1.2.0",
+      "description": "Resultado autoritativo do WonderPuzzle validado no servidor com recompensas concedidas 1x.",
+      "payload": {
+        "ok": "bool",
+        "event": "string (opcional)",
+        "puzzle_id": "int",
+        "solved": "bool",
+        "reward_zed": "int64 (opcional)",
+        "reward_item_id": "int (opcional)",
+        "error": "string (opcional)"
+      },
+      "example": {
+        "ok": true,
+        "event": "solved",
+        "puzzle_id": 1,
+        "solved": true,
+        "reward_zed": 500,
+        "reward_item_id": 3999
+      }
+    },
+    "wondergate.enter": {
+      "direction": "C->S",
+      "legacy_opcode": 351,
+      "since": "1.2.0",
+      "description": "Solicita entrada em um WonderGate ativo no canal (valida existência, TTL e proximidade antes de transportar para Bonus Map 903/904).",
+      "payload": {
+        "gate_id": "int64"
+      },
+      "example": {
+        "gate_id": 1
+      }
+    },
+    "wondergate.state": {
+      "direction": "S->C (unicast or channel broadcast)",
+      "legacy_opcode": 349,
+      "since": "1.2.0",
+      "description": "Lista autoritativa de WonderGates ativos no canal e gate atual do jogador.",
+      "payload": {
+        "ok": "bool",
+        "event": "string (opcional)",
+        "active_gates": "WonderGateInfo[]",
+        "current_gate_id": "int64 (opcional)",
+        "error": "string (opcional)"
+      },
+      "example": {
+        "ok": true,
+        "event": "entered",
+        "active_gates": [
+          {"gate_id": 1, "source_map_id": 303, "dest_map_id": 903, "x": 640.0, "y": 512.0, "expires_at": 1700000600}
+        ],
+        "current_gate_id": 1
+      }
+    },
+    "memorystone.bind": {
+      "direction": "C->S",
+      "legacy_opcode": 324,
+      "since": "1.2.0",
+      "description": "Salva a localização atual do personagem em um slot (0..9) da MemoryStone (4125 Teleport Stone [M] craft/Zed). Respeita estritamente a whitelist de mapas seguros (bloqueia Mission Maps, 999, PvP, GvG, Bonus).",
+      "payload": {
+        "slot": "int (0..9)",
+        "label": "string (opcional)"
+      },
+      "example": {
+        "slot": 0,
+        "label": "Cidade de Elgaill"
+      }
+    },
+    "memorystone.use": {
+      "direction": "C->S",
+      "legacy_opcode": 325,
+      "since": "1.2.0",
+      "description": "Teleporta o personagem para o slot salvo (0..9) da MemoryStone consumindo 1 unidade de 4125 (Teleport Stone [M]) e revalidando whitelist de mapas seguros.",
+      "payload": {
+        "slot": "int (0..9)"
+      },
+      "example": {
+        "slot": 0
+      }
+    },
+    "memorystone.state": {
+      "direction": "S->C (unicast)",
+      "legacy_opcode": 324,
+      "since": "1.2.0",
+      "description": "Estado autoritativo dos slots persistidos em character_memory_stones para o personagem.",
+      "payload": {
+        "ok": "bool",
+        "event": "string (opcional)",
+        "slots": "MemoryStoneSlot[]",
+        "error": "string (opcional)"
+      },
+      "example": {
+        "ok": true,
+        "event": "bound",
+        "slots": [
+          {"slot": 0, "map_id": 303, "x": 500.0, "y": 480.0, "label": "Cidade de Elgaill"}
+        ]
+      }
+    },
+    "player.set_quickslot": {
+      "direction": "C->S",
+      "legacy_opcode": null,
+      "since": "1.2.1",
+      "description": "Associa ou limpa um atalho da barra rápida (A=0, S=1, D=2, F=3) para um item ou skill do personagem, persistido em character_quickslots.",
+      "payload": {
+        "slot": "int (0..3)",
+        "kind": "string (\"\" para limpar | \"item\" | \"skill\")",
+        "id": "int (item_id ou skill_id; <= 0 limpa o slot)"
+      },
+      "example": {
+        "slot": 0,
+        "kind": "item",
+        "id": 1284
+      }
+    },
+    "player.quickslots_update": {
+      "direction": "S->C (unicast)",
+      "legacy_opcode": null,
+      "since": "1.2.1",
+      "description": "Confirma atualização dos atalhos rápidos A/S/D/F persistidos do personagem.",
+      "payload": {
+        "ok": "bool",
+        "quickslots": "QuickslotEntry[]",
+        "error": "string (opcional)"
+      },
+      "example": {
+        "ok": true,
+        "quickslots": [
+          {"slot": 0, "kind": "item", "id": 1284},
+          {"slot": 1, "kind": "skill", "id": 585}
+        ]
+      }
+    },
+    "mob.move": {
+      "direction": "S->C (broadcast)",
+      "legacy_opcode": null,
+      "since": "1.2.1",
+      "description": "Broadcast autoritativo de patrulha, perseguição ou retorno de um monstro vivo no mapa atual.",
+      "payload": {
+        "object_id": "int",
+        "x": "float",
+        "y": "float",
+        "vel_x": "float",
+        "facing": "int (-1 | 1)",
+        "state": "string (idle | patrol | chase | attack | return)"
+      },
+      "example": {
+        "object_id": 1,
+        "x": 1820.5,
+        "y": 671.0,
+        "vel_x": 75.0,
+        "facing": 1,
+        "state": "chase"
+      }
+    },
+    "mob.attack": {
+      "direction": "S->C (broadcast)",
+      "legacy_opcode": null,
+      "since": "1.2.1",
+      "description": "Broadcast autoritativo quando um monstro ataca um jogador no mapa atual, reportando dano aplicado, HP resultante e flag de morte.",
+      "payload": {
+        "object_id": "int",
+        "target_in_game_id": "int",
+        "damage": "int",
+        "target_hp": "int",
+        "target_max_hp": "int",
+        "dead": "bool"
+      },
+      "example": {
+        "object_id": 1,
+        "target_in_game_id": 500,
+        "damage": 14,
+        "target_hp": 103,
+        "target_max_hp": 117,
+        "dead": false
+      }
+    }
+  }
+}

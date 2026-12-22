@@ -1,0 +1,352 @@
+[gd_scene load_steps=12 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/channel_select_screen.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://assets/ui/login/kit/login_bg_clean_1024x768.png" id="2_bg"]
+[ext_resource type="Texture2D" path="res://assets/ui/login/kit/login_logo_wk.png" id="3_logo"]
+[ext_resource type="Texture2D" path="res://assets/ui/channel/kit/channel_panel_frame.png" id="4_panel"]
+[ext_resource type="Texture2D" path="res://assets/ui/channel/kit/channel_header_pill.png" id="5_header_pill"]
+[ext_resource type="Texture2D" path="res://assets/ui/channel/kit/channel_button_dock.png" id="6_dock"]
+[ext_resource type="Texture2D" path="res://assets/ui/login/kit/login_btn_yellow_normal.png" id="7_yel_normal"]
+[ext_resource type="Texture2D" path="res://assets/ui/login/kit/login_btn_yellow_hover.png" id="8_yel_hover"]
+[ext_resource type="Texture2D" path="res://assets/ui/login/kit/login_btn_yellow_pressed.png" id="9_yel_pressed"]
+[ext_resource type="FontFile" path="res://assets/fonts/ui/NotoSans-Bold.ttf" id="10_font_bold"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_footer_audio"]
+content_margin_left = 4.0
+content_margin_top = 0.0
+content_margin_right = 4.0
+content_margin_bottom = 0.0
+
+[node name="ChannelSelectScreen" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_script")
+
+[node name="Background" type="TextureRect" parent="."]
+texture_filter = 2
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_bg")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Logo" type="Sprite2D" parent="."]
+unique_name_in_owner = true
+texture_filter = 4
+position = Vector2(512.5, 102)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("3_logo")
+
+[node name="ChannelWindow" type="Control" parent="."]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 94.0
+offset_top = 207.0
+offset_right = 930.0
+offset_bottom = 631.0
+
+[node name="PanelFrame" type="TextureRect" parent="ChannelWindow"]
+texture_filter = 2
+layout_mode = 0
+offset_right = 836.0
+offset_bottom = 424.0
+mouse_filter = 2
+texture = ExtResource("4_panel")
+expand_mode = 1
+stretch_mode = 0
+
+[node name="HeaderPill" type="Control" parent="ChannelWindow"]
+layout_mode = 0
+offset_left = 20.0
+offset_top = 21.0
+offset_right = 266.0
+offset_bottom = 45.0
+mouse_filter = 2
+
+[node name="HeaderPillFrame" type="NinePatchRect" parent="ChannelWindow/HeaderPill"]
+texture_filter = 2
+layout_mode = 1
+anchors_preset = 0
+anchor_right = 2.0
+anchor_bottom = 2.0
+scale = Vector2(0.5, 0.5)
+mouse_filter = 2
+texture = ExtResource("5_header_pill")
+patch_margin_left = 28
+patch_margin_top = 12
+patch_margin_right = 28
+patch_margin_bottom = 12
+
+[node name="HeaderTitleLabel" type="Label" parent="ChannelWindow/HeaderPill"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -1.0
+offset_bottom = -1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0.0705882, 0.0470588, 0.0313726, 0.96)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.8)
+theme_override_constants/outline_size = 2
+theme_override_constants/shadow_offset_x = 0
+theme_override_constants/shadow_offset_y = 1
+theme_override_fonts/font = ExtResource("10_font_bold")
+theme_override_font_sizes/font_size = 12
+text = "Seleção de Servidor e Canal"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ChannelSlotsLayer" type="Control" parent="ChannelWindow"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="ServerTabsLayer" type="Control" parent="ChannelWindow"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="WarningLabel" type="Label" parent="ChannelWindow"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 10.0
+offset_top = 379.0
+offset_right = 826.0
+offset_bottom = 405.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(1, 0.85098, 0.478431, 1)
+theme_override_colors/font_outline_color = Color(0.227451, 0.0235294, 0, 0.96)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.78)
+theme_override_constants/outline_size = 2
+theme_override_constants/shadow_offset_x = 0
+theme_override_constants/shadow_offset_y = 1
+theme_override_fonts/font = ExtResource("10_font_bold")
+theme_override_font_sizes/font_size = 11
+text = "A jogabilidade pode ficar instável quando o canal estiver ocupado. Prefira um canal livre."
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ButtonDock" type="Control" parent="."]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 315.0
+offset_top = 661.0
+offset_right = 708.0
+offset_bottom = 729.0
+
+[node name="DockFrame" type="TextureRect" parent="ButtonDock"]
+texture_filter = 2
+layout_mode = 0
+offset_right = 393.0
+offset_bottom = 68.0
+mouse_filter = 2
+texture = ExtResource("6_dock")
+expand_mode = 1
+stretch_mode = 0
+
+[node name="BackButton" type="TextureButton" parent="ButtonDock"]
+unique_name_in_owner = true
+texture_filter = 2
+layout_mode = 0
+offset_left = 69.0
+offset_top = 12.0
+offset_right = 148.0
+offset_bottom = 56.0
+tooltip_text = "Voltar ao login (Esc)"
+focus_mode = 0
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("7_yel_normal")
+texture_pressed = ExtResource("9_yel_pressed")
+texture_hover = ExtResource("8_yel_hover")
+texture_disabled = ExtResource("9_yel_pressed")
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="Label" type="Label" parent="ButtonDock/BackButton"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -1.0
+offset_bottom = -1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_type_variation = &"LoginYellowBtnLabel"
+text = "Voltar"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="RefreshButton" type="TextureButton" parent="ButtonDock"]
+unique_name_in_owner = true
+texture_filter = 2
+layout_mode = 0
+offset_left = 157.0
+offset_top = 12.0
+offset_right = 236.0
+offset_bottom = 56.0
+tooltip_text = "Atualizar lista de canais (F5)"
+focus_mode = 0
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("7_yel_normal")
+texture_pressed = ExtResource("9_yel_pressed")
+texture_hover = ExtResource("8_yel_hover")
+texture_disabled = ExtResource("9_yel_pressed")
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="Label" type="Label" parent="ButtonDock/RefreshButton"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -1.0
+offset_bottom = -1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_type_variation = &"LoginYellowBtnLabel"
+theme_override_font_sizes/font_size = 11
+text = "Atualizar"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="EnterButton" type="TextureButton" parent="ButtonDock"]
+unique_name_in_owner = true
+texture_filter = 2
+layout_mode = 0
+offset_left = 245.0
+offset_top = 12.0
+offset_right = 324.0
+offset_bottom = 56.0
+tooltip_text = "Entrar no canal selecionado (Enter)"
+focus_mode = 0
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("7_yel_normal")
+texture_pressed = ExtResource("9_yel_pressed")
+texture_hover = ExtResource("8_yel_hover")
+texture_disabled = ExtResource("9_yel_pressed")
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="EnterButtonLabel" type="Label" parent="ButtonDock/EnterButton"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -1.0
+offset_bottom = -1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_type_variation = &"LoginYellowBtnLabel"
+text = "Entrar"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="FooterBar" type="Control" parent="."]
+layout_mode = 0
+offset_top = 749.0
+offset_right = 1024.0
+offset_bottom = 768.0
+mouse_filter = 2
+
+[node name="FooterBg" type="ColorRect" parent="FooterBar"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.0509804, 0.0509804, 0.0745098, 0.8)
+
+[node name="CopyrightLabel" type="Label" parent="FooterBar"]
+layout_mode = 0
+offset_left = 14.0
+offset_top = 1.0
+offset_right = 470.0
+offset_bottom = 18.0
+theme_type_variation = &"FooterStatus"
+theme_override_font_sizes/font_size = 10
+text = "WONDER WORLD — SELEÇÃO DE SERVIDOR E CANAL (PT-BR)"
+vertical_alignment = 1
+
+[node name="StatusRow" type="HBoxContainer" parent="FooterBar"]
+layout_mode = 0
+offset_left = 476.0
+offset_top = 1.0
+offset_right = 1010.0
+offset_bottom = 18.0
+theme_override_constants/separation = 6
+alignment = 2
+
+[node name="StatusDotHolder" type="CenterContainer" parent="FooterBar/StatusRow"]
+layout_mode = 2
+
+[node name="StatusDot" type="ColorRect" parent="FooterBar/StatusRow/StatusDotHolder"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(7, 7)
+layout_mode = 2
+color = Color(0.36, 0.88, 0.48, 1)
+
+[node name="StatusLabel" type="Label" parent="FooterBar/StatusRow"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"FooterStatus"
+theme_override_colors/font_color = Color(0.831373, 0.823529, 0.784314, 0.96)
+theme_override_font_sizes/font_size = 10
+text = "Selecione um servidor e canal"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="AudioDivider" type="Label" parent="FooterBar/StatusRow"]
+layout_mode = 2
+theme_type_variation = &"FooterStatus"
+theme_override_colors/font_color = Color(0.55, 0.57, 0.64, 0.65)
+theme_override_font_sizes/font_size = 10
+text = "|"
+vertical_alignment = 1
+
+[node name="SoundToggleButton" type="Button" parent="FooterBar/StatusRow"]
+unique_name_in_owner = true
+layout_mode = 2
+tooltip_text = "Alternar áudio e música (tecla M)"
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(1, 0.86, 0.38, 0.96)
+theme_override_colors/font_hover_color = Color(1, 0.96, 0.72, 1)
+theme_override_colors/font_pressed_color = Color(0.95, 0.72, 0.22, 1)
+theme_override_colors/font_outline_color = Color(0.0705882, 0.0470588, 0.0313726, 0.95)
+theme_override_constants/outline_size = 1
+theme_override_fonts/font = ExtResource("10_font_bold")
+theme_override_font_sizes/font_size = 10
+theme_override_styles/normal = SubResource("StyleBoxEmpty_footer_audio")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_footer_audio")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_footer_audio")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_footer_audio")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_footer_audio")
+text = "Som: ON"
+flat = true

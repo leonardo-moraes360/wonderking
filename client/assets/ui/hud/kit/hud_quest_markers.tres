@@ -1,0 +1,32 @@
+[gd_resource type="SpriteFrames" load_steps=4 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/ui/hud/kit/hud_quest_markers_available.png" id="1"]
+[ext_resource type="Texture2D" path="res://assets/ui/hud/kit/hud_quest_markers_in_progress.png" id="2"]
+[ext_resource type="Texture2D" path="res://assets/ui/hud/kit/hud_quest_markers_complete.png" id="3"]
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1")
+}],
+"loop": false,
+"name": &"available",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2")
+}],
+"loop": false,
+"name": &"in_progress",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3")
+}],
+"loop": false,
+"name": &"complete",
+"speed": 5.0
+}]

@@ -1,0 +1,873 @@
+============================================================
+=== WAVE 3 AFTER CPU TOP: rl_allow ===
+File: auth.test
+Build ID: 5b119b6b94ca10af7b3a66f96d3de41c52417634
+Type: cpu
+Time: 2026-12-21 19:18:29 -03
+Duration: 1.94s, Total samples = 1930ms (99.69%)
+Showing nodes accounting for 1820ms, 94.30% of 1930ms total
+Showing top 15 nodes out of 26
+      flat  flat%   sum%        cum   cum%
+     470ms 24.35% 24.35%      470ms 24.35%  sync/atomic.(*Int32).Add (inline)
+     360ms 18.65% 43.01%      410ms 21.24%  wonder-world/server/internal/auth.normalizeLowerASCIIBuf
+     210ms 10.88% 53.89%      420ms 21.76%  wonder-world/server/internal/auth.normalizeRateLimitIPBuf
+     200ms 10.36% 64.25%      200ms 10.36%  wonder-world/server/internal/auth.fnv1aString (inline)
+     120ms  6.22% 70.47%      180ms  9.33%  internal/runtime/maps.(*Map).getWithoutKeySmallFastStr
+     100ms  5.18% 75.65%      100ms  5.18%  wonder-world/server/internal/auth.trimASCIISpace
+      70ms  3.63% 79.27%     1920ms 99.48%  wonder-world/server/internal/auth.(*LoginRateLimiter).Allow
+      70ms  3.63% 82.90%       70ms  3.63%  wonder-world/server/internal/auth.fnv1aBytes (inline)
+      60ms  3.11% 86.01%       80ms  4.15%  time.Time.Add
+      40ms  2.07% 88.08%      220ms 11.40%  runtime.mapaccess2_faststr
+      30ms  1.55% 89.64%      370ms 19.17%  wonder-world/server/internal/auth.(*LoginRateLimiter).checkShardBytes
+      30ms  1.55% 91.19%       30ms  1.55%  wonder-world/server/internal/auth.(*LoginRateLimiter).maybeCleanup
+      20ms  1.04% 92.23%       20ms  1.04%  aeshashbody
+      20ms  1.04% 93.26%       20ms  1.04%  internal/runtime/maps.h2 (inline)
+      20ms  1.04% 94.30%       20ms  1.04%  memeqbody
+=== WAVE 3 AFTER ALLOC_OBJECTS TOP: rl_allow ===
+File: auth.test
+Build ID: 5b119b6b94ca10af7b3a66f96d3de41c52417634
+Type: alloc_objects
+Time: 2026-12-21 19:18:31 -03
+Showing nodes accounting for 69647, 100% of 69655 total
+Dropped 19 nodes (cum <= 348)
+Showing top 15 nodes out of 24
+      flat  flat%   sum%        cum   cum%
+     33601 48.24% 48.24%      33601 48.24%  runtime.mallocgc
+     32769 47.04% 95.28%      32769 47.04%  wonder-world/server/internal/auth.BenchmarkLoginRateLimiter_Allow
+      3277  4.70%   100%       3277  4.70%  compress/gzip.NewWriterLevel
+         0     0%   100%      32768 47.04%  runtime.(*scavengerState).sleep
+         0     0%   100%      32768 47.04%  runtime.(*timer).maybeAdd
+         0     0%   100%      32768 47.04%  runtime.(*timer).modify
+         0     0%   100%      32768 47.04%  runtime.(*timer).reset (inline)
+         0     0%   100%      32768 47.04%  runtime.(*timers).addHeap
+         0     0%   100%        768  1.10%  runtime.allocm
+         0     0%   100%      32768 47.04%  runtime.bgscavenge
+         0     0%   100%      32768 47.04%  runtime.growslice
+         0     0%   100%        512  0.74%  runtime.mstart
+         0     0%   100%        512  0.74%  runtime.mstart0
+         0     0%   100%        512  0.74%  runtime.mstart1
+         0     0%   100%        768  1.10%  runtime.newm
+=== WAVE 3 AFTER ALLOC_SPACE TOP: rl_allow ===
+File: auth.test
+Build ID: 5b119b6b94ca10af7b3a66f96d3de41c52417634
+Type: alloc_space
+Time: 2026-12-21 19:18:31 -03
+Showing nodes accounting for 7947.69kB, 100% of 7947.69kB total
+Showing top 12 nodes out of 43
+      flat  flat%   sum%        cum   cum%
+ 3091.09kB 38.89% 38.89%  3091.09kB 38.89%  runtime.mallocgc
+ 1184.27kB 14.90% 53.79%  1184.27kB 14.90%  runtime/pprof.StartCPUProfile
+ 1024.03kB 12.88% 66.68%  1024.03kB 12.88%  wonder-world/server/internal/auth.BenchmarkLoginRateLimiter_Allow
+  902.59kB 11.36% 78.04%  2136.21kB 26.88%  compress/flate.NewWriter (inline)
+  650.62kB  8.19% 86.22%  1233.63kB 15.52%  compress/flate.(*compressor).init
+  583.01kB  7.34% 93.56%   583.01kB  7.34%  compress/flate.newDeflateFast (inline)
+  512.08kB  6.44%   100%   512.08kB  6.44%  compress/gzip.NewWriterLevel
+         0     0%   100%  2136.21kB 26.88%  compress/gzip.(*Writer).Write
+         0     0%   100%  1184.27kB 14.90%  main.main
+         0     0%   100%   512.01kB  6.44%  runtime.(*scavengerState).sleep
+         0     0%   100%   512.01kB  6.44%  runtime.(*timer).maybeAdd
+         0     0%   100%   512.01kB  6.44%  runtime.(*timer).modify
+============================================================
+=== WAVE 3 AFTER CPU TOP: rl_par ===
+File: auth.test
+Build ID: 5b119b6b94ca10af7b3a66f96d3de41c52417634
+Type: cpu
+Time: 2026-12-21 19:18:31 -03
+Duration: 2.85s, Total samples = 78.72s (2762.64%)
+Showing nodes accounting for 76.53s, 97.22% of 78.72s total
+Dropped 28 nodes (cum <= 0.39s)
+Showing top 15 nodes out of 19
+      flat  flat%   sum%        cum   cum%
+    52.75s 67.01% 67.01%     53.14s 67.51%  sync/atomic.(*Int32).Add (inline)
+     4.43s  5.63% 72.64%      5.90s  7.49%  wonder-world/server/internal/auth.normalizeLowerASCIIBuf
+     3.11s  3.95% 76.59%      6.19s  7.86%  wonder-world/server/internal/auth.normalizeRateLimitIPBuf
+     2.38s  3.02% 79.61%      2.39s  3.04%  wonder-world/server/internal/auth.fnv1aString (inline)
+     2.27s  2.88% 82.49%      3.63s  4.61%  internal/runtime/maps.(*Map).getWithoutKeySmallFastStr
+     2.16s  2.74% 85.24%     78.36s 99.54%  wonder-world/server/internal/auth.(*LoginRateLimiter).Allow
+     1.85s  2.35% 87.59%      1.86s  2.36%  wonder-world/server/internal/auth.trimASCIISpace
+     1.77s  2.25% 89.84%      5.40s  6.86%  runtime.mapaccess2_faststr
+     1.33s  1.69% 91.53%     29.33s 37.26%  wonder-world/server/internal/auth.(*LoginRateLimiter).checkShardBytes
+     1.08s  1.37% 92.90%      1.08s  1.37%  wonder-world/server/internal/auth.fnv1aBytes (inline)
+     0.98s  1.24% 94.14%      0.98s  1.24%  aeshashbody
+     0.95s  1.21% 95.35%     33.44s 42.48%  wonder-world/server/internal/auth.(*LoginRateLimiter).checkShardString
+     0.60s  0.76% 96.11%     44.72s 56.81%  sync.(*RWMutex).RLock (inline)
+     0.49s  0.62% 96.74%      0.49s  0.62%  runtime.asyncPreempt
+     0.38s  0.48% 97.22%      0.65s  0.83%  time.Time.Add
+=== WAVE 3 AFTER ALLOC_OBJECTS TOP: rl_par ===
+File: auth.test
+Build ID: 5b119b6b94ca10af7b3a66f96d3de41c52417634
+Type: alloc_objects
+Time: 2026-12-21 19:18:34 -03
+Showing nodes accounting for 303098, 100% of 303101 total
+Dropped 20 nodes (cum <= 1515)
+Showing top 15 nodes out of 25
+      flat  flat%   sum%        cum   cum%
+    163845 54.06% 54.06%     163845 54.06%  testing.(*B).RunParallel.func1
+    131072 43.24% 97.30%     131072 43.24%  os.newFile
+      5996  1.98% 99.28%       5996  1.98%  runtime.mallocgc
+      2185  0.72%   100%       2185  0.72%  runtime/pprof.allFrames
+         0     0%   100%     131072 43.24%  os.Open (inline)
+         0     0%   100%     131072 43.24%  os.OpenFile
+         0     0%   100%      65536 21.62%  os.ReadFile
+         0     0%   100%     131072 43.24%  os.openFileNolog
+         0     0%   100%       4872  1.61%  runtime.allocm
+         0     0%   100%       4103  1.35%  runtime.mstart
+         0     0%   100%       4103  1.35%  runtime.mstart0
+         0     0%   100%       4103  1.35%  runtime.mstart1
+         0     0%   100%       4872  1.61%  runtime.newm
+         0     0%   100%       5996  1.98%  runtime.newobject
+         0     0%   100%       4360  1.44%  runtime.resetspinning
+=== WAVE 3 AFTER ALLOC_SPACE TOP: rl_par ===
+File: auth.test
+Build ID: 5b119b6b94ca10af7b3a66f96d3de41c52417634
+Type: alloc_space
+Time: 2026-12-21 19:18:34 -03
+Showing nodes accounting for 19270.46kB, 100% of 19270.46kB total
+Showing top 12 nodes out of 45
+      flat  flat%   sum%        cum   cum%
+10779.29kB 55.94% 55.94% 10779.29kB 55.94%  runtime.mallocgc
+ 5120.16kB 26.57% 82.51%  5120.16kB 26.57%  testing.(*B).RunParallel.func1
+ 1184.27kB  6.15% 88.65%  1184.27kB  6.15%  runtime/pprof.StartCPUProfile
+ 1024.01kB  5.31% 93.97%  1024.01kB  5.31%  os.newFile
+  650.62kB  3.38% 97.34%   650.62kB  3.38%  compress/flate.(*compressor).init
+  512.12kB  2.66%   100%   512.12kB  2.66%  runtime/pprof.allFrames
+         0     0%   100%   650.62kB  3.38%  compress/flate.NewWriter (inline)
+         0     0%   100%   650.62kB  3.38%  compress/gzip.(*Writer).Write
+         0     0%   100%  1184.27kB  6.15%  main.main
+         0     0%   100%  1024.01kB  5.31%  os.Open (inline)
+         0     0%   100%  1024.01kB  5.31%  os.OpenFile
+         0     0%   100%      512kB  2.66%  os.ReadFile
+============================================================
+=== WAVE 3 AFTER CPU TOP: loadmap ===
+File: data.test
+Build ID: 93bfae9f0fd9714058a0812b5bd3ee008e907ffa
+Type: cpu
+Time: 2026-12-21 19:18:34 -03
+Duration: 1.93s, Total samples = 2050ms (106.48%)
+Showing nodes accounting for 1190ms, 58.05% of 2050ms total
+Dropped 83 nodes (cum <= 10.25ms)
+Showing top 15 nodes out of 110
+      flat  flat%   sum%        cum   cum%
+     240ms 11.71% 11.71%      240ms 11.71%  wonder-world/server/internal/data.scanJSONStringEnd
+     190ms  9.27% 20.98%      430ms 20.98%  wonder-world/server/internal/data.scanJSONValueEnd
+     130ms  6.34% 27.32%      270ms 13.17%  encoding/json.checkValid
+      90ms  4.39% 31.71%      820ms 40.00%  encoding/json.(*decodeState).object
+      80ms  3.90% 35.61%      100ms  4.88%  encoding/json.(*decodeState).rescanLiteral
+      80ms  3.90% 39.51%       80ms  3.90%  encoding/json.stateInString
+      50ms  2.44% 41.95%       50ms  2.44%  encoding/json.unquoteBytes
+      50ms  2.44% 44.39%       50ms  2.44%  internal/runtime/gc/scan.scanSpanPackedAVX512
+      50ms  2.44% 46.83%       50ms  2.44%  internal/strconv.readFloat
+      40ms  1.95% 48.78%       50ms  2.44%  encoding/json.state1
+      40ms  1.95% 50.73%       50ms  2.44%  encoding/json.stateEndValue
+      40ms  1.95% 52.68%       50ms  2.44%  runtime.(*mcache).releaseAll
+      40ms  1.95% 54.63%       40ms  1.95%  runtime.spanClass.sizeclass (inline)
+      40ms  1.95% 56.59%      100ms  4.88%  runtime.tryDeferToSpanScan
+      30ms  1.46% 58.05%       30ms  1.46%  aeshashbody
+=== WAVE 3 AFTER ALLOC_OBJECTS TOP: loadmap ===
+File: data.test
+Build ID: 93bfae9f0fd9714058a0812b5bd3ee008e907ffa
+Type: alloc_objects
+Time: 2026-12-21 19:18:36 -03
+Showing nodes accounting for 1392681, 94.92% of 1467235 total
+Dropped 38 nodes (cum <= 7336)
+Showing top 15 nodes out of 83
+      flat  flat%   sum%        cum   cum%
+    810472 55.24% 55.24%     810472 55.24%  encoding/json.(*decodeState).literalStore
+    120152  8.19% 63.43%     969137 66.05%  encoding/json.(*decodeState).object
+     76465  5.21% 68.64%    1143906 77.96%  encoding/json.Unmarshal
+     65536  4.47% 73.11%      65536  4.47%  encoding/json.(*scanner).pushParseState
+     64445  4.39% 77.50%      64445  4.39%  syscall.ByteSliceFromString
+     53130  3.62% 81.12%    1032548 70.37%  wonder-world/server/internal/data.parseCanonicalMapJSONFast
+     50753  3.46% 84.58%    1124810 76.66%  wonder-world/server/internal/data.(*GameData).parseCanonicalMapFile
+     32773  2.23% 86.81%      84110  5.73%  os.statNolog
+     32769  2.23% 89.04%      32769  2.23%  reflect.unsafe_New
+     19662  1.34% 90.38%      19662  1.34%  internal/filepathlite.(*lazybuf).string
+     16385  1.12% 91.50%      16385  1.12%  os.newFile
+     15082  1.03% 92.53%      26005  1.77%  encoding/json.typeFields
+     12289  0.84% 93.37%      12289  0.84%  internal/filepathlite.(*lazybuf).append
+     11845  0.81% 94.17%      11845  0.81%  wonder-world/server/internal/data.(*MapData).indexFootholds
+     10923  0.74% 94.92%      10923  0.74%  internal/sync.newEntryNode[go.shape.interface {},go.shape.interface {}] (inline)
+=== WAVE 3 AFTER ALLOC_SPACE TOP: loadmap ===
+File: data.test
+Build ID: 93bfae9f0fd9714058a0812b5bd3ee008e907ffa
+Type: alloc_space
+Time: 2026-12-21 19:18:36 -03
+Showing nodes accounting for 417.32MB, 95.74% of 435.91MB total
+Dropped 68 nodes (cum <= 2.18MB)
+Showing top 12 nodes out of 53
+      flat  flat%   sum%        cum   cum%
+  142.72MB 32.74% 32.74%   169.72MB 38.94%  wonder-world/server/internal/data.parseCanonicalMapJSONFast
+  124.31MB 28.52% 61.26%   374.36MB 85.88%  wonder-world/server/internal/data.(*GameData).parseCanonicalMapFile
+   69.41MB 15.92% 77.18%    69.41MB 15.92%  wonder-world/server/internal/data.(*MapData).indexFootholds
+   17.53MB  4.02% 81.20%    17.53MB  4.02%  os.readFileContents
+   13.50MB  3.10% 84.30%    13.50MB  3.10%  encoding/json.(*decodeState).literalStore
+   12.92MB  2.96% 87.26%    12.92MB  2.96%  reflect.growslice
+   10.50MB  2.41% 89.67%    46.92MB 10.76%  encoding/json.Unmarshal
+    7.91MB  1.81% 91.49%     7.91MB  1.81%  wonder-world/server/internal/data.init.func1
+    6.50MB  1.49% 92.98%     8.50MB  1.95%  os.statNolog
+    4.52MB  1.04% 94.01%     4.52MB  1.04%  runtime.mallocgc
+    4.50MB  1.03% 95.05%    34.92MB  8.01%  encoding/json.(*decodeState).object
+       3MB  0.69% 95.74%        3MB  0.69%  syscall.ByteSliceFromString
+============================================================
+=== WAVE 3 AFTER CPU TOP: mbook ===
+File: data.test
+Build ID: 93bfae9f0fd9714058a0812b5bd3ee008e907ffa
+Type: cpu
+Time: 2026-12-21 19:18:36 -03
+Duration: 2.49s, Total samples = 2.51s (100.85%)
+Showing nodes accounting for 2.41s, 96.02% of 2.51s total
+Dropped 49 nodes (cum <= 0.01s)
+Showing top 15 nodes out of 27
+      flat  flat%   sum%        cum   cum%
+     1.21s 48.21% 48.21%      1.82s 72.51%  runtime.mapaccess2_fast64
+     0.30s 11.95% 60.16%      2.47s 98.41%  wonder-world/server/internal/data.BenchmarkGetMonsterBookMob
+     0.27s 10.76% 70.92%      2.09s 83.27%  wonder-world/server/internal/data.(*GameData).GetMonsterBookMob
+     0.25s  9.96% 80.88%      0.25s  9.96%  internal/runtime/maps.ctrlGroup.matchH2 (inline)
+     0.13s  5.18% 86.06%      0.13s  5.18%  runtime.memhash64
+     0.07s  2.79% 88.84%      0.07s  2.79%  internal/runtime/maps.(*groupsReference).group (inline)
+     0.04s  1.59% 90.44%      0.04s  1.59%  internal/runtime/maps.makeProbeSeq (inline)
+     0.03s  1.20% 91.63%      0.03s  1.20%  internal/runtime/maps.(*Map).directoryAt (inline)
+     0.03s  1.20% 92.83%      0.03s  1.20%  internal/runtime/maps.(*Map).directoryIndex (inline)
+     0.03s  1.20% 94.02%      0.03s  1.20%  internal/runtime/maps.ctrlGroup.matchEmpty (inline)
+     0.02s   0.8% 94.82%      0.05s  1.99%  encoding/json.(*decodeState).object
+     0.01s   0.4% 95.22%      0.02s   0.8%  encoding/json.checkValid
+     0.01s   0.4% 95.62%      0.02s   0.8%  encoding/json.stateBeginValue
+     0.01s   0.4% 96.02%      0.02s   0.8%  runtime.lockWithRank
+         0     0% 96.02%      0.05s  1.99%  encoding/json.(*decodeState).array
+=== WAVE 3 AFTER ALLOC_OBJECTS TOP: mbook ===
+File: data.test
+Build ID: 93bfae9f0fd9714058a0812b5bd3ee008e907ffa
+Type: alloc_objects
+Time: 2026-12-21 19:18:38 -03
+Showing nodes accounting for 258590, 100% of 258612 total
+Dropped 34 nodes (cum <= 1293)
+Showing top 15 nodes out of 46
+      flat  flat%   sum%        cum   cum%
+     99850 38.61% 38.61%      99850 38.61%  runtime.mallocgc
+     55726 21.55% 60.16%      55726 21.55%  reflect.growslice
+     32768 12.67% 72.83%      32768 12.67%  encoding/json.(*decodeState).literalStore
+     32768 12.67% 85.50%     136344 52.72%  encoding/json.(*decodeState).object
+     15082  5.83% 91.33%      15082  5.83%  encoding/json.typeFields
+     10923  4.22% 95.56%      10923  4.22%  testing.(*B).ResetTimer
+      8196  3.17% 98.72%     144549 55.89%  wonder-world/server/internal/data.loadCanonicalBundle
+      3277  1.27%   100%       3277  1.27%  compress/gzip.NewWriterLevel
+         0     0%   100%      88494 34.22%  encoding/json.(*decodeState).array
+         0     0%   100%     136344 52.72%  encoding/json.(*decodeState).unmarshal
+         0     0%   100%     136344 52.72%  encoding/json.(*decodeState).value
+         0     0%   100%     136344 52.72%  encoding/json.Unmarshal
+         0     0%   100%      15082  5.83%  encoding/json.cachedTypeFields
+         0     0%   100%       1638  0.63%  encoding/json.newArrayEncoder
+         0     0%   100%       1638  0.63%  encoding/json.newSliceEncoder
+=== WAVE 3 AFTER ALLOC_SPACE TOP: mbook ===
+File: data.test
+Build ID: 93bfae9f0fd9714058a0812b5bd3ee008e907ffa
+Type: alloc_space
+Time: 2026-12-21 19:18:38 -03
+Showing nodes accounting for 42809.26kB, 100% of 42809.26kB total
+Showing top 12 nodes out of 80
+      flat  flat%   sum%        cum   cum%
+15093.18kB 35.26% 35.26% 15093.18kB 35.26%  os.readFileContents
+13164.07kB 30.75% 66.01% 13164.07kB 30.75%  reflect.growslice
+ 5140.67kB 12.01% 78.02%  5140.67kB 12.01%  runtime.mallocgc
+    4098kB  9.57% 87.59% 34341.21kB 80.22%  wonder-world/server/internal/data.loadCanonicalBundle
+ 1536.28kB  3.59% 91.18%  1536.28kB  3.59%  encoding/json.typeFields
+ 1184.27kB  2.77% 93.94%  1184.27kB  2.77%  runtime/pprof.StartCPUProfile
+  544.67kB  1.27% 95.22%   544.67kB  1.27%  compress/flate.newDeflateFast (inline)
+  512.08kB  1.20% 96.41%   512.08kB  1.20%  compress/gzip.NewWriterLevel
+  512.02kB  1.20% 97.61%   512.02kB  1.20%  testing.(*B).ResetTimer
+  512.01kB  1.20% 98.80%   512.01kB  1.20%  encoding/json.(*decodeState).literalStore
+  512.01kB  1.20%   100% 15724.36kB 36.73%  encoding/json.(*decodeState).object
+         0     0%   100%   544.67kB  1.27%  compress/flate.(*compressor).init
+============================================================
+=== WAVE 3 AFTER CPU TOP: auclist ===
+File: store.test
+Build ID: 4473a10f515e4391ff3df643961b5e39c4866aae
+Type: cpu
+Time: 2026-12-21 19:18:39 -03
+Duration: 2.42s, Total samples = 2810ms (116.00%)
+Showing nodes accounting for 1310ms, 46.62% of 2810ms total
+Dropped 166 nodes (cum <= 14.05ms)
+Showing top 15 nodes out of 201
+      flat  flat%   sum%        cum   cum%
+     440ms 15.66% 15.66%     1200ms 42.70%  modernc.org/sqlite/lib._sqlite3VdbeExec
+     120ms  4.27% 19.93%      120ms  4.27%  golang.org/x/crypto/argon2.blamkaSSE4
+      80ms  2.85% 22.78%       80ms  2.85%  golang.org/x/crypto/argon2.xorBlocksSSE2
+      80ms  2.85% 25.62%      140ms  4.98%  modernc.org/sqlite/lib._sqlite3VdbeRecordCompareWithSkip
+      80ms  2.85% 28.47%      300ms 10.68%  runtime.mallocgc
+      70ms  2.49% 30.96%       70ms  2.49%  runtime.spanClass.sizeclass
+      60ms  2.14% 33.10%       70ms  2.49%  modernc.org/sqlite/lib._btreeParseCellPtrIndex
+      60ms  2.14% 35.23%       60ms  2.14%  runtime.memmove
+      50ms  1.78% 37.01%      230ms  8.19%  database/sql.convertAssignRows
+      50ms  1.78% 38.79%      170ms  6.05%  modernc.org/sqlite/lib._getCellInfo
+      50ms  1.78% 40.57%       60ms  2.14%  modernc.org/sqlite/lib._sqlite3BtreeNext
+      50ms  1.78% 42.35%       70ms  2.49%  modernc.org/sqlite/lib._sqlite3VdbeMemFromBtreeZeroOffset
+      40ms  1.42% 43.77%       40ms  1.42%  internal/runtime/gc/scan.scanSpanPackedAVX512
+      40ms  1.42% 45.20%       50ms  1.78%  internal/strconv.ParseInt
+      40ms  1.42% 46.62%       40ms  1.42%  internal/sync.(*Mutex).Lock (inline)
+=== WAVE 3 AFTER ALLOC_OBJECTS TOP: auclist ===
+File: store.test
+Build ID: 4473a10f515e4391ff3df643961b5e39c4866aae
+Type: alloc_objects
+Time: 2026-12-21 19:18:41 -03
+Showing nodes accounting for 14204742, 97.99% of 14495407 total
+Dropped 90 nodes (cum <= 72477)
+Showing top 15 nodes out of 48
+      flat  flat%   sum%        cum   cum%
+   6258783 43.18% 43.18%   10305731 71.10%  modernc.org/sqlite.(*rows).value
+   4046948 27.92% 71.10%    4046948 27.92%  modernc.org/sqlite.(*conn).columnText
+   1048591  7.23% 78.33%    1048591  7.23%  modernc.org/libc.GoString
+    478415  3.30% 81.63%   14092239 97.22%  wonder-world/server/internal/store.(*Store).AuctionList
+    460476  3.18% 84.81%    1509067 10.41%  modernc.org/sqlite.newRows
+    327684  2.26% 87.07%     327684  2.26%  database/sql.(*Rows).close
+    301486  2.08% 89.15%    2325030 16.04%  database/sql.(*Stmt).QueryContext.func1
+    262148  1.81% 90.96%     262148  1.81%  modernc.org/sqlite.(*conn).bind
+    262145  1.81% 92.77%    2587175 17.85%  database/sql.(*Stmt).QueryContext
+    160564  1.11% 93.87%     160564  1.11%  encoding/json.(*decodeState).literalStore
+    131086   0.9% 94.78%   10436817 72.00%  database/sql.(*Rows).nextLocked
+    131074   0.9% 95.68%     131074   0.9%  database/sql.(*Stmt).connStmt
+    131073   0.9% 96.59%     131073   0.9%  internal/strconv.FormatInt
+    122347  0.84% 97.43%     122347  0.84%  database/sql.driverArgsConnLocked
+     81922  0.57% 97.99%      81922  0.57%  time.Time.Format
+=== WAVE 3 AFTER ALLOC_SPACE TOP: auclist ===
+File: store.test
+Build ID: 4473a10f515e4391ff3df643961b5e39c4866aae
+Type: alloc_space
+Time: 2026-12-21 19:18:41 -03
+Showing nodes accounting for 790.41MB, 95.54% of 827.27MB total
+Dropped 86 nodes (cum <= 4.14MB)
+Showing top 12 nodes out of 52
+      flat  flat%   sum%        cum   cum%
+  254.46MB 30.76% 30.76%   582.48MB 70.41%  wonder-world/server/internal/store.(*Store).AuctionList
+     192MB 23.21% 53.97%   192.50MB 23.27%  golang.org/x/crypto/argon2.initBlocks
+  100.50MB 12.15% 66.12%   100.50MB 12.15%  modernc.org/sqlite.(*conn).columnText
+   95.50MB 11.54% 77.66%      196MB 23.69%  modernc.org/sqlite.(*rows).value
+   46.01MB  5.56% 83.22%    62.01MB  7.50%  modernc.org/sqlite.newRows
+      22MB  2.66% 85.88%   105.51MB 12.75%  database/sql.(*Stmt).QueryContext.func1
+      16MB  1.93% 87.82%       16MB  1.93%  modernc.org/libc.GoString
+   15.11MB  1.83% 89.64%    15.11MB  1.83%  reflect.growslice
+      15MB  1.81% 91.46%       15MB  1.81%  database/sql.driverArgsConnLocked
+   14.82MB  1.79% 93.25%    14.82MB  1.79%  os.readFileContents
+      14MB  1.69% 94.94%   210.01MB 25.39%  database/sql.(*Rows).nextLocked
+       5MB   0.6% 95.54%        5MB   0.6%  modernc.org/sqlite.(*conn).bind
+============================================================
+=== WAVE 3 AFTER CPU TOP: aucbuy ===
+File: store.test
+Build ID: 4473a10f515e4391ff3df643961b5e39c4866aae
+Type: cpu
+Time: 2026-12-21 19:18:41 -03
+Duration: 2.87s, Total samples = 3530ms (123.00%)
+Showing nodes accounting for 1860ms, 52.69% of 3530ms total
+Dropped 257 nodes (cum <= 17.65ms)
+Showing top 15 nodes out of 297
+      flat  flat%   sum%        cum   cum%
+     530ms 15.01% 15.01%      530ms 15.01%  internal/runtime/syscall/linux.Syscall6
+     250ms  7.08% 22.10%      250ms  7.08%  modernc.org/sqlite/lib._walChecksumBytes
+     200ms  5.67% 27.76%     1600ms 45.33%  modernc.org/sqlite/lib._sqlite3VdbeExec
+     170ms  4.82% 32.58%      170ms  4.82%  golang.org/x/crypto/argon2.blamkaSSE4
+     110ms  3.12% 35.69%      110ms  3.12%  golang.org/x/crypto/argon2.mixBlocksSSE2
+     110ms  3.12% 38.81%      110ms  3.12%  internal/sync.(*Mutex).Lock (inline)
+     100ms  2.83% 41.64%      100ms  2.83%  internal/sync.(*Mutex).Unlock (inline)
+      80ms  2.27% 43.91%      100ms  2.83%  runtime.tryDeferToSpanScan
+      50ms  1.42% 45.33%       50ms  1.42%  modernc.org/memory.(*Allocator).UintptrFree
+      50ms  1.42% 46.74%       50ms  1.42%  runtime.futex
+      50ms  1.42% 48.16%       50ms  1.42%  sync/atomic.(*Int32).Add
+      40ms  1.13% 49.29%       60ms  1.70%  database/sql.convertAssignRows
+      40ms  1.13% 50.42%       40ms  1.13%  golang.org/x/crypto/argon2.xorBlocksSSE2
+      40ms  1.13% 51.56%       40ms  1.13%  modernc.org/libc.(*TLS).Alloc
+      40ms  1.13% 52.69%       40ms  1.13%  runtime.memclrNoHeapPointers
+=== WAVE 3 AFTER ALLOC_OBJECTS TOP: aucbuy ===
+File: store.test
+Build ID: 4473a10f515e4391ff3df643961b5e39c4866aae
+Type: alloc_objects
+Time: 2026-12-21 19:18:44 -03
+Showing nodes accounting for 6437644, 84.44% of 7624176 total
+Dropped 95 nodes (cum <= 38120)
+Showing top 15 nodes out of 82
+      flat  flat%   sum%        cum   cum%
+    983054 12.89% 12.89%     983054 12.89%  modernc.org/libc.GoString
+    929628 12.19% 25.09%    6835787 89.66%  wonder-world/server/internal/store.(*Store).AuctionBuy.func1
+    831095 10.90% 35.99%    1093242 14.34%  database/sql.(*Tx).StmtContext
+    622600  8.17% 44.15%     622600  8.17%  database/sql.(*Tx).grabConn
+    491525  6.45% 50.60%     578907  7.59%  database/sql.(*Rows).close
+    431126  5.65% 56.26%    1414180 18.55%  modernc.org/sqlite.newRows
+    376861  4.94% 61.20%    2908491 38.15%  database/sql.(*Stmt).QueryContext.func1
+    363762  4.77% 65.97%     363762  4.77%  database/sql.driverArgsConnLocked
+    327686  4.30% 70.27%     327686  4.30%  modernc.org/sqlite.(*conn).columnText
+    251250  3.30% 73.56%     251250  3.30%  database/sql.(*DB).addDepLocked (inline)
+    180228  2.36% 75.93%     347372  4.56%  database/sql.resultFromStatement
+    170403  2.24% 78.16%     661931  8.68%  database/sql.(*Rows).nextLocked
+    163842  2.15% 80.31%     314584  4.13%  context.WithCancel
+    163842  2.15% 82.46%     491528  6.45%  modernc.org/sqlite.(*rows).value
+    150742  1.98% 84.44%     150742  1.98%  context.withCancel (inline)
+=== WAVE 3 AFTER ALLOC_SPACE TOP: aucbuy ===
+File: store.test
+Build ID: 4473a10f515e4391ff3df643961b5e39c4866aae
+Type: alloc_space
+Time: 2026-12-21 19:18:44 -03
+Showing nodes accounting for 574.35MB, 86.75% of 662.10MB total
+Dropped 90 nodes (cum <= 3.31MB)
+Showing top 12 nodes out of 87
+      flat  flat%   sum%        cum   cum%
+     256MB 38.66% 38.66%   256.50MB 38.74%  golang.org/x/crypto/argon2.initBlocks
+   66.01MB  9.97% 48.63%    70.01MB 10.57%  database/sql.(*Tx).StmtContext
+   47.01MB  7.10% 55.73%    62.01MB  9.37%  modernc.org/sqlite.newRows
+   41.01MB  6.19% 61.93%    41.01MB  6.19%  database/sql.driverArgsConnLocked
+      35MB  5.29% 67.21%   339.04MB 51.21%  wonder-world/server/internal/store.(*Store).AuctionBuy.func1
+   31.51MB  4.76% 71.97%    31.51MB  4.76%  database/sql.(*DB).addDepLocked (inline)
+   31.50MB  4.76% 76.73%   162.52MB 24.55%  database/sql.(*Stmt).QueryContext.func1
+   16.31MB  2.46% 79.19%    16.81MB  2.54%  os.readFileContents
+      15MB  2.27% 81.46%       15MB  2.27%  modernc.org/libc.GoString
+   12.50MB  1.89% 83.35%    12.50MB  1.89%  reflect.growslice
+   11.50MB  1.74% 85.09%    11.50MB  1.74%  context.withCancel (inline)
+      11MB  1.66% 86.75%    19.50MB  2.95%  database/sql.(*Rows).nextLocked
+============================================================
+=== WAVE 3 AFTER CPU TOP: mail ===
+File: store.test
+Build ID: 4473a10f515e4391ff3df643961b5e39c4866aae
+Type: cpu
+Time: 2026-12-21 19:18:44 -03
+Duration: 2.87s, Total samples = 3.72s (129.71%)
+Showing nodes accounting for 1.72s, 46.24% of 3.72s total
+Dropped 265 nodes (cum <= 0.02s)
+Showing top 15 nodes out of 329
+      flat  flat%   sum%        cum   cum%
+     0.52s 13.98% 13.98%      0.52s 13.98%  internal/runtime/syscall/linux.Syscall6
+     0.20s  5.38% 19.35%      1.33s 35.75%  modernc.org/sqlite/lib._sqlite3VdbeExec
+     0.16s  4.30% 23.66%      0.16s  4.30%  modernc.org/sqlite/lib._walChecksumBytes
+     0.13s  3.49% 27.15%      0.13s  3.49%  golang.org/x/crypto/argon2.blamkaSSE4
+     0.13s  3.49% 30.65%      0.13s  3.49%  internal/sync.(*Mutex).Lock (inline)
+     0.08s  2.15% 32.80%      0.08s  2.15%  golang.org/x/crypto/argon2.xorBlocksSSE2
+     0.08s  2.15% 34.95%      0.16s  4.30%  runtime.tryDeferToSpanScan
+     0.07s  1.88% 36.83%      0.07s  1.88%  runtime.spanClass.sizeclass (inline)
+     0.06s  1.61% 38.44%      0.06s  1.61%  internal/runtime/gc/scan.scanSpanPackedAVX512
+     0.06s  1.61% 40.05%      0.06s  1.61%  internal/sync.(*Mutex).Unlock (inline)
+     0.06s  1.61% 41.67%      0.06s  1.61%  runtime.futex
+     0.06s  1.61% 43.28%      0.06s  1.61%  sync/atomic.(*Int32).Add
+     0.04s  1.08% 44.35%      0.05s  1.34%  encoding/json.checkValid
+     0.04s  1.08% 45.43%      0.04s  1.08%  runtime.nextFreeFast
+     0.03s  0.81% 46.24%      0.03s  0.81%  runtime.(*gList).pop
+=== WAVE 3 AFTER ALLOC_OBJECTS TOP: mail ===
+File: store.test
+Build ID: 4473a10f515e4391ff3df643961b5e39c4866aae
+Type: alloc_objects
+Time: 2026-12-21 19:18:47 -03
+Showing nodes accounting for 9530536, 78.19% of 12188903 total
+Dropped 96 nodes (cum <= 60944)
+Showing top 15 nodes out of 89
+      flat  flat%   sum%        cum   cum%
+   1387287 11.38% 11.38%    1747737 14.34%  database/sql.(*Tx).StmtContext
+    967629  7.94% 19.32%    1841455 15.11%  modernc.org/sqlite.newRows
+    917512  7.53% 26.85%     917512  7.53%  database/sql.(*Tx).grabConn
+    882293  7.24% 34.09%    6180966 50.71%  wonder-world/server/internal/store.(*Store).MailSend.func1
+    873826  7.17% 41.26%     873826  7.17%  modernc.org/libc.GoString
+    819209  6.72% 47.98%    1081354  8.87%  database/sql.(*Rows).close
+    546191  4.48% 52.46%     546191  4.48%  database/sql.(*DB).addDepLocked (inline)
+    500301  4.10% 56.56%     533069  4.37%  database/sql.driverArgsConnLocked
+    458797  3.76% 60.33%    4511198 37.01%  database/sql.(*Stmt).QueryContext.func1
+    412903  3.39% 63.71%     412903  3.39%  context.withCancel (inline)
+    412885  3.39% 67.10%    4710286 38.64%  wonder-world/server/internal/store.(*Store).MailClaim.func1
+    393220  3.23% 70.33%     806123  6.61%  context.WithCancel
+    393217  3.23% 73.55%    4904415 40.24%  database/sql.(*Stmt).QueryContext
+    294915  2.42% 75.97%     453300  3.72%  modernc.org/sqlite.(*rows).value
+    270351  2.22% 78.19%    1020303  8.37%  database/sql.(*Rows).initContextClose
+=== WAVE 3 AFTER ALLOC_SPACE TOP: mail ===
+File: store.test
+Build ID: 4473a10f515e4391ff3df643961b5e39c4866aae
+Type: alloc_space
+Time: 2026-12-21 19:18:47 -03
+Showing nodes accounting for 718.31MB, 82.59% of 869.69MB total
+Dropped 96 nodes (cum <= 4.35MB)
+Showing top 12 nodes out of 89
+      flat  flat%   sum%        cum   cum%
+     256MB 29.44% 29.44%      256MB 29.44%  golang.org/x/crypto/argon2.initBlocks
+  117.51MB 13.51% 42.95%   123.01MB 14.14%  database/sql.(*Tx).StmtContext
+   70.51MB  8.11% 51.05%    84.51MB  9.72%  modernc.org/sqlite.newRows
+   65.01MB  7.48% 58.53%    65.01MB  7.48%  database/sql.(*DB).addDepLocked (inline)
+   50.01MB  5.75% 64.28%   275.03MB 31.62%  database/sql.(*Stmt).QueryContext.func1
+   49.01MB  5.64% 69.92%    49.51MB  5.69%  database/sql.driverArgsConnLocked
+   31.50MB  3.62% 73.54%    31.50MB  3.62%  context.withCancel (inline)
+   19.50MB  2.24% 75.78%   299.53MB 34.44%  wonder-world/server/internal/store.(*Store).MailSend.func1
+   16.50MB  1.90% 77.68%       56MB  6.44%  database/sql.(*Rows).initContextClose
+   14.51MB  1.67% 79.34%    14.51MB  1.67%  reflect.growslice
+   14.25MB  1.64% 80.98%    14.25MB  1.64%  os.readFileContents
+      14MB  1.61% 82.59%       14MB  1.61%  modernc.org/libc.GoString
+============================================================
+=== WAVE 3 AFTER CPU TOP: pstore ===
+File: store.test
+Build ID: 4473a10f515e4391ff3df643961b5e39c4866aae
+Type: cpu
+Time: 2026-12-21 19:18:47 -03
+Duration: 5.82s, Total samples = 7.03s (120.85%)
+Showing nodes accounting for 2.86s, 40.68% of 7.03s total
+Dropped 468 nodes (cum <= 0.04s)
+Showing top 15 nodes out of 328
+      flat  flat%   sum%        cum   cum%
+     0.68s  9.67%  9.67%      0.68s  9.67%  internal/runtime/syscall/linux.Syscall6
+     0.36s  5.12% 14.79%      2.41s 34.28%  modernc.org/sqlite/lib._sqlite3VdbeExec
+     0.36s  5.12% 19.91%      0.36s  5.12%  modernc.org/sqlite/lib._walChecksumBytes
+     0.22s  3.13% 23.04%      0.22s  3.13%  internal/sync.(*Mutex).Lock (inline)
+     0.18s  2.56% 25.60%      0.18s  2.56%  internal/sync.(*Mutex).Unlock (inline)
+     0.15s  2.13% 27.74%      0.16s  2.28%  internal/runtime/gc/scan.scanSpanPackedAVX512
+     0.14s  1.99% 29.73%      0.14s  1.99%  golang.org/x/crypto/argon2.blamkaSSE4
+     0.12s  1.71% 31.44%      0.12s  1.71%  modernc.org/libc.(*TLS).Alloc
+     0.12s  1.71% 33.14%      0.12s  1.71%  runtime.futex
+     0.12s  1.71% 34.85%      0.22s  3.13%  runtime.tryDeferToSpanScan
+     0.11s  1.56% 36.42%      1.33s 18.92%  modernc.org/sqlite/lib._yy_reduce
+     0.09s  1.28% 37.70%      0.09s  1.28%  golang.org/x/crypto/argon2.xorBlocksSSE2
+     0.07s     1% 38.69%      0.15s  2.13%  modernc.org/sqlite/lib._exprDup
+     0.07s     1% 39.69%      0.07s     1%  modernc.org/sqlite/lib._sqlite3VdbeAddOp3
+     0.07s     1% 40.68%      0.07s     1%  sync/atomic.(*Int32).Add
+=== WAVE 3 AFTER ALLOC_OBJECTS TOP: pstore ===
+File: store.test
+Build ID: 4473a10f515e4391ff3df643961b5e39c4866aae
+Type: alloc_objects
+Time: 2026-12-21 19:18:53 -03
+Showing nodes accounting for 13445475, 78.48% of 17131844 total
+Dropped 108 nodes (cum <= 85659)
+Showing top 15 nodes out of 98
+      flat  flat%   sum%        cum   cum%
+   1638421  9.56%  9.56%    2097181 12.24%  database/sql.(*Rows).close
+   1528107  8.92% 18.48%    3002690 17.53%  modernc.org/sqlite.newRows
+   1474583  8.61% 27.09%    1474583  8.61%  modernc.org/libc.GoString
+   1277965  7.46% 34.55%    1277965  7.46%  database/sql.(*Tx).grabConn
+   1187930  6.93% 41.48%    1712224  9.99%  database/sql.(*Tx).StmtContext
+    851978  4.97% 46.46%    1422178  8.30%  context.WithCancel
+    811278  4.74% 51.19%     942351  5.50%  database/sql.driverArgsConnLocked
+    767730  4.48% 55.67%   10767604 62.85%  wonder-world/server/internal/store.(*Store).playerStoreBuyInternal.func1
+    685682  4.00% 59.68%     685682  4.00%  database/sql.(*DB).addDepLocked (inline)
+    598049  3.49% 63.17%    1811444 10.57%  database/sql.(*Rows).initContextClose
+    589881  3.44% 66.61%    5215995 30.45%  database/sql.(*Stmt).QueryContext.func1
+    570200  3.33% 69.94%     570200  3.33%  context.withCancel (inline)
+    513384  3.00% 72.94%     513384  3.00%  modernc.org/sqlite.newStmt
+    491527  2.87% 75.80%     491527  2.87%  modernc.org/sqlite.newResult
+    458760  2.68% 78.48%     458760  2.68%  database/sql.(*DB).removeDepLocked
+=== WAVE 3 AFTER ALLOC_SPACE TOP: pstore ===
+File: store.test
+Build ID: 4473a10f515e4391ff3df643961b5e39c4866aae
+Type: alloc_space
+Time: 2026-12-21 19:18:53 -03
+Showing nodes accounting for 886.08MB, 80.11% of 1106.02MB total
+Dropped 103 nodes (cum <= 5.53MB)
+Showing top 12 nodes out of 103
+      flat  flat%   sum%        cum   cum%
+     256MB 23.15% 23.15%      256MB 23.15%  golang.org/x/crypto/argon2.initBlocks
+  110.03MB  9.95% 33.09%   112.03MB 10.13%  database/sql.driverArgsConnLocked
+  103.01MB  9.31% 42.41%   128.51MB 11.62%  modernc.org/sqlite.newRows
+   97.01MB  8.77% 51.18%   105.01MB  9.49%  database/sql.(*Tx).StmtContext
+   81.01MB  7.32% 58.50%    81.01MB  7.32%  database/sql.(*DB).addDepLocked (inline)
+   60.01MB  5.43% 63.93%   310.54MB 28.08%  database/sql.(*Stmt).QueryContext.func1
+   43.50MB  3.93% 67.86%    43.50MB  3.93%  context.withCancel (inline)
+   36.50MB  3.30% 71.16%    87.51MB  7.91%  database/sql.(*Rows).initContextClose
+   25.50MB  2.31% 73.47%    25.50MB  2.31%  modernc.org/libc.GoString
+      25MB  2.26% 75.73%   529.56MB 47.88%  wonder-world/server/internal/store.(*Store).playerStoreBuyInternal.func1
+      25MB  2.26% 77.99%    35.50MB  3.21%  database/sql.(*Rows).close
+   23.50MB  2.12% 80.11%    23.50MB  2.12%  modernc.org/sqlite.newStmt
+============================================================
+=== WAVE 3 AFTER CPU TOP: pvpstore ===
+File: store.test
+Build ID: 4473a10f515e4391ff3df643961b5e39c4866aae
+Type: cpu
+Time: 2026-12-21 19:18:53 -03
+Duration: 2.41s, Total samples = 2940ms (122.15%)
+Showing nodes accounting for 1170ms, 39.80% of 2940ms total
+Dropped 197 nodes (cum <= 14.70ms)
+Showing top 15 nodes out of 307
+      flat  flat%   sum%        cum   cum%
+     170ms  5.78%  5.78%      170ms  5.78%  internal/sync.(*Mutex).Lock (inline)
+     160ms  5.44% 11.22%      160ms  5.44%  internal/runtime/syscall/linux.Syscall6
+     150ms  5.10% 16.33%      150ms  5.10%  internal/sync.(*Mutex).Unlock (inline)
+     130ms  4.42% 20.75%      130ms  4.42%  golang.org/x/crypto/argon2.blamkaSSE4
+     100ms  3.40% 24.15%      100ms  3.40%  golang.org/x/crypto/argon2.xorBlocksSSE2
+      60ms  2.04% 26.19%      480ms 16.33%  modernc.org/sqlite/lib._sqlite3VdbeExec
+      50ms  1.70% 27.89%       50ms  1.70%  modernc.org/libc.Xmemset
+      50ms  1.70% 29.59%     1130ms 38.44%  modernc.org/sqlite/lib._sqlite3Parser
+      50ms  1.70% 31.29%       70ms  2.38%  modernc.org/sqlite/lib._yy_find_shift_action
+      50ms  1.70% 32.99%     1010ms 34.35%  modernc.org/sqlite/lib._yy_reduce
+      40ms  1.36% 34.35%       40ms  1.36%  modernc.org/libc.(*TLS).Alloc
+      40ms  1.36% 35.71%      110ms  3.74%  modernc.org/sqlite/lib._tokenExpr
+      40ms  1.36% 37.07%       40ms  1.36%  modernc.org/sqlite/lib._walChecksumBytes
+      40ms  1.36% 38.44%       40ms  1.36%  runtime.memclrNoHeapPointers
+      40ms  1.36% 39.80%       40ms  1.36%  runtime.spanClass.sizeclass
+=== WAVE 3 AFTER ALLOC_OBJECTS TOP: pvpstore ===
+File: store.test
+Build ID: 4473a10f515e4391ff3df643961b5e39c4866aae
+Type: alloc_objects
+Time: 2026-12-21 19:18:55 -03
+Showing nodes accounting for 4875649, 74.87% of 6512154 total
+Dropped 66 nodes (cum <= 32560)
+Showing top 15 nodes out of 105
+      flat  flat%   sum%        cum   cum%
+    857446 13.17% 13.17%     857446 13.17%  modernc.org/libc.GoString
+    523956  8.05% 21.21%    5401919 82.95%  wonder-world/server/internal/store.(*Store).PvPRecordMatch.func1
+    471542  7.24% 28.45%    1328988 20.41%  modernc.org/sqlite.newRows
+    458757  7.04% 35.50%     458757  7.04%  database/sql.(*Tx).grabConn
+    379583  5.83% 41.33%     608962  9.35%  database/sql.(*Tx).StmtContext
+    294915  4.53% 45.86%     513373  7.88%  database/sql.(*Rows).close
+    265535  4.08% 49.93%     265535  4.08%  database/sql.(*DB).addDepLocked (inline)
+    262147  4.03% 53.96%     262147  4.03%  modernc.org/sqlite.(*rows).value
+    229379  3.52% 57.48%     419446  6.44%  context.WithCancel
+    218458  3.35% 60.84%     218458  3.35%  database/sql.(*DB).removeDepLocked
+    203179  3.12% 63.96%    2445756 37.56%  database/sql.(*Stmt).QueryContext.func1
+    193001  2.96% 66.92%     258538  3.97%  database/sql.driverArgsConnLocked
+    190067  2.92% 69.84%     190067  2.92%  context.withCancel (inline)
+    163842  2.52% 72.35%     163842  2.52%  internal/strconv.FormatInt
+    163842  2.52% 74.87%     163842  2.52%  modernc.org/sqlite.newResult
+=== WAVE 3 AFTER ALLOC_SPACE TOP: pvpstore ===
+File: store.test
+Build ID: 4473a10f515e4391ff3df643961b5e39c4866aae
+Type: alloc_space
+Time: 2026-12-21 19:18:55 -03
+Showing nodes accounting for 524.52MB, 85.12% of 616.23MB total
+Dropped 91 nodes (cum <= 3.08MB)
+Showing top 12 nodes out of 80
+      flat  flat%   sum%        cum   cum%
+     256MB 41.54% 41.54%   256.50MB 41.62%  golang.org/x/crypto/argon2.initBlocks
+   49.01MB  7.95% 49.50%    67.01MB 10.87%  modernc.org/sqlite.newRows
+   35.51MB  5.76% 55.26%    36.51MB  5.92%  database/sql.driverArgsConnLocked
+   31.50MB  5.11% 60.37%   285.53MB 46.34%  wonder-world/server/internal/store.(*Store).PvPRecordMatch.func1
+   31.01MB  5.03% 65.40%    31.01MB  5.03%  database/sql.(*DB).addDepLocked (inline)
+      23MB  3.73% 69.13%    26.50MB  4.30%  database/sql.(*Tx).StmtContext
+      19MB  3.08% 72.22%   150.02MB 24.34%  database/sql.(*Stmt).QueryContext.func1
+      19MB  3.08% 75.30%       23MB  3.73%  database/sql.(*Rows).nextLocked
+      18MB  2.92% 78.22%       18MB  2.92%  modernc.org/libc.GoString
+   14.50MB  2.35% 80.58%    14.50MB  2.35%  os.readFileContents
+   14.50MB  2.35% 82.93%    14.50MB  2.35%  context.withCancel (inline)
+   13.48MB  2.19% 85.12%    13.48MB  2.19%  reflect.growslice
+============================================================
+=== WAVE 3 AFTER CPU TOP: pvphit ===
+File: world.test
+Build ID: 3d4335b5a1200c303f773edc1c03851907659d65
+Type: cpu
+Time: 2026-12-21 19:18:56 -03
+Duration: 5.06s, Total samples = 3470ms (68.57%)
+Showing nodes accounting for 1890ms, 54.47% of 3470ms total
+Dropped 149 nodes (cum <= 17.35ms)
+Showing top 15 nodes out of 208
+      flat  flat%   sum%        cum   cum%
+     400ms 11.53% 11.53%      400ms 11.53%  golang.org/x/crypto/argon2.mixBlocksSSE2
+     210ms  6.05% 17.58%      210ms  6.05%  golang.org/x/crypto/argon2.xorBlocksSSE2
+     190ms  5.48% 23.05%      190ms  5.48%  runtime.memmove
+     160ms  4.61% 27.67%      160ms  4.61%  golang.org/x/crypto/argon2.blamkaSSE4
+     160ms  4.61% 32.28%      160ms  4.61%  internal/runtime/gc/scan.scanSpanPackedAVX512
+     120ms  3.46% 35.73%      640ms 18.44%  encoding/json.structEncoder.encode
+     110ms  3.17% 38.90%      110ms  3.17%  runtime.lock2
+      80ms  2.31% 41.21%       90ms  2.59%  runtime.unlock2
+      70ms  2.02% 43.23%      130ms  3.75%  bytes.(*Buffer).WriteString
+      70ms  2.02% 45.24%      210ms  6.05%  encoding/json.checkValid
+      70ms  2.02% 47.26%       70ms  2.02%  runtime.memclrNoHeapPointers
+      70ms  2.02% 49.28%       90ms  2.59%  runtime.tryDeferToSpanScan
+      70ms  2.02% 51.30%     1020ms 29.39%  wonder-world/server/internal/protocol.MarshalEnvelope
+      60ms  1.73% 53.03%       70ms  2.02%  bytes.(*Buffer).Write
+      50ms  1.44% 54.47%       70ms  2.02%  runtime.scanObject
+=== WAVE 3 AFTER ALLOC_OBJECTS TOP: pvphit ===
+File: world.test
+Build ID: 3d4335b5a1200c303f773edc1c03851907659d65
+Type: alloc_objects
+Time: 2026-12-21 19:19:01 -03
+Showing nodes accounting for 2204598, 98.01% of 2249369 total
+Dropped 93 nodes (cum <= 11246)
+Showing top 15 nodes out of 41
+      flat  flat%   sum%        cum   cum%
+    464232 20.64% 20.64%    2000271 88.93%  wonder-world/server/internal/world.(*World).handlePvPHit
+    334418 14.87% 35.51%     335897 14.93%  wonder-world/server/internal/protocol.MarshalEnvelope
+    294948 13.11% 48.62%     630845 28.05%  wonder-world/server/internal/world.(*World).sendPvPStateToMembers
+    294922 13.11% 61.73%     392728 17.46%  encoding/json.(*decodeState).object
+    268283 11.93% 73.66%     268283 11.93%  wonder-world/server/internal/world.clonePvPRoomStateLocked
+    145146  6.45% 80.11%     145146  6.45%  wonder-world/server/internal/world.clonePvPScoresLocked (inline)
+    134731  5.99% 86.10%     592996 26.36%  encoding/json.Unmarshal
+     65537  2.91% 89.01%      65537  2.91%  encoding/json.(*scanner).pushParseState
+     65537  2.91% 91.93%      65537  2.91%  golang.org/x/crypto/argon2.processBlocks
+     56798  2.53% 94.45%      56798  2.53%  encoding/json.(*decodeState).literalStore
+     29278  1.30% 95.75%      29278  1.30%  runtime.mallocgc
+     21846  0.97% 96.72%      21846  0.97%  testing.(*B).ResetTimer
+     21845  0.97% 97.69%      21845  0.97%  reflect.MakeSlice
+      7077  0.31% 98.01%     108538  4.83%  wonder-world/server/internal/data.loadCanonicalBundle
+         0     0% 98.01%      96987  4.31%  encoding/json.(*decodeState).array
+=== WAVE 3 AFTER ALLOC_SPACE TOP: pvphit ===
+File: world.test
+Build ID: 3d4335b5a1200c303f773edc1c03851907659d65
+Type: alloc_space
+Time: 2026-12-21 19:19:01 -03
+Showing nodes accounting for 894.19MB, 98.27% of 909.93MB total
+Dropped 98 nodes (cum <= 4.55MB)
+Showing top 12 nodes out of 36
+      flat  flat%   sum%        cum   cum%
+  367.40MB 40.38% 40.38%   368.40MB 40.49%  wonder-world/server/internal/protocol.MarshalEnvelope
+     320MB 35.17% 75.55%      320MB 35.17%  golang.org/x/crypto/argon2.initBlocks
+   54.01MB  5.94% 81.48%    54.01MB  5.94%  wonder-world/server/internal/world.clonePvPRoomStateLocked
+      36MB  3.96% 85.44%   404.41MB 44.44%  wonder-world/server/internal/world.(*World).sendPvPStateToMembers
+   31.01MB  3.41% 88.85%    31.01MB  3.41%  wonder-world/server/internal/world.clonePvPScoresLocked (inline)
+      20MB  2.20% 91.04%   539.94MB 59.34%  wonder-world/server/internal/world.(*World).handlePvPHit
+   18.50MB  2.03% 93.08%    46.61MB  5.12%  encoding/json.Unmarshal
+   16.12MB  1.77% 94.85%    16.12MB  1.77%  os.readFileContents
+   13.11MB  1.44% 96.29%    13.11MB  1.44%  reflect.growslice
+   10.50MB  1.15% 97.44%    27.11MB  2.98%  encoding/json.(*decodeState).object
+    5.02MB  0.55% 98.00%     5.02MB  0.55%  runtime.mallocgc
+    2.50MB  0.27% 98.27%    34.62MB  3.80%  wonder-world/server/internal/data.loadCanonicalBundle
+============================================================
+=== WAVE 3 AFTER CPU TOP: wauclist ===
+File: world.test
+Build ID: 3d4335b5a1200c303f773edc1c03851907659d65
+Type: cpu
+Time: 2026-12-21 19:19:02 -03
+Duration: 3.98s, Total samples = 2920ms (73.39%)
+Showing nodes accounting for 1250ms, 42.81% of 2920ms total
+Dropped 195 nodes (cum <= 14.60ms)
+Showing top 15 nodes out of 247
+      flat  flat%   sum%        cum   cum%
+     190ms  6.51%  6.51%      720ms 24.66%  modernc.org/sqlite/lib._sqlite3VdbeExec
+     160ms  5.48% 11.99%      160ms  5.48%  golang.org/x/crypto/argon2.blamkaSSE4
+     160ms  5.48% 17.47%      160ms  5.48%  golang.org/x/crypto/argon2.mixBlocksSSE2
+      90ms  3.08% 20.55%       90ms  3.08%  golang.org/x/crypto/argon2.xorBlocksSSE2
+      80ms  2.74% 23.29%       80ms  2.74%  internal/runtime/gc/scan.scanSpanPackedAVX512
+      70ms  2.40% 25.68%       70ms  2.40%  internal/sync.(*Mutex).Unlock (inline)
+      70ms  2.40% 28.08%      130ms  4.45%  modernc.org/sqlite/lib._sqlite3VdbeRecordCompareWithSkip
+      70ms  2.40% 30.48%       70ms  2.40%  runtime.lock2
+      60ms  2.05% 32.53%       70ms  2.40%  modernc.org/sqlite/lib._columnMallocFailure
+      50ms  1.71% 34.25%      150ms  5.14%  database/sql.convertAssignRows
+      50ms  1.71% 35.96%      190ms  6.51%  encoding/json.structEncoder.encode
+      50ms  1.71% 37.67%       50ms  1.71%  modernc.org/libc.(*TLS).Alloc
+      50ms  1.71% 39.38%       50ms  1.71%  modernc.org/sqlite/lib._sqlite3BtreeNext
+      50ms  1.71% 41.10%       50ms  1.71%  runtime.madvise
+      50ms  1.71% 42.81%       50ms  1.71%  runtime.memclrNoHeapPointers
+=== WAVE 3 AFTER ALLOC_OBJECTS TOP: wauclist ===
+File: world.test
+Build ID: 3d4335b5a1200c303f773edc1c03851907659d65
+Type: alloc_objects
+Time: 2026-12-21 19:19:06 -03
+Showing nodes accounting for 5811943, 96.17% of 6043332 total
+Dropped 89 nodes (cum <= 30216)
+Showing top 15 nodes out of 71
+      flat  flat%   sum%        cum   cum%
+   2719785 45.00% 45.00%    4210768 69.68%  modernc.org/sqlite.(*rows).value
+   1490983 24.67% 69.68%    1490983 24.67%  modernc.org/sqlite.(*conn).columnText
+    393221  6.51% 76.18%     393221  6.51%  modernc.org/libc.GoString
+    196609  3.25% 79.44%     196609  3.25%  database/sql.(*Rows).close
+    180418  2.99% 82.42%    5553461 91.89%  wonder-world/server/internal/store.(*Store).AuctionList
+    155731  2.58% 85.00%     548952  9.08%  modernc.org/sqlite.newRows
+    131074  2.17% 87.17%     131074  2.17%  database/sql.(*Stmt).connStmt
+     91761  1.52% 88.69%     919586 15.22%  database/sql.(*Stmt).QueryContext.func1
+     81921  1.36% 90.04%      81921  1.36%  modernc.org/sqlite.(*conn).bind
+     79434  1.31% 91.36%    5719351 94.64%  wonder-world/server/internal/world.(*World).handleAuctionList
+     68819  1.14% 92.49%      68819  1.14%  database/sql.driverArgsConnLocked
+     66596  1.10% 93.60%      66596  1.10%  runtime.mallocgc
+     61478  1.02% 94.61%      61478  1.02%  reflect.growslice
+     50422  0.83% 95.45%    4261190 70.51%  database/sql.(*Rows).nextLocked
+     43691  0.72% 96.17%     164822  2.73%  encoding/json.(*decodeState).object
+=== WAVE 3 AFTER ALLOC_SPACE TOP: wauclist ===
+File: world.test
+Build ID: 3d4335b5a1200c303f773edc1c03851907659d65
+Type: alloc_space
+Time: 2026-12-21 19:19:06 -03
+Showing nodes accounting for 649.18MB, 93.95% of 690.97MB total
+Dropped 100 nodes (cum <= 3.45MB)
+Showing top 12 nodes out of 60
+      flat  flat%   sum%        cum   cum%
+     192MB 27.79% 27.79%      192MB 27.79%  golang.org/x/crypto/argon2.initBlocks
+  111.52MB 16.14% 43.93%   114.53MB 16.58%  wonder-world/server/internal/protocol.MarshalEnvelope
+  110.42MB 15.98% 59.91%   248.43MB 35.95%  wonder-world/server/internal/store.(*Store).AuctionList
+   75.71MB 10.96% 70.86%   443.18MB 64.14%  wonder-world/server/internal/world.(*World).handleAuctionList
+   41.50MB  6.01% 76.87%    81.50MB 11.80%  modernc.org/sqlite.(*rows).value
+      40MB  5.79% 82.66%       40MB  5.79%  modernc.org/sqlite.(*conn).columnText
+   16.34MB  2.37% 85.02%    16.84MB  2.44%  os.readFileContents
+      16MB  2.32% 87.34%       22MB  3.18%  modernc.org/sqlite.newRows
+   15.68MB  2.27% 89.61%    15.68MB  2.27%  reflect.growslice
+      12MB  1.74% 91.35%    45.01MB  6.51%  database/sql.(*Stmt).QueryContext.func1
+      10MB  1.45% 92.79%    91.50MB 13.24%  database/sql.(*Rows).nextLocked
+       8MB  1.16% 93.95%        8MB  1.16%  database/sql.driverArgsConnLocked
+============================================================
+=== WAVE 3 AFTER CPU TOP: memstone ===
+File: world.test
+Build ID: 3d4335b5a1200c303f773edc1c03851907659d65
+Type: cpu
+Time: 2026-12-21 19:19:06 -03
+Duration: 2.99s, Total samples = 2240ms (74.88%)
+Showing nodes accounting for 1000ms, 44.64% of 2240ms total
+Dropped 195 nodes (cum <= 11.20ms)
+Showing top 15 nodes out of 287
+      flat  flat%   sum%        cum   cum%
+     180ms  8.04%  8.04%      180ms  8.04%  internal/runtime/syscall/linux.Syscall6
+     120ms  5.36% 13.39%      120ms  5.36%  golang.org/x/crypto/argon2.mixBlocksSSE2
+      80ms  3.57% 16.96%       80ms  3.57%  golang.org/x/crypto/argon2.xorBlocksSSE2
+      80ms  3.57% 20.54%       80ms  3.57%  internal/runtime/gc/scan.scanSpanPackedAVX512
+      70ms  3.12% 23.66%      340ms 15.18%  modernc.org/sqlite/lib._sqlite3VdbeExec
+      60ms  2.68% 26.34%      150ms  6.70%  encoding/json.structEncoder.encode
+      60ms  2.68% 29.02%       60ms  2.68%  golang.org/x/crypto/argon2.blamkaSSE4
+      60ms  2.68% 31.70%       60ms  2.68%  runtime.memmove
+      50ms  2.23% 33.93%       50ms  2.23%  runtime.futex
+      50ms  2.23% 36.16%       50ms  2.23%  runtime.lock2
+      50ms  2.23% 38.39%       50ms  2.23%  runtime.nextFreeFast
+      40ms  1.79% 40.18%       40ms  1.79%  internal/sync.(*Mutex).Lock (inline)
+      40ms  1.79% 41.96%       40ms  1.79%  internal/sync.(*Mutex).Unlock
+      30ms  1.34% 43.30%       30ms  1.34%  encoding/json.(*decodeState).skip
+      30ms  1.34% 44.64%       30ms  1.34%  encoding/json.checkValid
+=== WAVE 3 AFTER ALLOC_OBJECTS TOP: memstone ===
+File: world.test
+Build ID: 3d4335b5a1200c303f773edc1c03851907659d65
+Type: alloc_objects
+Time: 2026-12-21 19:19:09 -03
+Showing nodes accounting for 1512902, 69.36% of 2181098 total
+Dropped 65 nodes (cum <= 10905)
+Showing top 15 nodes out of 135
+      flat  flat%   sum%        cum   cum%
+    237444 10.89% 10.89%     368516 16.90%  modernc.org/sqlite.newRows
+    191149  8.76% 19.65%     223917 10.27%  database/sql.(*Tx).StmtContext
+    163840  7.51% 27.16%     163840  7.51%  database/sql.(*Tx).grabConn
+    131072  6.01% 33.17%     131072  6.01%  modernc.org/libc.GoString
+     98305  4.51% 37.68%     131073  6.01%  database/sql.(*Rows).awaitDone
+     98305  4.51% 42.19%     141995  6.51%  database/sql.(*Rows).close
+     89909  4.12% 46.31%      89909  4.12%  database/sql.(*DB).addDepLocked (inline)
+     79189  3.63% 49.94%      79189  3.63%  encoding/json.(*decodeState).literalStore
+     77082  3.53% 53.47%      77082  3.53%  runtime.mallocgc
+     65537  3.00% 56.48%     444310 20.37%  wonder-world/server/internal/store.(*Store).syncCharacterItemsTx
+     65536  3.00% 59.48%      65536  3.00%  golang.org/x/crypto/argon2.processBlocks
+     61170  2.80% 62.29%    1670975 76.61%  wonder-world/server/internal/world.(*World).handleMemoryStoneUse
+     55709  2.55% 64.84%     687390 31.52%  database/sql.(*Stmt).QueryContext.func1
+     53013  2.43% 67.27%      85781  3.93%  database/sql.driverArgsConnLocked
+     45642  2.09% 69.36%     111178  5.10%  database/sql.(*Rows).nextLocked
+=== WAVE 3 AFTER ALLOC_SPACE TOP: memstone ===
+File: world.test
+Build ID: 3d4335b5a1200c303f773edc1c03851907659d65
+Type: alloc_space
+Time: 2026-12-21 19:19:09 -03
+Showing nodes accounting for 314.39MB, 82.27% of 382.13MB total
+Dropped 96 nodes (cum <= 1.91MB)
+Showing top 12 nodes out of 104
+      flat  flat%   sum%        cum   cum%
+     144MB 37.68% 37.68%      144MB 37.68%  golang.org/x/crypto/argon2.initBlocks
+   40.16MB 10.51% 48.19%    40.16MB 10.51%  wonder-world/server/internal/protocol.MarshalEnvelope
+   20.56MB  5.38% 53.57%    20.56MB  5.38%  wonder-world/server/internal/world.(*MapRoom).snapshotNPCs
+   18.51MB  4.85% 58.42%    18.51MB  4.85%  wonder-world/server/internal/world.collectEquipBonuses
+   17.01MB  4.45% 62.87%    17.01MB  4.45%  os.readFileContents
+      15MB  3.93% 66.80%       17MB  4.45%  modernc.org/sqlite.newRows
+   14.52MB  3.80% 70.59%    15.02MB  3.93%  database/sql.driverArgsConnLocked
+   11.12MB  2.91% 73.51%    11.12MB  2.91%  reflect.growslice
+      11MB  2.88% 76.38%    11.50MB  3.01%  database/sql.(*Tx).StmtContext
+    9.50MB  2.49% 78.87%     9.50MB  2.49%  database/sql.(*DB).addDepLocked (inline)
+    6.50MB  1.70% 80.57%     6.50MB  1.70%  wonder-world/server/internal/world.itemInstancesToProtocol
+    6.50MB  1.70% 82.27%       37MB  9.68%  database/sql.(*Stmt).QueryContext.func1
+============================================================
+=== WAVE 3 AFTER MUTEX TOP: rl_par ===
+File: auth.test
+Build ID: 5b119b6b94ca10af7b3a66f96d3de41c52417634
+Type: delay
+Time: 2026-12-21 19:18:34 -03
+Showing nodes accounting for 17.19ms, 99.87% of 17.21ms total
+Dropped 53 nodes (cum <= 0.09ms)
+Showing top 15 nodes out of 39
+      flat  flat%   sum%        cum   cum%
+   17.19ms 99.87% 99.87%    17.19ms 99.87%  runtime.unlock (inline)
+         0     0% 99.87%     0.09ms  0.53%  main.main
+         0     0% 99.87%     0.17ms  1.00%  runtime.(*mheap).allocManual
+         0     0% 99.87%     0.18ms  1.07%  runtime.(*mheap).allocSpan
+         0     0% 99.87%     0.15ms  0.85%  runtime.(*stackScanState).addObject
+         0     0% 99.87%     0.09ms  0.53%  runtime.GC
+         0     0% 99.87%     2.13ms 12.40%  runtime.asyncPreempt2.func1
+         0     0% 99.87%    14.28ms 82.99%  runtime.findRunnable
+         0     0% 99.87%     0.36ms  2.09%  runtime.forEachP (inline)
+         0     0% 99.87%     0.36ms  2.09%  runtime.forEachPInternal
+         0     0% 99.87%     0.54ms  3.16%  runtime.gcBgMarkWorker
+         0     0% 99.87%     0.17ms  1.00%  runtime.gcBgMarkWorker.func2
+         0     0% 99.87%     0.17ms  1.00%  runtime.gcDrain
+         0     0% 99.87%     0.16ms  0.92%  runtime.gcDrainMarkWorkerDedicated (inline)
+         0     0% 99.87%     0.37ms  2.15%  runtime.gcMarkDone

@@ -1,0 +1,81 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://scripts/entities/drop_item.gd" id="1_script"]
+[ext_resource type="SpriteFrames" path="res://assets/items/zed_coin_anim.tres" id="2_zed_frames"]
+[ext_resource type="FontFile" path="res://assets/fonts/ui/NotoSans-Bold.ttf" id="3_font_bold"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_drop"]
+size = Vector2(44, 44)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_nameplate"]
+bg_color = Color(0.06, 0.07, 0.11, 0.88)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.78, 0.56, 0.24, 0.85)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+content_margin_left = 6.0
+content_margin_right = 6.0
+content_margin_top = 2.0
+content_margin_bottom = 2.0
+
+[node name="DropItem" type="Area2D"]
+z_index = 12
+collision_layer = 64
+collision_mask = 0
+script = ExtResource("1_script")
+
+[node name="GroundShadow" type="Polygon2D" parent="."]
+unique_name_in_owner = true
+position = Vector2(0, -6)
+color = Color(0.04, 0.04, 0.07, 0.42)
+polygon = PackedVector2Array(-13, 0, -9, -3, 0, -4, 9, -3, 13, 0, 9, 3, 0, 4, -9, 3)
+
+[node name="GlowSprite" type="Sprite2D" parent="."]
+unique_name_in_owner = true
+position = Vector2(0, -26)
+
+[node name="IconSprite" type="Sprite2D" parent="."]
+unique_name_in_owner = true
+texture_filter = 1
+position = Vector2(0, -26)
+
+[node name="ZedCoinSprite" type="AnimatedSprite2D" parent="."]
+unique_name_in_owner = true
+visible = false
+texture_filter = 1
+position = Vector2(0, -26)
+sprite_frames = ExtResource("2_zed_frames")
+animation = &"spin"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+unique_name_in_owner = true
+position = Vector2(0, -26)
+shape = SubResource("RectangleShape2D_drop")
+
+[node name="NamePlate" type="PanelContainer" parent="."]
+unique_name_in_owner = true
+visible = false
+z_index = 25
+offset_left = -56.0
+offset_top = -62.0
+offset_right = 56.0
+offset_bottom = -42.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_nameplate")
+
+[node name="NameLabel" type="Label" parent="NamePlate"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(1, 0.96, 0.88, 1)
+theme_override_colors/font_outline_color = Color(0.05, 0.03, 0.02, 0.9)
+theme_override_constants/outline_size = 2
+theme_override_fonts/font = ExtResource("3_font_bold")
+theme_override_font_sizes/font_size = 11
+text = "Item"
+horizontal_alignment = 1

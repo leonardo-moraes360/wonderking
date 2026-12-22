@@ -1,0 +1,3774 @@
+{
+  "schema_note": "Post-tutorial Elgale NPCs, field mobs, authentic PT-BR dialogues, quests, and anti-P2W NPC shops for Map 302 (Campo de Treinamento II) and Map 303 (Vila de Elgale). Non-destructive companion to npcs_tutorial.json.",
+  "maps": [
+    302,
+    303
+  ],
+  "npcs": [
+    {
+      "id": 524,
+      "name_en": "Robby",
+      "name_ptbr": "Robby",
+      "role": "npc",
+      "sub_role": "quest",
+      "is_shop": false,
+      "map_id": 302,
+      "mtype": 3,
+      "level": 0,
+      "hp": 0,
+      "mp": 0,
+      "exp": 0,
+      "speed": 0.0,
+      "npc_talk_id": 81,
+      "greeting_en": "You can press [Enter] to start a chat.",
+      "greeting_ptbr": "Pressione [Enter] para abrir o chat e conversar com outros aventureiros!",
+      "dialogues_ptbr": [
+        "Ei, novato! Sobreviver contra monstros de verdade exige poções na bolsa.",
+        "Fale com a Jena logo à direita — ela vende Poções de PV (P) por apenas 50 Zed!",
+        "Compre uma poção com ela e traga para mim que eu te dou Poções Verdes de presente."
+      ],
+      "quest_ids": [
+        3
+      ],
+      "sprite_idle": "res://assets/npcs/npc_robby_idle.tres",
+      "portrait": "res://assets/npcs/npc_robby_portrait.png",
+      "sprite_size": {
+        "w": 96,
+        "h": 84
+      }
+    },
+    {
+      "id": 529,
+      "name_en": "Jena",
+      "name_ptbr": "Jena",
+      "role": "npc",
+      "sub_role": "merchant",
+      "is_shop": true,
+      "map_id": 302,
+      "mtype": 2,
+      "level": 0,
+      "hp": 0,
+      "mp": 0,
+      "exp": 0,
+      "speed": 0.0,
+      "npc_talk_id": 84,
+      "greeting_en": "I sell potions, so double left click on me!",
+      "greeting_ptbr": "Eu vendo poções fresquinhas! Clique duas vezes em mim para abrir a loja.",
+      "dialogues_ptbr": [
+        "Bem-vindo à minha banca de poções no Campo de Treinamento II!",
+        "Mantenha sempre Poções de PV nos atalhos [A] [S] [D] [F] antes de enfrentar os Pumas Amarelos."
+      ],
+      "quest_ids": [],
+      "sprite_idle": "res://assets/npcs/npc_jena_idle.tres",
+      "portrait": "res://assets/npcs/npc_jena_portrait.png",
+      "sprite_size": {
+        "w": 58,
+        "h": 96
+      },
+      "shop": {
+        "npc_id": 529,
+        "name_ptbr": "Loja de Jena",
+        "merchant_name_ptbr": "Jena",
+        "map_id": 302,
+        "greeting_ptbr": "Eu vendo poções fresquinhas! Clique duas vezes em mim para abrir a loja.",
+        "portrait": "res://assets/npcs/npc_jena_portrait.png",
+        "items": [
+          {
+            "shop_index": 0,
+            "item_id": 4413,
+            "name_en": "HP Potion (S)",
+            "name_ptbr": "Poção de PV (Tutorial)",
+            "amount": 1,
+            "cost": 50
+          }
+        ]
+      }
+    },
+    {
+      "id": 18,
+      "name_en": "Aru",
+      "name_ptbr": "Aru",
+      "role": "npc",
+      "sub_role": "quest",
+      "is_shop": false,
+      "map_id": 302,
+      "mtype": 3,
+      "level": 0,
+      "hp": 0,
+      "mp": 0,
+      "exp": 0,
+      "speed": 0.0,
+      "npc_talk_id": 82,
+      "greeting_en": "You can create a [Party] by right clicking on a player!",
+      "greeting_ptbr": "Você pode formar um [Grupo] clicando com o botão direito em outro jogador!",
+      "dialogues_ptbr": [
+        "Os Pumas Amarelos aqui embaixo são ótimos para testar suas habilidades de combate.",
+        "Se derrotar 3 Pumas Amarelos, volte falar comigo antes de seguir pelo portal para a Vila de Elgale!"
+      ],
+      "quest_ids": [
+        3021
+      ],
+      "sprite_idle": "res://assets/npcs/npc_aru_idle.tres",
+      "portrait": "res://assets/npcs/npc_aru_portrait.png",
+      "sprite_size": {
+        "w": 80,
+        "h": 72
+      }
+    },
+    {
+      "id": 523,
+      "name_en": "Loa",
+      "name_ptbr": "Loa",
+      "role": "npc",
+      "sub_role": "quest",
+      "is_shop": false,
+      "map_id": 302,
+      "mtype": 3,
+      "level": 0,
+      "hp": 0,
+      "mp": 0,
+      "exp": 0,
+      "speed": 0.0,
+      "npc_talk_id": 0,
+      "greeting_en": "Heh.. Right click me, something good will happen~",
+      "greeting_ptbr": "Heh... Você chegou até aqui! O portal à direita leva direto à Vila de Elgale.",
+      "dialogues_ptbr": [
+        "Muito bem! Você já domina os controles, o comércio com a Jena e o combate contra os Pumas.",
+        "Atravesse o portal à direita para conhecer a Vila de Elgale — lá você encontrará ferreiros, lojas e o Warper Wapi!"
+      ],
+      "quest_ids": [],
+      "sprite_idle": "res://assets/npcs/npc_loa_idle.tres",
+      "portrait": "",
+      "sprite_size": {
+        "w": 56,
+        "h": 76
+      }
+    },
+    {
+      "id": 231,
+      "name_en": "Woodbine Jump Board",
+      "name_ptbr": "Trampolim de Videira",
+      "role": "npc",
+      "sub_role": "prop",
+      "is_shop": false,
+      "map_id": 302,
+      "mtype": 4,
+      "level": 0,
+      "hp": 0,
+      "mp": 0,
+      "exp": 0,
+      "speed": 0.0,
+      "npc_talk_id": 0,
+      "greeting_en": "",
+      "greeting_ptbr": "Um trampolim elástico de videira que impulsiona aventureiros para a plataforma superior!",
+      "dialogues_ptbr": [
+        "Use o pulo duplo [↑][↑] nas plataformas para subir até Aru, Loa e o portal para a Vila de Elgale!"
+      ],
+      "quest_ids": [],
+      "sprite_idle": "res://assets/npcs/npc_jumpboard_idle.tres",
+      "portrait": "",
+      "sprite_size": {
+        "w": 92,
+        "h": 128
+      }
+    },
+    {
+      "id": 7,
+      "name_en": "James",
+      "name_ptbr": "James",
+      "role": "npc",
+      "sub_role": "npc",
+      "is_shop": false,
+      "map_id": 303,
+      "mtype": 2,
+      "level": 0,
+      "hp": 0,
+      "mp": 0,
+      "exp": 0,
+      "speed": 0.0,
+      "npc_talk_id": 7,
+      "greeting_en": "Ahaha! Well met! Hiccup!",
+      "greeting_ptbr": "Ahaha! Bem-vindo à Vila de Elgale! *Hic*!",
+      "dialogues_ptbr": [
+        "Ahaha! Nada como descansar na taverna depois de caçar nos arredores de Elgale."
+      ],
+      "quest_ids": [],
+      "sprite_idle": "res://assets/npcs/npc_james_idle.tres",
+      "portrait": "res://assets/npcs/npc_james_portrait.png",
+      "sprite_size": {
+        "w": 48,
+        "h": 88
+      }
+    },
+    {
+      "id": 8,
+      "name_en": "Andy",
+      "name_ptbr": "Andy",
+      "role": "npc",
+      "sub_role": "npc",
+      "is_shop": false,
+      "map_id": 303,
+      "mtype": 3,
+      "level": 0,
+      "hp": 0,
+      "mp": 0,
+      "exp": 0,
+      "speed": 2.0,
+      "npc_talk_id": 10,
+      "greeting_en": "Greetings! What brings you to our city? Need a guide?",
+      "greeting_ptbr": "Saudações! O que traz você à nossa vila? Precisa de um guia?",
+      "dialogues_ptbr": [
+        "Esta é a Vila de Elgale, o coração dos elfos em Esior.",
+        "Visite Shue para poções, Adell Schmit para armas, Affalo Schmit para armaduras e Wapi para viajar rápido!"
+      ],
+      "quest_ids": [],
+      "sprite_idle": "res://assets/npcs/npc_andy_idle.tres",
+      "portrait": "res://assets/npcs/npc_andy_portrait.png",
+      "sprite_size": {
+        "w": 48,
+        "h": 80
+      }
+    },
+    {
+      "id": 9,
+      "name_en": "Adell Schmit",
+      "name_ptbr": "Adell Schmit",
+      "role": "npc",
+      "sub_role": "merchant",
+      "is_shop": true,
+      "map_id": 303,
+      "mtype": 2,
+      "level": 0,
+      "hp": 0,
+      "mp": 0,
+      "exp": 0,
+      "speed": 0.0,
+      "npc_talk_id": 6,
+      "greeting_en": "Anything fun to do? Oh, you came to the right place if you want new weapons.",
+      "greeting_ptbr": "Procurando armas novas? Você veio à forja certa!",
+      "dialogues_ptbr": [
+        "Forjo espadas, machados, cajados, adagas e arcos para todas as classes clássicas.",
+        "Confira meu estoque e venda equipamentos antigos que não estiver usando!"
+      ],
+      "quest_ids": [],
+      "sprite_idle": "res://assets/npcs/npc_adell_idle.tres",
+      "portrait": "res://assets/npcs/npc_adell_portrait.png",
+      "sprite_size": {
+        "w": 64,
+        "h": 96
+      },
+      "shop": {
+        "npc_id": 9,
+        "name_ptbr": "Loja de Adell Schmit",
+        "merchant_name_ptbr": "Adell Schmit",
+        "map_id": 303,
+        "greeting_ptbr": "Procurando armas novas? Você veio à forja certa!",
+        "portrait": "res://assets/npcs/npc_adell_portrait.png",
+        "items": [
+          {
+            "shop_index": 0,
+            "item_id": 70,
+            "name_en": "Wooden Club",
+            "name_ptbr": "Clava de Madeira",
+            "amount": 1,
+            "cost": 100
+          },
+          {
+            "shop_index": 1,
+            "item_id": 910,
+            "name_en": "Wooden Sword",
+            "name_ptbr": "Espada de Madeira (2M)",
+            "amount": 1,
+            "cost": 300
+          },
+          {
+            "shop_index": 2,
+            "item_id": 71,
+            "name_en": "Wooden Sword",
+            "name_ptbr": "Espada de Madeira",
+            "amount": 1,
+            "cost": 300
+          },
+          {
+            "shop_index": 3,
+            "item_id": 916,
+            "name_en": "Old Axe",
+            "name_ptbr": "Machado Antigo",
+            "amount": 1,
+            "cost": 1000
+          },
+          {
+            "shop_index": 4,
+            "item_id": 73,
+            "name_en": "Iron Sword",
+            "name_ptbr": "Espada de Ferro",
+            "amount": 1,
+            "cost": 1000
+          },
+          {
+            "shop_index": 5,
+            "item_id": 925,
+            "name_en": "Axe [Pre]",
+            "name_ptbr": "Machado [Pre]",
+            "amount": 1,
+            "cost": 2200
+          },
+          {
+            "shop_index": 6,
+            "item_id": 591,
+            "name_en": "Iron Sword [Pre]",
+            "name_ptbr": "Espada de Ferro [Pre]",
+            "amount": 1,
+            "cost": 2200
+          },
+          {
+            "shop_index": 7,
+            "item_id": 913,
+            "name_en": "Mace",
+            "name_ptbr": "Maça",
+            "amount": 1,
+            "cost": 3900
+          },
+          {
+            "shop_index": 8,
+            "item_id": 72,
+            "name_en": "Sabre",
+            "name_ptbr": "Sabre",
+            "amount": 1,
+            "cost": 3900
+          },
+          {
+            "shop_index": 9,
+            "item_id": 917,
+            "name_en": "Mace [Pre]",
+            "name_ptbr": "Maça [Pre]",
+            "amount": 1,
+            "cost": 6100
+          },
+          {
+            "shop_index": 10,
+            "item_id": 75,
+            "name_en": "Sabre [Pre]",
+            "name_ptbr": "Sabre [Pre]",
+            "amount": 1,
+            "cost": 6100
+          },
+          {
+            "shop_index": 11,
+            "item_id": 146,
+            "name_en": "Leather Shield",
+            "name_ptbr": "Escudo de Couro",
+            "amount": 1,
+            "cost": 1000
+          },
+          {
+            "shop_index": 12,
+            "item_id": 147,
+            "name_en": "Round Wooden Shield",
+            "name_ptbr": "Round Wooden Shield",
+            "amount": 1,
+            "cost": 2200
+          },
+          {
+            "shop_index": 13,
+            "item_id": 148,
+            "name_en": "Iron Shield",
+            "name_ptbr": "Iron Shield",
+            "amount": 1,
+            "cost": 3900
+          },
+          {
+            "shop_index": 14,
+            "item_id": 149,
+            "name_en": "Steel Cross Shield",
+            "name_ptbr": "Steel Cross Shield",
+            "amount": 1,
+            "cost": 6100
+          },
+          {
+            "shop_index": 15,
+            "item_id": 150,
+            "name_en": "Shabby Staff",
+            "name_ptbr": "Cajado Gasto",
+            "amount": 1,
+            "cost": 100
+          },
+          {
+            "shop_index": 16,
+            "item_id": 151,
+            "name_en": "Short Staff",
+            "name_ptbr": "Cajado de Madeira",
+            "amount": 1,
+            "cost": 300
+          },
+          {
+            "shop_index": 17,
+            "item_id": 849,
+            "name_en": "Wooden Staff",
+            "name_ptbr": "Wooden Staff",
+            "amount": 1,
+            "cost": 1000
+          },
+          {
+            "shop_index": 18,
+            "item_id": 153,
+            "name_en": "Moon Staff",
+            "name_ptbr": "Moon Staff",
+            "amount": 1,
+            "cost": 2200
+          },
+          {
+            "shop_index": 19,
+            "item_id": 154,
+            "name_en": "Eagle Staff [Pre]",
+            "name_ptbr": "Eagle Staff [Pre]",
+            "amount": 1,
+            "cost": 3900
+          },
+          {
+            "shop_index": 20,
+            "item_id": 850,
+            "name_en": "Shining Moon Staff",
+            "name_ptbr": "Shining Moon Staff",
+            "amount": 1,
+            "cost": 6100
+          },
+          {
+            "shop_index": 21,
+            "item_id": 218,
+            "name_en": "Rusty Dagger",
+            "name_ptbr": "Adaga Enferrujada",
+            "amount": 1,
+            "cost": 100
+          },
+          {
+            "shop_index": 22,
+            "item_id": 227,
+            "name_en": "Bracer",
+            "name_ptbr": "Bracer",
+            "amount": 1,
+            "cost": 300
+          },
+          {
+            "shop_index": 23,
+            "item_id": 219,
+            "name_en": "Mini Dagger",
+            "name_ptbr": "Adaga Curta",
+            "amount": 1,
+            "cost": 300
+          },
+          {
+            "shop_index": 24,
+            "item_id": 283,
+            "name_en": "Leather Bracer",
+            "name_ptbr": "Leather Bracer",
+            "amount": 1,
+            "cost": 1000
+          },
+          {
+            "shop_index": 25,
+            "item_id": 220,
+            "name_en": "Stolen Dagger",
+            "name_ptbr": "Stolen Dagger",
+            "amount": 1,
+            "cost": 1000
+          },
+          {
+            "shop_index": 26,
+            "item_id": 228,
+            "name_en": "Silver Bracer",
+            "name_ptbr": "Silver Bracer",
+            "amount": 1,
+            "cost": 2200
+          },
+          {
+            "shop_index": 27,
+            "item_id": 221,
+            "name_en": "Twin Razor",
+            "name_ptbr": "Twin Razor",
+            "amount": 1,
+            "cost": 2200
+          },
+          {
+            "shop_index": 28,
+            "item_id": 288,
+            "name_en": "Combat Bracer",
+            "name_ptbr": "Combat Bracer",
+            "amount": 1,
+            "cost": 3900
+          },
+          {
+            "shop_index": 29,
+            "item_id": 222,
+            "name_en": "Copper Dagger",
+            "name_ptbr": "Copper Dagger",
+            "amount": 1,
+            "cost": 3900
+          },
+          {
+            "shop_index": 30,
+            "item_id": 229,
+            "name_en": "Golden Flame Bracer",
+            "name_ptbr": "Golden Flame Bracer",
+            "amount": 1,
+            "cost": 6100
+          },
+          {
+            "shop_index": 31,
+            "item_id": 223,
+            "name_en": "Silver Dagger",
+            "name_ptbr": "Silver Dagger",
+            "amount": 1,
+            "cost": 6100
+          },
+          {
+            "shop_index": 32,
+            "item_id": 299,
+            "name_en": "Shabby Bow",
+            "name_ptbr": "Arco Gasto",
+            "amount": 1,
+            "cost": 100
+          },
+          {
+            "shop_index": 33,
+            "item_id": 300,
+            "name_en": "War Bow",
+            "name_ptbr": "Arco Curto",
+            "amount": 1,
+            "cost": 300
+          },
+          {
+            "shop_index": 34,
+            "item_id": 301,
+            "name_en": "Steel Bow",
+            "name_ptbr": "Steel Bow",
+            "amount": 1,
+            "cost": 1000
+          },
+          {
+            "shop_index": 35,
+            "item_id": 302,
+            "name_en": "Scout's Bow",
+            "name_ptbr": "Scout's Bow",
+            "amount": 1,
+            "cost": 2200
+          },
+          {
+            "shop_index": 36,
+            "item_id": 303,
+            "name_en": "Battle Bow",
+            "name_ptbr": "Battle Bow",
+            "amount": 1,
+            "cost": 3900
+          },
+          {
+            "shop_index": 37,
+            "item_id": 600,
+            "name_en": "Battle Bow [Pre]",
+            "name_ptbr": "Battle Bow [Pre]",
+            "amount": 1,
+            "cost": 6100
+          },
+          {
+            "shop_index": 38,
+            "item_id": 5016,
+            "name_en": "Practice Rifle",
+            "name_ptbr": "Practice Rifle",
+            "amount": 1,
+            "cost": 100
+          },
+          {
+            "shop_index": 39,
+            "item_id": 5017,
+            "name_en": "Crude Gun",
+            "name_ptbr": "Crude Gun",
+            "amount": 1,
+            "cost": 300
+          },
+          {
+            "shop_index": 40,
+            "item_id": 5018,
+            "name_en": "Wooden Rifle",
+            "name_ptbr": "Wooden Rifle",
+            "amount": 1,
+            "cost": 1000
+          },
+          {
+            "shop_index": 41,
+            "item_id": 5019,
+            "name_en": "Wooden Rifle [Pre]",
+            "name_ptbr": "Wooden Rifle [Pre]",
+            "amount": 1,
+            "cost": 2200
+          },
+          {
+            "shop_index": 42,
+            "item_id": 5020,
+            "name_en": "Iron Rifle",
+            "name_ptbr": "Iron Rifle",
+            "amount": 1,
+            "cost": 3900
+          },
+          {
+            "shop_index": 43,
+            "item_id": 5021,
+            "name_en": "Iron Rifle [Pre]",
+            "name_ptbr": "Iron Rifle [Pre]",
+            "amount": 1,
+            "cost": 6100
+          }
+        ]
+      }
+    },
+    {
+      "id": 10,
+      "name_en": "Affalo Schmit",
+      "name_ptbr": "Affalo Schmit",
+      "role": "npc",
+      "sub_role": "merchant",
+      "is_shop": true,
+      "map_id": 303,
+      "mtype": 2,
+      "level": 0,
+      "hp": 0,
+      "mp": 0,
+      "exp": 0,
+      "speed": 0.0,
+      "npc_talk_id": 8,
+      "greeting_en": "I got a new shipment of good armor. Why don't you check them out before you leave?",
+      "greeting_ptbr": "Acabei de receber uma remessa de ótimas armaduras! Que tal dar uma olhada?",
+      "dialogues_ptbr": [
+        "Uma boa armadura faz toda a diferença quando você sair dos campos de treino."
+      ],
+      "quest_ids": [],
+      "sprite_idle": "res://assets/npcs/npc_affalo_idle.tres",
+      "portrait": "res://assets/npcs/npc_affalo_portrait.png",
+      "sprite_size": {
+        "w": 48,
+        "h": 96
+      },
+      "shop": {
+        "npc_id": 10,
+        "name_ptbr": "Loja de Affalo Schmit",
+        "merchant_name_ptbr": "Affalo Schmit",
+        "map_id": 303,
+        "greeting_ptbr": "Acabei de receber uma remessa de ótimas armaduras! Que tal dar uma olhada?",
+        "portrait": "res://assets/npcs/npc_affalo_portrait.png",
+        "items": [
+          {
+            "shop_index": 0,
+            "item_id": 77,
+            "name_en": "Green Jacket",
+            "name_ptbr": "Jaqueta Verde",
+            "amount": 1,
+            "cost": 800
+          },
+          {
+            "shop_index": 1,
+            "item_id": 89,
+            "name_en": "Leather Armor",
+            "name_ptbr": "Armadura de Couro",
+            "amount": 1,
+            "cost": 1700
+          },
+          {
+            "shop_index": 2,
+            "item_id": 92,
+            "name_en": "Leather Armor",
+            "name_ptbr": "Armadura de Couro (F)",
+            "amount": 1,
+            "cost": 1700
+          },
+          {
+            "shop_index": 3,
+            "item_id": 602,
+            "name_en": "Pelt Armor [Pre]",
+            "name_ptbr": "Armadura de Pele [Pre]",
+            "amount": 1,
+            "cost": 3100
+          },
+          {
+            "shop_index": 4,
+            "item_id": 604,
+            "name_en": "Pelt Armor [Pre]",
+            "name_ptbr": "Armadura de Pele [Pre] (F)",
+            "amount": 1,
+            "cost": 3100
+          },
+          {
+            "shop_index": 5,
+            "item_id": 101,
+            "name_en": "Plate",
+            "name_ptbr": "Armadura de Placas",
+            "amount": 1,
+            "cost": 4900
+          },
+          {
+            "shop_index": 6,
+            "item_id": 104,
+            "name_en": "Plate",
+            "name_ptbr": "Armadura de Placas (F)",
+            "amount": 1,
+            "cost": 4900
+          },
+          {
+            "shop_index": 7,
+            "item_id": 80,
+            "name_en": "Dark Leather Pants",
+            "name_ptbr": "Calça de Couro Escura",
+            "amount": 1,
+            "cost": 500
+          },
+          {
+            "shop_index": 8,
+            "item_id": 95,
+            "name_en": "Leather Pants",
+            "name_ptbr": "Calça de Couro",
+            "amount": 1,
+            "cost": 1300
+          },
+          {
+            "shop_index": 9,
+            "item_id": 98,
+            "name_en": "Leather Skirt",
+            "name_ptbr": "Saia de Couro",
+            "amount": 1,
+            "cost": 1300
+          },
+          {
+            "shop_index": 10,
+            "item_id": 610,
+            "name_en": "Pelt Pants [Pre]",
+            "name_ptbr": "Calça de Pele [Pre]",
+            "amount": 1,
+            "cost": 2500
+          },
+          {
+            "shop_index": 11,
+            "item_id": 612,
+            "name_en": "Pelt Skirt [Pre]",
+            "name_ptbr": "Saia de Pele [Pre]",
+            "amount": 1,
+            "cost": 2500
+          },
+          {
+            "shop_index": 12,
+            "item_id": 107,
+            "name_en": "Plate Greaves",
+            "name_ptbr": "Plate Greaves",
+            "amount": 1,
+            "cost": 4100
+          },
+          {
+            "shop_index": 13,
+            "item_id": 110,
+            "name_en": "Plate Skirt",
+            "name_ptbr": "Plate Skirt",
+            "amount": 1,
+            "cost": 4100
+          },
+          {
+            "shop_index": 14,
+            "item_id": 113,
+            "name_en": "Leather Hat",
+            "name_ptbr": "Leather Hat",
+            "amount": 1,
+            "cost": 600
+          },
+          {
+            "shop_index": 15,
+            "item_id": 116,
+            "name_en": "Leather Helmet",
+            "name_ptbr": "Leather Helmet",
+            "amount": 1,
+            "cost": 1500
+          },
+          {
+            "shop_index": 16,
+            "item_id": 3529,
+            "name_en": "Pelt Helmet [Pre]",
+            "name_ptbr": "Pelt Helmet [Pre]",
+            "amount": 1,
+            "cost": 2800
+          },
+          {
+            "shop_index": 17,
+            "item_id": 122,
+            "name_en": "Plate Helmet",
+            "name_ptbr": "Plate Helmet",
+            "amount": 1,
+            "cost": 4500
+          },
+          {
+            "shop_index": 18,
+            "item_id": 125,
+            "name_en": "Brown Gloves",
+            "name_ptbr": "Brown Gloves",
+            "amount": 1,
+            "cost": 1100
+          },
+          {
+            "shop_index": 19,
+            "item_id": 128,
+            "name_en": "Long Leather Gloves",
+            "name_ptbr": "Long Leather Gloves",
+            "amount": 1,
+            "cost": 2200
+          },
+          {
+            "shop_index": 20,
+            "item_id": 3531,
+            "name_en": "Pelt Gloves [Pre]",
+            "name_ptbr": "Pelt Gloves [Pre]",
+            "amount": 1,
+            "cost": 3800
+          },
+          {
+            "shop_index": 21,
+            "item_id": 3532,
+            "name_en": "Brown Plate Gloves",
+            "name_ptbr": "Brown Plate Gloves",
+            "amount": 1,
+            "cost": 5700
+          },
+          {
+            "shop_index": 22,
+            "item_id": 3528,
+            "name_en": "Swordsman's Shoes",
+            "name_ptbr": "Swordsman's Shoes",
+            "amount": 1,
+            "cost": 900
+          },
+          {
+            "shop_index": 23,
+            "item_id": 137,
+            "name_en": "Yellow Boots",
+            "name_ptbr": "Yellow Boots",
+            "amount": 1,
+            "cost": 2000
+          },
+          {
+            "shop_index": 24,
+            "item_id": 3530,
+            "name_en": "Pelt Shoes [Pre]",
+            "name_ptbr": "Pelt Shoes [Pre]",
+            "amount": 1,
+            "cost": 3400
+          },
+          {
+            "shop_index": 25,
+            "item_id": 143,
+            "name_en": "Brown Plate Boots",
+            "name_ptbr": "Brown Plate Boots",
+            "amount": 1,
+            "cost": 5300
+          },
+          {
+            "shop_index": 26,
+            "item_id": 155,
+            "name_en": "Ragged Shirt",
+            "name_ptbr": "Ragged Shirt",
+            "amount": 1,
+            "cost": 800
+          },
+          {
+            "shop_index": 27,
+            "item_id": 161,
+            "name_en": "Apprentice Shirt",
+            "name_ptbr": "Apprentice Shirt",
+            "amount": 1,
+            "cost": 1700
+          },
+          {
+            "shop_index": 28,
+            "item_id": 167,
+            "name_en": "Cotton Robe",
+            "name_ptbr": "Cotton Robe",
+            "amount": 1,
+            "cost": 3100
+          },
+          {
+            "shop_index": 29,
+            "item_id": 170,
+            "name_en": "Cotton Robe",
+            "name_ptbr": "Cotton Robe",
+            "amount": 1,
+            "cost": 3100
+          },
+          {
+            "shop_index": 30,
+            "item_id": 173,
+            "name_en": "Blue Mage Shirt",
+            "name_ptbr": "Blue Mage Shirt",
+            "amount": 1,
+            "cost": 4900
+          },
+          {
+            "shop_index": 31,
+            "item_id": 176,
+            "name_en": "Blue Mage Shirt",
+            "name_ptbr": "Blue Mage Shirt",
+            "amount": 1,
+            "cost": 4900
+          },
+          {
+            "shop_index": 32,
+            "item_id": 158,
+            "name_en": "Ragged Pants",
+            "name_ptbr": "Ragged Pants",
+            "amount": 1,
+            "cost": 500
+          },
+          {
+            "shop_index": 33,
+            "item_id": 164,
+            "name_en": "Apprentice Pants",
+            "name_ptbr": "Apprentice Pants",
+            "amount": 1,
+            "cost": 1300
+          },
+          {
+            "shop_index": 34,
+            "item_id": 179,
+            "name_en": "Blue Mage Pants",
+            "name_ptbr": "Blue Mage Pants",
+            "amount": 1,
+            "cost": 4100
+          },
+          {
+            "shop_index": 35,
+            "item_id": 182,
+            "name_en": "Blue Mage Skirt",
+            "name_ptbr": "Blue Mage Skirt",
+            "amount": 1,
+            "cost": 4100
+          },
+          {
+            "shop_index": 36,
+            "item_id": 185,
+            "name_en": "Ragged Hat",
+            "name_ptbr": "Ragged Hat",
+            "amount": 1,
+            "cost": 600
+          },
+          {
+            "shop_index": 37,
+            "item_id": 188,
+            "name_en": "Apprentice Hat",
+            "name_ptbr": "Apprentice Hat",
+            "amount": 1,
+            "cost": 1500
+          },
+          {
+            "shop_index": 38,
+            "item_id": 191,
+            "name_en": "Cotton Hat",
+            "name_ptbr": "Cotton Hat",
+            "amount": 1,
+            "cost": 2800
+          },
+          {
+            "shop_index": 39,
+            "item_id": 3543,
+            "name_en": "Blue Mage Hat",
+            "name_ptbr": "Blue Mage Hat",
+            "amount": 1,
+            "cost": 4500
+          },
+          {
+            "shop_index": 40,
+            "item_id": 197,
+            "name_en": "Ragged Gloves",
+            "name_ptbr": "Ragged Gloves",
+            "amount": 1,
+            "cost": 1100
+          },
+          {
+            "shop_index": 41,
+            "item_id": 3541,
+            "name_en": "Apprentice Gloves",
+            "name_ptbr": "Apprentice Gloves",
+            "amount": 1,
+            "cost": 2200
+          },
+          {
+            "shop_index": 42,
+            "item_id": 3544,
+            "name_en": "White Mage Gloves",
+            "name_ptbr": "White Mage Gloves",
+            "amount": 1,
+            "cost": 3800
+          },
+          {
+            "shop_index": 43,
+            "item_id": 3540,
+            "name_en": "Ragged Shoes",
+            "name_ptbr": "Ragged Shoes",
+            "amount": 1,
+            "cost": 900
+          },
+          {
+            "shop_index": 44,
+            "item_id": 206,
+            "name_en": "Apprentice Shoes",
+            "name_ptbr": "Apprentice Shoes",
+            "amount": 1,
+            "cost": 2000
+          },
+          {
+            "shop_index": 45,
+            "item_id": 3542,
+            "name_en": "Red Cotton Shoes",
+            "name_ptbr": "Red Cotton Shoes",
+            "amount": 1,
+            "cost": 2000
+          },
+          {
+            "shop_index": 46,
+            "item_id": 215,
+            "name_en": "Mage Boots",
+            "name_ptbr": "Mage Boots",
+            "amount": 1,
+            "cost": 5300
+          },
+          {
+            "shop_index": 47,
+            "item_id": 230,
+            "name_en": "Training Shirt",
+            "name_ptbr": "Training Shirt",
+            "amount": 1,
+            "cost": 800
+          },
+          {
+            "shop_index": 48,
+            "item_id": 242,
+            "name_en": "Black Suit",
+            "name_ptbr": "Black Suit",
+            "amount": 1,
+            "cost": 1700
+          },
+          {
+            "shop_index": 49,
+            "item_id": 245,
+            "name_en": "Black Suit",
+            "name_ptbr": "Black Suit",
+            "amount": 1,
+            "cost": 1700
+          },
+          {
+            "shop_index": 50,
+            "item_id": 243,
+            "name_en": "Scarlet Suit",
+            "name_ptbr": "Scarlet Suit",
+            "amount": 1,
+            "cost": 3100
+          },
+          {
+            "shop_index": 51,
+            "item_id": 246,
+            "name_en": "Red Suit",
+            "name_ptbr": "Red Suit",
+            "amount": 1,
+            "cost": 3100
+          },
+          {
+            "shop_index": 52,
+            "item_id": 254,
+            "name_en": "White Linen Shirt",
+            "name_ptbr": "White Linen Shirt",
+            "amount": 1,
+            "cost": 4900
+          },
+          {
+            "shop_index": 53,
+            "item_id": 257,
+            "name_en": "White Linen Shirt",
+            "name_ptbr": "White Linen Shirt",
+            "amount": 1,
+            "cost": 4900
+          },
+          {
+            "shop_index": 54,
+            "item_id": 233,
+            "name_en": "Training Pants",
+            "name_ptbr": "Training Pants",
+            "amount": 1,
+            "cost": 500
+          },
+          {
+            "shop_index": 55,
+            "item_id": 248,
+            "name_en": "Black Suit Pants",
+            "name_ptbr": "Black Suit Pants",
+            "amount": 1,
+            "cost": 1300
+          },
+          {
+            "shop_index": 56,
+            "item_id": 251,
+            "name_en": "Black Suit Pants",
+            "name_ptbr": "Black Suit Pants",
+            "amount": 1,
+            "cost": 1300
+          },
+          {
+            "shop_index": 57,
+            "item_id": 249,
+            "name_en": "Scarlet Pants",
+            "name_ptbr": "Scarlet Pants",
+            "amount": 1,
+            "cost": 2500
+          },
+          {
+            "shop_index": 58,
+            "item_id": 252,
+            "name_en": "Scarlet Pants",
+            "name_ptbr": "Scarlet Pants",
+            "amount": 1,
+            "cost": 2500
+          },
+          {
+            "shop_index": 59,
+            "item_id": 260,
+            "name_en": "Black Knuckle Pants",
+            "name_ptbr": "Black Knuckle Pants",
+            "amount": 1,
+            "cost": 4100
+          },
+          {
+            "shop_index": 60,
+            "item_id": 263,
+            "name_en": "Brown Knuckle Pants",
+            "name_ptbr": "Brown Knuckle Pants",
+            "amount": 1,
+            "cost": 4100
+          },
+          {
+            "shop_index": 61,
+            "item_id": 266,
+            "name_en": "Training Hood",
+            "name_ptbr": "Training Hood",
+            "amount": 1,
+            "cost": 600
+          },
+          {
+            "shop_index": 62,
+            "item_id": 272,
+            "name_en": "Black Mask",
+            "name_ptbr": "Black Mask",
+            "amount": 1,
+            "cost": 1500
+          },
+          {
+            "shop_index": 63,
+            "item_id": 3536,
+            "name_en": "Scarlet Hood",
+            "name_ptbr": "Scarlet Hood",
+            "amount": 1,
+            "cost": 2800
+          },
+          {
+            "shop_index": 64,
+            "item_id": 275,
+            "name_en": "Black Thief Hood",
+            "name_ptbr": "Black Thief Hood",
+            "amount": 1,
+            "cost": 4500
+          },
+          {
+            "shop_index": 65,
+            "item_id": 279,
+            "name_en": "Training Knuckle",
+            "name_ptbr": "Training Knuckle",
+            "amount": 1,
+            "cost": 1100
+          },
+          {
+            "shop_index": 66,
+            "item_id": 3535,
+            "name_en": "Black Gloves",
+            "name_ptbr": "Black Gloves",
+            "amount": 1,
+            "cost": 2200
+          },
+          {
+            "shop_index": 67,
+            "item_id": 282,
+            "name_en": "Scarlet Gloves",
+            "name_ptbr": "Scarlet Gloves",
+            "amount": 1,
+            "cost": 3800
+          },
+          {
+            "shop_index": 68,
+            "item_id": 3538,
+            "name_en": "Black Thief Gloves",
+            "name_ptbr": "Black Thief Gloves",
+            "amount": 1,
+            "cost": 5700
+          },
+          {
+            "shop_index": 69,
+            "item_id": 3534,
+            "name_en": "Training Boots",
+            "name_ptbr": "Training Boots",
+            "amount": 1,
+            "cost": 900
+          },
+          {
+            "shop_index": 70,
+            "item_id": 293,
+            "name_en": "Black Boots",
+            "name_ptbr": "Black Boots",
+            "amount": 1,
+            "cost": 2000
+          },
+          {
+            "shop_index": 71,
+            "item_id": 3537,
+            "name_en": "Scarlet Boots",
+            "name_ptbr": "Scarlet Boots",
+            "amount": 1,
+            "cost": 3400
+          },
+          {
+            "shop_index": 72,
+            "item_id": 296,
+            "name_en": "Purple Thief Shoes",
+            "name_ptbr": "Purple Thief Shoes",
+            "amount": 1,
+            "cost": 5300
+          },
+          {
+            "shop_index": 73,
+            "item_id": 304,
+            "name_en": "Training Vest",
+            "name_ptbr": "Training Vest",
+            "amount": 1,
+            "cost": 800
+          },
+          {
+            "shop_index": 74,
+            "item_id": 316,
+            "name_en": "Leather Vest",
+            "name_ptbr": "Leather Vest",
+            "amount": 1,
+            "cost": 1700
+          },
+          {
+            "shop_index": 75,
+            "item_id": 319,
+            "name_en": "Leather Vest",
+            "name_ptbr": "Leather Vest",
+            "amount": 1,
+            "cost": 1700
+          },
+          {
+            "shop_index": 76,
+            "item_id": 672,
+            "name_en": "Leather Vest [Pre]",
+            "name_ptbr": "Leather Vest [Pre]",
+            "amount": 1,
+            "cost": 3100
+          },
+          {
+            "shop_index": 77,
+            "item_id": 674,
+            "name_en": "Leather Vest [Pre]",
+            "name_ptbr": "Leather Vest [Pre]",
+            "amount": 1,
+            "cost": 3100
+          },
+          {
+            "shop_index": 78,
+            "item_id": 3546,
+            "name_en": "Hunter Armor [Pre]",
+            "name_ptbr": "Hunter Armor [Pre]",
+            "amount": 1,
+            "cost": 4900
+          },
+          {
+            "shop_index": 79,
+            "item_id": 3547,
+            "name_en": "Hunter Armor [Pre]",
+            "name_ptbr": "Hunter Armor [Pre]",
+            "amount": 1,
+            "cost": 4900
+          },
+          {
+            "shop_index": 80,
+            "item_id": 307,
+            "name_en": "Training Shorts",
+            "name_ptbr": "Training Shorts",
+            "amount": 1,
+            "cost": 500
+          },
+          {
+            "shop_index": 81,
+            "item_id": 322,
+            "name_en": "Fur Pants",
+            "name_ptbr": "Fur Pants",
+            "amount": 1,
+            "cost": 1300
+          },
+          {
+            "shop_index": 82,
+            "item_id": 325,
+            "name_en": "Fur Shorts",
+            "name_ptbr": "Fur Shorts",
+            "amount": 1,
+            "cost": 1300
+          },
+          {
+            "shop_index": 83,
+            "item_id": 676,
+            "name_en": "Fur Pants [Pre]",
+            "name_ptbr": "Fur Pants [Pre]",
+            "amount": 1,
+            "cost": 2500
+          },
+          {
+            "shop_index": 84,
+            "item_id": 678,
+            "name_en": "Fur Shorts [Pre]",
+            "name_ptbr": "Fur Shorts [Pre]",
+            "amount": 1,
+            "cost": 2500
+          },
+          {
+            "shop_index": 85,
+            "item_id": 686,
+            "name_en": "Hunter Pants [Pre]",
+            "name_ptbr": "Hunter Pants [Pre]",
+            "amount": 1,
+            "cost": 4100
+          },
+          {
+            "shop_index": 86,
+            "item_id": 689,
+            "name_en": "Hunter Pants [Pre]",
+            "name_ptbr": "Hunter Pants [Pre]",
+            "amount": 1,
+            "cost": 4100
+          },
+          {
+            "shop_index": 87,
+            "item_id": 340,
+            "name_en": "Green Training Hat",
+            "name_ptbr": "Green Training Hat",
+            "amount": 1,
+            "cost": 600
+          },
+          {
+            "shop_index": 88,
+            "item_id": 343,
+            "name_en": "Fur Hat",
+            "name_ptbr": "Fur Hat",
+            "amount": 1,
+            "cost": 1500
+          },
+          {
+            "shop_index": 89,
+            "item_id": 346,
+            "name_en": "Feather Hat [Pre]",
+            "name_ptbr": "Feather Hat [Pre]",
+            "amount": 1,
+            "cost": 2800
+          },
+          {
+            "shop_index": 90,
+            "item_id": 741,
+            "name_en": "Hunting Cap [Pre]",
+            "name_ptbr": "Hunting Cap [Pre]",
+            "amount": 1,
+            "cost": 4500
+          },
+          {
+            "shop_index": 91,
+            "item_id": 895,
+            "name_en": "Training Gloves",
+            "name_ptbr": "Training Gloves",
+            "amount": 1,
+            "cost": 1100
+          },
+          {
+            "shop_index": 92,
+            "item_id": 352,
+            "name_en": "Fur Gloves",
+            "name_ptbr": "Fur Gloves",
+            "amount": 1,
+            "cost": 2200
+          },
+          {
+            "shop_index": 93,
+            "item_id": 355,
+            "name_en": "Fur Gloves [Pre]",
+            "name_ptbr": "Fur Gloves [Pre]",
+            "amount": 1,
+            "cost": 3800
+          },
+          {
+            "shop_index": 94,
+            "item_id": 746,
+            "name_en": "Hunter Gloves [Pre]",
+            "name_ptbr": "Hunter Gloves [Pre]",
+            "amount": 1,
+            "cost": 5700
+          },
+          {
+            "shop_index": 95,
+            "item_id": 3545,
+            "name_en": "Training Shoes",
+            "name_ptbr": "Training Shoes",
+            "amount": 1,
+            "cost": 900
+          },
+          {
+            "shop_index": 96,
+            "item_id": 364,
+            "name_en": "Fur Boots",
+            "name_ptbr": "Fur Boots",
+            "amount": 1,
+            "cost": 2000
+          },
+          {
+            "shop_index": 97,
+            "item_id": 367,
+            "name_en": "Fur Boots [Pre]",
+            "name_ptbr": "Fur Boots [Pre]",
+            "amount": 1,
+            "cost": 3400
+          },
+          {
+            "shop_index": 98,
+            "item_id": 3548,
+            "name_en": "Hunter Shoes [Pre]",
+            "name_ptbr": "Hunter Shoes [Pre]",
+            "amount": 1,
+            "cost": 5300
+          },
+          {
+            "shop_index": 99,
+            "item_id": 200,
+            "name_en": "Cotton Gloves",
+            "name_ptbr": "Cotton Gloves",
+            "amount": 1,
+            "cost": 3800
+          }
+        ]
+      }
+    },
+    {
+      "id": 11,
+      "name_en": "Shue",
+      "name_ptbr": "Shue",
+      "role": "npc",
+      "sub_role": "merchant",
+      "is_shop": true,
+      "map_id": 303,
+      "mtype": 2,
+      "level": 0,
+      "hp": 0,
+      "mp": 0,
+      "exp": 0,
+      "speed": 0.0,
+      "npc_talk_id": 5,
+      "greeting_en": "Welcome. I sell cheap potions!  If you want to talk to an NPC, double click on them.",
+      "greeting_ptbr": "Bem-vindo! Vendo poções de PV/PM, flechas, estrelas e Pergaminhos da Cidade!",
+      "dialogues_ptbr": [
+        "Tenho tudo o que um aventureiro precisa na mochila: poções acessíveis e munição.",
+        "Aproveite e venda aqui os itens coletados dos monstros para juntar Zed!"
+      ],
+      "quest_ids": [
+        136
+      ],
+      "sprite_idle": "res://assets/npcs/npc_shue_idle.tres",
+      "portrait": "res://assets/npcs/npc_shue_portrait.png",
+      "sprite_size": {
+        "w": 48,
+        "h": 88
+      },
+      "shop": {
+        "npc_id": 11,
+        "name_ptbr": "Loja de Shue",
+        "merchant_name_ptbr": "Shue",
+        "map_id": 303,
+        "greeting_ptbr": "Bem-vindo! Vendo poções de PV/PM, flechas, estrelas e Pergaminhos da Cidade!",
+        "portrait": "res://assets/npcs/npc_shue_portrait.png",
+        "items": [
+          {
+            "shop_index": 0,
+            "item_id": 432,
+            "name_en": "Town Scroll",
+            "name_ptbr": "Pergaminho da Cidade",
+            "amount": 1,
+            "cost": 200
+          },
+          {
+            "shop_index": 1,
+            "item_id": 305,
+            "name_en": "Arrow",
+            "name_ptbr": "Flecha",
+            "amount": 1000,
+            "cost": 400
+          },
+          {
+            "shop_index": 2,
+            "item_id": 224,
+            "name_en": "Star",
+            "name_ptbr": "Estrela Ninja",
+            "amount": 1000,
+            "cost": 400
+          },
+          {
+            "shop_index": 3,
+            "item_id": 2261,
+            "name_en": "Bullet",
+            "name_ptbr": "Munição (Bala)",
+            "amount": 1000,
+            "cost": 400
+          },
+          {
+            "shop_index": 4,
+            "item_id": 3944,
+            "name_en": "Mount Fuel",
+            "name_ptbr": "Combustível de Montaria",
+            "amount": 1,
+            "cost": 3000
+          },
+          {
+            "shop_index": 5,
+            "item_id": 250,
+            "name_en": "Recipe Book",
+            "name_ptbr": "Livro de Receitas",
+            "amount": 1,
+            "cost": 100000
+          },
+          {
+            "shop_index": 6,
+            "item_id": 380,
+            "name_en": "HP Potion (S)",
+            "name_ptbr": "Poção de PV (P)",
+            "amount": 1,
+            "cost": 10
+          },
+          {
+            "shop_index": 7,
+            "item_id": 383,
+            "name_en": "HP Potion (M)",
+            "name_ptbr": "Poção de PV (M)",
+            "amount": 1,
+            "cost": 40
+          },
+          {
+            "shop_index": 8,
+            "item_id": 381,
+            "name_en": "MP Potion (S)",
+            "name_ptbr": "Poção de PM (P)",
+            "amount": 1,
+            "cost": 15
+          },
+          {
+            "shop_index": 9,
+            "item_id": 384,
+            "name_en": "MP Potion (M)",
+            "name_ptbr": "Poção de PM (M)",
+            "amount": 1,
+            "cost": 50
+          },
+          {
+            "shop_index": 10,
+            "item_id": 382,
+            "name_en": "Green Potion (S)",
+            "name_ptbr": "Poção Verde (P)",
+            "amount": 1,
+            "cost": 40
+          },
+          {
+            "shop_index": 11,
+            "item_id": 385,
+            "name_en": "Green Potion (M)",
+            "name_ptbr": "Poção Verde (M)",
+            "amount": 1,
+            "cost": 90
+          }
+        ]
+      }
+    },
+    {
+      "id": 12,
+      "name_en": "Rio",
+      "name_ptbr": "Rio",
+      "role": "npc",
+      "sub_role": "quest",
+      "is_shop": false,
+      "map_id": 303,
+      "mtype": 3,
+      "level": 0,
+      "hp": 0,
+      "mp": 0,
+      "exp": 0,
+      "speed": 0.0,
+      "npc_talk_id": 9,
+      "greeting_en": "Baa! Got any leftover paper?",
+      "greeting_ptbr": "Mééé! Sobrou algum papel ou suprimento de viagem aí?",
+      "dialogues_ptbr": [
+        "Sou o Rio, viajante na Ilha de Elgale. Estou preparando kits de viagem para novos aventureiros!"
+      ],
+      "quest_ids": [
+        13
+      ],
+      "sprite_idle": "res://assets/npcs/npc_rio_idle.tres",
+      "portrait": "res://assets/npcs/npc_rio_portrait.png",
+      "sprite_size": {
+        "w": 72,
+        "h": 88
+      }
+    },
+    {
+      "id": 13,
+      "name_en": "Draff",
+      "name_ptbr": "Draff",
+      "role": "npc",
+      "sub_role": "quest",
+      "is_shop": false,
+      "map_id": 303,
+      "mtype": 3,
+      "level": 0,
+      "hp": 0,
+      "mp": 0,
+      "exp": 0,
+      "speed": 0.0,
+      "npc_talk_id": 1,
+      "greeting_en": "So many visitors.. I should clean the town up later.",
+      "greeting_ptbr": "Tantos visitantes... Fico feliz em ver novos heróis chegando à Vila de Elgale!",
+      "dialogues_ptbr": [
+        "Você parece saber empunhar sua arma com destreza.",
+        "Se quiser aprender sobre mineração, desça até a entrada da mina e fale com o Dozer!"
+      ],
+      "quest_ids": [
+        8
+      ],
+      "sprite_idle": "res://assets/npcs/npc_draff_idle.tres",
+      "portrait": "res://assets/npcs/npc_draff_portrait.png",
+      "sprite_size": {
+        "w": 56,
+        "h": 88
+      }
+    },
+    {
+      "id": 14,
+      "name_en": "Serin",
+      "name_ptbr": "Serin",
+      "role": "npc",
+      "sub_role": "warehouse",
+      "is_shop": false,
+      "map_id": 303,
+      "mtype": 8,
+      "level": 0,
+      "hp": 0,
+      "mp": 0,
+      "exp": 0,
+      "speed": 0.0,
+      "npc_talk_id": 12,
+      "greeting_en": "I'm Serin of the Lora Warehouse. Right click a user for community support.",
+      "greeting_ptbr": "Sou Serin do Armazém Lora. Guardo seus itens com segurança!",
+      "dialogues_ptbr": [
+        "Se sua bolsa ficar cheia durante a caçada, traga seus itens extras ao Armazém de Elgale."
+      ],
+      "quest_ids": [],
+      "sprite_idle": "res://assets/npcs/npc_serin_idle.tres",
+      "portrait": "res://assets/npcs/npc_serin_portrait.png",
+      "sprite_size": {
+        "w": 80,
+        "h": 80
+      }
+    },
+    {
+      "id": 201,
+      "name_en": "Benson",
+      "name_ptbr": "Benson",
+      "role": "npc",
+      "sub_role": "npc",
+      "is_shop": false,
+      "map_id": 303,
+      "mtype": 3,
+      "level": 0,
+      "hp": 0,
+      "mp": 0,
+      "exp": 0,
+      "speed": 2.0,
+      "npc_talk_id": 79,
+      "greeting_en": "Only the strong guilds gather here!",
+      "greeting_ptbr": "Apenas as guildas mais fortes se reúnem aqui!",
+      "dialogues_ptbr": [
+        "Quando alcançar nível mais alto, forme uma guilda com seus aliados para defender Esior."
+      ],
+      "quest_ids": [],
+      "sprite_idle": "res://assets/npcs/npc_benson_idle.tres",
+      "portrait": "res://assets/npcs/npc_benson_portrait.png",
+      "sprite_size": {
+        "w": 158,
+        "h": 118
+      }
+    },
+    {
+      "id": 287,
+      "name_en": "Moa",
+      "name_ptbr": "Moa",
+      "role": "npc",
+      "sub_role": "npc",
+      "is_shop": false,
+      "map_id": 303,
+      "mtype": 3,
+      "level": 0,
+      "hp": 0,
+      "mp": 0,
+      "exp": 0,
+      "speed": 0.0,
+      "npc_talk_id": 0,
+      "greeting_en": "Nothing to do on vacation? Nonsense! There are WonderKing events~",
+      "greeting_ptbr": "Sempre há algo especial acontecendo na Vila de Elgale!",
+      "dialogues_ptbr": [
+        "Explore os arredores, complete seu Livro de Monstros e evolua suas habilidades!"
+      ],
+      "quest_ids": [],
+      "sprite_idle": "res://assets/npcs/npc_moa_idle.tres",
+      "portrait": "",
+      "sprite_size": {
+        "w": 94,
+        "h": 134
+      }
+    },
+    {
+      "id": 298,
+      "name_en": "Chef Tom",
+      "name_ptbr": "Chef Tom",
+      "role": "npc",
+      "sub_role": "merchant",
+      "is_shop": true,
+      "map_id": 303,
+      "mtype": 2,
+      "level": 0,
+      "hp": 0,
+      "mp": 0,
+      "exp": 0,
+      "speed": 0.0,
+      "npc_talk_id": 16,
+      "greeting_en": "Meow! Hot bread here!",
+      "greeting_ptbr": "Miau! Sucos frescos e pão quentinho saindo agora!",
+      "dialogues_ptbr": [
+        "Meus sucos de uva, morango e maçã são feitos com frutas frescas da fazenda de Elgale!"
+      ],
+      "quest_ids": [
+        73
+      ],
+      "sprite_idle": "res://assets/npcs/npc_chef_tom_idle.tres",
+      "portrait": "res://assets/npcs/npc_chef_tom_portrait.png",
+      "sprite_size": {
+        "w": 156,
+        "h": 140
+      },
+      "shop": {
+        "npc_id": 298,
+        "name_ptbr": "Loja de Chef Tom",
+        "merchant_name_ptbr": "Chef Tom",
+        "map_id": 303,
+        "greeting_ptbr": "Miau! Sucos frescos e pão quentinho saindo agora!",
+        "portrait": "res://assets/npcs/npc_chef_tom_portrait.png",
+        "items": [
+          {
+            "shop_index": 0,
+            "item_id": 4483,
+            "name_en": "Grape Juice",
+            "name_ptbr": "Suco de Uva",
+            "amount": 1,
+            "cost": 500
+          },
+          {
+            "shop_index": 1,
+            "item_id": 4486,
+            "name_en": "Strawberry Juice",
+            "name_ptbr": "Suco de Morango",
+            "amount": 1,
+            "cost": 500
+          },
+          {
+            "shop_index": 2,
+            "item_id": 4489,
+            "name_en": "Apple Juice",
+            "name_ptbr": "Suco de Maçã",
+            "amount": 1,
+            "cost": 500
+          }
+        ]
+      }
+    },
+    {
+      "id": 442,
+      "name_en": "Wapi",
+      "name_ptbr": "Wapi",
+      "role": "npc",
+      "sub_role": "warper",
+      "is_shop": false,
+      "map_id": 303,
+      "mtype": 13,
+      "level": 0,
+      "hp": 0,
+      "mp": 0,
+      "exp": 0,
+      "speed": 0.0,
+      "npc_talk_id": 0,
+      "greeting_en": "Wapi in Elgaill Town here! The \"Lightning\" sends you anywhere!",
+      "greeting_ptbr": "Aqui é o Wapi da Vila de Elgale! O \"Relâmpago\" leva você a qualquer lugar!",
+      "dialogues_ptbr": [
+        "Precisa viajar rápido pelo continente? Por uma pequena taxa em Zed, meu transporte leva você em instantes!"
+      ],
+      "quest_ids": [],
+      "sprite_idle": "res://assets/npcs/npc_wapi_idle.tres",
+      "portrait": "",
+      "sprite_size": {
+        "w": 112,
+        "h": 120
+      }
+    },
+    {
+      "id": 445,
+      "name_en": "Lightning",
+      "name_ptbr": "Relâmpago",
+      "role": "npc",
+      "sub_role": "prop",
+      "is_shop": false,
+      "map_id": 303,
+      "mtype": 3,
+      "level": 0,
+      "hp": 0,
+      "mp": 0,
+      "exp": 0,
+      "speed": 0.0,
+      "npc_talk_id": 0,
+      "greeting_en": "",
+      "greeting_ptbr": "O veículo veloz do Wapi, pronto para partir!",
+      "dialogues_ptbr": [
+        "Fale com o Wapi ao lado para embarcar nas rotas de transporte."
+      ],
+      "quest_ids": [],
+      "sprite_idle": "res://assets/npcs/npc_lightning_idle.tres",
+      "portrait": "",
+      "sprite_size": {
+        "w": 100,
+        "h": 100
+      }
+    },
+    {
+      "id": 537,
+      "name_en": "Dozer",
+      "name_ptbr": "Dozer",
+      "role": "npc",
+      "sub_role": "merchant",
+      "is_shop": true,
+      "map_id": 303,
+      "mtype": 2,
+      "level": 0,
+      "hp": 0,
+      "mp": 0,
+      "exp": 0,
+      "speed": 0.0,
+      "npc_talk_id": 87,
+      "greeting_en": "Pickaxes are on sale! Buy some!",
+      "greeting_ptbr": "Picaretas em promoção! Compre uma antes de entrar na Mina de Elgale!",
+      "dialogues_ptbr": [
+        "Com uma picareta na mão, você pode extrair minérios preciosos na Mina logo ao lado."
+      ],
+      "quest_ids": [
+        9
+      ],
+      "sprite_idle": "res://assets/npcs/npc_dozer_idle.tres",
+      "portrait": "res://assets/npcs/npc_dozer_portrait.png",
+      "sprite_size": {
+        "w": 86,
+        "h": 98
+      },
+      "shop": {
+        "npc_id": 537,
+        "name_ptbr": "Loja de Dozer",
+        "merchant_name_ptbr": "Dozer",
+        "map_id": 303,
+        "greeting_ptbr": "Picaretas em promoção! Compre uma antes de entrar na Mina de Elgale!",
+        "portrait": "res://assets/npcs/npc_dozer_portrait.png",
+        "items": [
+          {
+            "shop_index": 0,
+            "item_id": 436,
+            "name_en": "Pickaxe",
+            "name_ptbr": "Picareta",
+            "amount": 1,
+            "cost": 100
+          },
+          {
+            "shop_index": 1,
+            "item_id": 436,
+            "name_en": "Pickaxe",
+            "name_ptbr": "Picareta",
+            "amount": 10,
+            "cost": 1000
+          }
+        ]
+      }
+    },
+    {
+      "id": 587,
+      "name_en": "Ira",
+      "name_ptbr": "Ira",
+      "role": "npc",
+      "sub_role": "npc",
+      "is_shop": false,
+      "map_id": 303,
+      "mtype": 3,
+      "level": 0,
+      "hp": 0,
+      "mp": 0,
+      "exp": 0,
+      "speed": 0.0,
+      "npc_talk_id": 70,
+      "greeting_en": "If you have items to sell, visit me in the Open Market.",
+      "greeting_ptbr": "Se tiver itens para negociar, visite-me no Mercado Aberto!",
+      "dialogues_ptbr": [
+        "O portal para o Mercado Aberto fica logo acima, na praça central de Elgale."
+      ],
+      "quest_ids": [],
+      "sprite_idle": "res://assets/npcs/npc_ira_idle.tres",
+      "portrait": "res://assets/npcs/npc_ira_portrait.png",
+      "sprite_size": {
+        "w": 88,
+        "h": 114
+      }
+    },
+    {
+      "id": 21,
+      "name_en": "Yellow Puma",
+      "name_ptbr": "Puma Amarelo",
+      "role": "mob",
+      "map_id": 302,
+      "mtype": 0,
+      "level": 2,
+      "hp": 35,
+      "mp": 0,
+      "exp": 14,
+      "exp_raw": 1,
+      "speed": 1.3,
+      "min_attack": 17,
+      "max_attack": 18,
+      "money_min": 2,
+      "money_max": 6,
+      "money_drop_chance": 30,
+      "respawn_seconds": 8,
+      "patrol_enabled": true,
+      "patrol_speed": 48.0,
+      "patrol_range": 140.0,
+      "sprite": "res://assets/mobs/mob_yellow_puma.tres",
+      "sprite_size": {
+        "w": 48,
+        "h": 32
+      },
+      "hitbox_w": 60,
+      "hitbox_h": 42
+    },
+    {
+      "id": 74,
+      "name_en": "Leaf Puma",
+      "name_ptbr": "Puma Folha",
+      "role": "mob",
+      "map_id": 304,
+      "mtype": 0,
+      "level": 3,
+      "hp": 85,
+      "mp": 0,
+      "exp": 20,
+      "exp_raw": 2,
+      "speed": 1.3,
+      "min_attack": 19,
+      "max_attack": 21,
+      "money_min": 3,
+      "money_max": 9,
+      "money_drop_chance": 30,
+      "respawn_seconds": 9,
+      "patrol_enabled": true,
+      "patrol_speed": 52.0,
+      "patrol_range": 150.0,
+      "sprite": "res://assets/mobs/mob_leaf_puma.tres",
+      "sprite_size": {
+        "w": 48,
+        "h": 48
+      },
+      "hitbox_w": 60,
+      "hitbox_h": 58
+    },
+    {
+      "id": 63,
+      "name_en": "Blue Puma",
+      "name_ptbr": "Puma Azul",
+      "role": "mob",
+      "map_id": 305,
+      "mtype": 0,
+      "level": 4,
+      "hp": 98,
+      "mp": 0,
+      "exp": 26,
+      "exp_raw": 3,
+      "speed": 1.3,
+      "min_attack": 21,
+      "max_attack": 23,
+      "money_min": 4,
+      "money_max": 12,
+      "money_drop_chance": 30,
+      "respawn_seconds": 10,
+      "patrol_enabled": true,
+      "patrol_speed": 56.0,
+      "patrol_range": 160.0,
+      "sprite": "res://assets/mobs/mob_blue_puma.tres",
+      "sprite_size": {
+        "w": 48,
+        "h": 32
+      },
+      "hitbox_w": 60,
+      "hitbox_h": 42
+    },
+    {
+      "id": 64,
+      "name_en": "Red Puma",
+      "name_ptbr": "Puma Vermelho",
+      "role": "mob",
+      "map_id": 306,
+      "mtype": 0,
+      "level": 5,
+      "hp": 150,
+      "mp": 0,
+      "exp": 34,
+      "exp_raw": 4,
+      "speed": 1.3,
+      "min_attack": 23,
+      "max_attack": 25,
+      "money_min": 5,
+      "money_max": 15,
+      "money_drop_chance": 30,
+      "respawn_seconds": 10,
+      "patrol_enabled": true,
+      "patrol_speed": 60.0,
+      "patrol_range": 170.0,
+      "sprite": "res://assets/mobs/mob_red_puma.tres",
+      "sprite_size": {
+        "w": 48,
+        "h": 32
+      },
+      "hitbox_w": 60,
+      "hitbox_h": 42
+    },
+    {
+      "id": 510,
+      "name_en": "Tiger Statue",
+      "name_ptbr": "Estátua do Tigre",
+      "role": "mob",
+      "map_id": 303,
+      "mtype": 9,
+      "level": 1,
+      "hp": 10,
+      "mp": 0,
+      "exp": 5,
+      "exp_raw": 0,
+      "speed": 0.0,
+      "min_attack": 0,
+      "max_attack": 0,
+      "money_min": 0,
+      "money_max": 0,
+      "money_drop_chance": 0,
+      "respawn_seconds": 25,
+      "patrol_enabled": false,
+      "patrol_speed": 0.0,
+      "patrol_range": 0.0,
+      "sprite": "res://assets/mobs/mob_tiger_statue.tres",
+      "sprite_size": {
+        "w": 190,
+        "h": 276
+      },
+      "hitbox_w": 202,
+      "hitbox_h": 286
+    }
+  ],
+  "mobs_catalog": {
+    "21": {
+      "id": 21,
+      "name_en": "Yellow Puma",
+      "name_ptbr": "Puma Amarelo",
+      "role": "mob",
+      "map_id": 302,
+      "mtype": 0,
+      "level": 2,
+      "hp": 35,
+      "mp": 0,
+      "exp": 14,
+      "exp_raw": 1,
+      "speed": 1.3,
+      "min_attack": 17,
+      "max_attack": 18,
+      "money_min": 2,
+      "money_max": 6,
+      "money_drop_chance": 30,
+      "respawn_seconds": 8,
+      "patrol_enabled": true,
+      "patrol_speed": 48.0,
+      "patrol_range": 140.0,
+      "sprite": "res://assets/mobs/mob_yellow_puma.tres",
+      "sprite_size": {
+        "w": 48,
+        "h": 32
+      },
+      "hitbox_w": 60,
+      "hitbox_h": 42
+    },
+    "74": {
+      "id": 74,
+      "name_en": "Leaf Puma",
+      "name_ptbr": "Puma Folha",
+      "role": "mob",
+      "map_id": 304,
+      "mtype": 0,
+      "level": 3,
+      "hp": 85,
+      "mp": 0,
+      "exp": 20,
+      "exp_raw": 2,
+      "speed": 1.3,
+      "min_attack": 19,
+      "max_attack": 21,
+      "money_min": 3,
+      "money_max": 9,
+      "money_drop_chance": 30,
+      "respawn_seconds": 9,
+      "patrol_enabled": true,
+      "patrol_speed": 52.0,
+      "patrol_range": 150.0,
+      "sprite": "res://assets/mobs/mob_leaf_puma.tres",
+      "sprite_size": {
+        "w": 48,
+        "h": 48
+      },
+      "hitbox_w": 60,
+      "hitbox_h": 58
+    },
+    "63": {
+      "id": 63,
+      "name_en": "Blue Puma",
+      "name_ptbr": "Puma Azul",
+      "role": "mob",
+      "map_id": 305,
+      "mtype": 0,
+      "level": 4,
+      "hp": 98,
+      "mp": 0,
+      "exp": 26,
+      "exp_raw": 3,
+      "speed": 1.3,
+      "min_attack": 21,
+      "max_attack": 23,
+      "money_min": 4,
+      "money_max": 12,
+      "money_drop_chance": 30,
+      "respawn_seconds": 10,
+      "patrol_enabled": true,
+      "patrol_speed": 56.0,
+      "patrol_range": 160.0,
+      "sprite": "res://assets/mobs/mob_blue_puma.tres",
+      "sprite_size": {
+        "w": 48,
+        "h": 32
+      },
+      "hitbox_w": 60,
+      "hitbox_h": 42
+    },
+    "64": {
+      "id": 64,
+      "name_en": "Red Puma",
+      "name_ptbr": "Puma Vermelho",
+      "role": "mob",
+      "map_id": 306,
+      "mtype": 0,
+      "level": 5,
+      "hp": 150,
+      "mp": 0,
+      "exp": 34,
+      "exp_raw": 4,
+      "speed": 1.3,
+      "min_attack": 23,
+      "max_attack": 25,
+      "money_min": 5,
+      "money_max": 15,
+      "money_drop_chance": 30,
+      "respawn_seconds": 10,
+      "patrol_enabled": true,
+      "patrol_speed": 60.0,
+      "patrol_range": 170.0,
+      "sprite": "res://assets/mobs/mob_red_puma.tres",
+      "sprite_size": {
+        "w": 48,
+        "h": 32
+      },
+      "hitbox_w": 60,
+      "hitbox_h": 42
+    },
+    "510": {
+      "id": 510,
+      "name_en": "Tiger Statue",
+      "name_ptbr": "Estátua do Tigre",
+      "role": "mob",
+      "map_id": 303,
+      "mtype": 9,
+      "level": 1,
+      "hp": 10,
+      "mp": 0,
+      "exp": 5,
+      "exp_raw": 0,
+      "speed": 0.0,
+      "min_attack": 0,
+      "max_attack": 0,
+      "money_min": 0,
+      "money_max": 0,
+      "money_drop_chance": 0,
+      "respawn_seconds": 25,
+      "patrol_enabled": false,
+      "patrol_speed": 0.0,
+      "patrol_range": 0.0,
+      "sprite": "res://assets/mobs/mob_tiger_statue.tres",
+      "sprite_size": {
+        "w": 190,
+        "h": 276
+      },
+      "hitbox_w": 202,
+      "hitbox_h": 286
+    },
+    "20": {
+      "id": 20,
+      "name_en": "Scarecrow",
+      "name_ptbr": "Espantalho",
+      "role": "mob",
+      "map_id": 301,
+      "mtype": 9,
+      "level": 1,
+      "hp": 40,
+      "exp": 10,
+      "patrol_enabled": false,
+      "patrol_speed": 0.0,
+      "patrol_range": 0.0,
+      "respawn_seconds": 10,
+      "sprite": "res://assets/npcs/mob_scarecrow_anim.tres",
+      "sprite_size": {
+        "w": 104,
+        "h": 112
+      },
+      "hitbox_w": 68,
+      "hitbox_h": 98
+    }
+  },
+  "shops": [
+    {
+      "npc_id": 529,
+      "name_ptbr": "Loja de Jena",
+      "merchant_name_ptbr": "Jena",
+      "map_id": 302,
+      "greeting_ptbr": "Eu vendo poções fresquinhas! Clique duas vezes em mim para abrir a loja.",
+      "portrait": "res://assets/npcs/npc_jena_portrait.png",
+      "items": [
+        {
+          "shop_index": 0,
+          "item_id": 4413,
+          "name_en": "HP Potion (S)",
+          "name_ptbr": "Poção de PV (Tutorial)",
+          "amount": 1,
+          "cost": 50
+        }
+      ]
+    },
+    {
+      "npc_id": 9,
+      "name_ptbr": "Loja de Adell Schmit",
+      "merchant_name_ptbr": "Adell Schmit",
+      "map_id": 303,
+      "greeting_ptbr": "Procurando armas novas? Você veio à forja certa!",
+      "portrait": "res://assets/npcs/npc_adell_portrait.png",
+      "items": [
+        {
+          "shop_index": 0,
+          "item_id": 70,
+          "name_en": "Wooden Club",
+          "name_ptbr": "Clava de Madeira",
+          "amount": 1,
+          "cost": 100
+        },
+        {
+          "shop_index": 1,
+          "item_id": 910,
+          "name_en": "Wooden Sword",
+          "name_ptbr": "Espada de Madeira (2M)",
+          "amount": 1,
+          "cost": 300
+        },
+        {
+          "shop_index": 2,
+          "item_id": 71,
+          "name_en": "Wooden Sword",
+          "name_ptbr": "Espada de Madeira",
+          "amount": 1,
+          "cost": 300
+        },
+        {
+          "shop_index": 3,
+          "item_id": 916,
+          "name_en": "Old Axe",
+          "name_ptbr": "Machado Antigo",
+          "amount": 1,
+          "cost": 1000
+        },
+        {
+          "shop_index": 4,
+          "item_id": 73,
+          "name_en": "Iron Sword",
+          "name_ptbr": "Espada de Ferro",
+          "amount": 1,
+          "cost": 1000
+        },
+        {
+          "shop_index": 5,
+          "item_id": 925,
+          "name_en": "Axe [Pre]",
+          "name_ptbr": "Machado [Pre]",
+          "amount": 1,
+          "cost": 2200
+        },
+        {
+          "shop_index": 6,
+          "item_id": 591,
+          "name_en": "Iron Sword [Pre]",
+          "name_ptbr": "Espada de Ferro [Pre]",
+          "amount": 1,
+          "cost": 2200
+        },
+        {
+          "shop_index": 7,
+          "item_id": 913,
+          "name_en": "Mace",
+          "name_ptbr": "Maça",
+          "amount": 1,
+          "cost": 3900
+        },
+        {
+          "shop_index": 8,
+          "item_id": 72,
+          "name_en": "Sabre",
+          "name_ptbr": "Sabre",
+          "amount": 1,
+          "cost": 3900
+        },
+        {
+          "shop_index": 9,
+          "item_id": 917,
+          "name_en": "Mace [Pre]",
+          "name_ptbr": "Maça [Pre]",
+          "amount": 1,
+          "cost": 6100
+        },
+        {
+          "shop_index": 10,
+          "item_id": 75,
+          "name_en": "Sabre [Pre]",
+          "name_ptbr": "Sabre [Pre]",
+          "amount": 1,
+          "cost": 6100
+        },
+        {
+          "shop_index": 11,
+          "item_id": 146,
+          "name_en": "Leather Shield",
+          "name_ptbr": "Escudo de Couro",
+          "amount": 1,
+          "cost": 1000
+        },
+        {
+          "shop_index": 12,
+          "item_id": 147,
+          "name_en": "Round Wooden Shield",
+          "name_ptbr": "Round Wooden Shield",
+          "amount": 1,
+          "cost": 2200
+        },
+        {
+          "shop_index": 13,
+          "item_id": 148,
+          "name_en": "Iron Shield",
+          "name_ptbr": "Iron Shield",
+          "amount": 1,
+          "cost": 3900
+        },
+        {
+          "shop_index": 14,
+          "item_id": 149,
+          "name_en": "Steel Cross Shield",
+          "name_ptbr": "Steel Cross Shield",
+          "amount": 1,
+          "cost": 6100
+        },
+        {
+          "shop_index": 15,
+          "item_id": 150,
+          "name_en": "Shabby Staff",
+          "name_ptbr": "Cajado Gasto",
+          "amount": 1,
+          "cost": 100
+        },
+        {
+          "shop_index": 16,
+          "item_id": 151,
+          "name_en": "Short Staff",
+          "name_ptbr": "Cajado de Madeira",
+          "amount": 1,
+          "cost": 300
+        },
+        {
+          "shop_index": 17,
+          "item_id": 849,
+          "name_en": "Wooden Staff",
+          "name_ptbr": "Wooden Staff",
+          "amount": 1,
+          "cost": 1000
+        },
+        {
+          "shop_index": 18,
+          "item_id": 153,
+          "name_en": "Moon Staff",
+          "name_ptbr": "Moon Staff",
+          "amount": 1,
+          "cost": 2200
+        },
+        {
+          "shop_index": 19,
+          "item_id": 154,
+          "name_en": "Eagle Staff [Pre]",
+          "name_ptbr": "Eagle Staff [Pre]",
+          "amount": 1,
+          "cost": 3900
+        },
+        {
+          "shop_index": 20,
+          "item_id": 850,
+          "name_en": "Shining Moon Staff",
+          "name_ptbr": "Shining Moon Staff",
+          "amount": 1,
+          "cost": 6100
+        },
+        {
+          "shop_index": 21,
+          "item_id": 218,
+          "name_en": "Rusty Dagger",
+          "name_ptbr": "Adaga Enferrujada",
+          "amount": 1,
+          "cost": 100
+        },
+        {
+          "shop_index": 22,
+          "item_id": 227,
+          "name_en": "Bracer",
+          "name_ptbr": "Bracer",
+          "amount": 1,
+          "cost": 300
+        },
+        {
+          "shop_index": 23,
+          "item_id": 219,
+          "name_en": "Mini Dagger",
+          "name_ptbr": "Adaga Curta",
+          "amount": 1,
+          "cost": 300
+        },
+        {
+          "shop_index": 24,
+          "item_id": 283,
+          "name_en": "Leather Bracer",
+          "name_ptbr": "Leather Bracer",
+          "amount": 1,
+          "cost": 1000
+        },
+        {
+          "shop_index": 25,
+          "item_id": 220,
+          "name_en": "Stolen Dagger",
+          "name_ptbr": "Stolen Dagger",
+          "amount": 1,
+          "cost": 1000
+        },
+        {
+          "shop_index": 26,
+          "item_id": 228,
+          "name_en": "Silver Bracer",
+          "name_ptbr": "Silver Bracer",
+          "amount": 1,
+          "cost": 2200
+        },
+        {
+          "shop_index": 27,
+          "item_id": 221,
+          "name_en": "Twin Razor",
+          "name_ptbr": "Twin Razor",
+          "amount": 1,
+          "cost": 2200
+        },
+        {
+          "shop_index": 28,
+          "item_id": 288,
+          "name_en": "Combat Bracer",
+          "name_ptbr": "Combat Bracer",
+          "amount": 1,
+          "cost": 3900
+        },
+        {
+          "shop_index": 29,
+          "item_id": 222,
+          "name_en": "Copper Dagger",
+          "name_ptbr": "Copper Dagger",
+          "amount": 1,
+          "cost": 3900
+        },
+        {
+          "shop_index": 30,
+          "item_id": 229,
+          "name_en": "Golden Flame Bracer",
+          "name_ptbr": "Golden Flame Bracer",
+          "amount": 1,
+          "cost": 6100
+        },
+        {
+          "shop_index": 31,
+          "item_id": 223,
+          "name_en": "Silver Dagger",
+          "name_ptbr": "Silver Dagger",
+          "amount": 1,
+          "cost": 6100
+        },
+        {
+          "shop_index": 32,
+          "item_id": 299,
+          "name_en": "Shabby Bow",
+          "name_ptbr": "Arco Gasto",
+          "amount": 1,
+          "cost": 100
+        },
+        {
+          "shop_index": 33,
+          "item_id": 300,
+          "name_en": "War Bow",
+          "name_ptbr": "Arco Curto",
+          "amount": 1,
+          "cost": 300
+        },
+        {
+          "shop_index": 34,
+          "item_id": 301,
+          "name_en": "Steel Bow",
+          "name_ptbr": "Steel Bow",
+          "amount": 1,
+          "cost": 1000
+        },
+        {
+          "shop_index": 35,
+          "item_id": 302,
+          "name_en": "Scout's Bow",
+          "name_ptbr": "Scout's Bow",
+          "amount": 1,
+          "cost": 2200
+        },
+        {
+          "shop_index": 36,
+          "item_id": 303,
+          "name_en": "Battle Bow",
+          "name_ptbr": "Battle Bow",
+          "amount": 1,
+          "cost": 3900
+        },
+        {
+          "shop_index": 37,
+          "item_id": 600,
+          "name_en": "Battle Bow [Pre]",
+          "name_ptbr": "Battle Bow [Pre]",
+          "amount": 1,
+          "cost": 6100
+        },
+        {
+          "shop_index": 38,
+          "item_id": 5016,
+          "name_en": "Practice Rifle",
+          "name_ptbr": "Practice Rifle",
+          "amount": 1,
+          "cost": 100
+        },
+        {
+          "shop_index": 39,
+          "item_id": 5017,
+          "name_en": "Crude Gun",
+          "name_ptbr": "Crude Gun",
+          "amount": 1,
+          "cost": 300
+        },
+        {
+          "shop_index": 40,
+          "item_id": 5018,
+          "name_en": "Wooden Rifle",
+          "name_ptbr": "Wooden Rifle",
+          "amount": 1,
+          "cost": 1000
+        },
+        {
+          "shop_index": 41,
+          "item_id": 5019,
+          "name_en": "Wooden Rifle [Pre]",
+          "name_ptbr": "Wooden Rifle [Pre]",
+          "amount": 1,
+          "cost": 2200
+        },
+        {
+          "shop_index": 42,
+          "item_id": 5020,
+          "name_en": "Iron Rifle",
+          "name_ptbr": "Iron Rifle",
+          "amount": 1,
+          "cost": 3900
+        },
+        {
+          "shop_index": 43,
+          "item_id": 5021,
+          "name_en": "Iron Rifle [Pre]",
+          "name_ptbr": "Iron Rifle [Pre]",
+          "amount": 1,
+          "cost": 6100
+        }
+      ]
+    },
+    {
+      "npc_id": 10,
+      "name_ptbr": "Loja de Affalo Schmit",
+      "merchant_name_ptbr": "Affalo Schmit",
+      "map_id": 303,
+      "greeting_ptbr": "Acabei de receber uma remessa de ótimas armaduras! Que tal dar uma olhada?",
+      "portrait": "res://assets/npcs/npc_affalo_portrait.png",
+      "items": [
+        {
+          "shop_index": 0,
+          "item_id": 77,
+          "name_en": "Green Jacket",
+          "name_ptbr": "Jaqueta Verde",
+          "amount": 1,
+          "cost": 800
+        },
+        {
+          "shop_index": 1,
+          "item_id": 89,
+          "name_en": "Leather Armor",
+          "name_ptbr": "Armadura de Couro",
+          "amount": 1,
+          "cost": 1700
+        },
+        {
+          "shop_index": 2,
+          "item_id": 92,
+          "name_en": "Leather Armor",
+          "name_ptbr": "Armadura de Couro (F)",
+          "amount": 1,
+          "cost": 1700
+        },
+        {
+          "shop_index": 3,
+          "item_id": 602,
+          "name_en": "Pelt Armor [Pre]",
+          "name_ptbr": "Armadura de Pele [Pre]",
+          "amount": 1,
+          "cost": 3100
+        },
+        {
+          "shop_index": 4,
+          "item_id": 604,
+          "name_en": "Pelt Armor [Pre]",
+          "name_ptbr": "Armadura de Pele [Pre] (F)",
+          "amount": 1,
+          "cost": 3100
+        },
+        {
+          "shop_index": 5,
+          "item_id": 101,
+          "name_en": "Plate",
+          "name_ptbr": "Armadura de Placas",
+          "amount": 1,
+          "cost": 4900
+        },
+        {
+          "shop_index": 6,
+          "item_id": 104,
+          "name_en": "Plate",
+          "name_ptbr": "Armadura de Placas (F)",
+          "amount": 1,
+          "cost": 4900
+        },
+        {
+          "shop_index": 7,
+          "item_id": 80,
+          "name_en": "Dark Leather Pants",
+          "name_ptbr": "Calça de Couro Escura",
+          "amount": 1,
+          "cost": 500
+        },
+        {
+          "shop_index": 8,
+          "item_id": 95,
+          "name_en": "Leather Pants",
+          "name_ptbr": "Calça de Couro",
+          "amount": 1,
+          "cost": 1300
+        },
+        {
+          "shop_index": 9,
+          "item_id": 98,
+          "name_en": "Leather Skirt",
+          "name_ptbr": "Saia de Couro",
+          "amount": 1,
+          "cost": 1300
+        },
+        {
+          "shop_index": 10,
+          "item_id": 610,
+          "name_en": "Pelt Pants [Pre]",
+          "name_ptbr": "Calça de Pele [Pre]",
+          "amount": 1,
+          "cost": 2500
+        },
+        {
+          "shop_index": 11,
+          "item_id": 612,
+          "name_en": "Pelt Skirt [Pre]",
+          "name_ptbr": "Saia de Pele [Pre]",
+          "amount": 1,
+          "cost": 2500
+        },
+        {
+          "shop_index": 12,
+          "item_id": 107,
+          "name_en": "Plate Greaves",
+          "name_ptbr": "Plate Greaves",
+          "amount": 1,
+          "cost": 4100
+        },
+        {
+          "shop_index": 13,
+          "item_id": 110,
+          "name_en": "Plate Skirt",
+          "name_ptbr": "Plate Skirt",
+          "amount": 1,
+          "cost": 4100
+        },
+        {
+          "shop_index": 14,
+          "item_id": 113,
+          "name_en": "Leather Hat",
+          "name_ptbr": "Leather Hat",
+          "amount": 1,
+          "cost": 600
+        },
+        {
+          "shop_index": 15,
+          "item_id": 116,
+          "name_en": "Leather Helmet",
+          "name_ptbr": "Leather Helmet",
+          "amount": 1,
+          "cost": 1500
+        },
+        {
+          "shop_index": 16,
+          "item_id": 3529,
+          "name_en": "Pelt Helmet [Pre]",
+          "name_ptbr": "Pelt Helmet [Pre]",
+          "amount": 1,
+          "cost": 2800
+        },
+        {
+          "shop_index": 17,
+          "item_id": 122,
+          "name_en": "Plate Helmet",
+          "name_ptbr": "Plate Helmet",
+          "amount": 1,
+          "cost": 4500
+        },
+        {
+          "shop_index": 18,
+          "item_id": 125,
+          "name_en": "Brown Gloves",
+          "name_ptbr": "Brown Gloves",
+          "amount": 1,
+          "cost": 1100
+        },
+        {
+          "shop_index": 19,
+          "item_id": 128,
+          "name_en": "Long Leather Gloves",
+          "name_ptbr": "Long Leather Gloves",
+          "amount": 1,
+          "cost": 2200
+        },
+        {
+          "shop_index": 20,
+          "item_id": 3531,
+          "name_en": "Pelt Gloves [Pre]",
+          "name_ptbr": "Pelt Gloves [Pre]",
+          "amount": 1,
+          "cost": 3800
+        },
+        {
+          "shop_index": 21,
+          "item_id": 3532,
+          "name_en": "Brown Plate Gloves",
+          "name_ptbr": "Brown Plate Gloves",
+          "amount": 1,
+          "cost": 5700
+        },
+        {
+          "shop_index": 22,
+          "item_id": 3528,
+          "name_en": "Swordsman's Shoes",
+          "name_ptbr": "Swordsman's Shoes",
+          "amount": 1,
+          "cost": 900
+        },
+        {
+          "shop_index": 23,
+          "item_id": 137,
+          "name_en": "Yellow Boots",
+          "name_ptbr": "Yellow Boots",
+          "amount": 1,
+          "cost": 2000
+        },
+        {
+          "shop_index": 24,
+          "item_id": 3530,
+          "name_en": "Pelt Shoes [Pre]",
+          "name_ptbr": "Pelt Shoes [Pre]",
+          "amount": 1,
+          "cost": 3400
+        },
+        {
+          "shop_index": 25,
+          "item_id": 143,
+          "name_en": "Brown Plate Boots",
+          "name_ptbr": "Brown Plate Boots",
+          "amount": 1,
+          "cost": 5300
+        },
+        {
+          "shop_index": 26,
+          "item_id": 155,
+          "name_en": "Ragged Shirt",
+          "name_ptbr": "Ragged Shirt",
+          "amount": 1,
+          "cost": 800
+        },
+        {
+          "shop_index": 27,
+          "item_id": 161,
+          "name_en": "Apprentice Shirt",
+          "name_ptbr": "Apprentice Shirt",
+          "amount": 1,
+          "cost": 1700
+        },
+        {
+          "shop_index": 28,
+          "item_id": 167,
+          "name_en": "Cotton Robe",
+          "name_ptbr": "Cotton Robe",
+          "amount": 1,
+          "cost": 3100
+        },
+        {
+          "shop_index": 29,
+          "item_id": 170,
+          "name_en": "Cotton Robe",
+          "name_ptbr": "Cotton Robe",
+          "amount": 1,
+          "cost": 3100
+        },
+        {
+          "shop_index": 30,
+          "item_id": 173,
+          "name_en": "Blue Mage Shirt",
+          "name_ptbr": "Blue Mage Shirt",
+          "amount": 1,
+          "cost": 4900
+        },
+        {
+          "shop_index": 31,
+          "item_id": 176,
+          "name_en": "Blue Mage Shirt",
+          "name_ptbr": "Blue Mage Shirt",
+          "amount": 1,
+          "cost": 4900
+        },
+        {
+          "shop_index": 32,
+          "item_id": 158,
+          "name_en": "Ragged Pants",
+          "name_ptbr": "Ragged Pants",
+          "amount": 1,
+          "cost": 500
+        },
+        {
+          "shop_index": 33,
+          "item_id": 164,
+          "name_en": "Apprentice Pants",
+          "name_ptbr": "Apprentice Pants",
+          "amount": 1,
+          "cost": 1300
+        },
+        {
+          "shop_index": 34,
+          "item_id": 179,
+          "name_en": "Blue Mage Pants",
+          "name_ptbr": "Blue Mage Pants",
+          "amount": 1,
+          "cost": 4100
+        },
+        {
+          "shop_index": 35,
+          "item_id": 182,
+          "name_en": "Blue Mage Skirt",
+          "name_ptbr": "Blue Mage Skirt",
+          "amount": 1,
+          "cost": 4100
+        },
+        {
+          "shop_index": 36,
+          "item_id": 185,
+          "name_en": "Ragged Hat",
+          "name_ptbr": "Ragged Hat",
+          "amount": 1,
+          "cost": 600
+        },
+        {
+          "shop_index": 37,
+          "item_id": 188,
+          "name_en": "Apprentice Hat",
+          "name_ptbr": "Apprentice Hat",
+          "amount": 1,
+          "cost": 1500
+        },
+        {
+          "shop_index": 38,
+          "item_id": 191,
+          "name_en": "Cotton Hat",
+          "name_ptbr": "Cotton Hat",
+          "amount": 1,
+          "cost": 2800
+        },
+        {
+          "shop_index": 39,
+          "item_id": 3543,
+          "name_en": "Blue Mage Hat",
+          "name_ptbr": "Blue Mage Hat",
+          "amount": 1,
+          "cost": 4500
+        },
+        {
+          "shop_index": 40,
+          "item_id": 197,
+          "name_en": "Ragged Gloves",
+          "name_ptbr": "Ragged Gloves",
+          "amount": 1,
+          "cost": 1100
+        },
+        {
+          "shop_index": 41,
+          "item_id": 3541,
+          "name_en": "Apprentice Gloves",
+          "name_ptbr": "Apprentice Gloves",
+          "amount": 1,
+          "cost": 2200
+        },
+        {
+          "shop_index": 42,
+          "item_id": 3544,
+          "name_en": "White Mage Gloves",
+          "name_ptbr": "White Mage Gloves",
+          "amount": 1,
+          "cost": 3800
+        },
+        {
+          "shop_index": 43,
+          "item_id": 3540,
+          "name_en": "Ragged Shoes",
+          "name_ptbr": "Ragged Shoes",
+          "amount": 1,
+          "cost": 900
+        },
+        {
+          "shop_index": 44,
+          "item_id": 206,
+          "name_en": "Apprentice Shoes",
+          "name_ptbr": "Apprentice Shoes",
+          "amount": 1,
+          "cost": 2000
+        },
+        {
+          "shop_index": 45,
+          "item_id": 3542,
+          "name_en": "Red Cotton Shoes",
+          "name_ptbr": "Red Cotton Shoes",
+          "amount": 1,
+          "cost": 2000
+        },
+        {
+          "shop_index": 46,
+          "item_id": 215,
+          "name_en": "Mage Boots",
+          "name_ptbr": "Mage Boots",
+          "amount": 1,
+          "cost": 5300
+        },
+        {
+          "shop_index": 47,
+          "item_id": 230,
+          "name_en": "Training Shirt",
+          "name_ptbr": "Training Shirt",
+          "amount": 1,
+          "cost": 800
+        },
+        {
+          "shop_index": 48,
+          "item_id": 242,
+          "name_en": "Black Suit",
+          "name_ptbr": "Black Suit",
+          "amount": 1,
+          "cost": 1700
+        },
+        {
+          "shop_index": 49,
+          "item_id": 245,
+          "name_en": "Black Suit",
+          "name_ptbr": "Black Suit",
+          "amount": 1,
+          "cost": 1700
+        },
+        {
+          "shop_index": 50,
+          "item_id": 243,
+          "name_en": "Scarlet Suit",
+          "name_ptbr": "Scarlet Suit",
+          "amount": 1,
+          "cost": 3100
+        },
+        {
+          "shop_index": 51,
+          "item_id": 246,
+          "name_en": "Red Suit",
+          "name_ptbr": "Red Suit",
+          "amount": 1,
+          "cost": 3100
+        },
+        {
+          "shop_index": 52,
+          "item_id": 254,
+          "name_en": "White Linen Shirt",
+          "name_ptbr": "White Linen Shirt",
+          "amount": 1,
+          "cost": 4900
+        },
+        {
+          "shop_index": 53,
+          "item_id": 257,
+          "name_en": "White Linen Shirt",
+          "name_ptbr": "White Linen Shirt",
+          "amount": 1,
+          "cost": 4900
+        },
+        {
+          "shop_index": 54,
+          "item_id": 233,
+          "name_en": "Training Pants",
+          "name_ptbr": "Training Pants",
+          "amount": 1,
+          "cost": 500
+        },
+        {
+          "shop_index": 55,
+          "item_id": 248,
+          "name_en": "Black Suit Pants",
+          "name_ptbr": "Black Suit Pants",
+          "amount": 1,
+          "cost": 1300
+        },
+        {
+          "shop_index": 56,
+          "item_id": 251,
+          "name_en": "Black Suit Pants",
+          "name_ptbr": "Black Suit Pants",
+          "amount": 1,
+          "cost": 1300
+        },
+        {
+          "shop_index": 57,
+          "item_id": 249,
+          "name_en": "Scarlet Pants",
+          "name_ptbr": "Scarlet Pants",
+          "amount": 1,
+          "cost": 2500
+        },
+        {
+          "shop_index": 58,
+          "item_id": 252,
+          "name_en": "Scarlet Pants",
+          "name_ptbr": "Scarlet Pants",
+          "amount": 1,
+          "cost": 2500
+        },
+        {
+          "shop_index": 59,
+          "item_id": 260,
+          "name_en": "Black Knuckle Pants",
+          "name_ptbr": "Black Knuckle Pants",
+          "amount": 1,
+          "cost": 4100
+        },
+        {
+          "shop_index": 60,
+          "item_id": 263,
+          "name_en": "Brown Knuckle Pants",
+          "name_ptbr": "Brown Knuckle Pants",
+          "amount": 1,
+          "cost": 4100
+        },
+        {
+          "shop_index": 61,
+          "item_id": 266,
+          "name_en": "Training Hood",
+          "name_ptbr": "Training Hood",
+          "amount": 1,
+          "cost": 600
+        },
+        {
+          "shop_index": 62,
+          "item_id": 272,
+          "name_en": "Black Mask",
+          "name_ptbr": "Black Mask",
+          "amount": 1,
+          "cost": 1500
+        },
+        {
+          "shop_index": 63,
+          "item_id": 3536,
+          "name_en": "Scarlet Hood",
+          "name_ptbr": "Scarlet Hood",
+          "amount": 1,
+          "cost": 2800
+        },
+        {
+          "shop_index": 64,
+          "item_id": 275,
+          "name_en": "Black Thief Hood",
+          "name_ptbr": "Black Thief Hood",
+          "amount": 1,
+          "cost": 4500
+        },
+        {
+          "shop_index": 65,
+          "item_id": 279,
+          "name_en": "Training Knuckle",
+          "name_ptbr": "Training Knuckle",
+          "amount": 1,
+          "cost": 1100
+        },
+        {
+          "shop_index": 66,
+          "item_id": 3535,
+          "name_en": "Black Gloves",
+          "name_ptbr": "Black Gloves",
+          "amount": 1,
+          "cost": 2200
+        },
+        {
+          "shop_index": 67,
+          "item_id": 282,
+          "name_en": "Scarlet Gloves",
+          "name_ptbr": "Scarlet Gloves",
+          "amount": 1,
+          "cost": 3800
+        },
+        {
+          "shop_index": 68,
+          "item_id": 3538,
+          "name_en": "Black Thief Gloves",
+          "name_ptbr": "Black Thief Gloves",
+          "amount": 1,
+          "cost": 5700
+        },
+        {
+          "shop_index": 69,
+          "item_id": 3534,
+          "name_en": "Training Boots",
+          "name_ptbr": "Training Boots",
+          "amount": 1,
+          "cost": 900
+        },
+        {
+          "shop_index": 70,
+          "item_id": 293,
+          "name_en": "Black Boots",
+          "name_ptbr": "Black Boots",
+          "amount": 1,
+          "cost": 2000
+        },
+        {
+          "shop_index": 71,
+          "item_id": 3537,
+          "name_en": "Scarlet Boots",
+          "name_ptbr": "Scarlet Boots",
+          "amount": 1,
+          "cost": 3400
+        },
+        {
+          "shop_index": 72,
+          "item_id": 296,
+          "name_en": "Purple Thief Shoes",
+          "name_ptbr": "Purple Thief Shoes",
+          "amount": 1,
+          "cost": 5300
+        },
+        {
+          "shop_index": 73,
+          "item_id": 304,
+          "name_en": "Training Vest",
+          "name_ptbr": "Training Vest",
+          "amount": 1,
+          "cost": 800
+        },
+        {
+          "shop_index": 74,
+          "item_id": 316,
+          "name_en": "Leather Vest",
+          "name_ptbr": "Leather Vest",
+          "amount": 1,
+          "cost": 1700
+        },
+        {
+          "shop_index": 75,
+          "item_id": 319,
+          "name_en": "Leather Vest",
+          "name_ptbr": "Leather Vest",
+          "amount": 1,
+          "cost": 1700
+        },
+        {
+          "shop_index": 76,
+          "item_id": 672,
+          "name_en": "Leather Vest [Pre]",
+          "name_ptbr": "Leather Vest [Pre]",
+          "amount": 1,
+          "cost": 3100
+        },
+        {
+          "shop_index": 77,
+          "item_id": 674,
+          "name_en": "Leather Vest [Pre]",
+          "name_ptbr": "Leather Vest [Pre]",
+          "amount": 1,
+          "cost": 3100
+        },
+        {
+          "shop_index": 78,
+          "item_id": 3546,
+          "name_en": "Hunter Armor [Pre]",
+          "name_ptbr": "Hunter Armor [Pre]",
+          "amount": 1,
+          "cost": 4900
+        },
+        {
+          "shop_index": 79,
+          "item_id": 3547,
+          "name_en": "Hunter Armor [Pre]",
+          "name_ptbr": "Hunter Armor [Pre]",
+          "amount": 1,
+          "cost": 4900
+        },
+        {
+          "shop_index": 80,
+          "item_id": 307,
+          "name_en": "Training Shorts",
+          "name_ptbr": "Training Shorts",
+          "amount": 1,
+          "cost": 500
+        },
+        {
+          "shop_index": 81,
+          "item_id": 322,
+          "name_en": "Fur Pants",
+          "name_ptbr": "Fur Pants",
+          "amount": 1,
+          "cost": 1300
+        },
+        {
+          "shop_index": 82,
+          "item_id": 325,
+          "name_en": "Fur Shorts",
+          "name_ptbr": "Fur Shorts",
+          "amount": 1,
+          "cost": 1300
+        },
+        {
+          "shop_index": 83,
+          "item_id": 676,
+          "name_en": "Fur Pants [Pre]",
+          "name_ptbr": "Fur Pants [Pre]",
+          "amount": 1,
+          "cost": 2500
+        },
+        {
+          "shop_index": 84,
+          "item_id": 678,
+          "name_en": "Fur Shorts [Pre]",
+          "name_ptbr": "Fur Shorts [Pre]",
+          "amount": 1,
+          "cost": 2500
+        },
+        {
+          "shop_index": 85,
+          "item_id": 686,
+          "name_en": "Hunter Pants [Pre]",
+          "name_ptbr": "Hunter Pants [Pre]",
+          "amount": 1,
+          "cost": 4100
+        },
+        {
+          "shop_index": 86,
+          "item_id": 689,
+          "name_en": "Hunter Pants [Pre]",
+          "name_ptbr": "Hunter Pants [Pre]",
+          "amount": 1,
+          "cost": 4100
+        },
+        {
+          "shop_index": 87,
+          "item_id": 340,
+          "name_en": "Green Training Hat",
+          "name_ptbr": "Green Training Hat",
+          "amount": 1,
+          "cost": 600
+        },
+        {
+          "shop_index": 88,
+          "item_id": 343,
+          "name_en": "Fur Hat",
+          "name_ptbr": "Fur Hat",
+          "amount": 1,
+          "cost": 1500
+        },
+        {
+          "shop_index": 89,
+          "item_id": 346,
+          "name_en": "Feather Hat [Pre]",
+          "name_ptbr": "Feather Hat [Pre]",
+          "amount": 1,
+          "cost": 2800
+        },
+        {
+          "shop_index": 90,
+          "item_id": 741,
+          "name_en": "Hunting Cap [Pre]",
+          "name_ptbr": "Hunting Cap [Pre]",
+          "amount": 1,
+          "cost": 4500
+        },
+        {
+          "shop_index": 91,
+          "item_id": 895,
+          "name_en": "Training Gloves",
+          "name_ptbr": "Training Gloves",
+          "amount": 1,
+          "cost": 1100
+        },
+        {
+          "shop_index": 92,
+          "item_id": 352,
+          "name_en": "Fur Gloves",
+          "name_ptbr": "Fur Gloves",
+          "amount": 1,
+          "cost": 2200
+        },
+        {
+          "shop_index": 93,
+          "item_id": 355,
+          "name_en": "Fur Gloves [Pre]",
+          "name_ptbr": "Fur Gloves [Pre]",
+          "amount": 1,
+          "cost": 3800
+        },
+        {
+          "shop_index": 94,
+          "item_id": 746,
+          "name_en": "Hunter Gloves [Pre]",
+          "name_ptbr": "Hunter Gloves [Pre]",
+          "amount": 1,
+          "cost": 5700
+        },
+        {
+          "shop_index": 95,
+          "item_id": 3545,
+          "name_en": "Training Shoes",
+          "name_ptbr": "Training Shoes",
+          "amount": 1,
+          "cost": 900
+        },
+        {
+          "shop_index": 96,
+          "item_id": 364,
+          "name_en": "Fur Boots",
+          "name_ptbr": "Fur Boots",
+          "amount": 1,
+          "cost": 2000
+        },
+        {
+          "shop_index": 97,
+          "item_id": 367,
+          "name_en": "Fur Boots [Pre]",
+          "name_ptbr": "Fur Boots [Pre]",
+          "amount": 1,
+          "cost": 3400
+        },
+        {
+          "shop_index": 98,
+          "item_id": 3548,
+          "name_en": "Hunter Shoes [Pre]",
+          "name_ptbr": "Hunter Shoes [Pre]",
+          "amount": 1,
+          "cost": 5300
+        },
+        {
+          "shop_index": 99,
+          "item_id": 200,
+          "name_en": "Cotton Gloves",
+          "name_ptbr": "Cotton Gloves",
+          "amount": 1,
+          "cost": 3800
+        }
+      ]
+    },
+    {
+      "npc_id": 11,
+      "name_ptbr": "Loja de Shue",
+      "merchant_name_ptbr": "Shue",
+      "map_id": 303,
+      "greeting_ptbr": "Bem-vindo! Vendo poções de PV/PM, flechas, estrelas e Pergaminhos da Cidade!",
+      "portrait": "res://assets/npcs/npc_shue_portrait.png",
+      "items": [
+        {
+          "shop_index": 0,
+          "item_id": 432,
+          "name_en": "Town Scroll",
+          "name_ptbr": "Pergaminho da Cidade",
+          "amount": 1,
+          "cost": 200
+        },
+        {
+          "shop_index": 1,
+          "item_id": 305,
+          "name_en": "Arrow",
+          "name_ptbr": "Flecha",
+          "amount": 1000,
+          "cost": 400
+        },
+        {
+          "shop_index": 2,
+          "item_id": 224,
+          "name_en": "Star",
+          "name_ptbr": "Estrela Ninja",
+          "amount": 1000,
+          "cost": 400
+        },
+        {
+          "shop_index": 3,
+          "item_id": 2261,
+          "name_en": "Bullet",
+          "name_ptbr": "Munição (Bala)",
+          "amount": 1000,
+          "cost": 400
+        },
+        {
+          "shop_index": 4,
+          "item_id": 3944,
+          "name_en": "Mount Fuel",
+          "name_ptbr": "Combustível de Montaria",
+          "amount": 1,
+          "cost": 3000
+        },
+        {
+          "shop_index": 5,
+          "item_id": 250,
+          "name_en": "Recipe Book",
+          "name_ptbr": "Livro de Receitas",
+          "amount": 1,
+          "cost": 100000
+        },
+        {
+          "shop_index": 6,
+          "item_id": 380,
+          "name_en": "HP Potion (S)",
+          "name_ptbr": "Poção de PV (P)",
+          "amount": 1,
+          "cost": 10
+        },
+        {
+          "shop_index": 7,
+          "item_id": 383,
+          "name_en": "HP Potion (M)",
+          "name_ptbr": "Poção de PV (M)",
+          "amount": 1,
+          "cost": 40
+        },
+        {
+          "shop_index": 8,
+          "item_id": 381,
+          "name_en": "MP Potion (S)",
+          "name_ptbr": "Poção de PM (P)",
+          "amount": 1,
+          "cost": 15
+        },
+        {
+          "shop_index": 9,
+          "item_id": 384,
+          "name_en": "MP Potion (M)",
+          "name_ptbr": "Poção de PM (M)",
+          "amount": 1,
+          "cost": 50
+        },
+        {
+          "shop_index": 10,
+          "item_id": 382,
+          "name_en": "Green Potion (S)",
+          "name_ptbr": "Poção Verde (P)",
+          "amount": 1,
+          "cost": 40
+        },
+        {
+          "shop_index": 11,
+          "item_id": 385,
+          "name_en": "Green Potion (M)",
+          "name_ptbr": "Poção Verde (M)",
+          "amount": 1,
+          "cost": 90
+        }
+      ]
+    },
+    {
+      "npc_id": 298,
+      "name_ptbr": "Loja de Chef Tom",
+      "merchant_name_ptbr": "Chef Tom",
+      "map_id": 303,
+      "greeting_ptbr": "Miau! Sucos frescos e pão quentinho saindo agora!",
+      "portrait": "res://assets/npcs/npc_chef_tom_portrait.png",
+      "items": [
+        {
+          "shop_index": 0,
+          "item_id": 4483,
+          "name_en": "Grape Juice",
+          "name_ptbr": "Suco de Uva",
+          "amount": 1,
+          "cost": 500
+        },
+        {
+          "shop_index": 1,
+          "item_id": 4486,
+          "name_en": "Strawberry Juice",
+          "name_ptbr": "Suco de Morango",
+          "amount": 1,
+          "cost": 500
+        },
+        {
+          "shop_index": 2,
+          "item_id": 4489,
+          "name_en": "Apple Juice",
+          "name_ptbr": "Suco de Maçã",
+          "amount": 1,
+          "cost": 500
+        }
+      ]
+    },
+    {
+      "npc_id": 537,
+      "name_ptbr": "Loja de Dozer",
+      "merchant_name_ptbr": "Dozer",
+      "map_id": 303,
+      "greeting_ptbr": "Picaretas em promoção! Compre uma antes de entrar na Mina de Elgale!",
+      "portrait": "res://assets/npcs/npc_dozer_portrait.png",
+      "items": [
+        {
+          "shop_index": 0,
+          "item_id": 436,
+          "name_en": "Pickaxe",
+          "name_ptbr": "Picareta",
+          "amount": 1,
+          "cost": 100
+        },
+        {
+          "shop_index": 1,
+          "item_id": 436,
+          "name_en": "Pickaxe",
+          "name_ptbr": "Picareta",
+          "amount": 10,
+          "cost": 1000
+        }
+      ]
+    }
+  ],
+  "quests": [
+    {
+      "quest_id": 3,
+      "name_en": "Let's buy a potion!",
+      "name_ptbr": "Vamos comprar uma poção!",
+      "map_id": 302,
+      "giver_npc_id": 524,
+      "turnin_npc_id": 524,
+      "summary_ptbr": "Robby ensina como comprar itens em uma loja NPC. Compre 1 Poção de PV (Tutorial) com a Jena logo à direita e volte até Robby.",
+      "dialog_offer_ptbr": [
+        "Você sabe que precisa de poções para sobreviver contra monstros de verdade, certo?",
+        "Vá até a Jena sob a árvore à direita e compre 1 Poção de PV (Tutorial) por 50 Zed!"
+      ],
+      "dialog_progress_ptbr": [
+        "Clique duas vezes na Jena para abrir a loja e compre 1 Poção de PV (Tutorial)!"
+      ],
+      "dialog_complete_ptbr": [
+        "Ótimo! Comprar e vender itens nas lojas vai te ajudar muito em toda a aventura.",
+        "Fique com estas 10 Poções Verdes (P) como recompensa!"
+      ],
+      "objective": {
+        "type": "collect_item",
+        "item_id": 4413,
+        "target_name_ptbr": "Poção de PV (Tutorial)",
+        "required_count": 1
+      },
+      "rewards": {
+        "zed": 100,
+        "exp": 25,
+        "items": [
+          {
+            "item_id": 382,
+            "amount": 10,
+            "name_ptbr": "Poção Verde (P)"
+          }
+        ]
+      }
+    },
+    {
+      "quest_id": 3021,
+      "name_en": "Yellow Puma Hunt",
+      "name_ptbr": "Caça ao Puma Amarelo",
+      "map_id": 302,
+      "giver_npc_id": 18,
+      "turnin_npc_id": 18,
+      "summary_ptbr": "Aru quer ver você enfrentar monstros reais. Derrote 3 Pumas Amarelos no Campo de Treinamento II e volte até ela.",
+      "dialog_offer_ptbr": [
+        "Espantalhos não revidam, mas os Pumas Amarelos lá embaixo já são adversários reais!",
+        "Derrote 3 Pumas Amarelos no Campo de Treinamento II — fique de olho nos drops e nas cartas do Livro de Monstros!"
+      ],
+      "dialog_progress_ptbr": [
+        "Os Pumas Amarelos ficam no centro do Campo de Treinamento II. Derrote 3 deles e volte!"
+      ],
+      "dialog_complete_ptbr": [
+        "Incrível! Você já está pronto para cruzar o portal e conhecer a Vila de Elgale!"
+      ],
+      "objective": {
+        "type": "kill_mob",
+        "mob_id": 21,
+        "target_name_ptbr": "Puma Amarelo",
+        "required_count": 3
+      },
+      "rewards": {
+        "zed": 350,
+        "exp": 40,
+        "items": [
+          {
+            "item_id": 380,
+            "amount": 5,
+            "name_ptbr": "Poção de PV (P)"
+          },
+          {
+            "item_id": 432,
+            "amount": 3,
+            "name_ptbr": "Pergaminho da Cidade"
+          }
+        ]
+      }
+    },
+    {
+      "quest_id": 8,
+      "name_en": "Pickaxe Usage Instructions",
+      "name_ptbr": "Instruções da Picareta",
+      "map_id": 303,
+      "giver_npc_id": 13,
+      "turnin_npc_id": 537,
+      "summary_ptbr": "Draff, na Vila de Elgale, pede que você procure Dozer próximo à entrada da Mina de Elgale para aprender a minerar.",
+      "dialog_offer_ptbr": [
+        "Você parece saber usar bem sua arma, mas sabe usar uma picareta?",
+        "Desça até a entrada da Mina de Elgale e fale com o Dozer para aprender a coletar minérios!"
+      ],
+      "dialog_progress_ptbr": [
+        "Dozer está próximo à entrada da Mina na parte inferior direita da Vila de Elgale."
+      ],
+      "dialog_complete_ptbr": [
+        "O Draff te mandou aqui? Seja bem-vindo! Minerar é ótimo para forjar equipamentos."
+      ],
+      "objective": {
+        "type": "talk",
+        "npc_id": 537,
+        "required_count": 1
+      },
+      "rewards": {
+        "zed": 250,
+        "exp": 30,
+        "items": []
+      }
+    },
+    {
+      "quest_id": 9,
+      "name_en": "Mining Guide II",
+      "name_ptbr": "Guia de Mineração II",
+      "map_id": 303,
+      "giver_npc_id": 537,
+      "turnin_npc_id": 537,
+      "summary_ptbr": "Compre uma Picareta com Dozer e prepare-se para coletar minérios na Mina de Elgale.",
+      "dialog_offer_ptbr": [
+        "Para minerar na Mina de Elgale, primeiro compre uma Picareta na minha loja por 100 Zed!"
+      ],
+      "dialog_progress_ptbr": [
+        "Abra minha loja clicando duas vezes em mim e compre uma Picareta!"
+      ],
+      "dialog_complete_ptbr": [
+        "Perfeito! Agora você já tem o equipamento essencial de todo bom minerador."
+      ],
+      "objective": {
+        "type": "collect_item",
+        "item_id": 436,
+        "target_name_ptbr": "Picareta",
+        "required_count": 1
+      },
+      "rewards": {
+        "zed": 300,
+        "exp": 35,
+        "items": [
+          {
+            "item_id": 380,
+            "amount": 5,
+            "name_ptbr": "Poção de PV (P)"
+          }
+        ]
+      }
+    }
+  ]
+}

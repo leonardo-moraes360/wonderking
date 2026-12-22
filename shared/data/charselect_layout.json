@@ -1,0 +1,2658 @@
+{
+  "schema_version": 1,
+  "screen": "CharacterSlotsScreen",
+  "phase": 2,
+  "viewport": {
+    "width": 1024,
+    "height": 768
+  },
+  "sources": {
+    "charselect_dat": "arquivos/clients/wk-us-2010-01/value/1_CharacterSelect.dat",
+    "chardel_dat": "arquivos/clients/wk-us-2010-01/value/1_CharacterDel_0.dat",
+    "screen_atlas": "render/extracted-2010/1_UIsource_134_XRGB4444.png",
+    "highlight_atlas_argb4444": "arquivos/clients/wk-us-2010-01/picdata/1_UIsource_144.dat",
+    "buttons_exp_atlas": "render/extracted-2010/1_UIsource_135_ARGB1555.png",
+    "video_reference_empty": "referencias/refs_video/dense_2010/d_0035.jpg",
+    "video_reference_occupied": "referencias/refs_video/dense_2010/d_0097.jpg"
+  },
+  "shared_verification": {
+    "reuses_login_bg": true,
+    "reuses_login_logo": true,
+    "logo_rendering_note": "Same login_logo_wk at (407, 18, 211x168), modulated softly behind center glass card (Color(0.75, 0.88, 1.0, 0.55)).",
+    "reuses_channel_button_dock": true,
+    "dock_rect": {
+      "x": 315,
+      "y": 661,
+      "w": 393,
+      "h": 68
+    },
+    "dock_cap_diff_ratio": 0.0,
+    "reuses_login_btn_yellow": true,
+    "bg_region_checks": {
+      "top_left_sky": {
+        "diff_px": 0,
+        "total_px": 35000
+      },
+      "top_right_sky": {
+        "diff_px": 0,
+        "total_px": 37400
+      },
+      "bottom_left_strip": {
+        "diff_px": 0,
+        "total_px": 5800
+      },
+      "bottom_right_strip": {
+        "diff_px": 0,
+        "total_px": 5880
+      }
+    }
+  },
+  "shared_assets": {
+    "background": {
+      "asset": "login_bg_clean_1024x768",
+      "path": "wonder-world/client/assets/ui/login/kit/login_bg_clean_1024x768.png",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 1024,
+        "h": 768
+      },
+      "verified_diff": "0.00% outside slot cards & dock vs 1_UIsource_134"
+    },
+    "logo": {
+      "asset": "login_logo_wk",
+      "path": "wonder-world/client/assets/ui/login/kit/login_logo_wk.png",
+      "rect": {
+        "x": 407,
+        "y": 18,
+        "w": 211,
+        "h": 168
+      },
+      "modulate": [
+        0.75,
+        0.88,
+        1.0,
+        0.55
+      ],
+      "note": "Rendered behind middle slot frosted glass as soft watermark matching 1_UIsource_134"
+    },
+    "button_dock": {
+      "asset": "channel_button_dock",
+      "path": "wonder-world/client/assets/ui/channel/kit/channel_button_dock.png",
+      "rect": {
+        "x": 315,
+        "y": 661,
+        "w": 393,
+        "h": 68
+      },
+      "note": "Pixel-identical 393x68 bottom dock holding 4 yellow buttons"
+    },
+    "action_buttons": {
+      "asset": "login_btn_yellow",
+      "path": "wonder-world/client/assets/ui/login/kit/login_btn_yellow_{normal,hover,pressed}.png",
+      "tres": "wonder-world/client/assets/ui/login/kit/login_btn_yellow.tres",
+      "size_1x": [
+        79,
+        44
+      ],
+      "placements": [
+        {
+          "id": "delete",
+          "label_ptbr": "Excluir",
+          "x": 352,
+          "y": 673,
+          "w": 79,
+          "h": 44
+        },
+        {
+          "id": "create",
+          "label_ptbr": "Criar",
+          "x": 432,
+          "y": 673,
+          "w": 79,
+          "h": 44
+        },
+        {
+          "id": "back",
+          "label_ptbr": "Voltar",
+          "x": 512,
+          "y": 673,
+          "w": 79,
+          "h": 44
+        },
+        {
+          "id": "start",
+          "label_ptbr": "Iniciar Jogo",
+          "x": 592,
+          "y": 673,
+          "w": 79,
+          "h": 44
+        }
+      ]
+    },
+    "top_status_pill": {
+      "asset": "channel_header_pill",
+      "path": "wonder-world/client/assets/ui/channel/kit/channel_header_pill.png",
+      "nine_patch_margins": {
+        "left": 14,
+        "top": 6,
+        "right": 14,
+        "bottom": 6
+      },
+      "rect": {
+        "x": 16,
+        "y": 14,
+        "w": 320,
+        "h": 26
+      },
+      "note": "Compact top-left server/channel/account status pill (non-intrusive over open sky)"
+    },
+    "delete_confirm_popup": {
+      "dialog": "wonder-world/client/assets/ui/login/kit/login_popup_dialog.png",
+      "btn_close": "wonder-world/client/assets/ui/login/kit/login_btn_close_{normal,hover,pressed}.png",
+      "btn_ok": "wonder-world/client/assets/ui/login/kit/login_btn_ok_{normal,hover,pressed}.png",
+      "note": "Replaces 1_CharacterDel_0.dat legacy popup with crisp PT-BR confirmation modal"
+    }
+  },
+  "frosted_glass_backdrop": {
+    "note": "Rendered natively in Godot via GradientTexture2D/StyleBoxFlat inside each slot glass_rect (301x524, radius=15) so live Elgaill sky/castle shows cleanly with silky alpha.",
+    "corner_radius_px": 15,
+    "vertical_stops": [
+      {
+        "offset": 0.0,
+        "rgba": [
+          220,
+          240,
+          255,
+          20
+        ],
+        "hex_rgba": "#DCF0FF14"
+      },
+      {
+        "offset": 0.25,
+        "rgba": [
+          220,
+          240,
+          255,
+          64
+        ],
+        "hex_rgba": "#DCF0FF40"
+      },
+      {
+        "offset": 0.65,
+        "rgba": [
+          252,
+          254,
+          255,
+          210
+        ],
+        "hex_rgba": "#FCFEFFD2"
+      },
+      {
+        "offset": 1.0,
+        "rgba": [
+          255,
+          255,
+          255,
+          228
+        ],
+        "hex_rgba": "#FFFFFFE4"
+      }
+    ]
+  },
+  "placements": {
+    "background": {
+      "x": 0,
+      "y": 0,
+      "w": 1024,
+      "h": 768,
+      "asset": "login_bg_clean_1024x768"
+    },
+    "logo_watermark": {
+      "x": 407,
+      "y": 18,
+      "w": 211,
+      "h": 168,
+      "asset": "login_logo_wk",
+      "modulate": [
+        0.75,
+        0.88,
+        1.0,
+        0.55
+      ]
+    },
+    "top_status_pill": {
+      "x": 16,
+      "y": 14,
+      "w": 320,
+      "h": 26,
+      "asset": "channel_header_pill"
+    },
+    "slots": [
+      {
+        "slot_index": 0,
+        "hit_rect": {
+          "x": 8,
+          "y": 112,
+          "w": 336,
+          "h": 548
+        },
+        "glass_rect": {
+          "x": 26,
+          "y": 125,
+          "w": 301,
+          "h": 524
+        },
+        "frame_rect": {
+          "x": 13,
+          "y": 115,
+          "w": 327,
+          "h": 544,
+          "asset": "charselect_slot_frame"
+        },
+        "stat_card_rect": {
+          "x": 39,
+          "y": 468,
+          "w": 275,
+          "h": 170,
+          "asset": "charselect_stat_card"
+        },
+        "exp_fill_rect": {
+          "x": 91,
+          "y": 592,
+          "w": 108,
+          "h": 14,
+          "asset": "charselect_exp_fill"
+        },
+        "empty_banner_rect": {
+          "x": 62,
+          "y": 270,
+          "w": 228,
+          "h": 48,
+          "asset": "charselect_empty_banner"
+        },
+        "stage_ring_rect": {
+          "x": 102,
+          "y": 382,
+          "w": 148,
+          "h": 36,
+          "asset": "charselect_stage_ring"
+        },
+        "character_feet_anchor": {
+          "x": 176,
+          "y": 400
+        },
+        "stat_fields": {
+          "class_name": {
+            "label_ptbr": "Classe",
+            "column": "left",
+            "row": 1,
+            "value_rect_screen": {
+              "x": 94,
+              "y": 499,
+              "w": 101,
+              "h": 15
+            },
+            "value_rect_local_to_stat_card": {
+              "x": 55,
+              "y": 31,
+              "w": 101,
+              "h": 15
+            },
+            "color_hex": "#C9C9C9",
+            "color_rgb": [
+              201,
+              201,
+              201
+            ],
+            "dat_text_index": 0
+          },
+          "level": {
+            "label_ptbr": "Nível",
+            "column": "left",
+            "row": 2,
+            "value_rect_screen": {
+              "x": 94,
+              "y": 524,
+              "w": 101,
+              "h": 12
+            },
+            "value_rect_local_to_stat_card": {
+              "x": 55,
+              "y": 56,
+              "w": 101,
+              "h": 12
+            },
+            "color_hex": "#C9C9C9",
+            "color_rgb": [
+              201,
+              201,
+              201
+            ],
+            "dat_text_index": 1
+          },
+          "exp": {
+            "label_ptbr": "EXP",
+            "column": "left",
+            "row": 5,
+            "value_rect_screen": {
+              "x": 94,
+              "y": 593,
+              "w": 101,
+              "h": 12
+            },
+            "value_rect_local_to_stat_card": {
+              "x": 55,
+              "y": 125,
+              "w": 101,
+              "h": 12
+            },
+            "color_hex": "#141414",
+            "color_rgb": [
+              20,
+              20,
+              20
+            ],
+            "dat_text_index": 2
+          },
+          "hp": {
+            "label_ptbr": "PV",
+            "column": "left",
+            "row": 3,
+            "value_rect_screen": {
+              "x": 94,
+              "y": 546,
+              "w": 101,
+              "h": 12
+            },
+            "value_rect_local_to_stat_card": {
+              "x": 55,
+              "y": 78,
+              "w": 101,
+              "h": 12
+            },
+            "color_hex": "#FF3C00",
+            "color_rgb": [
+              255,
+              60,
+              0
+            ],
+            "dat_text_index": 3
+          },
+          "mp": {
+            "label_ptbr": "PM",
+            "column": "left",
+            "row": 4,
+            "value_rect_screen": {
+              "x": 94,
+              "y": 570,
+              "w": 101,
+              "h": 12
+            },
+            "value_rect_local_to_stat_card": {
+              "x": 55,
+              "y": 102,
+              "w": 101,
+              "h": 12
+            },
+            "color_hex": "#0060FF",
+            "color_rgb": [
+              0,
+              96,
+              255
+            ],
+            "dat_text_index": 4
+          },
+          "str": {
+            "label_ptbr": "Força",
+            "column": "right",
+            "row": 0,
+            "value_rect_screen": {
+              "x": 252,
+              "y": 478,
+              "w": 39,
+              "h": 12
+            },
+            "value_rect_local_to_stat_card": {
+              "x": 213,
+              "y": 10,
+              "w": 39,
+              "h": 12
+            },
+            "color_hex": "#C9C9C9",
+            "color_rgb": [
+              201,
+              201,
+              201
+            ],
+            "dat_text_index": 5
+          },
+          "dex": {
+            "label_ptbr": "Agil.",
+            "column": "right",
+            "row": 1,
+            "value_rect_screen": {
+              "x": 252,
+              "y": 501,
+              "w": 39,
+              "h": 12
+            },
+            "value_rect_local_to_stat_card": {
+              "x": 213,
+              "y": 33,
+              "w": 39,
+              "h": 12
+            },
+            "color_hex": "#C9C9C9",
+            "color_rgb": [
+              201,
+              201,
+              201
+            ],
+            "dat_text_index": 6
+          },
+          "int": {
+            "label_ptbr": "Intel.",
+            "column": "right",
+            "row": 2,
+            "value_rect_screen": {
+              "x": 252,
+              "y": 524,
+              "w": 39,
+              "h": 12
+            },
+            "value_rect_local_to_stat_card": {
+              "x": 213,
+              "y": 56,
+              "w": 39,
+              "h": 12
+            },
+            "color_hex": "#C9C9C9",
+            "color_rgb": [
+              201,
+              201,
+              201
+            ],
+            "dat_text_index": 7
+          },
+          "luck": {
+            "label_ptbr": "Sorte",
+            "column": "right",
+            "row": 3,
+            "value_rect_screen": {
+              "x": 252,
+              "y": 547,
+              "w": 39,
+              "h": 12
+            },
+            "value_rect_local_to_stat_card": {
+              "x": 213,
+              "y": 79,
+              "w": 39,
+              "h": 12
+            },
+            "color_hex": "#C9C9C9",
+            "color_rgb": [
+              201,
+              201,
+              201
+            ],
+            "dat_text_index": 8
+          },
+          "vit": {
+            "label_ptbr": "Vital.",
+            "column": "right",
+            "row": 4,
+            "value_rect_screen": {
+              "x": 252,
+              "y": 570,
+              "w": 39,
+              "h": 12
+            },
+            "value_rect_local_to_stat_card": {
+              "x": 213,
+              "y": 102,
+              "w": 39,
+              "h": 12
+            },
+            "color_hex": "#C9C9C9",
+            "color_rgb": [
+              201,
+              201,
+              201
+            ],
+            "dat_text_index": 9
+          },
+          "wis": {
+            "label_ptbr": "Espír.",
+            "column": "right",
+            "row": 5,
+            "value_rect_screen": {
+              "x": 252,
+              "y": 593,
+              "w": 39,
+              "h": 12
+            },
+            "value_rect_local_to_stat_card": {
+              "x": 213,
+              "y": 125,
+              "w": 39,
+              "h": 12
+            },
+            "color_hex": "#C9C9C9",
+            "color_rgb": [
+              201,
+              201,
+              201
+            ],
+            "dat_text_index": 10
+          },
+          "name": {
+            "label_ptbr": "Nome",
+            "column": "left",
+            "row": 0,
+            "value_rect_screen": {
+              "x": 94,
+              "y": 476,
+              "w": 101,
+              "h": 15
+            },
+            "value_rect_local_to_stat_card": {
+              "x": 55,
+              "y": 8,
+              "w": 101,
+              "h": 15
+            },
+            "color_hex": "#FFFFFF",
+            "color_rgb": [
+              255,
+              255,
+              255
+            ],
+            "dat_text_index": 11
+          },
+          "guild": {
+            "label_ptbr": "Guilda",
+            "column": "left",
+            "row": 6,
+            "value_rect_screen": {
+              "x": 94,
+              "y": 614,
+              "w": 197,
+              "h": 15
+            },
+            "value_rect_local_to_stat_card": {
+              "x": 55,
+              "y": 146,
+              "w": 197,
+              "h": 15
+            },
+            "color_hex": "#C9C9C9",
+            "color_rgb": [
+              201,
+              201,
+              201
+            ],
+            "dat_text_index": 12
+          }
+        }
+      },
+      {
+        "slot_index": 1,
+        "hit_rect": {
+          "x": 344,
+          "y": 112,
+          "w": 336,
+          "h": 548
+        },
+        "glass_rect": {
+          "x": 362,
+          "y": 125,
+          "w": 301,
+          "h": 524
+        },
+        "frame_rect": {
+          "x": 349,
+          "y": 115,
+          "w": 327,
+          "h": 544,
+          "asset": "charselect_slot_frame"
+        },
+        "stat_card_rect": {
+          "x": 375,
+          "y": 468,
+          "w": 275,
+          "h": 170,
+          "asset": "charselect_stat_card"
+        },
+        "exp_fill_rect": {
+          "x": 427,
+          "y": 592,
+          "w": 108,
+          "h": 14,
+          "asset": "charselect_exp_fill"
+        },
+        "empty_banner_rect": {
+          "x": 398,
+          "y": 270,
+          "w": 228,
+          "h": 48,
+          "asset": "charselect_empty_banner"
+        },
+        "stage_ring_rect": {
+          "x": 438,
+          "y": 382,
+          "w": 148,
+          "h": 36,
+          "asset": "charselect_stage_ring"
+        },
+        "character_feet_anchor": {
+          "x": 512,
+          "y": 400
+        },
+        "stat_fields": {
+          "class_name": {
+            "label_ptbr": "Classe",
+            "column": "left",
+            "row": 1,
+            "value_rect_screen": {
+              "x": 430,
+              "y": 499,
+              "w": 101,
+              "h": 15
+            },
+            "value_rect_local_to_stat_card": {
+              "x": 55,
+              "y": 31,
+              "w": 101,
+              "h": 15
+            },
+            "color_hex": "#C9C9C9",
+            "color_rgb": [
+              201,
+              201,
+              201
+            ],
+            "dat_text_index": 13
+          },
+          "level": {
+            "label_ptbr": "Nível",
+            "column": "left",
+            "row": 2,
+            "value_rect_screen": {
+              "x": 430,
+              "y": 524,
+              "w": 101,
+              "h": 12
+            },
+            "value_rect_local_to_stat_card": {
+              "x": 55,
+              "y": 56,
+              "w": 101,
+              "h": 12
+            },
+            "color_hex": "#C9C9C9",
+            "color_rgb": [
+              201,
+              201,
+              201
+            ],
+            "dat_text_index": 14
+          },
+          "exp": {
+            "label_ptbr": "EXP",
+            "column": "left",
+            "row": 5,
+            "value_rect_screen": {
+              "x": 430,
+              "y": 593,
+              "w": 101,
+              "h": 12
+            },
+            "value_rect_local_to_stat_card": {
+              "x": 55,
+              "y": 125,
+              "w": 101,
+              "h": 12
+            },
+            "color_hex": "#141414",
+            "color_rgb": [
+              20,
+              20,
+              20
+            ],
+            "dat_text_index": 15
+          },
+          "hp": {
+            "label_ptbr": "PV",
+            "column": "left",
+            "row": 3,
+            "value_rect_screen": {
+              "x": 430,
+              "y": 546,
+              "w": 101,
+              "h": 12
+            },
+            "value_rect_local_to_stat_card": {
+              "x": 55,
+              "y": 78,
+              "w": 101,
+              "h": 12
+            },
+            "color_hex": "#FF3C00",
+            "color_rgb": [
+              255,
+              60,
+              0
+            ],
+            "dat_text_index": 16
+          },
+          "mp": {
+            "label_ptbr": "PM",
+            "column": "left",
+            "row": 4,
+            "value_rect_screen": {
+              "x": 430,
+              "y": 570,
+              "w": 101,
+              "h": 12
+            },
+            "value_rect_local_to_stat_card": {
+              "x": 55,
+              "y": 102,
+              "w": 101,
+              "h": 12
+            },
+            "color_hex": "#0060FF",
+            "color_rgb": [
+              0,
+              96,
+              255
+            ],
+            "dat_text_index": 17
+          },
+          "str": {
+            "label_ptbr": "Força",
+            "column": "right",
+            "row": 0,
+            "value_rect_screen": {
+              "x": 588,
+              "y": 478,
+              "w": 39,
+              "h": 12
+            },
+            "value_rect_local_to_stat_card": {
+              "x": 213,
+              "y": 10,
+              "w": 39,
+              "h": 12
+            },
+            "color_hex": "#C9C9C9",
+            "color_rgb": [
+              201,
+              201,
+              201
+            ],
+            "dat_text_index": 18
+          },
+          "dex": {
+            "label_ptbr": "Agil.",
+            "column": "right",
+            "row": 1,
+            "value_rect_screen": {
+              "x": 588,
+              "y": 501,
+              "w": 39,
+              "h": 12
+            },
+            "value_rect_local_to_stat_card": {
+              "x": 213,
+              "y": 33,
+              "w": 39,
+              "h": 12
+            },
+            "color_hex": "#C9C9C9",
+            "color_rgb": [
+              201,
+              201,
+              201
+            ],
+            "dat_text_index": 19
+          },
+          "int": {
+            "label_ptbr": "Intel.",
+            "column": "right",
+            "row": 2,
+            "value_rect_screen": {
+              "x": 588,
+              "y": 524,
+              "w": 39,
+              "h": 12
+            },
+            "value_rect_local_to_stat_card": {
+              "x": 213,
+              "y": 56,
+              "w": 39,
+              "h": 12
+            },
+            "color_hex": "#C9C9C9",
+            "color_rgb": [
+              201,
+              201,
+              201
+            ],
+            "dat_text_index": 20
+          },
+          "luck": {
+            "label_ptbr": "Sorte",
+            "column": "right",
+            "row": 3,
+            "value_rect_screen": {
+              "x": 588,
+              "y": 547,
+              "w": 39,
+              "h": 12
+            },
+            "value_rect_local_to_stat_card": {
+              "x": 213,
+              "y": 79,
+              "w": 39,
+              "h": 12
+            },
+            "color_hex": "#C9C9C9",
+            "color_rgb": [
+              201,
+              201,
+              201
+            ],
+            "dat_text_index": 21
+          },
+          "vit": {
+            "label_ptbr": "Vital.",
+            "column": "right",
+            "row": 4,
+            "value_rect_screen": {
+              "x": 588,
+              "y": 570,
+              "w": 39,
+              "h": 12
+            },
+            "value_rect_local_to_stat_card": {
+              "x": 213,
+              "y": 102,
+              "w": 39,
+              "h": 12
+            },
+            "color_hex": "#C9C9C9",
+            "color_rgb": [
+              201,
+              201,
+              201
+            ],
+            "dat_text_index": 22
+          },
+          "wis": {
+            "label_ptbr": "Espír.",
+            "column": "right",
+            "row": 5,
+            "value_rect_screen": {
+              "x": 588,
+              "y": 593,
+              "w": 39,
+              "h": 12
+            },
+            "value_rect_local_to_stat_card": {
+              "x": 213,
+              "y": 125,
+              "w": 39,
+              "h": 12
+            },
+            "color_hex": "#C9C9C9",
+            "color_rgb": [
+              201,
+              201,
+              201
+            ],
+            "dat_text_index": 23
+          },
+          "name": {
+            "label_ptbr": "Nome",
+            "column": "left",
+            "row": 0,
+            "value_rect_screen": {
+              "x": 430,
+              "y": 476,
+              "w": 101,
+              "h": 15
+            },
+            "value_rect_local_to_stat_card": {
+              "x": 55,
+              "y": 8,
+              "w": 101,
+              "h": 15
+            },
+            "color_hex": "#FFFFFF",
+            "color_rgb": [
+              255,
+              255,
+              255
+            ],
+            "dat_text_index": 24
+          },
+          "guild": {
+            "label_ptbr": "Guilda",
+            "column": "left",
+            "row": 6,
+            "value_rect_screen": {
+              "x": 430,
+              "y": 614,
+              "w": 197,
+              "h": 15
+            },
+            "value_rect_local_to_stat_card": {
+              "x": 55,
+              "y": 146,
+              "w": 197,
+              "h": 15
+            },
+            "color_hex": "#C9C9C9",
+            "color_rgb": [
+              201,
+              201,
+              201
+            ],
+            "dat_text_index": 25
+          }
+        }
+      },
+      {
+        "slot_index": 2,
+        "hit_rect": {
+          "x": 680,
+          "y": 112,
+          "w": 336,
+          "h": 548
+        },
+        "glass_rect": {
+          "x": 698,
+          "y": 125,
+          "w": 301,
+          "h": 524
+        },
+        "frame_rect": {
+          "x": 685,
+          "y": 115,
+          "w": 327,
+          "h": 544,
+          "asset": "charselect_slot_frame"
+        },
+        "stat_card_rect": {
+          "x": 711,
+          "y": 468,
+          "w": 275,
+          "h": 170,
+          "asset": "charselect_stat_card"
+        },
+        "exp_fill_rect": {
+          "x": 763,
+          "y": 592,
+          "w": 108,
+          "h": 14,
+          "asset": "charselect_exp_fill"
+        },
+        "empty_banner_rect": {
+          "x": 734,
+          "y": 270,
+          "w": 228,
+          "h": 48,
+          "asset": "charselect_empty_banner"
+        },
+        "stage_ring_rect": {
+          "x": 774,
+          "y": 382,
+          "w": 148,
+          "h": 36,
+          "asset": "charselect_stage_ring"
+        },
+        "character_feet_anchor": {
+          "x": 848,
+          "y": 400
+        },
+        "stat_fields": {
+          "class_name": {
+            "label_ptbr": "Classe",
+            "column": "left",
+            "row": 1,
+            "value_rect_screen": {
+              "x": 766,
+              "y": 499,
+              "w": 101,
+              "h": 15
+            },
+            "value_rect_local_to_stat_card": {
+              "x": 55,
+              "y": 31,
+              "w": 101,
+              "h": 15
+            },
+            "color_hex": "#C9C9C9",
+            "color_rgb": [
+              201,
+              201,
+              201
+            ],
+            "dat_text_index": 26
+          },
+          "level": {
+            "label_ptbr": "Nível",
+            "column": "left",
+            "row": 2,
+            "value_rect_screen": {
+              "x": 766,
+              "y": 524,
+              "w": 101,
+              "h": 12
+            },
+            "value_rect_local_to_stat_card": {
+              "x": 55,
+              "y": 56,
+              "w": 101,
+              "h": 12
+            },
+            "color_hex": "#C9C9C9",
+            "color_rgb": [
+              201,
+              201,
+              201
+            ],
+            "dat_text_index": 27
+          },
+          "exp": {
+            "label_ptbr": "EXP",
+            "column": "left",
+            "row": 5,
+            "value_rect_screen": {
+              "x": 766,
+              "y": 593,
+              "w": 101,
+              "h": 12
+            },
+            "value_rect_local_to_stat_card": {
+              "x": 55,
+              "y": 125,
+              "w": 101,
+              "h": 12
+            },
+            "color_hex": "#141414",
+            "color_rgb": [
+              20,
+              20,
+              20
+            ],
+            "dat_text_index": 28
+          },
+          "hp": {
+            "label_ptbr": "PV",
+            "column": "left",
+            "row": 3,
+            "value_rect_screen": {
+              "x": 766,
+              "y": 546,
+              "w": 101,
+              "h": 12
+            },
+            "value_rect_local_to_stat_card": {
+              "x": 55,
+              "y": 78,
+              "w": 101,
+              "h": 12
+            },
+            "color_hex": "#FF3C00",
+            "color_rgb": [
+              255,
+              60,
+              0
+            ],
+            "dat_text_index": 29
+          },
+          "mp": {
+            "label_ptbr": "PM",
+            "column": "left",
+            "row": 4,
+            "value_rect_screen": {
+              "x": 766,
+              "y": 570,
+              "w": 101,
+              "h": 12
+            },
+            "value_rect_local_to_stat_card": {
+              "x": 55,
+              "y": 102,
+              "w": 101,
+              "h": 12
+            },
+            "color_hex": "#0060FF",
+            "color_rgb": [
+              0,
+              96,
+              255
+            ],
+            "dat_text_index": 30
+          },
+          "str": {
+            "label_ptbr": "Força",
+            "column": "right",
+            "row": 0,
+            "value_rect_screen": {
+              "x": 924,
+              "y": 478,
+              "w": 39,
+              "h": 12
+            },
+            "value_rect_local_to_stat_card": {
+              "x": 213,
+              "y": 10,
+              "w": 39,
+              "h": 12
+            },
+            "color_hex": "#C9C9C9",
+            "color_rgb": [
+              201,
+              201,
+              201
+            ],
+            "dat_text_index": 31
+          },
+          "dex": {
+            "label_ptbr": "Agil.",
+            "column": "right",
+            "row": 1,
+            "value_rect_screen": {
+              "x": 924,
+              "y": 501,
+              "w": 39,
+              "h": 12
+            },
+            "value_rect_local_to_stat_card": {
+              "x": 213,
+              "y": 33,
+              "w": 39,
+              "h": 12
+            },
+            "color_hex": "#C9C9C9",
+            "color_rgb": [
+              201,
+              201,
+              201
+            ],
+            "dat_text_index": 32
+          },
+          "int": {
+            "label_ptbr": "Intel.",
+            "column": "right",
+            "row": 2,
+            "value_rect_screen": {
+              "x": 924,
+              "y": 524,
+              "w": 39,
+              "h": 12
+            },
+            "value_rect_local_to_stat_card": {
+              "x": 213,
+              "y": 56,
+              "w": 39,
+              "h": 12
+            },
+            "color_hex": "#C9C9C9",
+            "color_rgb": [
+              201,
+              201,
+              201
+            ],
+            "dat_text_index": 33
+          },
+          "luck": {
+            "label_ptbr": "Sorte",
+            "column": "right",
+            "row": 3,
+            "value_rect_screen": {
+              "x": 924,
+              "y": 547,
+              "w": 39,
+              "h": 12
+            },
+            "value_rect_local_to_stat_card": {
+              "x": 213,
+              "y": 79,
+              "w": 39,
+              "h": 12
+            },
+            "color_hex": "#C9C9C9",
+            "color_rgb": [
+              201,
+              201,
+              201
+            ],
+            "dat_text_index": 34
+          },
+          "vit": {
+            "label_ptbr": "Vital.",
+            "column": "right",
+            "row": 4,
+            "value_rect_screen": {
+              "x": 924,
+              "y": 570,
+              "w": 39,
+              "h": 12
+            },
+            "value_rect_local_to_stat_card": {
+              "x": 213,
+              "y": 102,
+              "w": 39,
+              "h": 12
+            },
+            "color_hex": "#C9C9C9",
+            "color_rgb": [
+              201,
+              201,
+              201
+            ],
+            "dat_text_index": 35
+          },
+          "wis": {
+            "label_ptbr": "Espír.",
+            "column": "right",
+            "row": 5,
+            "value_rect_screen": {
+              "x": 924,
+              "y": 593,
+              "w": 39,
+              "h": 12
+            },
+            "value_rect_local_to_stat_card": {
+              "x": 213,
+              "y": 125,
+              "w": 39,
+              "h": 12
+            },
+            "color_hex": "#C9C9C9",
+            "color_rgb": [
+              201,
+              201,
+              201
+            ],
+            "dat_text_index": 36
+          },
+          "name": {
+            "label_ptbr": "Nome",
+            "column": "left",
+            "row": 0,
+            "value_rect_screen": {
+              "x": 766,
+              "y": 476,
+              "w": 101,
+              "h": 15
+            },
+            "value_rect_local_to_stat_card": {
+              "x": 55,
+              "y": 8,
+              "w": 101,
+              "h": 15
+            },
+            "color_hex": "#FFFFFF",
+            "color_rgb": [
+              255,
+              255,
+              255
+            ],
+            "dat_text_index": 37
+          },
+          "guild": {
+            "label_ptbr": "Guilda",
+            "column": "left",
+            "row": 6,
+            "value_rect_screen": {
+              "x": 766,
+              "y": 614,
+              "w": 197,
+              "h": 15
+            },
+            "value_rect_local_to_stat_card": {
+              "x": 55,
+              "y": 146,
+              "w": 197,
+              "h": 15
+            },
+            "color_hex": "#C9C9C9",
+            "color_rgb": [
+              201,
+              201,
+              201
+            ],
+            "dat_text_index": 38
+          }
+        }
+      }
+    ],
+    "stat_card_local_geometry": {
+      "card_size": {
+        "w": 275,
+        "h": 170
+      },
+      "row_step_px": 23,
+      "pill_height_px": 18,
+      "left_pill_x": 50,
+      "left_pill_w": 112,
+      "right_pill_x": 208,
+      "right_pill_w": 50,
+      "guild_pill_x": 50,
+      "guild_pill_w": 208,
+      "exp_fill_local_rect": {
+        "x": 52,
+        "y": 124,
+        "w": 108,
+        "h": 14
+      },
+      "label_rects": {
+        "left_column": [
+          {
+            "field": "name",
+            "label_ptbr": "Nome",
+            "x": 5,
+            "y": 8,
+            "w": 43,
+            "h": 16
+          },
+          {
+            "field": "class_name",
+            "label_ptbr": "Classe",
+            "x": 5,
+            "y": 31,
+            "w": 43,
+            "h": 16
+          },
+          {
+            "field": "level",
+            "label_ptbr": "Nível",
+            "x": 5,
+            "y": 54,
+            "w": 43,
+            "h": 16
+          },
+          {
+            "field": "hp",
+            "label_ptbr": "PV",
+            "x": 5,
+            "y": 77,
+            "w": 43,
+            "h": 16
+          },
+          {
+            "field": "mp",
+            "label_ptbr": "PM",
+            "x": 5,
+            "y": 100,
+            "w": 43,
+            "h": 16
+          },
+          {
+            "field": "exp",
+            "label_ptbr": "EXP",
+            "x": 5,
+            "y": 123,
+            "w": 43,
+            "h": 16
+          },
+          {
+            "field": "guild",
+            "label_ptbr": "Guilda",
+            "x": 5,
+            "y": 146,
+            "w": 43,
+            "h": 16
+          }
+        ],
+        "right_column": [
+          {
+            "field": "str",
+            "label_ptbr": "Força",
+            "x": 165,
+            "y": 8,
+            "w": 41,
+            "h": 16
+          },
+          {
+            "field": "dex",
+            "label_ptbr": "Agil.",
+            "x": 165,
+            "y": 31,
+            "w": 41,
+            "h": 16
+          },
+          {
+            "field": "int",
+            "label_ptbr": "Intel.",
+            "x": 165,
+            "y": 54,
+            "w": 41,
+            "h": 16
+          },
+          {
+            "field": "luck",
+            "label_ptbr": "Sorte",
+            "x": 165,
+            "y": 77,
+            "w": 41,
+            "h": 16
+          },
+          {
+            "field": "vit",
+            "label_ptbr": "Vital.",
+            "x": 165,
+            "y": 100,
+            "w": 41,
+            "h": 16
+          },
+          {
+            "field": "wis",
+            "label_ptbr": "Espír.",
+            "x": 165,
+            "y": 123,
+            "w": 41,
+            "h": 16
+          }
+        ]
+      }
+    },
+    "button_dock": {
+      "x": 315,
+      "y": 661,
+      "w": 393,
+      "h": 68,
+      "asset": "channel_button_dock"
+    },
+    "dock_buttons": {
+      "delete": {
+        "x": 352,
+        "y": 673,
+        "w": 79,
+        "h": 44,
+        "src_135": {
+          "x": 474,
+          "y": 44
+        },
+        "label_ptbr": "Excluir",
+        "asset": "login_btn_yellow"
+      },
+      "create": {
+        "x": 432,
+        "y": 673,
+        "w": 79,
+        "h": 44,
+        "src_135": {
+          "x": 711,
+          "y": 44
+        },
+        "label_ptbr": "Criar",
+        "asset": "login_btn_yellow"
+      },
+      "back": {
+        "x": 512,
+        "y": 673,
+        "w": 79,
+        "h": 44,
+        "src_135": {
+          "x": 0,
+          "y": 88
+        },
+        "label_ptbr": "Voltar",
+        "asset": "login_btn_yellow"
+      },
+      "start": {
+        "x": 592,
+        "y": 673,
+        "w": 79,
+        "h": 44,
+        "src_135": {
+          "x": 237,
+          "y": 88
+        },
+        "label_ptbr": "Iniciar Jogo",
+        "asset": "login_btn_yellow"
+      }
+    },
+    "status_toast": {
+      "x": 212,
+      "y": 636,
+      "w": 600,
+      "h": 22
+    },
+    "footer_bar": {
+      "x": 0,
+      "y": 749,
+      "w": 1024,
+      "h": 19
+    }
+  },
+  "authentic_us2010_text_colors": {
+    "stat_field_label": {
+      "hex": "#BBBBBB",
+      "outline_hex": "#222222",
+      "note": "Sampled from 1_UIsource_134 stat card labels"
+    },
+    "val_name": {
+      "hex": "#FFFFFF",
+      "outline_hex": "#111111",
+      "note": "Exact 1_CharacterSelect.dat T[11] RGB(255,255,255)"
+    },
+    "val_class": {
+      "hex": "#C9C9C9",
+      "outline_hex": "#111111",
+      "note": "Exact 1_CharacterSelect.dat T[0] RGB(201,201,201)"
+    },
+    "val_level": {
+      "hex": "#C9C9C9",
+      "outline_hex": "#111111",
+      "note": "Exact 1_CharacterSelect.dat T[1] RGB(201,201,201)"
+    },
+    "val_hp": {
+      "hex": "#FF3C00",
+      "outline_hex": "#1A0600",
+      "note": "Exact 1_CharacterSelect.dat T[3] RGB(255,60,0)"
+    },
+    "val_mp": {
+      "hex": "#0060FF",
+      "outline_hex": "#001030",
+      "note": "Exact 1_CharacterSelect.dat T[4] RGB(0,96,255)"
+    },
+    "val_exp": {
+      "hex": "#141414",
+      "outline_hex": "#E0E0E0",
+      "note": "Exact 1_CharacterSelect.dat T[2] RGB(20,20,20) on silver/gold EXP bar"
+    },
+    "val_guild": {
+      "hex": "#C9C9C9",
+      "outline_hex": "#111111",
+      "note": "Exact 1_CharacterSelect.dat T[12] RGB(201,201,201)"
+    },
+    "val_attrs": {
+      "hex": "#C9C9C9",
+      "outline_hex": "#111111",
+      "note": "Exact 1_CharacterSelect.dat T[5..10] Str/Dex/Int/Luck/Vit/Wis RGB(201,201,201)"
+    },
+    "empty_banner_normal": {
+      "hex": "#FFFFFF",
+      "outline_hex": "#102848",
+      "note": "PT-BR 'Criar Personagem' on icy blue banner"
+    },
+    "empty_banner_hover": {
+      "hex": "#5E1800",
+      "outline_hex": "#FFF2A8",
+      "note": "PT-BR 'Criar Personagem' on golden hover banner"
+    },
+    "dock_button_text": {
+      "hex": "#7A1F00",
+      "outline_hex": "#FFE670",
+      "note": "Matches login_btn_yellow classic warm brown-red label"
+    },
+    "top_status_pill_text": {
+      "hex": "#FFFFFF",
+      "outline_hex": "#111111",
+      "note": "Matches channel_header_pill title"
+    },
+    "footer_copyright": {
+      "hex": "#FFCC00",
+      "outline_hex": "#111111",
+      "note": "Matches #111111 bottom bar"
+    }
+  },
+  "ptbr_copy": {
+    "screen_title": "Seleção de Personagem",
+    "empty_slot_cta": "Criar Personagem",
+    "empty_field_placeholder": "",
+    "guild_none": "—",
+    "stat_labels": {
+      "name": "Nome",
+      "class_name": "Classe",
+      "level": "Nível",
+      "hp": "PV",
+      "mp": "PM",
+      "exp": "EXP",
+      "guild": "Guilda",
+      "str": "Força",
+      "dex": "Agil.",
+      "int": "Intel.",
+      "luck": "Sorte",
+      "vit": "Vital.",
+      "wis": "Espír."
+    },
+    "buttons": {
+      "delete": "Excluir",
+      "create": "Criar",
+      "back": "Voltar",
+      "start": "Iniciar Jogo"
+    },
+    "delete_modal": {
+      "title": "Excluir Personagem",
+      "prompt_fmt": "Deseja realmente excluir '%s' (Nv.%d)? Esta ação não pode ser desfeita.",
+      "confirm": "Excluir",
+      "cancel": "Cancelar"
+    },
+    "status_prompts": {
+      "select_or_create": "Selecione um personagem ou clique em 'Criar' em um slot vazio.",
+      "slot_empty_fmt": "Slot %d disponível. Clique duas vezes ou pressione 'Criar'.",
+      "slot_selected_fmt": "%s — %s Nv.%d (Mapa %d). Clique duas vezes ou pressione 'Iniciar Jogo'.",
+      "entering_fmt": "Entrando em Wonder World com %s...",
+      "deleting": "Excluindo personagem...",
+      "deleted_fmt": "Personagem %s excluído com sucesso.",
+      "all_full": "Todos os 3 slots de personagem estão ocupados."
+    }
+  },
+  "protocol_mapping": {
+    "list_message": "char.list",
+    "select_request": "char.select",
+    "select_response": "char.selected",
+    "delete_request": "char.delete",
+    "delete_response": "char.deleted",
+    "max_slots": 3,
+    "character_summary_fields": {
+      "slot": "Maps directly to slots[0..2] (0=left, 1=center, 2=right)",
+      "name": "stat_fields.name (#FFFFFF)",
+      "class_id": "Used with GameState.get_class_name_ptbr(class_id) and character tint/paper-doll",
+      "class_name": "stat_fields.class_name (#C9C9C9, PT-BR: Espadachim / Mago / Ladino / Batedor)",
+      "gender": "1=Masculino, 2=Feminino (controls paper-doll avatar appearance)",
+      "level": "stat_fields.level (#C9C9C9)",
+      "hp": "stat_fields.hp (#FF3C00; display '%d' matching US 2010 or '%d/%d' if max_hp differs)",
+      "max_hp": "Used with hp in stat_fields.hp",
+      "mp": "stat_fields.mp (#0060FF; display '%d' matching US 2010 or '%d/%d')",
+      "max_mp": "Used with mp in stat_fields.mp",
+      "exp": "Computes percentage int(round(100.0 * exp / max(1, max_exp))) -> '%d %%' (#141414) + clips charselect_exp_fill width",
+      "max_exp": "Denominator for EXP percentage & golden fill bar width",
+      "guild_name": "Optional field (defaults to '' / '—' when not in a guild) -> stat_fields.guild (#C9C9C9)",
+      "stats.str": "stat_fields.str (#C9C9C9)",
+      "stats.dex": "stat_fields.dex (#C9C9C9)",
+      "stats.int": "stat_fields.int (#C9C9C9)",
+      "stats.luck": "stat_fields.luck (#C9C9C9)",
+      "stats.vit": "stat_fields.vit (#C9C9C9)",
+      "stats.wis": "stat_fields.wis (#C9C9C9)",
+      "equipped": "Paper-doll visual preview layers anchored at character_feet_anchor",
+      "appearance": "hair_id, face_id, shirt_id, bottom_id for live animated character preview"
+    }
+  },
+  "raw_dat_parsed": {
+    "1_CharacterSelect_dat": {
+      "source_file": "arquivos/clients/wk-us-2010-01/value/1_CharacterSelect.dat",
+      "size_bytes": 1372,
+      "header": {
+        "id": 1338,
+        "unk1": 0,
+        "origin": [
+          0,
+          0
+        ],
+        "viewport": [
+          1024,
+          768
+        ],
+        "record_count": 8,
+        "text_record_count": 39,
+        "pad": [
+          0,
+          39,
+          0
+        ]
+      },
+      "records": [
+        {
+          "index": 0,
+          "src": {
+            "x": 0,
+            "y": 0
+          },
+          "flags": 0,
+          "dst": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0
+          },
+          "hit": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0
+          }
+        },
+        {
+          "index": 1,
+          "src": {
+            "x": 474,
+            "y": 44
+          },
+          "flags": 0,
+          "dst": {
+            "x": 352,
+            "y": 673,
+            "w": 79,
+            "h": 44
+          },
+          "hit": {
+            "x": 352,
+            "y": 673,
+            "w": 79,
+            "h": 44
+          }
+        },
+        {
+          "index": 2,
+          "src": {
+            "x": 711,
+            "y": 44
+          },
+          "flags": 0,
+          "dst": {
+            "x": 432,
+            "y": 673,
+            "w": 79,
+            "h": 44
+          },
+          "hit": {
+            "x": 432,
+            "y": 673,
+            "w": 79,
+            "h": 44
+          }
+        },
+        {
+          "index": 3,
+          "src": {
+            "x": 0,
+            "y": 88
+          },
+          "flags": 0,
+          "dst": {
+            "x": 512,
+            "y": 673,
+            "w": 79,
+            "h": 44
+          },
+          "hit": {
+            "x": 512,
+            "y": 673,
+            "w": 79,
+            "h": 44
+          }
+        },
+        {
+          "index": 4,
+          "src": {
+            "x": 237,
+            "y": 88
+          },
+          "flags": 0,
+          "dst": {
+            "x": 592,
+            "y": 673,
+            "w": 79,
+            "h": 44
+          },
+          "hit": {
+            "x": 592,
+            "y": 673,
+            "w": 79,
+            "h": 44
+          }
+        },
+        {
+          "index": 5,
+          "src": {
+            "x": 0,
+            "y": 0
+          },
+          "flags": 0,
+          "dst": {
+            "x": 0,
+            "y": 0,
+            "w": 1,
+            "h": 1
+          },
+          "hit": {
+            "x": 8,
+            "y": 112,
+            "w": 336,
+            "h": 548
+          }
+        },
+        {
+          "index": 6,
+          "src": {
+            "x": 0,
+            "y": 0
+          },
+          "flags": 0,
+          "dst": {
+            "x": 0,
+            "y": 0,
+            "w": 1,
+            "h": 1
+          },
+          "hit": {
+            "x": 344,
+            "y": 112,
+            "w": 336,
+            "h": 548
+          }
+        },
+        {
+          "index": 7,
+          "src": {
+            "x": 0,
+            "y": 0
+          },
+          "flags": 0,
+          "dst": {
+            "x": 0,
+            "y": 0,
+            "w": 1,
+            "h": 1
+          },
+          "hit": {
+            "x": 680,
+            "y": 112,
+            "w": 336,
+            "h": 548
+          }
+        }
+      ],
+      "text_records": [
+        {
+          "index": 0,
+          "align": 1,
+          "style": 0,
+          "color_rgb": [
+            201,
+            201,
+            201
+          ],
+          "color_hex": "#C9C9C9",
+          "rect": {
+            "x": 94,
+            "y": 499,
+            "w": 101,
+            "h": 15
+          }
+        },
+        {
+          "index": 1,
+          "align": 1,
+          "style": 0,
+          "color_rgb": [
+            201,
+            201,
+            201
+          ],
+          "color_hex": "#C9C9C9",
+          "rect": {
+            "x": 94,
+            "y": 524,
+            "w": 101,
+            "h": 12
+          }
+        },
+        {
+          "index": 2,
+          "align": 1,
+          "style": 0,
+          "color_rgb": [
+            20,
+            20,
+            20
+          ],
+          "color_hex": "#141414",
+          "rect": {
+            "x": 94,
+            "y": 593,
+            "w": 101,
+            "h": 12
+          }
+        },
+        {
+          "index": 3,
+          "align": 1,
+          "style": 0,
+          "color_rgb": [
+            255,
+            60,
+            0
+          ],
+          "color_hex": "#FF3C00",
+          "rect": {
+            "x": 94,
+            "y": 546,
+            "w": 101,
+            "h": 12
+          }
+        },
+        {
+          "index": 4,
+          "align": 1,
+          "style": 0,
+          "color_rgb": [
+            0,
+            96,
+            255
+          ],
+          "color_hex": "#0060FF",
+          "rect": {
+            "x": 94,
+            "y": 570,
+            "w": 101,
+            "h": 12
+          }
+        },
+        {
+          "index": 5,
+          "align": 1,
+          "style": 0,
+          "color_rgb": [
+            201,
+            201,
+            201
+          ],
+          "color_hex": "#C9C9C9",
+          "rect": {
+            "x": 252,
+            "y": 478,
+            "w": 39,
+            "h": 12
+          }
+        },
+        {
+          "index": 6,
+          "align": 1,
+          "style": 0,
+          "color_rgb": [
+            201,
+            201,
+            201
+          ],
+          "color_hex": "#C9C9C9",
+          "rect": {
+            "x": 252,
+            "y": 501,
+            "w": 39,
+            "h": 12
+          }
+        },
+        {
+          "index": 7,
+          "align": 1,
+          "style": 0,
+          "color_rgb": [
+            201,
+            201,
+            201
+          ],
+          "color_hex": "#C9C9C9",
+          "rect": {
+            "x": 252,
+            "y": 524,
+            "w": 39,
+            "h": 12
+          }
+        },
+        {
+          "index": 8,
+          "align": 1,
+          "style": 0,
+          "color_rgb": [
+            201,
+            201,
+            201
+          ],
+          "color_hex": "#C9C9C9",
+          "rect": {
+            "x": 252,
+            "y": 547,
+            "w": 39,
+            "h": 12
+          }
+        },
+        {
+          "index": 9,
+          "align": 1,
+          "style": 0,
+          "color_rgb": [
+            201,
+            201,
+            201
+          ],
+          "color_hex": "#C9C9C9",
+          "rect": {
+            "x": 252,
+            "y": 570,
+            "w": 39,
+            "h": 12
+          }
+        },
+        {
+          "index": 10,
+          "align": 1,
+          "style": 0,
+          "color_rgb": [
+            201,
+            201,
+            201
+          ],
+          "color_hex": "#C9C9C9",
+          "rect": {
+            "x": 252,
+            "y": 593,
+            "w": 39,
+            "h": 12
+          }
+        },
+        {
+          "index": 11,
+          "align": 1,
+          "style": 0,
+          "color_rgb": [
+            255,
+            255,
+            255
+          ],
+          "color_hex": "#FFFFFF",
+          "rect": {
+            "x": 94,
+            "y": 476,
+            "w": 101,
+            "h": 15
+          }
+        },
+        {
+          "index": 12,
+          "align": 1,
+          "style": 0,
+          "color_rgb": [
+            201,
+            201,
+            201
+          ],
+          "color_hex": "#C9C9C9",
+          "rect": {
+            "x": 94,
+            "y": 614,
+            "w": 197,
+            "h": 15
+          }
+        },
+        {
+          "index": 13,
+          "align": 1,
+          "style": 0,
+          "color_rgb": [
+            201,
+            201,
+            201
+          ],
+          "color_hex": "#C9C9C9",
+          "rect": {
+            "x": 430,
+            "y": 499,
+            "w": 101,
+            "h": 15
+          }
+        },
+        {
+          "index": 14,
+          "align": 1,
+          "style": 0,
+          "color_rgb": [
+            201,
+            201,
+            201
+          ],
+          "color_hex": "#C9C9C9",
+          "rect": {
+            "x": 430,
+            "y": 524,
+            "w": 101,
+            "h": 12
+          }
+        },
+        {
+          "index": 15,
+          "align": 1,
+          "style": 0,
+          "color_rgb": [
+            20,
+            20,
+            20
+          ],
+          "color_hex": "#141414",
+          "rect": {
+            "x": 430,
+            "y": 593,
+            "w": 101,
+            "h": 12
+          }
+        },
+        {
+          "index": 16,
+          "align": 1,
+          "style": 0,
+          "color_rgb": [
+            255,
+            60,
+            0
+          ],
+          "color_hex": "#FF3C00",
+          "rect": {
+            "x": 430,
+            "y": 546,
+            "w": 101,
+            "h": 12
+          }
+        },
+        {
+          "index": 17,
+          "align": 1,
+          "style": 0,
+          "color_rgb": [
+            0,
+            96,
+            255
+          ],
+          "color_hex": "#0060FF",
+          "rect": {
+            "x": 430,
+            "y": 570,
+            "w": 101,
+            "h": 12
+          }
+        },
+        {
+          "index": 18,
+          "align": 1,
+          "style": 0,
+          "color_rgb": [
+            201,
+            201,
+            201
+          ],
+          "color_hex": "#C9C9C9",
+          "rect": {
+            "x": 588,
+            "y": 478,
+            "w": 39,
+            "h": 12
+          }
+        },
+        {
+          "index": 19,
+          "align": 1,
+          "style": 0,
+          "color_rgb": [
+            201,
+            201,
+            201
+          ],
+          "color_hex": "#C9C9C9",
+          "rect": {
+            "x": 588,
+            "y": 501,
+            "w": 39,
+            "h": 12
+          }
+        },
+        {
+          "index": 20,
+          "align": 1,
+          "style": 0,
+          "color_rgb": [
+            201,
+            201,
+            201
+          ],
+          "color_hex": "#C9C9C9",
+          "rect": {
+            "x": 588,
+            "y": 524,
+            "w": 39,
+            "h": 12
+          }
+        },
+        {
+          "index": 21,
+          "align": 1,
+          "style": 0,
+          "color_rgb": [
+            201,
+            201,
+            201
+          ],
+          "color_hex": "#C9C9C9",
+          "rect": {
+            "x": 588,
+            "y": 547,
+            "w": 39,
+            "h": 12
+          }
+        },
+        {
+          "index": 22,
+          "align": 1,
+          "style": 0,
+          "color_rgb": [
+            201,
+            201,
+            201
+          ],
+          "color_hex": "#C9C9C9",
+          "rect": {
+            "x": 588,
+            "y": 570,
+            "w": 39,
+            "h": 12
+          }
+        },
+        {
+          "index": 23,
+          "align": 1,
+          "style": 0,
+          "color_rgb": [
+            201,
+            201,
+            201
+          ],
+          "color_hex": "#C9C9C9",
+          "rect": {
+            "x": 588,
+            "y": 593,
+            "w": 39,
+            "h": 12
+          }
+        },
+        {
+          "index": 24,
+          "align": 1,
+          "style": 0,
+          "color_rgb": [
+            255,
+            255,
+            255
+          ],
+          "color_hex": "#FFFFFF",
+          "rect": {
+            "x": 430,
+            "y": 476,
+            "w": 101,
+            "h": 15
+          }
+        },
+        {
+          "index": 25,
+          "align": 1,
+          "style": 0,
+          "color_rgb": [
+            201,
+            201,
+            201
+          ],
+          "color_hex": "#C9C9C9",
+          "rect": {
+            "x": 430,
+            "y": 614,
+            "w": 197,
+            "h": 15
+          }
+        },
+        {
+          "index": 26,
+          "align": 1,
+          "style": 0,
+          "color_rgb": [
+            201,
+            201,
+            201
+          ],
+          "color_hex": "#C9C9C9",
+          "rect": {
+            "x": 766,
+            "y": 499,
+            "w": 101,
+            "h": 15
+          }
+        },
+        {
+          "index": 27,
+          "align": 1,
+          "style": 0,
+          "color_rgb": [
+            201,
+            201,
+            201
+          ],
+          "color_hex": "#C9C9C9",
+          "rect": {
+            "x": 766,
+            "y": 524,
+            "w": 101,
+            "h": 12
+          }
+        },
+        {
+          "index": 28,
+          "align": 1,
+          "style": 0,
+          "color_rgb": [
+            20,
+            20,
+            20
+          ],
+          "color_hex": "#141414",
+          "rect": {
+            "x": 766,
+            "y": 593,
+            "w": 101,
+            "h": 12
+          }
+        },
+        {
+          "index": 29,
+          "align": 1,
+          "style": 0,
+          "color_rgb": [
+            255,
+            60,
+            0
+          ],
+          "color_hex": "#FF3C00",
+          "rect": {
+            "x": 766,
+            "y": 546,
+            "w": 101,
+            "h": 12
+          }
+        },
+        {
+          "index": 30,
+          "align": 1,
+          "style": 0,
+          "color_rgb": [
+            0,
+            96,
+            255
+          ],
+          "color_hex": "#0060FF",
+          "rect": {
+            "x": 766,
+            "y": 570,
+            "w": 101,
+            "h": 12
+          }
+        },
+        {
+          "index": 31,
+          "align": 1,
+          "style": 0,
+          "color_rgb": [
+            201,
+            201,
+            201
+          ],
+          "color_hex": "#C9C9C9",
+          "rect": {
+            "x": 924,
+            "y": 478,
+            "w": 39,
+            "h": 12
+          }
+        },
+        {
+          "index": 32,
+          "align": 1,
+          "style": 0,
+          "color_rgb": [
+            201,
+            201,
+            201
+          ],
+          "color_hex": "#C9C9C9",
+          "rect": {
+            "x": 924,
+            "y": 501,
+            "w": 39,
+            "h": 12
+          }
+        },
+        {
+          "index": 33,
+          "align": 1,
+          "style": 0,
+          "color_rgb": [
+            201,
+            201,
+            201
+          ],
+          "color_hex": "#C9C9C9",
+          "rect": {
+            "x": 924,
+            "y": 524,
+            "w": 39,
+            "h": 12
+          }
+        },
+        {
+          "index": 34,
+          "align": 1,
+          "style": 0,
+          "color_rgb": [
+            201,
+            201,
+            201
+          ],
+          "color_hex": "#C9C9C9",
+          "rect": {
+            "x": 924,
+            "y": 547,
+            "w": 39,
+            "h": 12
+          }
+        },
+        {
+          "index": 35,
+          "align": 1,
+          "style": 0,
+          "color_rgb": [
+            201,
+            201,
+            201
+          ],
+          "color_hex": "#C9C9C9",
+          "rect": {
+            "x": 924,
+            "y": 570,
+            "w": 39,
+            "h": 12
+          }
+        },
+        {
+          "index": 36,
+          "align": 1,
+          "style": 0,
+          "color_rgb": [
+            201,
+            201,
+            201
+          ],
+          "color_hex": "#C9C9C9",
+          "rect": {
+            "x": 924,
+            "y": 593,
+            "w": 39,
+            "h": 12
+          }
+        },
+        {
+          "index": 37,
+          "align": 1,
+          "style": 0,
+          "color_rgb": [
+            255,
+            255,
+            255
+          ],
+          "color_hex": "#FFFFFF",
+          "rect": {
+            "x": 766,
+            "y": 476,
+            "w": 101,
+            "h": 15
+          }
+        },
+        {
+          "index": 38,
+          "align": 1,
+          "style": 0,
+          "color_rgb": [
+            201,
+            201,
+            201
+          ],
+          "color_hex": "#C9C9C9",
+          "rect": {
+            "x": 766,
+            "y": 614,
+            "w": 197,
+            "h": 15
+          }
+        }
+      ]
+    },
+    "1_CharacterDel_0_dat": {
+      "source_file": "arquivos/clients/wk-us-2010-01/value/1_CharacterDel_0.dat",
+      "size_bytes": 144,
+      "header": {
+        "id": 471,
+        "unk1": 0,
+        "origin": [
+          0,
+          0
+        ],
+        "viewport": [
+          237,
+          164
+        ],
+        "record_count": 4,
+        "text_record_count": 1,
+        "pad": [
+          0,
+          1,
+          0
+        ]
+      },
+      "records": [
+        {
+          "index": 0,
+          "src": {
+            "x": 0,
+            "y": 0
+          },
+          "flags": 0,
+          "dst": {
+            "x": 0,
+            "y": 0,
+            "w": 237,
+            "h": 164
+          },
+          "hit": {
+            "x": 0,
+            "y": 0,
+            "w": 237,
+            "h": 164
+          }
+        },
+        {
+          "index": 1,
+          "src": {
+            "x": 237,
+            "y": 57
+          },
+          "flags": 0,
+          "dst": {
+            "x": 206,
+            "y": 6,
+            "w": 22,
+            "h": 22
+          },
+          "hit": {
+            "x": 206,
+            "y": 6,
+            "w": 22,
+            "h": 22
+          }
+        },
+        {
+          "index": 2,
+          "src": {
+            "x": 0,
+            "y": 218
+          },
+          "flags": 0,
+          "dst": {
+            "x": 128,
+            "y": 119,
+            "w": 85,
+            "h": 19
+          },
+          "hit": {
+            "x": 128,
+            "y": 119,
+            "w": 85,
+            "h": 19
+          }
+        },
+        {
+          "index": 3,
+          "src": {
+            "x": 0,
+            "y": 351
+          },
+          "flags": 0,
+          "dst": {
+            "x": 24,
+            "y": 119,
+            "w": 85,
+            "h": 19
+          },
+          "hit": {
+            "x": 24,
+            "y": 119,
+            "w": 85,
+            "h": 19
+          }
+        }
+      ],
+      "text_records": [
+        {
+          "index": 0,
+          "align": 1,
+          "style": 0,
+          "color_rgb": [
+            245,
+            245,
+            245
+          ],
+          "color_hex": "#F5F5F5",
+          "rect": {
+            "x": 14,
+            "y": 75,
+            "w": 209,
+            "h": 15
+          }
+        }
+      ]
+    }
+  }
+}

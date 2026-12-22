@@ -1,0 +1,98 @@
+goos: linux
+goarch: amd64
+pkg: wonder-world/server/internal/data
+cpu: AMD Ryzen 9 9950X3D 16-Core Processor          
+BenchmarkCalculateDerivedStats_FullGear-32    	 5544644	       216.2 ns/op	       0 B/op	       0 allocs/op
+BenchmarkCalculateDerivedStats_FullGear-32    	 5509376	       216.1 ns/op	       0 B/op	       0 allocs/op
+BenchmarkCalculateDerivedStats_FullGear-32    	 5477938	       216.3 ns/op	       0 B/op	       0 allocs/op
+BenchmarkCalculateDerivedStats_FullGear-32    	 5558066	       216.1 ns/op	       0 B/op	       0 allocs/op
+BenchmarkCalculateDerivedStats_FullGear-32    	 5537590	       216.0 ns/op	       0 B/op	       0 allocs/op
+BenchmarkCatalogLookups-32                    	10639470	       114.2 ns/op	       5 B/op	       0 allocs/op
+BenchmarkCatalogLookups-32                    	10498953	       114.1 ns/op	       5 B/op	       0 allocs/op
+BenchmarkCatalogLookups-32                    	10627936	       113.5 ns/op	       5 B/op	       0 allocs/op
+BenchmarkCatalogLookups-32                    	10507663	       113.5 ns/op	       5 B/op	       0 allocs/op
+BenchmarkCatalogLookups-32                    	10526521	       114.7 ns/op	       5 B/op	       0 allocs/op
+BenchmarkRollEnchant-32                       	120539035	         9.987 ns/op	       0 B/op	       0 allocs/op
+BenchmarkRollEnchant-32                       	121166712	         9.887 ns/op	       0 B/op	       0 allocs/op
+BenchmarkRollEnchant-32                       	121333731	         9.985 ns/op	       0 B/op	       0 allocs/op
+BenchmarkRollEnchant-32                       	121833556	         9.933 ns/op	       0 B/op	       0 allocs/op
+BenchmarkRollEnchant-32                       	120247756	         9.984 ns/op	       0 B/op	       0 allocs/op
+BenchmarkDataLoadWarm-32                      	    1412	    845287 ns/op	  256299 B/op	     591 allocs/op
+BenchmarkDataLoadWarm-32                      	    1452	    851246 ns/op	  256302 B/op	     591 allocs/op
+BenchmarkDataLoadWarm-32                      	    1380	    844838 ns/op	  256308 B/op	     591 allocs/op
+BenchmarkDataLoadWarm-32                      	    1432	    852666 ns/op	  256305 B/op	     591 allocs/op
+BenchmarkDataLoadWarm-32                      	    1396	    852358 ns/op	  256350 B/op	     591 allocs/op
+PASS
+ok  	wonder-world/server/internal/data	31.329s
+goos: linux
+goarch: amd64
+pkg: wonder-world/server/internal/store
+cpu: AMD Ryzen 9 9950X3D 16-Core Processor          
+BenchmarkStoreSaveCharacterProgress-32       	    3717	    317966 ns/op	   26908 B/op	     412 allocs/op
+BenchmarkStoreSaveCharacterProgress-32       	    3562	    321290 ns/op	   26845 B/op	     412 allocs/op
+BenchmarkStoreSaveCharacterProgress-32       	    3637	    316678 ns/op	   26842 B/op	     412 allocs/op
+BenchmarkStoreSaveCharacterProgress-32       	    3746	    318575 ns/op	   26840 B/op	     412 allocs/op
+BenchmarkStoreSaveCharacterProgress-32       	    3514	    317993 ns/op	   26843 B/op	     412 allocs/op
+BenchmarkStoreCommitTrade-32                 	   19710	     61852 ns/op	    5202 B/op	     128 allocs/op
+BenchmarkStoreCommitTrade-32                 	   19290	     61922 ns/op	    5201 B/op	     128 allocs/op
+BenchmarkStoreCommitTrade-32                 	   19146	     62815 ns/op	    5201 B/op	     128 allocs/op
+BenchmarkStoreCommitTrade-32                 	   19777	     60188 ns/op	    5202 B/op	     128 allocs/op
+BenchmarkStoreCommitTrade-32                 	   19941	     62072 ns/op	    5202 B/op	     128 allocs/op
+BenchmarkStoreGetCharacter-32                	   17899	     67242 ns/op	   18304 B/op	     376 allocs/op
+BenchmarkStoreGetCharacter-32                	   17757	     66314 ns/op	   18304 B/op	     376 allocs/op
+BenchmarkStoreGetCharacter-32                	   17857	     66737 ns/op	   18304 B/op	     376 allocs/op
+BenchmarkStoreGetCharacter-32                	   17740	     66724 ns/op	   18304 B/op	     376 allocs/op
+BenchmarkStoreGetCharacter-32                	   17864	     67421 ns/op	   18304 B/op	     376 allocs/op
+BenchmarkStoreConcurrentReadsAndWrites-32    	   10000	    133578 ns/op	   22795 B/op	     400 allocs/op
+BenchmarkStoreConcurrentReadsAndWrites-32    	   10000	    131453 ns/op	   22793 B/op	     400 allocs/op
+BenchmarkStoreConcurrentReadsAndWrites-32    	   10000	    131186 ns/op	   22795 B/op	     400 allocs/op
+BenchmarkStoreConcurrentReadsAndWrites-32    	   10000	    127700 ns/op	   22794 B/op	     400 allocs/op
+BenchmarkStoreConcurrentReadsAndWrites-32    	   10000	    130120 ns/op	   22794 B/op	     400 allocs/op
+PASS
+ok  	wonder-world/server/internal/store	33.678s
+goos: linux
+goarch: amd64
+pkg: wonder-world/server/internal/world
+cpu: AMD Ryzen 9 9950X3D 16-Core Processor          
+BenchmarkMapRoomTick_20Players_40Mobs_20Drops-32    	  620259	      1854 ns/op	     160 B/op	       2 allocs/op
+BenchmarkMapRoomTick_20Players_40Mobs_20Drops-32    	  574532	      1843 ns/op	     160 B/op	       2 allocs/op
+BenchmarkMapRoomTick_20Players_40Mobs_20Drops-32    	  640468	      1927 ns/op	     160 B/op	       2 allocs/op
+BenchmarkMapRoomTick_20Players_40Mobs_20Drops-32    	  657360	      1879 ns/op	     160 B/op	       2 allocs/op
+BenchmarkMapRoomTick_20Players_40Mobs_20Drops-32    	  626881	      1986 ns/op	     160 B/op	       2 allocs/op
+BenchmarkMapRoomTick_100Players_100Mobs-32          	  205083	      5546 ns/op	     160 B/op	       2 allocs/op
+BenchmarkMapRoomTick_100Players_100Mobs-32          	  215608	      5703 ns/op	     160 B/op	       2 allocs/op
+BenchmarkMapRoomTick_100Players_100Mobs-32          	  189520	      5899 ns/op	     160 B/op	       2 allocs/op
+BenchmarkMapRoomTick_100Players_100Mobs-32          	  199987	      5814 ns/op	     160 B/op	       2 allocs/op
+BenchmarkMapRoomTick_100Players_100Mobs-32          	  197756	      5826 ns/op	     160 B/op	       2 allocs/op
+BenchmarkMapRoomBroadcastFanout_50Players/Move-32   	   32854	     37771 ns/op	   14417 B/op	     150 allocs/op
+BenchmarkMapRoomBroadcastFanout_50Players/Move-32   	   31622	     38101 ns/op	   14416 B/op	     150 allocs/op
+BenchmarkMapRoomBroadcastFanout_50Players/Move-32   	   31951	     39435 ns/op	   14417 B/op	     150 allocs/op
+BenchmarkMapRoomBroadcastFanout_50Players/Move-32   	   31858	     38067 ns/op	   14417 B/op	     150 allocs/op
+BenchmarkMapRoomBroadcastFanout_50Players/Move-32   	   32419	     37754 ns/op	   14416 B/op	     150 allocs/op
+BenchmarkMapRoomBroadcastFanout_50Players/Attack-32 	   43933	     27408 ns/op	   11228 B/op	     150 allocs/op
+BenchmarkMapRoomBroadcastFanout_50Players/Attack-32 	   43560	     27705 ns/op	   11229 B/op	     150 allocs/op
+BenchmarkMapRoomBroadcastFanout_50Players/Attack-32 	   43550	     28746 ns/op	   11229 B/op	     150 allocs/op
+BenchmarkMapRoomBroadcastFanout_50Players/Attack-32 	   43206	     27683 ns/op	   11228 B/op	     150 allocs/op
+BenchmarkMapRoomBroadcastFanout_50Players/Attack-32 	   42628	     27942 ns/op	   11229 B/op	     150 allocs/op
+BenchmarkMapRoomBroadcastFanout_50Players/Chat-32   	   33255	     35450 ns/op	   16227 B/op	     153 allocs/op
+BenchmarkMapRoomBroadcastFanout_50Players/Chat-32   	   33474	     35717 ns/op	   16227 B/op	     153 allocs/op
+BenchmarkMapRoomBroadcastFanout_50Players/Chat-32   	   33700	     35244 ns/op	   16227 B/op	     153 allocs/op
+BenchmarkMapRoomBroadcastFanout_50Players/Chat-32   	   33800	     35457 ns/op	   16226 B/op	     153 allocs/op
+BenchmarkMapRoomBroadcastFanout_50Players/Chat-32   	   34032	     35710 ns/op	   16227 B/op	     153 allocs/op
+BenchmarkDispatchPlayerMove_50Players-32            	   29617	     40671 ns/op	   14721 B/op	     156 allocs/op
+BenchmarkDispatchPlayerMove_50Players-32            	   29617	     40044 ns/op	   14721 B/op	     156 allocs/op
+BenchmarkDispatchPlayerMove_50Players-32            	   29569	     40558 ns/op	   14721 B/op	     156 allocs/op
+BenchmarkDispatchPlayerMove_50Players-32            	   29719	     40602 ns/op	   14721 B/op	     156 allocs/op
+BenchmarkDispatchPlayerMove_50Players-32            	   30369	     41049 ns/op	   14721 B/op	     156 allocs/op
+BenchmarkBuildSnapshot_50Players_50Mobs-32          	    8179	    142069 ns/op	   80362 B/op	     131 allocs/op
+BenchmarkBuildSnapshot_50Players_50Mobs-32          	    7698	    141765 ns/op	   80325 B/op	     131 allocs/op
+BenchmarkBuildSnapshot_50Players_50Mobs-32          	    8438	    143594 ns/op	   80321 B/op	     131 allocs/op
+BenchmarkBuildSnapshot_50Players_50Mobs-32          	    8372	    142617 ns/op	   80385 B/op	     131 allocs/op
+BenchmarkBuildSnapshot_50Players_50Mobs-32          	    8409	    142537 ns/op	   80442 B/op	     131 allocs/op
+BenchmarkPartyExpSplit_4Players-32                  	    1648	    689938 ns/op	   77666 B/op	     868 allocs/op
+BenchmarkPartyExpSplit_4Players-32                  	    1674	    692927 ns/op	   77529 B/op	     867 allocs/op
+BenchmarkPartyExpSplit_4Players-32                  	    1688	    699549 ns/op	   77625 B/op	     868 allocs/op
+BenchmarkPartyExpSplit_4Players-32                  	    1690	    689493 ns/op	   77582 B/op	     867 allocs/op
+BenchmarkPartyExpSplit_4Players-32                  	    1674	    691138 ns/op	   77579 B/op	     867 allocs/op
+PASS
+ok  	wonder-world/server/internal/world	57.860s

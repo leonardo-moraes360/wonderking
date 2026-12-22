@@ -1,0 +1,17 @@
+[remap]
+
+importer="font_data_bmfont"
+type="FontFile"
+uid="uid://but7kga66yir3"
+path="res://.godot/imported/font_dmg_enemy.fnt-5a5261320db4e816eb0f07e62d006c77.fontdata"
+
+[deps]
+
+source_file="res://assets/fonts/bitmap/font_dmg_enemy.fnt"
+dest_files=["res://.godot/imported/font_dmg_enemy.fnt-5a5261320db4e816eb0f07e62d006c77.fontdata"]
+
+[params]
+
+fallbacks=[]
+compress=true
+scaling_mode=2

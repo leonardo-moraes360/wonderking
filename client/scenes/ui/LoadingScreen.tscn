@@ -1,0 +1,439 @@
+[gd_scene load_steps=16 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/loading_screen.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://assets/ui/loading/kit/loading_elgaill_bg_1024x768.png" id="2_bg"]
+[ext_resource type="Texture2D" path="res://assets/ui/loading/kit/loading_tip_card.png" id="3_tip_card"]
+[ext_resource type="Texture2D" path="res://assets/ui/loading/kit/loading_bar_frame.png" id="4_bar_frame"]
+[ext_resource type="Texture2D" path="res://assets/ui/loading/kit/loading_bar_fill.png" id="5_bar_fill"]
+[ext_resource type="SpriteFrames" path="res://assets/ui/loading/kit/loading_ship_anim.tres" id="6_ship_frames"]
+[ext_resource type="Texture2D" path="res://assets/ui/channel/kit/channel_header_pill.png" id="7_header_pill"]
+[ext_resource type="Texture2D" path="res://assets/ui/login/kit/login_popup_dialog.png" id="8_popup"]
+[ext_resource type="Texture2D" path="res://assets/ui/login/kit/login_btn_yellow_normal.png" id="9_yel_normal"]
+[ext_resource type="Texture2D" path="res://assets/ui/login/kit/login_btn_yellow_hover.png" id="10_yel_hover"]
+[ext_resource type="Texture2D" path="res://assets/ui/login/kit/login_btn_yellow_pressed.png" id="11_yel_pressed"]
+[ext_resource type="FontFile" path="res://assets/fonts/ui/NotoSansDisplay-Bold.ttf" id="12_font_display"]
+[ext_resource type="FontFile" path="res://assets/fonts/ui/NotoSans-Bold.ttf" id="13_font_bold"]
+[ext_resource type="FontFile" path="res://assets/fonts/ui/NotoSans-Regular.ttf" id="14_font_regular"]
+
+[node name="LoadingScreen" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_script")
+
+[node name="MapBackground" type="TextureRect" parent="."]
+texture_filter = 2
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("2_bg")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="MapRouteLayer" type="Control" parent="."]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="MapLandmarksLayer" type="Control" parent="."]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="TopBannerLabel" type="Label" parent="."]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 24.0
+offset_top = 4.0
+offset_right = 1000.0
+offset_bottom = 28.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(1, 0.894118, 0.596078, 1)
+theme_override_colors/font_outline_color = Color(0.164706, 0.0470588, 0, 0.96)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.72)
+theme_override_constants/outline_size = 3
+theme_override_constants/shadow_offset_x = 0
+theme_override_constants/shadow_offset_y = 1
+theme_override_fonts/font = ExtResource("12_font_display")
+theme_override_font_sizes/font_size = 15
+text = "Ilha de Elgale — Mapa de Navegação"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ControlsCard" type="Control" parent="."]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 750.0
+offset_top = 40.0
+offset_right = 1014.0
+offset_bottom = 286.0
+mouse_filter = 2
+
+[node name="ControlsCardFrame" type="NinePatchRect" parent="ControlsCard"]
+self_modulate = Color(1, 1, 1, 0.94)
+texture_filter = 2
+layout_mode = 1
+anchors_preset = 0
+anchor_right = 2.0
+anchor_bottom = 2.0
+scale = Vector2(0.5, 0.5)
+mouse_filter = 2
+texture = ExtResource("3_tip_card")
+patch_margin_left = 56
+patch_margin_top = 56
+patch_margin_right = 56
+patch_margin_bottom = 56
+
+[node name="ControlsHeaderPill" type="Control" parent="ControlsCard"]
+layout_mode = 0
+offset_left = 14.0
+offset_top = 14.0
+offset_right = 250.0
+offset_bottom = 40.0
+mouse_filter = 2
+
+[node name="HeaderPillFrame" type="NinePatchRect" parent="ControlsCard/ControlsHeaderPill"]
+texture_filter = 2
+layout_mode = 1
+anchors_preset = 0
+anchor_right = 2.0
+anchor_bottom = 2.0
+scale = Vector2(0.5, 0.5)
+mouse_filter = 2
+texture = ExtResource("7_header_pill")
+patch_margin_left = 28
+patch_margin_top = 12
+patch_margin_right = 28
+patch_margin_bottom = 12
+
+[node name="ControlsTitleLabel" type="Label" parent="ControlsCard/ControlsHeaderPill"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -1.0
+offset_bottom = -1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(1, 0.886275, 0.415686, 1)
+theme_override_colors/font_outline_color = Color(0.0941176, 0.0627451, 0.0470588, 0.98)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.8)
+theme_override_constants/outline_size = 2
+theme_override_constants/shadow_offset_x = 0
+theme_override_constants/shadow_offset_y = 1
+theme_override_fonts/font = ExtResource("13_font_bold")
+theme_override_font_sizes/font_size = 11
+text = "Guia Rápido de Controles"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ControlsRowsVBox" type="VBoxContainer" parent="ControlsCard"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 16.0
+offset_top = 47.0
+offset_right = 248.0
+offset_bottom = 228.0
+mouse_filter = 2
+theme_override_constants/separation = 5
+
+[node name="BottomLoadingDock" type="Control" parent="."]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 40.0
+offset_top = 614.0
+offset_right = 984.0
+offset_bottom = 730.0
+mouse_filter = 2
+
+[node name="DockFrame" type="NinePatchRect" parent="BottomLoadingDock"]
+self_modulate = Color(1, 1, 1, 0.95)
+texture_filter = 2
+layout_mode = 1
+anchors_preset = 0
+anchor_right = 2.0
+anchor_bottom = 2.0
+scale = Vector2(0.5, 0.5)
+mouse_filter = 2
+texture = ExtResource("3_tip_card")
+patch_margin_left = 56
+patch_margin_top = 56
+patch_margin_right = 56
+patch_margin_bottom = 56
+
+[node name="ProgressBarContainer" type="Control" parent="BottomLoadingDock"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 38.0
+offset_top = 15.0
+offset_right = 906.0
+offset_bottom = 47.0
+mouse_filter = 2
+
+[node name="ProgressBarFrame" type="NinePatchRect" parent="BottomLoadingDock/ProgressBarContainer"]
+texture_filter = 2
+layout_mode = 1
+anchors_preset = 0
+anchor_right = 2.0
+anchor_bottom = 2.0
+scale = Vector2(0.5, 0.5)
+mouse_filter = 2
+texture = ExtResource("4_bar_frame")
+patch_margin_left = 48
+patch_margin_top = 20
+patch_margin_right = 48
+patch_margin_bottom = 20
+
+[node name="ProgressFillClip" type="Control" parent="BottomLoadingDock/ProgressBarContainer"]
+unique_name_in_owner = true
+clip_contents = true
+layout_mode = 0
+offset_left = 8.0
+offset_top = 7.0
+offset_right = 94.0
+offset_bottom = 25.0
+mouse_filter = 2
+
+[node name="ProgressFillHolder" type="Control" parent="BottomLoadingDock/ProgressBarContainer/ProgressFillClip"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_right = 86.0
+offset_bottom = 18.0
+mouse_filter = 2
+
+[node name="ProgressBarFill" type="NinePatchRect" parent="BottomLoadingDock/ProgressBarContainer/ProgressFillClip/ProgressFillHolder"]
+texture_filter = 2
+layout_mode = 1
+anchors_preset = 0
+anchor_right = 2.0
+anchor_bottom = 2.0
+scale = Vector2(0.5, 0.5)
+mouse_filter = 2
+texture = ExtResource("5_bar_fill")
+patch_margin_left = 24
+patch_margin_top = 8
+patch_margin_right = 24
+patch_margin_bottom = 8
+
+[node name="PercentLabel" type="Label" parent="BottomLoadingDock/ProgressBarContainer"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -1.0
+offset_bottom = -1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0.290196, 0.0941176, 0, 0.98)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.8)
+theme_override_constants/outline_size = 3
+theme_override_constants/shadow_offset_x = 0
+theme_override_constants/shadow_offset_y = 1
+theme_override_fonts/font = ExtResource("13_font_bold")
+theme_override_font_sizes/font_size = 12
+text = "10%"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="StatusLabel" type="Label" parent="BottomLoadingDock"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 24.0
+offset_top = 51.0
+offset_right = 920.0
+offset_bottom = 73.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(1, 0.909804, 0.486275, 1)
+theme_override_colors/font_outline_color = Color(0.101961, 0.0627451, 0.0392157, 0.98)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.85)
+theme_override_constants/outline_size = 3
+theme_override_constants/shadow_offset_x = 0
+theme_override_constants/shadow_offset_y = 1
+theme_override_fonts/font = ExtResource("13_font_bold")
+theme_override_font_sizes/font_size = 14
+text = "Carregando Ilha de Elgale... 10%"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="TipLabel" type="Label" parent="BottomLoadingDock"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 28.0
+offset_top = 74.0
+offset_right = 916.0
+offset_bottom = 98.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.862745, 0.933333, 1, 1)
+theme_override_colors/font_outline_color = Color(0.0705882, 0.0862745, 0.117647, 0.96)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.78)
+theme_override_constants/outline_size = 2
+theme_override_constants/shadow_offset_x = 0
+theme_override_constants/shadow_offset_y = 1
+theme_override_fonts/font = ExtResource("14_font_regular")
+theme_override_font_sizes/font_size = 11
+text = "Dica: Pressione [↑] ou [Espaço] duas vezes seguidas para fazer o Pulo Duplo e alcançar plataformas altas."
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+
+[node name="ShipAnim" type="AnimatedSprite2D" parent="."]
+unique_name_in_owner = true
+texture_filter = 2
+position = Vector2(170, 598)
+scale = Vector2(0.5, 0.5)
+sprite_frames = ExtResource("6_ship_frames")
+animation = &"sail"
+autoplay = "sail"
+
+[node name="FooterLabel" type="Label" parent="."]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 24.0
+offset_top = 742.0
+offset_right = 1000.0
+offset_bottom = 764.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.933333, 0.847059, 0.65098, 0.94)
+theme_override_colors/font_outline_color = Color(0.164706, 0.0470588, 0, 0.96)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.75)
+theme_override_constants/outline_size = 2
+theme_override_constants/shadow_offset_x = 0
+theme_override_constants/shadow_offset_y = 1
+theme_override_fonts/font = ExtResource("13_font_bold")
+theme_override_font_sizes/font_size = 11
+text = "Wonder King Online — Reconstrução Clássica (PT-BR)"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ErrorPopupOverlay" type="ColorRect" parent="."]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.02, 0.02, 0.04, 0.58)
+
+[node name="ErrorCenter" type="CenterContainer" parent="ErrorPopupOverlay"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ErrorDialog" type="Control" parent="ErrorPopupOverlay/ErrorCenter"]
+custom_minimum_size = Vector2(396, 218)
+layout_mode = 2
+
+[node name="ErrorDialogFrame" type="NinePatchRect" parent="ErrorPopupOverlay/ErrorCenter/ErrorDialog"]
+texture_filter = 2
+layout_mode = 1
+anchors_preset = 0
+anchor_right = 2.0
+anchor_bottom = 2.0
+scale = Vector2(0.5, 0.5)
+mouse_filter = 2
+texture = ExtResource("8_popup")
+patch_margin_left = 56
+patch_margin_top = 112
+patch_margin_right = 72
+patch_margin_bottom = 56
+
+[node name="ErrorTitleLabel" type="Label" parent="ErrorPopupOverlay/ErrorCenter/ErrorDialog"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 28.0
+offset_top = 3.0
+offset_right = -28.0
+offset_bottom = 28.0
+grow_horizontal = 2
+mouse_filter = 2
+theme_type_variation = &"PanelHeader"
+theme_override_colors/font_color = Color(1, 0.980392, 0.901961, 1)
+theme_override_font_sizes/font_size = 13
+text = "Aviso de Conexão"
+vertical_alignment = 1
+
+[node name="ErrorMessageLabel" type="Label" parent="ErrorPopupOverlay/ErrorCenter/ErrorDialog"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 30.0
+offset_top = 58.0
+offset_right = -30.0
+offset_bottom = -74.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.941176, 0.937255, 0.909804, 1)
+theme_override_colors/font_outline_color = Color(0.0705882, 0.0470588, 0.0313726, 0.94)
+theme_override_constants/outline_size = 2
+theme_override_fonts/font = ExtResource("13_font_bold")
+theme_override_font_sizes/font_size = 12
+text = "Sem conexão com o servidor."
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+
+[node name="BackButton" type="TextureButton" parent="ErrorPopupOverlay/ErrorCenter/ErrorDialog"]
+unique_name_in_owner = true
+texture_filter = 2
+layout_mode = 0
+offset_left = 104.0
+offset_top = 152.0
+offset_right = 292.0
+offset_bottom = 196.0
+focus_mode = 0
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("9_yel_normal")
+texture_pressed = ExtResource("11_yel_pressed")
+texture_hover = ExtResource("10_yel_hover")
+texture_disabled = ExtResource("11_yel_pressed")
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="BackButtonLabel" type="Label" parent="ErrorPopupOverlay/ErrorCenter/ErrorDialog/BackButton"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -1.0
+offset_bottom = -1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_type_variation = &"LoginYellowBtnLabel"
+theme_override_font_sizes/font_size = 12
+text = "Voltar aos Personagens"
+horizontal_alignment = 1
+vertical_alignment = 1

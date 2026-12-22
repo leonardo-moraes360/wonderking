@@ -1,0 +1,17 @@
+[remap]
+
+importer="font_data_bmfont"
+type="FontFile"
+uid="uid://y874q2ajr4mr"
+path="res://.godot/imported/font_hud_stat_white.fnt-b487f0ab993af110c8877114de202117.fontdata"
+
+[deps]
+
+source_file="res://assets/fonts/bitmap/font_hud_stat_white.fnt"
+dest_files=["res://.godot/imported/font_hud_stat_white.fnt-b487f0ab993af110c8877114de202117.fontdata"]
+
+[params]
+
+fallbacks=[]
+compress=true
+scaling_mode=2

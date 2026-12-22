@@ -1,0 +1,17 @@
+[remap]
+
+importer="font_data_bmfont"
+type="FontFile"
+uid="uid://bc2txl5ssocnj"
+path="res://.godot/imported/font_hud_small_green.fnt-d8d5d0e6a177002f28f46138eaa0c967.fontdata"
+
+[deps]
+
+source_file="res://assets/fonts/bitmap/font_hud_small_green.fnt"
+dest_files=["res://.godot/imported/font_hud_small_green.fnt-d8d5d0e6a177002f28f46138eaa0c967.fontdata"]
+
+[params]
+
+fallbacks=[]
+compress=true
+scaling_mode=2

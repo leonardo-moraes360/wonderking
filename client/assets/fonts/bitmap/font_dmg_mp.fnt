@@ -1,0 +1,15 @@
+info face="WK Damage MP Blue" size=32 bold=0 italic=0 charset="" unicode=1 stretchH=100 smooth=0 aa=0 padding=0,0,0,0 spacing=1,1 outline=0
+common lineHeight=32 base=32 scaleW=236 scaleH=34 pages=1 packed=0 alphaChnl=0 redChnl=4 greenChnl=4 blueChnl=4
+page id=0 file="font_dmg_mp.png"
+chars count=11
+char id=32   x=0    y=0    width=0   height=0   xoffset=0   yoffset=0   xadvance=12  page=0  chnl=15
+char id=48   x=2    y=7    width=26  height=26  xoffset=0   yoffset=6   xadvance=26  page=0  chnl=15
+char id=49   x=30   y=1    width=16  height=32  xoffset=0   yoffset=0   xadvance=16  page=0  chnl=15
+char id=50   x=48   y=1    width=19  height=32  xoffset=0   yoffset=0   xadvance=19  page=0  chnl=15
+char id=51   x=69   y=1    width=19  height=32  xoffset=0   yoffset=0   xadvance=19  page=0  chnl=15
+char id=52   x=90   y=1    width=23  height=32  xoffset=0   yoffset=0   xadvance=23  page=0  chnl=15
+char id=53   x=115  y=1    width=19  height=32  xoffset=0   yoffset=0   xadvance=19  page=0  chnl=15
+char id=54   x=136  y=1    width=24  height=32  xoffset=0   yoffset=0   xadvance=24  page=0  chnl=15
+char id=55   x=162  y=1    width=22  height=32  xoffset=0   yoffset=0   xadvance=22  page=0  chnl=15
+char id=56   x=186  y=1    width=23  height=32  xoffset=0   yoffset=0   xadvance=23  page=0  chnl=15
+char id=57   x=211  y=1    width=23  height=32  xoffset=0   yoffset=0   xadvance=23  page=0  chnl=15

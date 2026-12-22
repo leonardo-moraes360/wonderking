@@ -1,0 +1,17 @@
+[remap]
+
+importer="font_data_bmfont"
+type="FontFile"
+uid="uid://cjgr4i1ixh3w5"
+path="res://.godot/imported/font_reward_exp.fnt-f35a22c8d152cd7058a237d74d7b500b.fontdata"
+
+[deps]
+
+source_file="res://assets/fonts/bitmap/font_reward_exp.fnt"
+dest_files=["res://.godot/imported/font_reward_exp.fnt-f35a22c8d152cd7058a237d74d7b500b.fontdata"]
+
+[params]
+
+fallbacks=[]
+compress=true
+scaling_mode=2

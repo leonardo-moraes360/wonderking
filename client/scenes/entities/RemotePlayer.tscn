@@ -1,0 +1,23 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/entities/remote_player.gd" id="1_script"]
+[ext_resource type="PackedScene" path="res://scenes/entities/PaperDollAvatar.tscn" id="2_paperdoll"]
+
+[node name="RemotePlayer" type="Node2D"]
+z_index = 7
+script = ExtResource("1_script")
+
+[node name="PaperDollAvatar" parent="." instance=ExtResource("2_paperdoll")]
+unique_name_in_owner = true
+
+[node name="NameLabel" type="Label" parent="."]
+unique_name_in_owner = true
+offset_left = -70.0
+offset_top = 4.0
+offset_right = 70.0
+offset_bottom = 24.0
+theme_override_colors/font_color = Color(0.76, 0.95, 1, 1)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 11
+text = "Jogador"
+horizontal_alignment = 1

@@ -1,0 +1,453 @@
+[gd_scene load_steps=16 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/character_slots_screen.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://assets/ui/login/kit/login_bg_clean_1024x768.png" id="2_bg"]
+[ext_resource type="Texture2D" path="res://assets/ui/login/kit/login_logo_wk.png" id="3_logo"]
+[ext_resource type="Texture2D" path="res://assets/ui/channel/kit/channel_header_pill.png" id="4_header_pill"]
+[ext_resource type="Texture2D" path="res://assets/ui/channel/kit/channel_button_dock.png" id="5_dock"]
+[ext_resource type="Texture2D" path="res://assets/ui/login/kit/login_btn_yellow_normal.png" id="6_yel_normal"]
+[ext_resource type="Texture2D" path="res://assets/ui/login/kit/login_btn_yellow_hover.png" id="7_yel_hover"]
+[ext_resource type="Texture2D" path="res://assets/ui/login/kit/login_btn_yellow_pressed.png" id="8_yel_pressed"]
+[ext_resource type="Texture2D" path="res://assets/ui/login/kit/login_popup_dialog.png" id="9_popup"]
+[ext_resource type="Texture2D" path="res://assets/ui/login/kit/login_btn_close_normal.png" id="10_close_normal"]
+[ext_resource type="Texture2D" path="res://assets/ui/login/kit/login_btn_close_hover.png" id="11_close_hover"]
+[ext_resource type="Texture2D" path="res://assets/ui/login/kit/login_btn_close_pressed.png" id="12_close_pressed"]
+[ext_resource type="FontFile" path="res://assets/fonts/ui/NotoSans-Bold.ttf" id="13_font_bold"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_footer_audio"]
+content_margin_left = 4.0
+content_margin_top = 0.0
+content_margin_right = 4.0
+content_margin_bottom = 0.0
+
+[node name="CharacterSlotsScreen" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_script")
+
+[node name="Background" type="TextureRect" parent="."]
+texture_filter = 2
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_bg")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Logo" type="Sprite2D" parent="."]
+unique_name_in_owner = true
+modulate = Color(0.75, 0.88, 1, 0.55)
+texture_filter = 4
+position = Vector2(512.5, 102)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("3_logo")
+
+[node name="TopStatusPill" type="Control" parent="."]
+layout_mode = 0
+offset_left = 16.0
+offset_top = 14.0
+offset_right = 336.0
+offset_bottom = 40.0
+mouse_filter = 2
+
+[node name="PillFrame" type="NinePatchRect" parent="TopStatusPill"]
+texture_filter = 2
+layout_mode = 1
+anchors_preset = 0
+anchor_right = 2.0
+anchor_bottom = 2.0
+scale = Vector2(0.5, 0.5)
+mouse_filter = 2
+texture = ExtResource("4_header_pill")
+patch_margin_left = 28
+patch_margin_top = 12
+patch_margin_right = 28
+patch_margin_bottom = 12
+
+[node name="HeaderLabel" type="Label" parent="TopStatusPill"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 14.0
+offset_top = -1.0
+offset_right = -14.0
+offset_bottom = -1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0.0666667, 0.0666667, 0.0666667, 0.96)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.8)
+theme_override_constants/outline_size = 2
+theme_override_constants/shadow_offset_x = 0
+theme_override_constants/shadow_offset_y = 1
+theme_override_fonts/font = ExtResource("13_font_bold")
+theme_override_font_sizes/font_size = 11
+text = "Windus • CH.A-01 • dummy"
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+text_overrun_behavior = 3
+
+[node name="SlotsLayer" type="Control" parent="."]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="ButtonDock" type="Control" parent="."]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 315.0
+offset_top = 661.0
+offset_right = 708.0
+offset_bottom = 729.0
+
+[node name="DockFrame" type="TextureRect" parent="ButtonDock"]
+texture_filter = 2
+layout_mode = 0
+offset_right = 393.0
+offset_bottom = 68.0
+mouse_filter = 2
+texture = ExtResource("5_dock")
+expand_mode = 1
+stretch_mode = 0
+
+[node name="DeleteButton" type="TextureButton" parent="ButtonDock"]
+unique_name_in_owner = true
+texture_filter = 2
+layout_mode = 0
+offset_left = 37.0
+offset_top = 12.0
+offset_right = 116.0
+offset_bottom = 56.0
+tooltip_text = "Excluir personagem selecionado (Del)"
+focus_mode = 0
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("6_yel_normal")
+texture_pressed = ExtResource("8_yel_pressed")
+texture_hover = ExtResource("7_yel_hover")
+texture_disabled = ExtResource("8_yel_pressed")
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="Label" type="Label" parent="ButtonDock/DeleteButton"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -1.0
+offset_bottom = -1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_type_variation = &"LoginYellowBtnLabel"
+text = "Excluir"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="CreateButton" type="TextureButton" parent="ButtonDock"]
+unique_name_in_owner = true
+texture_filter = 2
+layout_mode = 0
+offset_left = 117.0
+offset_top = 12.0
+offset_right = 196.0
+offset_bottom = 56.0
+tooltip_text = "Criar um novo personagem"
+focus_mode = 0
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("6_yel_normal")
+texture_pressed = ExtResource("8_yel_pressed")
+texture_hover = ExtResource("7_yel_hover")
+texture_disabled = ExtResource("8_yel_pressed")
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="Label" type="Label" parent="ButtonDock/CreateButton"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -1.0
+offset_bottom = -1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_type_variation = &"LoginYellowBtnLabel"
+text = "Criar"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="BackButton" type="TextureButton" parent="ButtonDock"]
+unique_name_in_owner = true
+texture_filter = 2
+layout_mode = 0
+offset_left = 197.0
+offset_top = 12.0
+offset_right = 276.0
+offset_bottom = 56.0
+tooltip_text = "Voltar à seleção de servidor e canal (Esc)"
+focus_mode = 0
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("6_yel_normal")
+texture_pressed = ExtResource("8_yel_pressed")
+texture_hover = ExtResource("7_yel_hover")
+texture_disabled = ExtResource("8_yel_pressed")
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="Label" type="Label" parent="ButtonDock/BackButton"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -1.0
+offset_bottom = -1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_type_variation = &"LoginYellowBtnLabel"
+text = "Voltar"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="StartButton" type="TextureButton" parent="ButtonDock"]
+unique_name_in_owner = true
+texture_filter = 2
+layout_mode = 0
+offset_left = 277.0
+offset_top = 12.0
+offset_right = 356.0
+offset_bottom = 56.0
+tooltip_text = "Iniciar aventura com o personagem selecionado (Enter)"
+focus_mode = 0
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("6_yel_normal")
+texture_pressed = ExtResource("8_yel_pressed")
+texture_hover = ExtResource("7_yel_hover")
+texture_disabled = ExtResource("8_yel_pressed")
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="StartButtonLabel" type="Label" parent="ButtonDock/StartButton"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -1.0
+offset_bottom = -1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_type_variation = &"LoginYellowBtnLabel"
+text = "Iniciar
+Jogo"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="FooterBar" type="Control" parent="."]
+layout_mode = 0
+offset_top = 749.0
+offset_right = 1024.0
+offset_bottom = 768.0
+mouse_filter = 2
+
+[node name="FooterBg" type="ColorRect" parent="FooterBar"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.0666667, 0.0666667, 0.0666667, 0.88)
+
+[node name="CopyrightLabel" type="Label" parent="FooterBar"]
+layout_mode = 0
+offset_left = 14.0
+offset_top = 1.0
+offset_right = 456.0
+offset_bottom = 18.0
+theme_type_variation = &"FooterStatus"
+theme_override_font_sizes/font_size = 10
+text = "WONDER WORLD — SELEÇÃO DE PERSONAGEM (PT-BR)"
+vertical_alignment = 1
+
+[node name="StatusRow" type="HBoxContainer" parent="FooterBar"]
+layout_mode = 0
+offset_left = 462.0
+offset_top = 1.0
+offset_right = 1010.0
+offset_bottom = 18.0
+theme_override_constants/separation = 6
+alignment = 2
+
+[node name="StatusDotHolder" type="CenterContainer" parent="FooterBar/StatusRow"]
+layout_mode = 2
+
+[node name="StatusDot" type="ColorRect" parent="FooterBar/StatusRow/StatusDotHolder"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(7, 7)
+layout_mode = 2
+color = Color(0.36, 0.88, 0.48, 1)
+
+[node name="StatusLabel" type="Label" parent="FooterBar/StatusRow"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"FooterStatus"
+theme_override_colors/font_color = Color(0.831373, 0.823529, 0.784314, 0.96)
+theme_override_font_sizes/font_size = 10
+text = "Selecione um personagem ou crie um novo"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="AudioDivider" type="Label" parent="FooterBar/StatusRow"]
+layout_mode = 2
+theme_type_variation = &"FooterStatus"
+theme_override_colors/font_color = Color(0.55, 0.57, 0.64, 0.65)
+theme_override_font_sizes/font_size = 10
+text = "|"
+vertical_alignment = 1
+
+[node name="SoundToggleButton" type="Button" parent="FooterBar/StatusRow"]
+unique_name_in_owner = true
+layout_mode = 2
+tooltip_text = "Alternar áudio e música (tecla M)"
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(1, 0.86, 0.38, 0.96)
+theme_override_colors/font_hover_color = Color(1, 0.96, 0.72, 1)
+theme_override_colors/font_pressed_color = Color(0.95, 0.72, 0.22, 1)
+theme_override_colors/font_outline_color = Color(0.0705882, 0.0470588, 0.0313726, 0.95)
+theme_override_constants/outline_size = 1
+theme_override_fonts/font = ExtResource("13_font_bold")
+theme_override_font_sizes/font_size = 10
+theme_override_styles/normal = SubResource("StyleBoxEmpty_footer_audio")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_footer_audio")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_footer_audio")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_footer_audio")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_footer_audio")
+text = "Som: ON"
+flat = true
+
+[node name="ModalOverlay" type="ColorRect" parent="."]
+unique_name_in_owner = true
+visible = false
+z_index = 100
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.02, 0.02, 0.04, 0.58)
+
+[node name="ModalCenter" type="CenterContainer" parent="ModalOverlay"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ModalDialog" type="Control" parent="ModalOverlay/ModalCenter"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(406, 218)
+layout_mode = 2
+
+[node name="ModalFrame" type="NinePatchRect" parent="ModalOverlay/ModalCenter/ModalDialog"]
+texture_filter = 2
+layout_mode = 1
+anchors_preset = 0
+anchor_right = 2.0
+anchor_bottom = 2.0
+scale = Vector2(0.5, 0.5)
+mouse_filter = 2
+texture = ExtResource("9_popup")
+patch_margin_left = 56
+patch_margin_top = 112
+patch_margin_right = 72
+patch_margin_bottom = 56
+
+[node name="ModalTitleLabel" type="Label" parent="ModalOverlay/ModalCenter/ModalDialog"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 28.0
+offset_top = 3.0
+offset_right = -38.0
+offset_bottom = 28.0
+grow_horizontal = 2
+theme_type_variation = &"PanelHeader"
+theme_override_colors/font_color = Color(1, 0.980392, 0.901961, 1)
+theme_override_font_sizes/font_size = 13
+text = "Excluir Personagem"
+vertical_alignment = 1
+
+[node name="ModalCloseButton" type="TextureButton" parent="ModalOverlay/ModalCenter/ModalDialog"]
+unique_name_in_owner = true
+texture_filter = 2
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -29.0
+offset_top = 5.0
+offset_right = -8.0
+offset_bottom = 26.0
+grow_horizontal = 0
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("10_close_normal")
+texture_pressed = ExtResource("12_close_pressed")
+texture_hover = ExtResource("11_close_hover")
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="ModalBodyMargin" type="MarginContainer" parent="ModalOverlay/ModalCenter/ModalDialog"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 30
+theme_override_constants/margin_top = 54
+theme_override_constants/margin_right = 30
+theme_override_constants/margin_bottom = 22
+
+[node name="ModalVBox" type="VBoxContainer" parent="ModalOverlay/ModalCenter/ModalDialog/ModalBodyMargin"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="ModalBodyLabel" type="RichTextLabel" parent="ModalOverlay/ModalCenter/ModalDialog/ModalBodyMargin/ModalVBox"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_colors/default_color = Color(0.941176, 0.937255, 0.909804, 1)
+theme_override_font_sizes/normal_font_size = 12
+theme_override_font_sizes/bold_font_size = 12
+bbcode_enabled = true
+text = ""
+fit_content = true
+
+[node name="ModalButtonsRow" type="HBoxContainer" parent="ModalOverlay/ModalCenter/ModalDialog/ModalBodyMargin/ModalVBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 12
+alignment = 1

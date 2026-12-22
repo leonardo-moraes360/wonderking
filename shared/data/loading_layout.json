@@ -1,0 +1,641 @@
+{
+  "schema_version": 1,
+  "screen": "LoadingScreen",
+  "phase": 4,
+  "viewport": {
+    "width": 1024,
+    "height": 768
+  },
+  "sources": {
+    "elgaill_map_and_ship": "render/extracted-2010/0_Loading_0_x_ARGB1555.png",
+    "controls_card_and_keycap_ivory": "render/extracted-2010/1_UIsource_193_ARGB1555.png",
+    "keycap_accent_blue": "render/extracted-2010/0_Loading_1_x_ARGB1555.png",
+    "progress_bar_and_fill": "render/extracted-2010/1_uisource_196_ARGB1555.png",
+    "sea_route_reference_kr": "render/extracted-kr-2026/0_Loading_0_x_ARGB1555.png"
+  },
+  "discovery_audit": {
+    "background_cleaning": {
+      "size": [
+        1024,
+        768
+      ],
+      "removed_english_labels": {
+        "HELLEN": 2820,
+        "DARK VILLAGE": 5700,
+        "Dasbernstien": 1818,
+        "Castle": 922,
+        "FRANCIS": 3164,
+        "Francis Dock": 2772,
+        "ELGAILL": 2480,
+        "ISLAND": 2365,
+        "Elgaill Dock": 2410
+      }
+    },
+    "ship_mirror_audit": {
+      "left_ship_box": [
+        0,
+        768,
+        87,
+        850
+      ],
+      "right_ship_box": [
+        87,
+        768,
+        174,
+        850
+      ],
+      "mirror_diff_px": 0,
+      "total_px": 7134,
+      "is_exact_mirror": true,
+      "bug_fixed": "Legacy loading_ship_anim.png paired left-facing and right-facing mirrors so the ship snapped backward/forward; new 3-frame bobbing animation faces consistently RIGHT (Godot flip_h when sailing left)."
+    },
+    "legacy_assets_retired": [
+      "loading_dialog_overlay.png (was 1_UIsource_149 Community/Friend panel with baked English 'My Friend / Party / Guild / LOADING...')",
+      "loading_splash_controls.png (1_UIsource_193 full screen with baked English 'Game Control / Jump / Attack / Open Bag' & NDOORS 2009 copyright)",
+      "loading_splash_welcome.png (1_UIsource_190 pink splash with baked English copyright)",
+      "loading_elgaill_map.png (800x600 crop of 0_Loading_0 with baked English + Korean '다스번슈타인성' text)"
+    ],
+    "reusable_existing_2x_hd_assets": {
+      "login_popup_dialog": {
+        "path": "res://assets/ui/login/kit/login_popup_dialog.png",
+        "usage": "Modal disconnect/error popup overlay (hidden during normal load)"
+      },
+      "login_btn_yellow": {
+        "path": "res://assets/ui/login/kit/login_btn_yellow_{normal,hover,pressed}.png",
+        "usage": "'Voltar aos Personagens' fallback button inside error popup"
+      },
+      "channel_header_pill": {
+        "path": "res://assets/ui/channel/kit/channel_header_pill.png",
+        "usage": "Top title capsule inside Quick Controls Card ('Guia Rápido de Controles')"
+      }
+    }
+  },
+  "placements": {
+    "background": {
+      "x": 0,
+      "y": 0,
+      "w": 1024,
+      "h": 768,
+      "asset": "loading_elgaill_bg_1024x768"
+    },
+    "top_cinema_bar": {
+      "x": 0,
+      "y": 0,
+      "w": 1024,
+      "h": 32,
+      "bg_hex": "#521800",
+      "title_rect": {
+        "x": 24,
+        "y": 4,
+        "w": 976,
+        "h": 24
+      }
+    },
+    "bottom_cinema_bar": {
+      "x": 0,
+      "y": 738,
+      "w": 1024,
+      "h": 30,
+      "bg_hex": "#521800",
+      "footer_rect": {
+        "x": 24,
+        "y": 742,
+        "w": 976,
+        "h": 22
+      }
+    },
+    "map_landmarks_ptbr": [
+      {
+        "id": "hellen",
+        "label_ptbr": "Hellen",
+        "x": 116,
+        "y": 156,
+        "style": "region"
+      },
+      {
+        "id": "dark_village",
+        "label_ptbr": "Vila Sombria",
+        "x": 422,
+        "y": 245,
+        "style": "region"
+      },
+      {
+        "id": "dasbernstien_castle",
+        "label_ptbr": "Castelo Dasbernstien",
+        "x": 718,
+        "y": 230,
+        "style": "landmark"
+      },
+      {
+        "id": "francis",
+        "label_ptbr": "Francis",
+        "x": 220,
+        "y": 384,
+        "style": "region"
+      },
+      {
+        "id": "francis_dock",
+        "label_ptbr": "Cais de Francis",
+        "x": 370,
+        "y": 424,
+        "style": "dock"
+      },
+      {
+        "id": "elgaill_island",
+        "label_ptbr": "Ilha de Elgale",
+        "x": 814,
+        "y": 514,
+        "style": "destination_highlight"
+      },
+      {
+        "id": "elgaill_dock",
+        "label_ptbr": "Cais de Elgale",
+        "x": 720,
+        "y": 584,
+        "style": "dock"
+      }
+    ],
+    "maritime_route_waypoints": [
+      {
+        "x": 402,
+        "y": 466,
+        "label": "Cais de Francis"
+      },
+      {
+        "x": 456,
+        "y": 484
+      },
+      {
+        "x": 512,
+        "y": 506
+      },
+      {
+        "x": 566,
+        "y": 534
+      },
+      {
+        "x": 612,
+        "y": 564
+      },
+      {
+        "x": 648,
+        "y": 592,
+        "label": "Cais de Elgale"
+      }
+    ],
+    "controls_card": {
+      "x": 642,
+      "y": 46,
+      "w": 356,
+      "h": 264,
+      "asset": "loading_tip_card",
+      "self_modulate_rgba": [
+        255,
+        255,
+        255,
+        235
+      ],
+      "nine_patch_margins": {
+        "left": 28,
+        "top": 28,
+        "right": 28,
+        "bottom": 28
+      },
+      "header_pill": {
+        "x": 674,
+        "y": 58,
+        "w": 292,
+        "h": 26,
+        "asset": "channel_header_pill",
+        "nine_patch_margins": {
+          "left": 14,
+          "top": 6,
+          "right": 14,
+          "bottom": 6
+        }
+      },
+      "rows_origin": {
+        "x": 664,
+        "y": 94,
+        "row_h": 34,
+        "row_w": 312
+      },
+      "control_bindings_ptbr": [
+        {
+          "keys": [
+            "←",
+            "→"
+          ],
+          "key_variant": "normal",
+          "action_ptbr": "Andar"
+        },
+        {
+          "keys": [
+            "↑",
+            "Espaço"
+          ],
+          "key_variant": "accent",
+          "action_ptbr": "Pular (2× Pulo Duplo)"
+        },
+        {
+          "keys": [
+            "↓"
+          ],
+          "key_variant": "normal",
+          "action_ptbr": "Descer plataforma"
+        },
+        {
+          "keys": [
+            "Shift"
+          ],
+          "key_variant": "accent",
+          "action_ptbr": "Dash / Corrida"
+        },
+        {
+          "keys": [
+            "Ctrl",
+            "Z"
+          ],
+          "key_variant": "normal",
+          "action_ptbr": "Atacar"
+        },
+        {
+          "keys": [
+            "E"
+          ],
+          "key_variant": "accent",
+          "action_ptbr": "Falar com NPC / Interagir"
+        }
+      ]
+    },
+    "bottom_loading_dock": {
+      "x": 40,
+      "y": 608,
+      "w": 944,
+      "h": 120,
+      "asset": "loading_tip_card",
+      "self_modulate_rgba": [
+        255,
+        255,
+        255,
+        238
+      ],
+      "nine_patch_margins": {
+        "left": 28,
+        "top": 28,
+        "right": 28,
+        "bottom": 28
+      },
+      "status_label": {
+        "x": 64,
+        "y": 618,
+        "w": 896,
+        "h": 26
+      },
+      "progress_bar_frame": {
+        "x": 80,
+        "y": 654,
+        "w": 864,
+        "h": 32,
+        "asset": "loading_bar_frame",
+        "nine_patch_margins": {
+          "left": 24,
+          "top": 10,
+          "right": 24,
+          "bottom": 10
+        }
+      },
+      "progress_bar_fill": {
+        "x": 88,
+        "y": 661,
+        "w": 848,
+        "h": 18,
+        "asset": "loading_bar_fill",
+        "nine_patch_margins": {
+          "left": 12,
+          "top": 4,
+          "right": 12,
+          "bottom": 4
+        }
+      },
+      "percent_label": {
+        "x": 88,
+        "y": 659,
+        "w": 848,
+        "h": 22
+      },
+      "ship_anim": {
+        "asset": "loading_ship_anim",
+        "display_size": [
+          74,
+          70
+        ],
+        "track_start_x": 88,
+        "track_end_x": 936,
+        "anchor_y": 632,
+        "fps": 6.0,
+        "states": [
+          "f0",
+          "f1",
+          "f2"
+        ],
+        "note": "Glides horizontally above progress_bar_frame from 0% to 100%, facing RIGHT."
+      },
+      "tip_label": {
+        "x": 64,
+        "y": 692,
+        "w": 896,
+        "h": 28
+      }
+    },
+    "error_popup": {
+      "x": 358,
+      "y": 284,
+      "w": 308,
+      "h": 200,
+      "asset": "login_popup_dialog",
+      "back_button": {
+        "x": 433,
+        "y": 424,
+        "w": 158,
+        "h": 44,
+        "asset": "login_btn_yellow",
+        "label_ptbr": "Voltar"
+      }
+    }
+  },
+  "authentic_us2010_text_colors": {
+    "cinema_bar_title": {
+      "hex": "#FFE498",
+      "outline_hex": "#2A0C00",
+      "note": "Warm gold header on #521800 cinema bar"
+    },
+    "map_region_label": {
+      "hex": "#4A1E04",
+      "outline_hex": "#F5C469",
+      "note": "Vintage sepia ink cartography matching 0_Loading_0_x"
+    },
+    "map_dock_label": {
+      "hex": "#FFFFFF",
+      "outline_hex": "#7A1804",
+      "note": "Crisp white dock pin with vermilion-brown outline"
+    },
+    "map_destination_highlight": {
+      "hex": "#FFF2B2",
+      "outline_hex": "#5A1A00",
+      "note": "Highlighted Elgaill Island destination tag"
+    },
+    "controls_header_title": {
+      "hex": "#FFE26A",
+      "outline_hex": "#18100C",
+      "note": "Gold header inside channel_header_pill"
+    },
+    "controls_action_text": {
+      "hex": "#F4EFE6",
+      "outline_hex": "#14100E",
+      "note": "Crisp cream-white control description"
+    },
+    "keycap_normal_text": {
+      "hex": "#1E1E24",
+      "outline_hex": "#FFFFFF",
+      "note": "Dark crisp ink on ivory 3D keycap"
+    },
+    "keycap_accent_text": {
+      "hex": "#FFFFFF",
+      "outline_hex": "#003580",
+      "note": "Crisp white label on glossy sky-blue keycap"
+    },
+    "status_label_text": {
+      "hex": "#FFE87C",
+      "outline_hex": "#1A100A",
+      "note": "Bright sunlit gold status headline"
+    },
+    "percent_label_text": {
+      "hex": "#FFFFFF",
+      "outline_hex": "#4A1800",
+      "note": "Crisp white percentage centered over golden bar fill"
+    },
+    "tip_label_text": {
+      "hex": "#DCEEFF",
+      "outline_hex": "#12161E",
+      "note": "Soft sky-tinted readable lore/gameplay tip"
+    }
+  },
+  "ptbr_copy": {
+    "top_banner_title": "Ilha de Elgale — Mapa de Navegação",
+    "controls_card_title": "Guia Rápido de Controles",
+    "status_loading_fmt": "Carregando %s (%s)...",
+    "status_default_map": "Ilha de Elgale",
+    "status_entering_fmt": "Entrando em %s...",
+    "status_no_connection": "Sem conexão com o servidor.",
+    "status_disconnected_fmt": "Conexão encerrada durante o carregamento: %s",
+    "error_popup_title": "Aviso de Conexão",
+    "back_button_label": "Voltar aos Personagens",
+    "footer_text": "Wonder King Online — Reconstrução Clássica (PT-BR)"
+  },
+  "curated_ptbr_tips": [
+    {
+      "id": "tip_double_jump",
+      "category": "controles",
+      "maps": [
+        300,
+        301
+      ],
+      "text": "Dica: Pressione [↑] ou [Espaço] duas vezes seguidas para fazer o Pulo Duplo e alcançar plataformas altas."
+    },
+    {
+      "id": "tip_drop_down",
+      "category": "controles",
+      "maps": [
+        300,
+        301
+      ],
+      "text": "Dica: Pressione [↓] sobre plataformas de madeira ou terra para descer rapidamente ao nível inferior."
+    },
+    {
+      "id": "tip_dash",
+      "category": "controles",
+      "maps": [
+        300,
+        301
+      ],
+      "text": "Dica: Use [Shift] durante a movimentação para executar um Dash ágil e escapar de ataques inimigos."
+    },
+    {
+      "id": "tip_npc_interact",
+      "category": "controles",
+      "maps": [
+        300,
+        301
+      ],
+      "text": "Dica: Pressione [E] (ou dê clique duplo) nos NPCs marcados com [!] para aceitar e entregar missões."
+    },
+    {
+      "id": "tip_basic_attack",
+      "category": "controles",
+      "maps": [
+        300,
+        301
+      ],
+      "text": "Dica: Pressione [Ctrl] ou [Z] para golpear e pratique combos nos espantalhos da área de treinamento."
+    },
+    {
+      "id": "lore_elgaill_refuge",
+      "category": "lore",
+      "maps": [
+        300,
+        301
+      ],
+      "text": "Lore: A Ilha de Elgale é a antiga terra dos elfos — o último refúgio livre da invasão da Sinistry of Devils."
+    },
+    {
+      "id": "lore_mook_draff",
+      "category": "lore",
+      "maps": [
+        300,
+        301
+      ],
+      "text": "Lore: Sob o olhar do Capitão Mook e do Chefe Draff, jovens heróis treinam em Elgale para cumprir a profecia de Jexius."
+    },
+    {
+      "id": "lore_docks_route",
+      "category": "lore",
+      "maps": [
+        300,
+        301
+      ],
+      "text": "Lore: Do Cais de Elgale partem os navios rumo ao Cais de Francis, porta de entrada para o continente de Esior."
+    },
+    {
+      "id": "tip_class_jobs",
+      "category": "progressao",
+      "maps": [
+        300,
+        301
+      ],
+      "text": "Dica: Espadachim, Mago, Ladino e Batedor evoluem para o 2º trabalho no nível 30 e 3º trabalho no nível 60."
+    },
+    {
+      "id": "lore_dioraf_gatestone",
+      "category": "lore",
+      "maps": [
+        300,
+        301
+      ],
+      "text": "Lore: Como alertou o Rei Elfo Dioraf, somente o verdadeiro Wonder King poderá selar as Gate Stones demoníacas."
+    }
+  ],
+  "protocol_mapping": {
+    "enter_request": "world.enter",
+    "snapshot_response": "world.snapshot",
+    "next_scene": "tutorial_world",
+    "fallback_scene": "char_select",
+    "target_maps": {
+      "300": "Área de Tutorial (Casa de Mook)",
+      "301": "Vila de Elgale — Floresta Inicial"
+    }
+  },
+  "widgets": {
+    "loading_elgaill_bg_1024x768": {
+      "orig_size": [
+        1024,
+        768
+      ],
+      "target_2x_size": [
+        1024,
+        768
+      ],
+      "chroma": "none"
+    },
+    "loading_ship_anim": {
+      "orig_size": [
+        92,
+        88
+      ],
+      "target_2x_size": [
+        184,
+        176
+      ],
+      "states": [
+        "f0",
+        "f1",
+        "f2"
+      ],
+      "fps": 6.0
+    },
+    "loading_bar_frame": {
+      "orig_size": [
+        512,
+        32
+      ],
+      "target_2x_size": [
+        1024,
+        64
+      ],
+      "inner_track_inset": {
+        "left": 8,
+        "top": 7,
+        "right": 8,
+        "bottom": 7
+      },
+      "nine_patch_margins": {
+        "left": 24,
+        "top": 10,
+        "right": 24,
+        "bottom": 10
+      }
+    },
+    "loading_bar_fill": {
+      "orig_size": [
+        496,
+        18
+      ],
+      "target_2x_size": [
+        992,
+        36
+      ],
+      "nine_patch_margins": {
+        "left": 12,
+        "top": 4,
+        "right": 12,
+        "bottom": 4
+      }
+    },
+    "loading_tip_card": {
+      "orig_size": [
+        480,
+        156
+      ],
+      "target_2x_size": [
+        960,
+        312
+      ],
+      "nine_patch_margins": {
+        "left": 28,
+        "top": 28,
+        "right": 28,
+        "bottom": 28
+      }
+    },
+    "loading_keycap_badge": {
+      "orig_size": [
+        42,
+        42
+      ],
+      "target_2x_size": [
+        84,
+        84
+      ],
+      "states": [
+        "normal",
+        "accent"
+      ],
+      "nine_patch_margins": {
+        "left": 12,
+        "top": 10,
+        "right": 12,
+        "bottom": 14
+      }
+    }
+  }
+}

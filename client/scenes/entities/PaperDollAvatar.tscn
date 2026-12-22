@@ -1,0 +1,75 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/entities/paper_doll_avatar.gd" id="1_script"]
+[ext_resource type="SpriteFrames" path="res://assets/player/paperdoll/body/body.tres" id="2_body"]
+
+[node name="PaperDollAvatar" type="Node2D"]
+texture_filter = 1
+script = ExtResource("1_script")
+
+[node name="VisualRoot" type="Node2D" parent="."]
+unique_name_in_owner = true
+texture_filter = 1
+
+[node name="WeaponBackSprite" type="AnimatedSprite2D" parent="VisualRoot"]
+unique_name_in_owner = true
+visible = false
+texture_filter = 1
+position = Vector2(0, -38)
+speed_scale = 0.0
+
+[node name="HairBackSprite" type="AnimatedSprite2D" parent="VisualRoot"]
+unique_name_in_owner = true
+visible = false
+texture_filter = 1
+position = Vector2(0, -38)
+speed_scale = 0.0
+
+[node name="BodySprite" type="AnimatedSprite2D" parent="VisualRoot"]
+unique_name_in_owner = true
+texture_filter = 1
+position = Vector2(0, -38)
+sprite_frames = ExtResource("2_body")
+animation = &"stance"
+
+[node name="ShoesSprite" type="AnimatedSprite2D" parent="VisualRoot"]
+unique_name_in_owner = true
+visible = false
+texture_filter = 1
+position = Vector2(0, -38)
+speed_scale = 0.0
+
+[node name="PantsSprite" type="AnimatedSprite2D" parent="VisualRoot"]
+unique_name_in_owner = true
+visible = false
+texture_filter = 1
+position = Vector2(0, -38)
+speed_scale = 0.0
+
+[node name="FaceSprite" type="AnimatedSprite2D" parent="VisualRoot"]
+unique_name_in_owner = true
+visible = false
+texture_filter = 1
+position = Vector2(0, -38)
+speed_scale = 0.0
+
+[node name="ShirtSprite" type="AnimatedSprite2D" parent="VisualRoot"]
+unique_name_in_owner = true
+visible = false
+texture_filter = 1
+position = Vector2(0, -38)
+speed_scale = 0.0
+
+[node name="HairSprite" type="AnimatedSprite2D" parent="VisualRoot"]
+unique_name_in_owner = true
+visible = false
+texture_filter = 1
+position = Vector2(0, -38)
+speed_scale = 0.0
+
+[node name="WeaponSprite" type="AnimatedSprite2D" parent="VisualRoot"]
+unique_name_in_owner = true
+visible = false
+texture_filter = 1
+position = Vector2(0, -38)
+speed_scale = 0.0

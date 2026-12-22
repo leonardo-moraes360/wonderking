@@ -1,0 +1,174 @@
+goos: linux
+goarch: amd64
+pkg: wonder-world/server/internal/auth
+cpu: AMD Ryzen 9 9950X3D 16-Core Processor          
+BenchmarkLoginRateLimiter_Allow-32       	17298187	        71.01 ns/op	       0 B/op	       0 allocs/op
+BenchmarkLoginRateLimiter_Allow-32       	16623474	        73.86 ns/op	       0 B/op	       0 allocs/op
+BenchmarkLoginRateLimiter_Allow-32       	14766706	        75.80 ns/op	       0 B/op	       0 allocs/op
+BenchmarkLoginRateLimiter_Allow-32       	16080037	        85.45 ns/op	       0 B/op	       0 allocs/op
+BenchmarkLoginRateLimiter_Allow-32       	11495349	        87.14 ns/op	       0 B/op	       0 allocs/op
+BenchmarkLoginRateLimiter_Parallel-32    	99706638	        11.52 ns/op	       0 B/op	       0 allocs/op
+BenchmarkLoginRateLimiter_Parallel-32    	95537833	        10.75 ns/op	       0 B/op	       0 allocs/op
+BenchmarkLoginRateLimiter_Parallel-32    	100000000	        10.71 ns/op	       0 B/op	       0 allocs/op
+BenchmarkLoginRateLimiter_Parallel-32    	94567401	        12.04 ns/op	       0 B/op	       0 allocs/op
+BenchmarkLoginRateLimiter_Parallel-32    	93797125	        10.84 ns/op	       0 B/op	       0 allocs/op
+PASS
+ok  	wonder-world/server/internal/auth	11.890s
+goos: linux
+goarch: amd64
+pkg: wonder-world/server/internal/data
+cpu: AMD Ryzen 9 9950X3D 16-Core Processor          
+BenchmarkCalculateDerivedStats_FullGear-32    	 5233173	       224.2 ns/op	       0 B/op	       0 allocs/op
+BenchmarkCalculateDerivedStats_FullGear-32    	 5502766	       222.1 ns/op	       0 B/op	       0 allocs/op
+BenchmarkCalculateDerivedStats_FullGear-32    	 5460202	       216.2 ns/op	       0 B/op	       0 allocs/op
+BenchmarkCalculateDerivedStats_FullGear-32    	 5575684	       216.3 ns/op	       0 B/op	       0 allocs/op
+BenchmarkCalculateDerivedStats_FullGear-32    	 5438084	       221.2 ns/op	       0 B/op	       0 allocs/op
+BenchmarkCatalogLookups-32                    	19109594	        62.03 ns/op	       0 B/op	       0 allocs/op
+BenchmarkCatalogLookups-32                    	19566045	        62.25 ns/op	       0 B/op	       0 allocs/op
+BenchmarkCatalogLookups-32                    	18526915	        60.69 ns/op	       0 B/op	       0 allocs/op
+BenchmarkCatalogLookups-32                    	18269158	        60.88 ns/op	       0 B/op	       0 allocs/op
+BenchmarkCatalogLookups-32                    	20048172	        61.12 ns/op	       0 B/op	       0 allocs/op
+BenchmarkRollEnchant-32                       	100000000	        10.39 ns/op	       0 B/op	       0 allocs/op
+BenchmarkRollEnchant-32                       	100000000	        10.23 ns/op	       0 B/op	       0 allocs/op
+BenchmarkRollEnchant-32                       	100000000	        10.39 ns/op	       0 B/op	       0 allocs/op
+BenchmarkRollEnchant-32                       	100000000	        10.28 ns/op	       0 B/op	       0 allocs/op
+BenchmarkRollEnchant-32                       	100000000	        10.23 ns/op	       0 B/op	       0 allocs/op
+BenchmarkDataLoadWarm-32                      	   42566	     29501 ns/op	   17651 B/op	     149 allocs/op
+BenchmarkDataLoadWarm-32                      	   41142	     30604 ns/op	   17648 B/op	     149 allocs/op
+BenchmarkDataLoadWarm-32                      	   41125	     29899 ns/op	   17650 B/op	     149 allocs/op
+BenchmarkDataLoadWarm-32                      	   39259	     29766 ns/op	   17652 B/op	     149 allocs/op
+BenchmarkDataLoadWarm-32                      	   38372	     30209 ns/op	   17654 B/op	     149 allocs/op
+BenchmarkLoadMap_RealMapCached-32             	95056588	        12.57 ns/op	       0 B/op	       0 allocs/op
+BenchmarkLoadMap_RealMapCached-32             	94108796	        12.72 ns/op	       0 B/op	       0 allocs/op
+BenchmarkLoadMap_RealMapCached-32             	91564700	        12.75 ns/op	       0 B/op	       0 allocs/op
+BenchmarkLoadMap_RealMapCached-32             	95472806	        12.71 ns/op	       0 B/op	       0 allocs/op
+BenchmarkLoadMap_RealMapCached-32             	92955678	        12.48 ns/op	       0 B/op	       0 allocs/op
+BenchmarkLoadMap_RealMapCold-32               	    6890	    162807 ns/op	   39717 B/op	     168 allocs/op
+BenchmarkLoadMap_RealMapCold-32               	    7578	    164983 ns/op	   39737 B/op	     168 allocs/op
+BenchmarkLoadMap_RealMapCold-32               	    6691	    162488 ns/op	   39724 B/op	     168 allocs/op
+BenchmarkLoadMap_RealMapCold-32               	    7628	    158478 ns/op	   39577 B/op	     168 allocs/op
+BenchmarkLoadMap_RealMapCold-32               	    7929	    158631 ns/op	   39713 B/op	     168 allocs/op
+BenchmarkGetPvPRank-32                        	353130195	         3.311 ns/op	       0 B/op	       0 allocs/op
+BenchmarkGetPvPRank-32                        	349462531	         3.259 ns/op	       0 B/op	       0 allocs/op
+BenchmarkGetPvPRank-32                        	369149839	         3.283 ns/op	       0 B/op	       0 allocs/op
+BenchmarkGetPvPRank-32                        	366651895	         3.258 ns/op	       0 B/op	       0 allocs/op
+BenchmarkGetPvPRank-32                        	360447362	         3.265 ns/op	       0 B/op	       0 allocs/op
+BenchmarkGetMonsterBookMob-32                 	204057177	         5.759 ns/op	       0 B/op	       0 allocs/op
+BenchmarkGetMonsterBookMob-32                 	211628282	         5.760 ns/op	       0 B/op	       0 allocs/op
+BenchmarkGetMonsterBookMob-32                 	210014990	         5.723 ns/op	       0 B/op	       0 allocs/op
+BenchmarkGetMonsterBookMob-32                 	207724519	         5.725 ns/op	       0 B/op	       0 allocs/op
+BenchmarkGetMonsterBookMob-32                 	205807215	         5.672 ns/op	       0 B/op	       0 allocs/op
+PASS
+ok  	wonder-world/server/internal/data	55.630s
+goos: linux
+goarch: amd64
+pkg: wonder-world/server/internal/store
+cpu: AMD Ryzen 9 9950X3D 16-Core Processor          
+BenchmarkStoreSaveCharacterProgress-32       	   29638	     38280 ns/op	   11866 B/op	     297 allocs/op
+BenchmarkStoreSaveCharacterProgress-32       	   30380	     36445 ns/op	   11863 B/op	     297 allocs/op
+BenchmarkStoreSaveCharacterProgress-32       	   30157	     37742 ns/op	   11862 B/op	     297 allocs/op
+BenchmarkStoreSaveCharacterProgress-32       	   32127	     70981 ns/op	   11863 B/op	     297 allocs/op
+BenchmarkStoreSaveCharacterProgress-32       	   25299	     45758 ns/op	   11861 B/op	     297 allocs/op
+BenchmarkStoreCommitTrade-32         	   31074	     40163 ns/op	    7488 B/op	     159 allocs/op
+BenchmarkStoreCommitTrade-32         	   30411	     40762 ns/op	    7488 B/op	     159 allocs/op
+BenchmarkStoreCommitTrade-32         	   30336	     38953 ns/op	    7485 B/op	     159 allocs/op
+BenchmarkStoreCommitTrade-32         	   30200	     38887 ns/op	    7485 B/op	     159 allocs/op
+BenchmarkStoreCommitTrade-32         	   30754	     38572 ns/op	    7485 B/op	     159 allocs/op
+BenchmarkStoreGetCharacter-32                	   33516	     34259 ns/op	   16888 B/op	     379 allocs/op
+BenchmarkStoreGetCharacter-32                	   36242	     32997 ns/op	   16888 B/op	     379 allocs/op
+BenchmarkStoreGetCharacter-32                	   36832	     32949 ns/op	   16888 B/op	     379 allocs/op
+BenchmarkStoreGetCharacter-32                	   36285	     31943 ns/op	   16888 B/op	     379 allocs/op
+BenchmarkStoreGetCharacter-32                	   38452	     31680 ns/op	   16888 B/op	     379 allocs/op
+BenchmarkStoreConcurrentReadsAndWrites-32    	   33682	     32960 ns/op	   17470 B/op	     372 allocs/op
+BenchmarkStoreConcurrentReadsAndWrites-32    	   38304	     29491 ns/op	   17468 B/op	     372 allocs/op
+BenchmarkStoreConcurrentReadsAndWrites-32    	   34797	     29837 ns/op	   17468 B/op	     372 allocs/op
+BenchmarkStoreConcurrentReadsAndWrites-32    	   35955	     28519 ns/op	   17469 B/op	     372 allocs/op
+BenchmarkStoreConcurrentReadsAndWrites-32    	   34344	     32062 ns/op	   17468 B/op	     372 allocs/op
+BenchmarkStoreAuctionListPaginated-32        	   35095	     34938 ns/op	    9726 B/op	     268 allocs/op
+BenchmarkStoreAuctionListPaginated-32        	   36056	     33767 ns/op	    9726 B/op	     267 allocs/op
+BenchmarkStoreAuctionListPaginated-32        	   34646	     34305 ns/op	    9726 B/op	     267 allocs/op
+BenchmarkStoreAuctionListPaginated-32        	   35013	     33948 ns/op	    9726 B/op	     267 allocs/op
+BenchmarkStoreAuctionListPaginated-32        	   35218	     34622 ns/op	    9726 B/op	     267 allocs/op
+BenchmarkStoreAuctionBuy-32                  	   25977	     46909 ns/op	    8086 B/op	     178 allocs/op
+BenchmarkStoreAuctionBuy-32                  	   26262	     44161 ns/op	    8085 B/op	     178 allocs/op
+BenchmarkStoreAuctionBuy-32                  	   26262	     45493 ns/op	    8085 B/op	     178 allocs/op
+BenchmarkStoreAuctionBuy-32                  	   23328	     56030 ns/op	    8087 B/op	     178 allocs/op
+BenchmarkStoreAuctionBuy-32                  	   23383	     51963 ns/op	    8085 B/op	     178 allocs/op
+BenchmarkStoreMailSendAndClaim-32    	   21246	     56046 ns/op	   14585 B/op	     314 allocs/op
+BenchmarkStoreMailSendAndClaim-32    	   21315	     56541 ns/op	   14584 B/op	     314 allocs/op
+BenchmarkStoreMailSendAndClaim-32    	   21934	     56135 ns/op	   14584 B/op	     314 allocs/op
+BenchmarkStoreMailSendAndClaim-32    	   21729	     55678 ns/op	   14584 B/op	     314 allocs/op
+BenchmarkStoreMailSendAndClaim-32    	   21238	     54831 ns/op	   14584 B/op	     314 allocs/op
+BenchmarkStorePlayerStoreBuy-32              	    9998	    142439 ns/op	   10523 B/op	     235 allocs/op
+BenchmarkStorePlayerStoreBuy-32              	   10000	    145996 ns/op	   10523 B/op	     235 allocs/op
+BenchmarkStorePlayerStoreBuy-32              	   30439	     39570 ns/op	   10549 B/op	     238 allocs/op
+BenchmarkStorePlayerStoreBuy-32              	   29619	     40483 ns/op	   10549 B/op	     238 allocs/op
+BenchmarkStorePlayerStoreBuy-32              	   28974	     37923 ns/op	   10549 B/op	     238 allocs/op
+BenchmarkStorePvPRecordMatch-32              	   32631	     35696 ns/op	    5306 B/op	     113 allocs/op
+BenchmarkStorePvPRecordMatch-32              	   35733	     34854 ns/op	    5307 B/op	     113 allocs/op
+BenchmarkStorePvPRecordMatch-32              	   34401	     35912 ns/op	    5307 B/op	     113 allocs/op
+BenchmarkStorePvPRecordMatch-32              	   34172	     34439 ns/op	    5306 B/op	     113 allocs/op
+BenchmarkStorePvPRecordMatch-32              	   34850	     35166 ns/op	    5307 B/op	     113 allocs/op
+PASS
+ok  	wonder-world/server/internal/store	104.631s
+goos: linux
+goarch: amd64
+pkg: wonder-world/server/internal/world
+cpu: AMD Ryzen 9 9950X3D 16-Core Processor          
+BenchmarkMapRoomTick_20Players_40Mobs_20Drops-32    	  695397	      1780 ns/op	       0 B/op	       0 allocs/op
+BenchmarkMapRoomTick_20Players_40Mobs_20Drops-32    	  683965	      1696 ns/op	       0 B/op	       0 allocs/op
+BenchmarkMapRoomTick_20Players_40Mobs_20Drops-32    	  692852	      1802 ns/op	       0 B/op	       0 allocs/op
+BenchmarkMapRoomTick_20Players_40Mobs_20Drops-32    	  698119	      1746 ns/op	       0 B/op	       0 allocs/op
+BenchmarkMapRoomTick_20Players_40Mobs_20Drops-32    	  709618	      3288 ns/op	       0 B/op	       0 allocs/op
+BenchmarkMapRoomTick_100Players_100Mobs-32      	  234768	      4942 ns/op	       0 B/op	       0 allocs/op
+BenchmarkMapRoomTick_100Players_100Mobs-32      	  243710	      5313 ns/op	       0 B/op	       0 allocs/op
+BenchmarkMapRoomTick_100Players_100Mobs-32      	  216489	      5252 ns/op	       0 B/op	       0 allocs/op
+BenchmarkMapRoomTick_100Players_100Mobs-32      	  214492	      5195 ns/op	       0 B/op	       0 allocs/op
+BenchmarkMapRoomTick_100Players_100Mobs-32      	  222339	      5084 ns/op	       0 B/op	       0 allocs/op
+BenchmarkMapRoomBroadcastFanout_50Players/Move-32         	  247136	      4895 ns/op	     320 B/op	       3 allocs/op
+BenchmarkMapRoomBroadcastFanout_50Players/Move-32         	  242072	      4556 ns/op	     320 B/op	       3 allocs/op
+BenchmarkMapRoomBroadcastFanout_50Players/Move-32         	  266898	      4689 ns/op	     320 B/op	       3 allocs/op
+BenchmarkMapRoomBroadcastFanout_50Players/Move-32         	  278199	      4633 ns/op	     320 B/op	       3 allocs/op
+BenchmarkMapRoomBroadcastFanout_50Players/Move-32         	  223593	      4598 ns/op	     320 B/op	       3 allocs/op
+BenchmarkMapRoomBroadcastFanout_50Players/Attack-32       	  277114	      4265 ns/op	     240 B/op	       3 allocs/op
+BenchmarkMapRoomBroadcastFanout_50Players/Attack-32       	  289686	      4402 ns/op	     240 B/op	       3 allocs/op
+BenchmarkMapRoomBroadcastFanout_50Players/Attack-32       	  268950	      4287 ns/op	     240 B/op	       3 allocs/op
+BenchmarkMapRoomBroadcastFanout_50Players/Attack-32       	  253348	      4381 ns/op	     240 B/op	       3 allocs/op
+BenchmarkMapRoomBroadcastFanout_50Players/Attack-32       	  254006	      4120 ns/op	     240 B/op	       3 allocs/op
+BenchmarkMapRoomBroadcastFanout_50Players/Chat-32         	  289806	      4255 ns/op	     256 B/op	       3 allocs/op
+BenchmarkMapRoomBroadcastFanout_50Players/Chat-32         	  294810	      4164 ns/op	     256 B/op	       3 allocs/op
+BenchmarkMapRoomBroadcastFanout_50Players/Chat-32         	  290119	      4293 ns/op	     256 B/op	       3 allocs/op
+BenchmarkMapRoomBroadcastFanout_50Players/Chat-32         	  304017	      4342 ns/op	     256 B/op	       3 allocs/op
+BenchmarkMapRoomBroadcastFanout_50Players/Chat-32         	  294450	      4257 ns/op	     256 B/op	       3 allocs/op
+BenchmarkDispatchPlayerMove_50Players-32            	  160090	      6675 ns/op	     625 B/op	       9 allocs/op
+BenchmarkDispatchPlayerMove_50Players-32            	  179977	      6660 ns/op	     625 B/op	       9 allocs/op
+BenchmarkDispatchPlayerMove_50Players-32            	  181256	      6386 ns/op	     625 B/op	       9 allocs/op
+BenchmarkDispatchPlayerMove_50Players-32            	  179746	      6425 ns/op	     625 B/op	       9 allocs/op
+BenchmarkDispatchPlayerMove_50Players-32            	  184431	      6591 ns/op	     625 B/op	       9 allocs/op
+BenchmarkBuildSnapshot_50Players_50Mobs-32          	   20600	     57775 ns/op	   52773 B/op	     116 allocs/op
+BenchmarkBuildSnapshot_50Players_50Mobs-32          	   21736	     57773 ns/op	   52609 B/op	     116 allocs/op
+BenchmarkBuildSnapshot_50Players_50Mobs-32          	   21108	     56369 ns/op	   52616 B/op	     116 allocs/op
+BenchmarkBuildSnapshot_50Players_50Mobs-32          	   21243	     57998 ns/op	   52661 B/op	     116 allocs/op
+BenchmarkBuildSnapshot_50Players_50Mobs-32          	   20680	     58366 ns/op	   52669 B/op	     116 allocs/op
+BenchmarkPartyExpSplit_4Players-32                  	    7455	    142290 ns/op	   51386 B/op	     844 allocs/op
+BenchmarkPartyExpSplit_4Players-32                  	    8734	    133328 ns/op	   51362 B/op	     844 allocs/op
+BenchmarkPartyExpSplit_4Players-32                  	    7470	    140326 ns/op	   51360 B/op	     844 allocs/op
+BenchmarkPartyExpSplit_4Players-32                  	    9116	    133981 ns/op	   51357 B/op	     844 allocs/op
+BenchmarkPartyExpSplit_4Players-32                  	    8866	    133370 ns/op	   51354 B/op	     844 allocs/op
+BenchmarkWorldPvPHit_Arena989-32                    	  209968	      5756 ns/op	    3586 B/op	      15 allocs/op
+BenchmarkWorldPvPHit_Arena989-32                    	  198027	      5719 ns/op	    3585 B/op	      15 allocs/op
+BenchmarkWorldPvPHit_Arena989-32                    	  205254	      5610 ns/op	    3585 B/op	      15 allocs/op
+BenchmarkWorldPvPHit_Arena989-32                    	  213060	      5680 ns/op	    3585 B/op	      15 allocs/op
+BenchmarkWorldPvPHit_Arena989-32                    	  193268	      5582 ns/op	    3585 B/op	      15 allocs/op
+BenchmarkWorldAuctionList-32                        	   32607	     37668 ns/op	   17966 B/op	     256 allocs/op
+BenchmarkWorldAuctionList-32                        	   30670	     40052 ns/op	   17962 B/op	     256 allocs/op
+BenchmarkWorldAuctionList-32                        	   31034	     37265 ns/op	   17963 B/op	     256 allocs/op
+BenchmarkWorldAuctionList-32                        	   32288	     36248 ns/op	   17958 B/op	     256 allocs/op
+BenchmarkWorldAuctionList-32                        	   32710	     36313 ns/op	   17962 B/op	     256 allocs/op
+BenchmarkWorldMemoryStoneUse-32                     	   19210	     63032 ns/op	   23591 B/op	     256 allocs/op
+BenchmarkWorldMemoryStoneUse-32                     	   18724	     63382 ns/op	   23589 B/op	     256 allocs/op
+BenchmarkWorldMemoryStoneUse-32                     	   18442	     63329 ns/op	   23576 B/op	     256 allocs/op
+BenchmarkWorldMemoryStoneUse-32                     	   18764	     63494 ns/op	   23572 B/op	     256 allocs/op
+BenchmarkWorldMemoryStoneUse-32                     	   18553	     64289 ns/op	   23587 B/op	     256 allocs/op
+PASS
+ok  	wonder-world/server/internal/world	86.586s

@@ -1,0 +1,2091 @@
+[gd_scene load_steps=69 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/hud.gd" id="1_script"]
+[ext_resource type="PackedScene" path="res://scenes/ui/MinimapWidget.tscn" id="2_minimap_scene"]
+[ext_resource type="Texture2D" path="res://assets/ui/hud/classic/hud_lv_orb.png" id="3_lv_orb"]
+[ext_resource type="Texture2D" path="res://assets/ui/hud/classic/hud_name_pill.png" id="4_name_pill"]
+[ext_resource type="Texture2D" path="res://assets/ui/hud/classic/hud_hp_bar_frame.png" id="5_hp_frame"]
+[ext_resource type="Texture2D" path="res://assets/ui/hud/classic/hud_mp_bar_frame.png" id="6_mp_frame"]
+[ext_resource type="Texture2D" path="res://assets/ui/hud/classic/hud_bar_fill_hp.png" id="7_bar_hp"]
+[ext_resource type="Texture2D" path="res://assets/ui/hud/classic/hud_bar_fill_mp.png" id="8_bar_mp"]
+[ext_resource type="Texture2D" path="res://assets/ui/hud/classic/hud_top_pill_bar.png" id="9_top_pill"]
+[ext_resource type="Texture2D" path="res://assets/ui/hud/classic/hud_top_utility_tray.png" id="10_util_tray"]
+[ext_resource type="Texture2D" path="res://assets/ui/hud/classic/hud_top_btn_help.png" id="11_btn_help"]
+[ext_resource type="Texture2D" path="res://assets/ui/hud/classic/hud_top_btn_settings.png" id="12_btn_settings"]
+[ext_resource type="Texture2D" path="res://assets/ui/hud/classic/hud_top_btn_minimize.png" id="13_btn_min"]
+[ext_resource type="Texture2D" path="res://assets/ui/hud/classic/hud_top_btn_close.png" id="14_btn_close"]
+[ext_resource type="Texture2D" path="res://assets/ui/hud/classic/hud_target_bar.png" id="15_target_bar"]
+[ext_resource type="Texture2D" path="res://assets/ui/hud/classic/hud_quest_tracker_header.png" id="16_qt_hdr"]
+[ext_resource type="Texture2D" path="res://assets/ui/hud/classic/hud_quest_tracker_body.png" id="17_qt_body"]
+[ext_resource type="Texture2D" path="res://assets/ui/hud/classic/hud_quest_btn_minus.png" id="18_qt_minus"]
+[ext_resource type="Texture2D" path="res://assets/ui/hud/classic/hud_tutorial_banner.png" id="19_tut_banner"]
+[ext_resource type="Texture2D" path="res://assets/ui/hud/classic/hud_speech_bubble.png" id="20_speech_bubble"]
+[ext_resource type="Texture2D" path="res://assets/ui/hud/classic/hud_chat_body.png" id="21_chat_body"]
+[ext_resource type="Texture2D" path="res://assets/ui/hud/classic/hud_chat_input_bar.png" id="22_chat_input"]
+[ext_resource type="Texture2D" path="res://assets/ui/hud/classic/hud_chat_scroll_up.png" id="23_chat_up"]
+[ext_resource type="Texture2D" path="res://assets/ui/hud/classic/hud_chat_scroll_down.png" id="24_chat_down"]
+[ext_resource type="Texture2D" path="res://assets/ui/hud/classic/hud_chat_icon_msg.png" id="25_chat_ic_msg"]
+[ext_resource type="Texture2D" path="res://assets/ui/hud/classic/hud_chat_icon_log.png" id="26_chat_ic_log"]
+[ext_resource type="Texture2D" path="res://assets/ui/hud/classic/hud_chat_icon_info.png" id="27_chat_ic_info"]
+[ext_resource type="Texture2D" path="res://assets/ui/hud/classic/hud_hotkey_bar_frame.png" id="28_hk_frame"]
+[ext_resource type="Texture2D" path="res://assets/ui/hud/classic/hud_hotkey_slot_normal.png" id="29_hk_slot"]
+[ext_resource type="Texture2D" path="res://assets/ui/hud/classic/hud_hotkey_slot_hover.png" id="30_hk_hover"]
+[ext_resource type="Texture2D" path="res://assets/ui/hud/classic/hud_hotkey_btn_up.png" id="31_hk_up"]
+[ext_resource type="Texture2D" path="res://assets/ui/hud/classic/hud_hotkey_btn_down.png" id="32_hk_down"]
+[ext_resource type="Texture2D" path="res://assets/ui/hud/classic/hud_hotkey_btn_swap.png" id="33_hk_swap"]
+[ext_resource type="Texture2D" path="res://assets/ui/hud/classic/hud_bottom_dock_bar.png" id="34_bottom_dock"]
+[ext_resource type="Texture2D" path="res://assets/ui/hud/classic/hud_exp_bar_track.png" id="35_exp_track"]
+[ext_resource type="Texture2D" path="res://assets/ui/hud/classic/hud_exp_bar_fill.png" id="36_exp_fill"]
+[ext_resource type="Texture2D" path="res://assets/ui/hud/classic/hud_menu_pill_normal.png" id="37_pill_norm"]
+[ext_resource type="Texture2D" path="res://assets/ui/hud/classic/hud_menu_pill_hover.png" id="38_pill_hov"]
+[ext_resource type="Texture2D" path="res://assets/ui/hud/classic/hud_menu_pill_pressed.png" id="39_pill_prs"]
+[ext_resource type="Texture2D" path="res://assets/ui/hud/classic/icon_character.png" id="40_ic_char"]
+[ext_resource type="Texture2D" path="res://assets/ui/hud/classic/icon_skill.png" id="41_ic_skill"]
+[ext_resource type="Texture2D" path="res://assets/ui/hud/classic/icon_quest.png" id="42_ic_quest"]
+[ext_resource type="Texture2D" path="res://assets/ui/hud/classic/icon_item.png" id="43_ic_item"]
+[ext_resource type="Texture2D" path="res://assets/ui/hud/classic/icon_community.png" id="44_ic_comm"]
+[ext_resource type="Texture2D" path="res://assets/ui/hud/classic/icon_pet.png" id="45_ic_pet"]
+[ext_resource type="Texture2D" path="res://assets/ui/hud/classic/icon_party_forum.png" id="46_ic_party"]
+[ext_resource type="Texture2D" path="res://assets/ui/hud/classic/icon_monsterbook.png" id="47_ic_mb"]
+[ext_resource type="Texture2D" path="res://assets/ui/hud/classic/icon_menu.png" id="48_ic_menu"]
+[ext_resource type="Texture2D" path="res://assets/ui/hud/classic/icon_sound_on.png" id="49_ic_snd"]
+[ext_resource type="Texture2D" path="res://assets/ui/hud/classic/icon_action_attack.png" id="50_ic_atk"]
+[ext_resource type="Texture2D" path="res://assets/ui/hud/classic/icon_action_dash.png" id="51_ic_dash"]
+[ext_resource type="Texture2D" path="res://assets/ui/hud/classic/icon_action_jump.png" id="52_ic_jump"]
+[ext_resource type="Texture2D" path="res://assets/ui/hud/classic/icon_action_interact.png" id="53_ic_inter"]
+[ext_resource type="Texture2D" path="res://assets/ui/hud/kit/hud_quest_complete_ribbon.png" id="54_complete_ribbon"]
+[ext_resource type="Texture2D" path="res://assets/ui/hud/kit/hud_npc_dialog_frame.png" id="55_npc_frame"]
+[ext_resource type="Texture2D" path="res://assets/ui/login/kit/login_btn_yellow_normal.png" id="56_btn_yel_norm"]
+[ext_resource type="Texture2D" path="res://assets/ui/login/kit/login_btn_yellow_hover.png" id="57_btn_yel_hov"]
+[ext_resource type="Texture2D" path="res://assets/ui/login/kit/login_btn_yellow_pressed.png" id="58_btn_yel_prs"]
+[ext_resource type="Texture2D" path="res://assets/ui/login/kit/login_btn_close_normal.png" id="59_btn_cls_norm"]
+[ext_resource type="Texture2D" path="res://assets/ui/login/kit/login_btn_close_hover.png" id="60_btn_cls_hov"]
+[ext_resource type="Texture2D" path="res://assets/ui/login/kit/login_btn_close_pressed.png" id="61_btn_cls_prs"]
+[ext_resource type="FontFile" path="res://assets/fonts/ui/NotoSans-Regular.ttf" id="62_font_reg"]
+[ext_resource type="FontFile" path="res://assets/fonts/ui/NotoSans-Bold.ttf" id="63_font_bold"]
+[ext_resource type="FontFile" path="res://assets/fonts/ui/NotoSansDisplay-Bold.ttf" id="64_font_disp"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_transparent"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_hp_fill"]
+texture = ExtResource("7_bar_hp")
+texture_margin_left = 6.0
+texture_margin_top = 3.0
+texture_margin_right = 6.0
+texture_margin_bottom = 3.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_mp_fill"]
+texture = ExtResource("8_bar_mp")
+texture_margin_left = 6.0
+texture_margin_top = 3.0
+texture_margin_right = 6.0
+texture_margin_bottom = 3.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_exp_track"]
+texture = ExtResource("35_exp_track")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_exp_fill"]
+texture = ExtResource("36_exp_fill")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_pill_normal"]
+content_margin_left = 8.0
+content_margin_top = 2.0
+content_margin_right = 8.0
+content_margin_bottom = 2.0
+texture = ExtResource("37_pill_norm")
+texture_margin_left = 28.0
+texture_margin_right = 28.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_pill_hover"]
+content_margin_left = 8.0
+content_margin_top = 2.0
+content_margin_right = 8.0
+content_margin_bottom = 2.0
+texture = ExtResource("38_pill_hov")
+texture_margin_left = 28.0
+texture_margin_right = 28.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_pill_pressed"]
+content_margin_left = 8.0
+content_margin_top = 3.0
+content_margin_right = 8.0
+content_margin_bottom = 1.0
+texture = ExtResource("39_pill_prs")
+texture_margin_left = 28.0
+texture_margin_right = 28.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_btn_yel_norm"]
+content_margin_left = 8.0
+content_margin_top = 2.0
+content_margin_right = 8.0
+content_margin_bottom = 3.0
+texture = ExtResource("56_btn_yel_norm")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_btn_yel_hov"]
+content_margin_left = 8.0
+content_margin_top = 2.0
+content_margin_right = 8.0
+content_margin_bottom = 3.0
+texture = ExtResource("57_btn_yel_hov")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_btn_yel_prs"]
+content_margin_left = 8.0
+content_margin_top = 3.0
+content_margin_right = 8.0
+content_margin_bottom = 2.0
+texture = ExtResource("58_btn_yel_prs")
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_menu_popover"]
+content_margin_left = 6.0
+content_margin_top = 6.0
+content_margin_right = 6.0
+content_margin_bottom = 6.0
+bg_color = Color(0.08, 0.09, 0.12, 0.94)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.76, 0.80, 0.86, 0.9)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[node name="Hud" type="CanvasLayer"]
+layer = 10
+script = ExtResource("1_script")
+
+[node name="Root" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="StatusWidget" type="Control" parent="Root"]
+layout_mode = 0
+offset_right = 258.0
+offset_bottom = 114.0
+mouse_filter = 2
+
+[node name="LvOrbTex" type="TextureRect" parent="Root/StatusWidget"]
+texture_filter = 2
+layout_mode = 0
+offset_right = 114.0
+offset_bottom = 112.0
+mouse_filter = 2
+texture = ExtResource("3_lv_orb")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="ClassMiniLabel" type="Label" parent="Root/StatusWidget/LvOrbTex"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 6.0
+offset_top = 6.0
+offset_right = 88.0
+offset_bottom = 24.0
+theme_override_colors/font_color = Color(1, 0.96, 0.78, 1)
+theme_override_colors/font_outline_color = Color(0.38, 0.14, 0.02, 0.95)
+theme_override_constants/outline_size = 3
+theme_override_fonts/font = ExtResource("63_font_bold")
+theme_override_font_sizes/font_size = 11
+text = "Mago"
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+
+[node name="LvLabel" type="Label" parent="Root/StatusWidget/LvOrbTex"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 4.0
+offset_top = 20.0
+offset_right = 88.0
+offset_bottom = 64.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0.45, 0.14, 0.01, 0.92)
+theme_override_constants/outline_size = 4
+theme_override_fonts/font = ExtResource("64_font_disp")
+theme_override_font_sizes/font_size = 30
+text = "001"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="LvWordLabel" type="Label" parent="Root/StatusWidget/LvOrbTex"]
+layout_mode = 0
+offset_left = 14.0
+offset_top = 58.0
+offset_right = 78.0
+offset_bottom = 78.0
+theme_override_colors/font_color = Color(1, 1, 1, 0.96)
+theme_override_colors/font_outline_color = Color(0.35, 0.10, 0.01, 0.92)
+theme_override_constants/outline_size = 3
+theme_override_fonts/font = ExtResource("63_font_bold")
+theme_override_font_sizes/font_size = 13
+text = "LV"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="NamePillBg" type="TextureRect" parent="Root/StatusWidget"]
+texture_filter = 2
+layout_mode = 0
+offset_left = 96.0
+offset_top = 4.0
+offset_right = 232.0
+offset_bottom = 28.0
+mouse_filter = 2
+texture = ExtResource("4_name_pill")
+expand_mode = 1
+stretch_mode = 0
+
+[node name="CharNameLabel" type="Label" parent="Root/StatusWidget/NamePillBg"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 10.0
+offset_right = -10.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.98, 0.99, 1, 1)
+theme_override_colors/font_outline_color = Color(0.02, 0.02, 0.04, 0.95)
+theme_override_constants/outline_size = 2
+theme_override_fonts/font = ExtResource("63_font_bold")
+theme_override_font_sizes/font_size = 11
+text = "Aventureiro"
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+
+[node name="HpFrameBg" type="TextureRect" parent="Root/StatusWidget"]
+texture_filter = 2
+layout_mode = 0
+offset_left = 82.0
+offset_top = 31.0
+offset_right = 248.0
+offset_bottom = 55.0
+mouse_filter = 2
+texture = ExtResource("5_hp_frame")
+expand_mode = 1
+stretch_mode = 0
+
+[node name="HpTag" type="Label" parent="Root/StatusWidget/HpFrameBg"]
+layout_mode = 0
+offset_left = 5.0
+offset_top = 3.0
+offset_right = 31.0
+offset_bottom = 21.0
+theme_override_colors/font_color = Color(1, 0.42, 0.18, 1)
+theme_override_colors/font_outline_color = Color(0.06, 0.02, 0.01, 0.96)
+theme_override_constants/outline_size = 2
+theme_override_fonts/font = ExtResource("63_font_bold")
+theme_override_font_sizes/font_size = 10
+text = "PV"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="HpBar" type="ProgressBar" parent="Root/StatusWidget/HpFrameBg"]
+unique_name_in_owner = true
+texture_filter = 2
+layout_mode = 0
+offset_left = 30.0
+offset_top = 5.0
+offset_right = 158.0
+offset_bottom = 19.0
+theme_override_styles/background = SubResource("StyleBoxEmpty_transparent")
+theme_override_styles/fill = SubResource("StyleBoxTexture_hp_fill")
+value = 100.0
+show_percentage = false
+
+[node name="HpLabel" type="Label" parent="Root/StatusWidget/HpFrameBg/HpBar"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0.18, 0.03, 0.01, 0.96)
+theme_override_constants/outline_size = 2
+theme_override_fonts/font = ExtResource("63_font_bold")
+theme_override_font_sizes/font_size = 10
+text = "100 / 100"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="MpFrameBg" type="TextureRect" parent="Root/StatusWidget"]
+texture_filter = 2
+layout_mode = 0
+offset_left = 82.0
+offset_top = 57.0
+offset_right = 248.0
+offset_bottom = 81.0
+mouse_filter = 2
+texture = ExtResource("6_mp_frame")
+expand_mode = 1
+stretch_mode = 0
+
+[node name="MpTag" type="Label" parent="Root/StatusWidget/MpFrameBg"]
+layout_mode = 0
+offset_left = 5.0
+offset_top = 3.0
+offset_right = 31.0
+offset_bottom = 21.0
+theme_override_colors/font_color = Color(0.28, 0.78, 1, 1)
+theme_override_colors/font_outline_color = Color(0.02, 0.06, 0.14, 0.96)
+theme_override_constants/outline_size = 2
+theme_override_fonts/font = ExtResource("63_font_bold")
+theme_override_font_sizes/font_size = 10
+text = "PM"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="MpBar" type="ProgressBar" parent="Root/StatusWidget/MpFrameBg"]
+unique_name_in_owner = true
+texture_filter = 2
+layout_mode = 0
+offset_left = 30.0
+offset_top = 5.0
+offset_right = 158.0
+offset_bottom = 19.0
+theme_override_styles/background = SubResource("StyleBoxEmpty_transparent")
+theme_override_styles/fill = SubResource("StyleBoxTexture_mp_fill")
+value = 100.0
+show_percentage = false
+
+[node name="MpLabel" type="Label" parent="Root/StatusWidget/MpFrameBg/MpBar"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0.02, 0.08, 0.22, 0.96)
+theme_override_constants/outline_size = 2
+theme_override_fonts/font = ExtResource("63_font_bold")
+theme_override_font_sizes/font_size = 10
+text = "39 / 39"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ZedLabel" type="Label" parent="Root/StatusWidget"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 96.0
+offset_top = 83.0
+offset_right = 244.0
+offset_bottom = 101.0
+theme_override_colors/font_color = Color(1, 0.88, 0.34, 1)
+theme_override_colors/font_outline_color = Color(0.08, 0.06, 0.02, 0.95)
+theme_override_constants/outline_size = 3
+theme_override_fonts/font = ExtResource("63_font_bold")
+theme_override_font_sizes/font_size = 11
+text = "0 Z"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="TopCenterCluster" type="Control" parent="Root"]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -180.0
+offset_top = 4.0
+offset_right = 180.0
+offset_bottom = 92.0
+grow_horizontal = 2
+mouse_filter = 2
+
+[node name="TutorialBox" type="Control" parent="Root/TopCenterCluster"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_right = 360.0
+offset_bottom = 24.0
+mouse_filter = 2
+
+[node name="TickerBg" type="TextureRect" parent="Root/TopCenterCluster/TutorialBox"]
+texture_filter = 2
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("9_top_pill")
+expand_mode = 1
+stretch_mode = 0
+
+[node name="TickerHBox" type="HBoxContainer" parent="Root/TopCenterCluster/TutorialBox"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 14.0
+offset_top = 2.0
+offset_right = -14.0
+offset_bottom = -2.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 6
+
+[node name="TutorialStepLabel" type="Label" parent="Root/TopCenterCluster/TutorialBox/TickerHBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.82, 0.24, 1)
+theme_override_fonts/font = ExtResource("63_font_bold")
+theme_override_font_sizes/font_size = 10
+text = "PASSO 1/7"
+vertical_alignment = 1
+
+[node name="TutorialTextLabel" type="Label" parent="Root/TopCenterCluster/TutorialBox/TickerHBox"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.98, 0.78, 0.26, 1)
+theme_override_fonts/font = ExtResource("62_font_reg")
+theme_override_font_sizes/font_size = 10
+text = "Bem-vindo à Ilha de Elgale!"
+vertical_alignment = 1
+clip_text = true
+text_overrun_behavior = 3
+
+[node name="ChannelBar" type="Control" parent="Root/TopCenterCluster"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_top = 26.0
+offset_right = 360.0
+offset_bottom = 50.0
+mouse_filter = 2
+
+[node name="ChannelBg" type="TextureRect" parent="Root/TopCenterCluster/ChannelBar"]
+texture_filter = 2
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("9_top_pill")
+expand_mode = 1
+stretch_mode = 0
+
+[node name="ChannelHBox" type="HBoxContainer" parent="Root/TopCenterCluster/ChannelBar"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 14.0
+offset_top = 2.0
+offset_right = -14.0
+offset_bottom = -2.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 8
+
+[node name="ChannelCodeLabel" type="Label" parent="Root/TopCenterCluster/ChannelBar/ChannelHBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.94, 0.96, 1, 1)
+theme_override_fonts/font = ExtResource("63_font_bold")
+theme_override_font_sizes/font_size = 10
+text = "CH.A - 01 /"
+vertical_alignment = 1
+
+[node name="AreaLabel" type="Label" parent="Root/TopCenterCluster/ChannelBar/ChannelHBox"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.96, 0.98, 1, 1)
+theme_override_fonts/font = ExtResource("63_font_bold")
+theme_override_font_sizes/font_size = 10
+text = "Floresta de Elgale"
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+text_overrun_behavior = 3
+
+[node name="TopUtilityTray" type="Control" parent="Root/TopCenterCluster"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 112.0
+offset_top = 52.0
+offset_right = 248.0
+offset_bottom = 84.0
+mouse_filter = 2
+
+[node name="TrayBg" type="TextureRect" parent="Root/TopCenterCluster/TopUtilityTray"]
+texture_filter = 2
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("10_util_tray")
+expand_mode = 1
+stretch_mode = 0
+
+[node name="TrayButtons" type="HBoxContainer" parent="Root/TopCenterCluster/TopUtilityTray"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 10.0
+offset_top = 4.0
+offset_right = -10.0
+offset_bottom = -4.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 6
+alignment = 1
+
+[node name="TopBtnHelp" type="TextureButton" parent="Root/TopCenterCluster/TopUtilityTray/TrayButtons"]
+unique_name_in_owner = true
+texture_filter = 2
+custom_minimum_size = Vector2(24, 24)
+layout_mode = 2
+tooltip_text = "Ajuda e Atalhos"
+focus_mode = 0
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("11_btn_help")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="TopBtnSettings" type="TextureButton" parent="Root/TopCenterCluster/TopUtilityTray/TrayButtons"]
+unique_name_in_owner = true
+texture_filter = 2
+custom_minimum_size = Vector2(24, 24)
+layout_mode = 2
+tooltip_text = "Alternar Som / Música [M]"
+focus_mode = 0
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("12_btn_settings")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="TopBtnMinimize" type="TextureButton" parent="Root/TopCenterCluster/TopUtilityTray/TrayButtons"]
+unique_name_in_owner = true
+texture_filter = 2
+custom_minimum_size = Vector2(24, 24)
+layout_mode = 2
+tooltip_text = "Recolher / expandir painel de Missões [Q]"
+focus_mode = 0
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("13_btn_min")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="TopBtnClose" type="TextureButton" parent="Root/TopCenterCluster/TopUtilityTray/TrayButtons"]
+unique_name_in_owner = true
+texture_filter = 2
+custom_minimum_size = Vector2(24, 24)
+layout_mode = 2
+tooltip_text = "Desconectar e voltar ao Login"
+focus_mode = 0
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("14_btn_close")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="TargetBar" type="Control" parent="Root"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -130.0
+offset_top = 92.0
+offset_right = 130.0
+offset_bottom = 126.0
+grow_horizontal = 2
+mouse_filter = 2
+
+[node name="TargetBarBg" type="TextureRect" parent="Root/TargetBar"]
+texture_filter = 2
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("15_target_bar")
+expand_mode = 1
+stretch_mode = 0
+
+[node name="TargetNameLabel" type="Label" parent="Root/TargetBar"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 10.0
+offset_top = 2.0
+offset_right = 250.0
+offset_bottom = 17.0
+theme_override_colors/font_color = Color(1, 0.94, 0.68, 1)
+theme_override_colors/font_outline_color = Color(0.04, 0.04, 0.06, 0.95)
+theme_override_constants/outline_size = 2
+theme_override_fonts/font = ExtResource("63_font_bold")
+theme_override_font_sizes/font_size = 10
+text = "Nv.1 Monstro"
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+
+[node name="TargetHpProgress" type="ProgressBar" parent="Root/TargetBar"]
+unique_name_in_owner = true
+texture_filter = 2
+layout_mode = 0
+offset_left = 9.0
+offset_top = 19.0
+offset_right = 251.0
+offset_bottom = 29.0
+theme_override_styles/background = SubResource("StyleBoxEmpty_transparent")
+theme_override_styles/fill = SubResource("StyleBoxTexture_hp_fill")
+value = 100.0
+show_percentage = false
+
+[node name="TargetHpLabel" type="Label" parent="Root/TargetBar/TargetHpProgress"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0.12, 0.02, 0.02, 0.95)
+theme_override_constants/outline_size = 2
+theme_override_fonts/font = ExtResource("63_font_bold")
+theme_override_font_sizes/font_size = 8
+text = "100/100"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="TutorialPopup" type="Control" parent="Root"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -210.0
+offset_top = -120.0
+offset_right = 210.0
+offset_bottom = 12.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="SpeechBubbleBg" type="TextureRect" parent="Root/TutorialPopup"]
+texture_filter = 2
+layout_mode = 0
+offset_left = 36.0
+offset_right = 168.0
+offset_bottom = 62.0
+mouse_filter = 2
+texture = ExtResource("20_speech_bubble")
+expand_mode = 1
+stretch_mode = 0
+
+[node name="SpeechBubbleLabel" type="Label" parent="Root/TutorialPopup/SpeechBubbleBg"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 10.0
+offset_top = 6.0
+offset_right = -10.0
+offset_bottom = -14.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.14, 0.14, 0.16, 1)
+theme_override_fonts/font = ExtResource("62_font_reg")
+theme_override_font_sizes/font_size = 10
+text = "Você aprenderá várias coisas aqui."
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="TutorialBannerBg" type="TextureRect" parent="Root/TutorialPopup"]
+texture_filter = 2
+layout_mode = 0
+offset_top = 56.0
+offset_right = 420.0
+offset_bottom = 126.0
+mouse_filter = 2
+texture = ExtResource("19_tut_banner")
+expand_mode = 1
+stretch_mode = 0
+
+[node name="TutorialPopupLabel" type="Label" parent="Root/TutorialPopup/TutorialBannerBg"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 16.0
+offset_top = 8.0
+offset_right = -16.0
+offset_bottom = -8.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0.04, 0.04, 0.06, 0.96)
+theme_override_constants/outline_size = 3
+theme_override_fonts/font = ExtResource("63_font_bold")
+theme_override_font_sizes/font_size = 15
+text = "Dê duplo clique para visitar a loja."
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="QuestCompleteBanner" type="Control" parent="Root"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -190.0
+offset_top = 132.0
+offset_right = 190.0
+offset_bottom = 196.0
+grow_horizontal = 2
+mouse_filter = 2
+
+[node name="BannerTex" type="TextureRect" parent="Root/QuestCompleteBanner"]
+texture_filter = 2
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("54_complete_ribbon")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="QuestCompleteLabel" type="Label" parent="Root/QuestCompleteBanner"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 44.0
+offset_top = 12.0
+offset_right = -44.0
+offset_bottom = -12.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(1, 0.96, 0.72, 1)
+theme_override_colors/font_outline_color = Color(0.32, 0.10, 0.01, 0.96)
+theme_override_constants/outline_size = 3
+theme_override_fonts/font = ExtResource("64_font_disp")
+theme_override_font_sizes/font_size = 13
+text = "Missão Concluída!"
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+
+[node name="MinimapWidget" parent="Root" instance=ExtResource("2_minimap_scene")]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -262.0
+offset_top = 4.0
+offset_right = -6.0
+offset_bottom = 104.0
+grow_horizontal = 0
+
+[node name="QuestTrackerPanel" type="Control" parent="Root"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -194.0
+offset_top = 110.0
+offset_right = -6.0
+offset_bottom = 250.0
+grow_horizontal = 0
+mouse_filter = 1
+
+[node name="TrackerHeaderBg" type="TextureRect" parent="Root/QuestTrackerPanel"]
+texture_filter = 2
+layout_mode = 0
+offset_right = 188.0
+offset_bottom = 28.0
+mouse_filter = 2
+texture = ExtResource("16_qt_hdr")
+expand_mode = 1
+stretch_mode = 0
+
+[node name="TrackerTabMine" type="Button" parent="Root/QuestTrackerPanel/TrackerHeaderBg"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 8.0
+offset_top = 3.0
+offset_right = 80.0
+offset_bottom = 25.0
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(1, 0.88, 0.24, 1)
+theme_override_colors/font_hover_color = Color(1, 0.96, 0.56, 1)
+theme_override_fonts/font = ExtResource("63_font_bold")
+theme_override_font_sizes/font_size = 10
+theme_override_styles/normal = SubResource("StyleBoxEmpty_transparent")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_transparent")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_transparent")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_transparent")
+text = "Minhas"
+
+[node name="TrackerTabNew" type="Button" parent="Root/QuestTrackerPanel/TrackerHeaderBg"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 84.0
+offset_top = 3.0
+offset_right = 158.0
+offset_bottom = 25.0
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(0.92, 0.94, 0.98, 0.92)
+theme_override_colors/font_hover_color = Color(1, 0.92, 0.44, 1)
+theme_override_fonts/font = ExtResource("63_font_bold")
+theme_override_font_sizes/font_size = 10
+theme_override_styles/normal = SubResource("StyleBoxEmpty_transparent")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_transparent")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_transparent")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_transparent")
+text = "Novas"
+
+[node name="QuestTrackerCloseBtn" type="TextureButton" parent="Root/QuestTrackerPanel/TrackerHeaderBg"]
+unique_name_in_owner = true
+texture_filter = 2
+layout_mode = 0
+offset_left = 161.0
+offset_top = 3.0
+offset_right = 183.0
+offset_bottom = 25.0
+tooltip_text = "Fechar Diário de Missões [Q]"
+focus_mode = 0
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("18_qt_minus")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="TrackerBodyBg" type="TextureRect" parent="Root/QuestTrackerPanel"]
+texture_filter = 2
+layout_mode = 0
+offset_top = 30.0
+offset_right = 188.0
+offset_bottom = 140.0
+mouse_filter = 2
+texture = ExtResource("17_qt_body")
+expand_mode = 1
+stretch_mode = 0
+
+[node name="QuestScroll" type="ScrollContainer" parent="Root/QuestTrackerPanel/TrackerBodyBg"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 8.0
+offset_top = 6.0
+offset_right = -8.0
+offset_bottom = -6.0
+grow_horizontal = 2
+grow_vertical = 2
+horizontal_scroll_mode = 0
+
+[node name="QuestListBox" type="VBoxContainer" parent="Root/QuestTrackerPanel/TrackerBodyBg/QuestScroll"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 3
+
+[node name="BottomHud" type="Control" parent="Root"]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -192.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+
+[node name="ChatPanel" type="Control" parent="Root/BottomHud"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 6.0
+offset_top = 4.0
+offset_right = 414.0
+offset_bottom = 146.0
+mouse_filter = 1
+
+[node name="ChatHeaderRow" type="HBoxContainer" parent="Root/BottomHud/ChatPanel"]
+layout_mode = 0
+offset_right = 408.0
+offset_bottom = 20.0
+theme_override_constants/separation = 2
+
+[node name="ChatIconMsg" type="TextureButton" parent="Root/BottomHud/ChatPanel/ChatHeaderRow"]
+texture_filter = 2
+custom_minimum_size = Vector2(18, 18)
+layout_mode = 2
+tooltip_text = "Focar campo de chat"
+focus_mode = 0
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("25_chat_ic_msg")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="ChatIconLog" type="TextureButton" parent="Root/BottomHud/ChatPanel/ChatHeaderRow"]
+texture_filter = 2
+custom_minimum_size = Vector2(18, 18)
+layout_mode = 2
+tooltip_text = "Recolher / expandir janela de chat"
+focus_mode = 0
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("26_chat_ic_log")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="ChatIconInfo" type="TextureButton" parent="Root/BottomHud/ChatPanel/ChatHeaderRow"]
+texture_filter = 2
+custom_minimum_size = Vector2(18, 18)
+layout_mode = 2
+tooltip_text = "Mostrar avisos do sistema"
+focus_mode = 0
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("27_chat_ic_info")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="ChatTabGeneral" type="Button" parent="Root/BottomHud/ChatPanel/ChatHeaderRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(54, 19)
+layout_mode = 2
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(1, 0.96, 0.78, 1)
+theme_override_fonts/font = ExtResource("63_font_bold")
+theme_override_font_sizes/font_size = 9
+text = "Todos"
+alignment = 0
+
+[node name="ChatTabNormal" type="Button" parent="Root/BottomHud/ChatPanel/ChatHeaderRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(52, 19)
+layout_mode = 2
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(0.92, 0.94, 0.98, 1)
+theme_override_fonts/font = ExtResource("63_font_bold")
+theme_override_font_sizes/font_size = 9
+text = "Geral"
+alignment = 0
+
+[node name="ChatTabWhisper" type="Button" parent="Root/BottomHud/ChatPanel/ChatHeaderRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(52, 19)
+layout_mode = 2
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(0.98, 0.84, 0.92, 1)
+theme_override_fonts/font = ExtResource("63_font_bold")
+theme_override_font_sizes/font_size = 9
+text = "Suss."
+alignment = 0
+
+[node name="ChatTabGuild" type="Button" parent="Root/BottomHud/ChatPanel/ChatHeaderRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(56, 19)
+layout_mode = 2
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(0.74, 0.96, 0.78, 1)
+theme_override_fonts/font = ExtResource("63_font_bold")
+theme_override_font_sizes/font_size = 9
+text = "Guilda"
+alignment = 0
+
+[node name="ChatTabParty" type="Button" parent="Root/BottomHud/ChatPanel/ChatHeaderRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(54, 19)
+layout_mode = 2
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(0.74, 0.88, 1, 1)
+theme_override_fonts/font = ExtResource("63_font_bold")
+theme_override_font_sizes/font_size = 9
+text = "Grupo"
+alignment = 0
+
+[node name="ChatTabSystem" type="Button" parent="Root/BottomHud/ChatPanel/ChatHeaderRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(50, 19)
+layout_mode = 2
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(1, 0.86, 0.54, 1)
+theme_override_fonts/font = ExtResource("63_font_bold")
+theme_override_font_sizes/font_size = 9
+text = "Sist."
+alignment = 0
+
+[node name="ChatCollapseBtn" type="Button" parent="Root/BottomHud/ChatPanel/ChatHeaderRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(18, 19)
+layout_mode = 2
+tooltip_text = "Recolher / expandir chat"
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(0.95, 0.96, 0.98, 1)
+theme_override_fonts/font = ExtResource("63_font_bold")
+theme_override_font_sizes/font_size = 10
+theme_override_styles/normal = SubResource("StyleBoxFlat_menu_popover")
+theme_override_styles/hover = SubResource("StyleBoxFlat_menu_popover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_menu_popover")
+theme_override_styles/focus = SubResource("StyleBoxFlat_menu_popover")
+text = "-"
+
+[node name="ChatBodyBg" type="TextureRect" parent="Root/BottomHud/ChatPanel"]
+unique_name_in_owner = true
+texture_filter = 2
+layout_mode = 0
+offset_top = 21.0
+offset_right = 408.0
+offset_bottom = 119.0
+mouse_filter = 2
+texture = ExtResource("21_chat_body")
+expand_mode = 1
+stretch_mode = 0
+
+[node name="ChatScrollUpBtn" type="TextureButton" parent="Root/BottomHud/ChatPanel/ChatBodyBg"]
+unique_name_in_owner = true
+texture_filter = 2
+layout_mode = 0
+offset_left = 6.0
+offset_top = 8.0
+offset_right = 24.0
+offset_bottom = 26.0
+tooltip_text = "Rolar chat para cima"
+focus_mode = 0
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("23_chat_up")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="ChatScrollDownBtn" type="TextureButton" parent="Root/BottomHud/ChatPanel/ChatBodyBg"]
+unique_name_in_owner = true
+texture_filter = 2
+layout_mode = 0
+offset_left = 6.0
+offset_top = 72.0
+offset_right = 24.0
+offset_bottom = 90.0
+tooltip_text = "Rolar chat para baixo"
+focus_mode = 0
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("24_chat_down")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="ChatLog" type="RichTextLabel" parent="Root/BottomHud/ChatPanel/ChatBodyBg"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 28.0
+offset_top = 5.0
+offset_right = 400.0
+offset_bottom = 93.0
+theme_override_colors/default_color = Color(0.96, 0.94, 0.86, 1)
+theme_override_colors/font_outline_color = Color(0.02, 0.02, 0.04, 0.92)
+theme_override_constants/outline_size = 2
+theme_override_fonts/normal_font = ExtResource("62_font_reg")
+theme_override_fonts/bold_font = ExtResource("63_font_bold")
+theme_override_font_sizes/normal_font_size = 10
+theme_override_font_sizes/bold_font_size = 10
+bbcode_enabled = true
+scroll_following = true
+
+[node name="ChatInputBg" type="TextureRect" parent="Root/BottomHud/ChatPanel"]
+unique_name_in_owner = true
+texture_filter = 2
+layout_mode = 0
+offset_top = 120.0
+offset_right = 408.0
+offset_bottom = 142.0
+mouse_filter = 2
+texture = ExtResource("22_chat_input")
+expand_mode = 1
+stretch_mode = 0
+
+[node name="ChatNickPrefix" type="Label" parent="Root/BottomHud/ChatPanel/ChatInputBg"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 8.0
+offset_top = 2.0
+offset_right = 92.0
+offset_bottom = 20.0
+theme_override_colors/font_color = Color(1, 0.88, 0.42, 1)
+theme_override_fonts/font = ExtResource("63_font_bold")
+theme_override_font_sizes/font_size = 10
+text = "Herói :"
+vertical_alignment = 1
+clip_text = true
+
+[node name="ChatInput" type="LineEdit" parent="Root/BottomHud/ChatPanel/ChatInputBg"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 94.0
+offset_top = 1.0
+offset_right = 354.0
+offset_bottom = 21.0
+theme_override_colors/font_color = Color(0.98, 0.99, 1, 1)
+theme_override_colors/font_placeholder_color = Color(0.68, 0.72, 0.78, 0.82)
+theme_override_fonts/font = ExtResource("62_font_reg")
+theme_override_font_sizes/font_size = 10
+theme_override_styles/normal = SubResource("StyleBoxEmpty_transparent")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_transparent")
+placeholder_text = "Digite uma mensagem..."
+max_length = 140
+
+[node name="ChatSendButton" type="Button" parent="Root/BottomHud/ChatPanel/ChatInputBg"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 356.0
+offset_top = 2.0
+offset_right = 404.0
+offset_bottom = 20.0
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(1, 0.90, 0.44, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("63_font_bold")
+theme_override_font_sizes/font_size = 9
+theme_override_styles/normal = SubResource("StyleBoxEmpty_transparent")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_transparent")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_transparent")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_transparent")
+text = "Enviar"
+
+[node name="HotkeyBar" type="Control" parent="Root/BottomHud"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -430.0
+offset_top = -108.0
+offset_right = -6.0
+offset_bottom = -48.0
+grow_horizontal = 0
+grow_vertical = 0
+mouse_filter = 1
+
+[node name="HotkeyFrameBg" type="TextureRect" parent="Root/BottomHud/HotkeyBar"]
+texture_filter = 2
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("28_hk_frame")
+expand_mode = 1
+stretch_mode = 0
+
+[node name="Quickslots" type="Control" parent="Root/BottomHud/HotkeyBar"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 10.0
+offset_top = 11.0
+offset_right = 354.0
+offset_bottom = 49.0
+mouse_filter = 2
+
+[node name="SlotA" type="TextureButton" parent="Root/BottomHud/HotkeyBar/Quickslots"]
+texture_filter = 2
+layout_mode = 0
+offset_right = 38.0
+offset_bottom = 38.0
+focus_mode = 0
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("29_hk_slot")
+texture_hover = ExtResource("30_hk_hover")
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="KeyLbl" type="Label" parent="Root/BottomHud/HotkeyBar/Quickslots/SlotA"]
+layout_mode = 0
+offset_left = 4.0
+offset_top = 2.0
+offset_right = 20.0
+offset_bottom = 16.0
+theme_override_colors/font_color = Color(1, 1, 1, 0.96)
+theme_override_colors/font_outline_color = Color(0.04, 0.04, 0.06, 0.95)
+theme_override_constants/outline_size = 2
+theme_override_fonts/font = ExtResource("63_font_bold")
+theme_override_font_sizes/font_size = 10
+text = "A"
+
+[node name="SlotS" type="TextureButton" parent="Root/BottomHud/HotkeyBar/Quickslots"]
+texture_filter = 2
+layout_mode = 0
+offset_left = 43.0
+offset_right = 81.0
+offset_bottom = 38.0
+focus_mode = 0
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("29_hk_slot")
+texture_hover = ExtResource("30_hk_hover")
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="KeyLbl" type="Label" parent="Root/BottomHud/HotkeyBar/Quickslots/SlotS"]
+layout_mode = 0
+offset_left = 4.0
+offset_top = 2.0
+offset_right = 20.0
+offset_bottom = 16.0
+theme_override_colors/font_color = Color(1, 1, 1, 0.96)
+theme_override_colors/font_outline_color = Color(0.04, 0.04, 0.06, 0.95)
+theme_override_constants/outline_size = 2
+theme_override_fonts/font = ExtResource("63_font_bold")
+theme_override_font_sizes/font_size = 10
+text = "S"
+
+[node name="SlotD" type="TextureButton" parent="Root/BottomHud/HotkeyBar/Quickslots"]
+texture_filter = 2
+layout_mode = 0
+offset_left = 86.0
+offset_right = 124.0
+offset_bottom = 38.0
+focus_mode = 0
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("29_hk_slot")
+texture_hover = ExtResource("30_hk_hover")
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="KeyLbl" type="Label" parent="Root/BottomHud/HotkeyBar/Quickslots/SlotD"]
+layout_mode = 0
+offset_left = 4.0
+offset_top = 2.0
+offset_right = 20.0
+offset_bottom = 16.0
+theme_override_colors/font_color = Color(1, 1, 1, 0.96)
+theme_override_colors/font_outline_color = Color(0.04, 0.04, 0.06, 0.95)
+theme_override_constants/outline_size = 2
+theme_override_fonts/font = ExtResource("63_font_bold")
+theme_override_font_sizes/font_size = 10
+text = "D"
+
+[node name="SlotF" type="TextureButton" parent="Root/BottomHud/HotkeyBar/Quickslots"]
+texture_filter = 2
+layout_mode = 0
+offset_left = 129.0
+offset_right = 167.0
+offset_bottom = 38.0
+focus_mode = 0
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("29_hk_slot")
+texture_hover = ExtResource("30_hk_hover")
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="KeyLbl" type="Label" parent="Root/BottomHud/HotkeyBar/Quickslots/SlotF"]
+layout_mode = 0
+offset_left = 4.0
+offset_top = 2.0
+offset_right = 20.0
+offset_bottom = 16.0
+theme_override_colors/font_color = Color(1, 1, 1, 0.96)
+theme_override_colors/font_outline_color = Color(0.04, 0.04, 0.06, 0.95)
+theme_override_constants/outline_size = 2
+theme_override_fonts/font = ExtResource("63_font_bold")
+theme_override_font_sizes/font_size = 10
+text = "F"
+
+[node name="SlotC" type="TextureButton" parent="Root/BottomHud/HotkeyBar/Quickslots"]
+texture_filter = 2
+layout_mode = 0
+offset_left = 172.0
+offset_right = 210.0
+offset_bottom = 38.0
+tooltip_text = "Pular [C / Alt]"
+focus_mode = 0
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("29_hk_slot")
+texture_hover = ExtResource("30_hk_hover")
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="IconTex" type="TextureRect" parent="Root/BottomHud/HotkeyBar/Quickslots/SlotC"]
+texture_filter = 2
+layout_mode = 0
+offset_left = 6.0
+offset_top = 6.0
+offset_right = 32.0
+offset_bottom = 32.0
+mouse_filter = 2
+texture = ExtResource("52_ic_jump")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="KeyLbl" type="Label" parent="Root/BottomHud/HotkeyBar/Quickslots/SlotC"]
+layout_mode = 0
+offset_left = 4.0
+offset_top = 2.0
+offset_right = 20.0
+offset_bottom = 16.0
+theme_override_colors/font_color = Color(1, 1, 1, 0.96)
+theme_override_colors/font_outline_color = Color(0.04, 0.04, 0.06, 0.95)
+theme_override_constants/outline_size = 2
+theme_override_fonts/font = ExtResource("63_font_bold")
+theme_override_font_sizes/font_size = 10
+text = "C"
+
+[node name="SlotZ" type="TextureButton" parent="Root/BottomHud/HotkeyBar/Quickslots"]
+texture_filter = 2
+layout_mode = 0
+offset_left = 215.0
+offset_right = 253.0
+offset_bottom = 38.0
+tooltip_text = "Atacar [Z / Ctrl]"
+focus_mode = 0
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("29_hk_slot")
+texture_hover = ExtResource("30_hk_hover")
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="IconTex" type="TextureRect" parent="Root/BottomHud/HotkeyBar/Quickslots/SlotZ"]
+texture_filter = 2
+layout_mode = 0
+offset_left = 6.0
+offset_top = 6.0
+offset_right = 32.0
+offset_bottom = 32.0
+mouse_filter = 2
+texture = ExtResource("50_ic_atk")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="KeyLbl" type="Label" parent="Root/BottomHud/HotkeyBar/Quickslots/SlotZ"]
+layout_mode = 0
+offset_left = 4.0
+offset_top = 2.0
+offset_right = 20.0
+offset_bottom = 16.0
+theme_override_colors/font_color = Color(1, 1, 1, 0.96)
+theme_override_colors/font_outline_color = Color(0.04, 0.04, 0.06, 0.95)
+theme_override_constants/outline_size = 2
+theme_override_fonts/font = ExtResource("63_font_bold")
+theme_override_font_sizes/font_size = 10
+text = "Z"
+
+[node name="SlotX" type="TextureButton" parent="Root/BottomHud/HotkeyBar/Quickslots"]
+texture_filter = 2
+layout_mode = 0
+offset_left = 258.0
+offset_right = 296.0
+offset_bottom = 38.0
+tooltip_text = "Esquivar / Dash [X]"
+focus_mode = 0
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("29_hk_slot")
+texture_hover = ExtResource("30_hk_hover")
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="IconTex" type="TextureRect" parent="Root/BottomHud/HotkeyBar/Quickslots/SlotX"]
+texture_filter = 2
+layout_mode = 0
+offset_left = 6.0
+offset_top = 6.0
+offset_right = 32.0
+offset_bottom = 32.0
+mouse_filter = 2
+texture = ExtResource("51_ic_dash")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="KeyLbl" type="Label" parent="Root/BottomHud/HotkeyBar/Quickslots/SlotX"]
+layout_mode = 0
+offset_left = 4.0
+offset_top = 2.0
+offset_right = 20.0
+offset_bottom = 16.0
+theme_override_colors/font_color = Color(1, 1, 1, 0.96)
+theme_override_colors/font_outline_color = Color(0.04, 0.04, 0.06, 0.95)
+theme_override_constants/outline_size = 2
+theme_override_fonts/font = ExtResource("63_font_bold")
+theme_override_font_sizes/font_size = 10
+text = "X"
+
+[node name="SlotV" type="TextureButton" parent="Root/BottomHud/HotkeyBar/Quickslots"]
+texture_filter = 2
+layout_mode = 0
+offset_left = 301.0
+offset_right = 339.0
+offset_bottom = 38.0
+tooltip_text = "Interagir / Coletar [V / G]"
+focus_mode = 0
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("29_hk_slot")
+texture_hover = ExtResource("30_hk_hover")
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="IconTex" type="TextureRect" parent="Root/BottomHud/HotkeyBar/Quickslots/SlotV"]
+texture_filter = 2
+layout_mode = 0
+offset_left = 6.0
+offset_top = 6.0
+offset_right = 32.0
+offset_bottom = 32.0
+mouse_filter = 2
+texture = ExtResource("53_ic_inter")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="KeyLbl" type="Label" parent="Root/BottomHud/HotkeyBar/Quickslots/SlotV"]
+layout_mode = 0
+offset_left = 4.0
+offset_top = 2.0
+offset_right = 20.0
+offset_bottom = 16.0
+theme_override_colors/font_color = Color(1, 1, 1, 0.96)
+theme_override_colors/font_outline_color = Color(0.04, 0.04, 0.06, 0.95)
+theme_override_constants/outline_size = 2
+theme_override_fonts/font = ExtResource("63_font_bold")
+theme_override_font_sizes/font_size = 10
+text = "V"
+
+[node name="HotkeyUpBtn" type="TextureButton" parent="Root/BottomHud/HotkeyBar"]
+unique_name_in_owner = true
+texture_filter = 2
+layout_mode = 0
+offset_left = 363.0
+offset_top = 5.0
+offset_right = 385.0
+offset_bottom = 27.0
+tooltip_text = "Barra de atalhos anterior"
+focus_mode = 0
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("31_hk_up")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="HotkeyDownBtn" type="TextureButton" parent="Root/BottomHud/HotkeyBar"]
+unique_name_in_owner = true
+texture_filter = 2
+layout_mode = 0
+offset_left = 363.0
+offset_top = 33.0
+offset_right = 385.0
+offset_bottom = 55.0
+tooltip_text = "Próxima barra de atalhos"
+focus_mode = 0
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("32_hk_down")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="HotkeySwapBtn" type="TextureButton" parent="Root/BottomHud/HotkeyBar"]
+unique_name_in_owner = true
+texture_filter = 2
+layout_mode = 0
+offset_left = 393.0
+offset_top = 19.0
+offset_right = 415.0
+offset_bottom = 41.0
+tooltip_text = "Alternar página de atalhos (Combate / Ações)"
+focus_mode = 0
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("33_hk_swap")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="BottomDock" type="Control" parent="Root/BottomHud"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -44.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 1
+
+[node name="DockBg" type="TextureRect" parent="Root/BottomHud/BottomDock"]
+texture_filter = 2
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("34_bottom_dock")
+expand_mode = 1
+stretch_mode = 0
+
+[node name="ExpLabel" type="Label" parent="Root/BottomHud/BottomDock"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 4.0
+offset_top = -5.0
+offset_right = 80.0
+offset_bottom = 17.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0.02, 0.02, 0.04, 1)
+theme_override_constants/outline_size = 4
+theme_override_fonts/font = ExtResource("64_font_disp")
+theme_override_font_sizes/font_size = 14
+text = "0.00%"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ExpWordLabel" type="Label" parent="Root/BottomHud/BottomDock"]
+layout_mode = 0
+offset_left = 8.0
+offset_top = 17.0
+offset_right = 68.0
+offset_bottom = 39.0
+theme_override_colors/font_color = Color(0.96, 0.97, 1, 1)
+theme_override_fonts/font = ExtResource("63_font_bold")
+theme_override_font_sizes/font_size = 12
+text = "EXP"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ExpBar" type="ProgressBar" parent="Root/BottomHud/BottomDock"]
+unique_name_in_owner = true
+texture_filter = 2
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 82.0
+offset_top = 1.0
+offset_right = -6.0
+offset_bottom = 10.0
+grow_horizontal = 2
+theme_override_styles/background = SubResource("StyleBoxTexture_exp_track")
+theme_override_styles/fill = SubResource("StyleBoxTexture_exp_fill")
+value = 33.33
+show_percentage = false
+
+[node name="MenuDockButtons" type="HBoxContainer" parent="Root/BottomHud/BottomDock"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 86.0
+offset_top = -31.0
+offset_right = -8.0
+offset_bottom = -3.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_constants/separation = 5
+alignment = 1
+
+[node name="CharacterDockButton" type="Button" parent="Root/BottomHud/BottomDock/MenuDockButtons"]
+unique_name_in_owner = true
+texture_filter = 2
+custom_minimum_size = Vector2(106, 28)
+layout_mode = 2
+size_flags_horizontal = 3
+tooltip_text = "Personagem & Equipamentos [C]"
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(0.14, 0.16, 0.22, 1)
+theme_override_colors/font_hover_color = Color(0.14, 0.34, 0.78, 1)
+theme_override_colors/font_pressed_color = Color(0.10, 0.14, 0.22, 1)
+theme_override_fonts/font = ExtResource("63_font_bold")
+theme_override_font_sizes/font_size = 10
+theme_override_styles/normal = SubResource("StyleBoxTexture_pill_normal")
+theme_override_styles/hover = SubResource("StyleBoxTexture_pill_hover")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_pill_pressed")
+theme_override_styles/focus = SubResource("StyleBoxTexture_pill_normal")
+text = "Personagem"
+icon = ExtResource("40_ic_char")
+expand_icon = true
+
+[node name="SkillsDockButton" type="Button" parent="Root/BottomHud/BottomDock/MenuDockButtons"]
+unique_name_in_owner = true
+texture_filter = 2
+custom_minimum_size = Vector2(82, 28)
+layout_mode = 2
+size_flags_horizontal = 3
+tooltip_text = "Habilidades [K]"
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(0.14, 0.16, 0.22, 1)
+theme_override_colors/font_hover_color = Color(0.14, 0.34, 0.78, 1)
+theme_override_colors/font_pressed_color = Color(0.10, 0.14, 0.22, 1)
+theme_override_fonts/font = ExtResource("63_font_bold")
+theme_override_font_sizes/font_size = 10
+theme_override_styles/normal = SubResource("StyleBoxTexture_pill_normal")
+theme_override_styles/hover = SubResource("StyleBoxTexture_pill_hover")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_pill_pressed")
+theme_override_styles/focus = SubResource("StyleBoxTexture_pill_normal")
+text = "Skills"
+icon = ExtResource("41_ic_skill")
+expand_icon = true
+
+[node name="QuestDockButton" type="Button" parent="Root/BottomHud/BottomDock/MenuDockButtons"]
+unique_name_in_owner = true
+texture_filter = 2
+custom_minimum_size = Vector2(88, 28)
+layout_mode = 2
+size_flags_horizontal = 3
+tooltip_text = "Diário de Missões [Q]"
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(0.14, 0.16, 0.22, 1)
+theme_override_colors/font_hover_color = Color(0.14, 0.34, 0.78, 1)
+theme_override_colors/font_pressed_color = Color(0.10, 0.14, 0.22, 1)
+theme_override_fonts/font = ExtResource("63_font_bold")
+theme_override_font_sizes/font_size = 10
+theme_override_styles/normal = SubResource("StyleBoxTexture_pill_normal")
+theme_override_styles/hover = SubResource("StyleBoxTexture_pill_hover")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_pill_pressed")
+theme_override_styles/focus = SubResource("StyleBoxTexture_pill_normal")
+text = "Missões"
+icon = ExtResource("42_ic_quest")
+expand_icon = true
+
+[node name="InventoryDockButton" type="Button" parent="Root/BottomHud/BottomDock/MenuDockButtons"]
+unique_name_in_owner = true
+texture_filter = 2
+custom_minimum_size = Vector2(78, 28)
+layout_mode = 2
+size_flags_horizontal = 3
+tooltip_text = "Itens e Inventário [I]"
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(0.14, 0.16, 0.22, 1)
+theme_override_colors/font_hover_color = Color(0.14, 0.34, 0.78, 1)
+theme_override_colors/font_pressed_color = Color(0.10, 0.14, 0.22, 1)
+theme_override_fonts/font = ExtResource("63_font_bold")
+theme_override_font_sizes/font_size = 10
+theme_override_styles/normal = SubResource("StyleBoxTexture_pill_normal")
+theme_override_styles/hover = SubResource("StyleBoxTexture_pill_hover")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_pill_pressed")
+theme_override_styles/focus = SubResource("StyleBoxTexture_pill_normal")
+text = "Itens"
+icon = ExtResource("43_ic_item")
+expand_icon = true
+
+[node name="CommunityDockButton" type="Button" parent="Root/BottomHud/BottomDock/MenuDockButtons"]
+unique_name_in_owner = true
+texture_filter = 2
+custom_minimum_size = Vector2(104, 28)
+layout_mode = 2
+size_flags_horizontal = 3
+tooltip_text = "Comunidade (Amigos & Guilda)"
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(0.14, 0.16, 0.22, 1)
+theme_override_colors/font_hover_color = Color(0.14, 0.34, 0.78, 1)
+theme_override_colors/font_pressed_color = Color(0.10, 0.14, 0.22, 1)
+theme_override_fonts/font = ExtResource("63_font_bold")
+theme_override_font_sizes/font_size = 10
+theme_override_styles/normal = SubResource("StyleBoxTexture_pill_normal")
+theme_override_styles/hover = SubResource("StyleBoxTexture_pill_hover")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_pill_pressed")
+theme_override_styles/focus = SubResource("StyleBoxTexture_pill_normal")
+text = "Comunidade"
+icon = ExtResource("44_ic_comm")
+expand_icon = true
+
+[node name="PetDockButton" type="Button" parent="Root/BottomHud/BottomDock/MenuDockButtons"]
+unique_name_in_owner = true
+texture_filter = 2
+custom_minimum_size = Vector2(68, 28)
+layout_mode = 2
+size_flags_horizontal = 3
+tooltip_text = "Mascotes (Pet)"
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(0.14, 0.16, 0.22, 1)
+theme_override_colors/font_hover_color = Color(0.14, 0.34, 0.78, 1)
+theme_override_colors/font_pressed_color = Color(0.10, 0.14, 0.22, 1)
+theme_override_fonts/font = ExtResource("63_font_bold")
+theme_override_font_sizes/font_size = 10
+theme_override_styles/normal = SubResource("StyleBoxTexture_pill_normal")
+theme_override_styles/hover = SubResource("StyleBoxTexture_pill_hover")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_pill_pressed")
+theme_override_styles/focus = SubResource("StyleBoxTexture_pill_normal")
+text = "Pet"
+icon = ExtResource("45_ic_pet")
+expand_icon = true
+
+[node name="PartyForumDockButton" type="Button" parent="Root/BottomHud/BottomDock/MenuDockButtons"]
+unique_name_in_owner = true
+texture_filter = 2
+custom_minimum_size = Vector2(82, 28)
+layout_mode = 2
+size_flags_horizontal = 3
+tooltip_text = "Fórum de Grupo"
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(0.14, 0.16, 0.22, 1)
+theme_override_colors/font_hover_color = Color(0.14, 0.34, 0.78, 1)
+theme_override_colors/font_pressed_color = Color(0.10, 0.14, 0.22, 1)
+theme_override_fonts/font = ExtResource("63_font_bold")
+theme_override_font_sizes/font_size = 10
+theme_override_styles/normal = SubResource("StyleBoxTexture_pill_normal")
+theme_override_styles/hover = SubResource("StyleBoxTexture_pill_hover")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_pill_pressed")
+theme_override_styles/focus = SubResource("StyleBoxTexture_pill_normal")
+text = "Grupo"
+icon = ExtResource("46_ic_party")
+expand_icon = true
+
+[node name="MonsterBookDockButton" type="Button" parent="Root/BottomHud/BottomDock/MenuDockButtons"]
+unique_name_in_owner = true
+texture_filter = 2
+custom_minimum_size = Vector2(90, 28)
+layout_mode = 2
+size_flags_horizontal = 3
+tooltip_text = "Livro de Monstros [B]"
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(0.14, 0.16, 0.22, 1)
+theme_override_colors/font_hover_color = Color(0.14, 0.34, 0.78, 1)
+theme_override_colors/font_pressed_color = Color(0.10, 0.14, 0.22, 1)
+theme_override_fonts/font = ExtResource("63_font_bold")
+theme_override_font_sizes/font_size = 10
+theme_override_styles/normal = SubResource("StyleBoxTexture_pill_normal")
+theme_override_styles/hover = SubResource("StyleBoxTexture_pill_hover")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_pill_pressed")
+theme_override_styles/focus = SubResource("StyleBoxTexture_pill_normal")
+text = "Monstros"
+icon = ExtResource("47_ic_mb")
+expand_icon = true
+
+[node name="MenuDockButton" type="Button" parent="Root/BottomHud/BottomDock/MenuDockButtons"]
+unique_name_in_owner = true
+texture_filter = 2
+custom_minimum_size = Vector2(82, 28)
+layout_mode = 2
+size_flags_horizontal = 3
+tooltip_text = "Menu do Sistema (Áudio / Sair)"
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(0.14, 0.16, 0.22, 1)
+theme_override_colors/font_hover_color = Color(0.14, 0.34, 0.78, 1)
+theme_override_colors/font_pressed_color = Color(0.10, 0.14, 0.22, 1)
+theme_override_fonts/font = ExtResource("63_font_bold")
+theme_override_font_sizes/font_size = 10
+theme_override_styles/normal = SubResource("StyleBoxTexture_pill_normal")
+theme_override_styles/hover = SubResource("StyleBoxTexture_pill_hover")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_pill_pressed")
+theme_override_styles/focus = SubResource("StyleBoxTexture_pill_normal")
+text = "Menu"
+icon = ExtResource("48_ic_menu")
+expand_icon = true
+
+[node name="SystemMenuPopover" type="PanelContainer" parent="Root"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -132.0
+offset_top = -126.0
+offset_right = -8.0
+offset_bottom = -48.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_styles/panel = SubResource("StyleBoxFlat_menu_popover")
+
+[node name="MenuPopVBox" type="VBoxContainer" parent="Root/SystemMenuPopover"]
+layout_mode = 2
+theme_override_constants/separation = 5
+
+[node name="SoundToggleButton" type="Button" parent="Root/SystemMenuPopover/MenuPopVBox"]
+unique_name_in_owner = true
+texture_filter = 2
+custom_minimum_size = Vector2(0, 28)
+layout_mode = 2
+tooltip_text = "Alternar áudio e música [M]"
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(0.14, 0.16, 0.22, 1)
+theme_override_colors/font_hover_color = Color(0.14, 0.34, 0.78, 1)
+theme_override_fonts/font = ExtResource("63_font_bold")
+theme_override_font_sizes/font_size = 10
+theme_override_styles/normal = SubResource("StyleBoxTexture_pill_normal")
+theme_override_styles/hover = SubResource("StyleBoxTexture_pill_hover")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_pill_pressed")
+theme_override_styles/focus = SubResource("StyleBoxTexture_pill_normal")
+text = "Som"
+icon = ExtResource("49_ic_snd")
+expand_icon = true
+
+[node name="DisconnectButton" type="Button" parent="Root/SystemMenuPopover/MenuPopVBox"]
+unique_name_in_owner = true
+texture_filter = 2
+custom_minimum_size = Vector2(0, 28)
+layout_mode = 2
+tooltip_text = "Desconectar e voltar ao Login"
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(0.56, 0.10, 0.06, 1)
+theme_override_colors/font_hover_color = Color(0.76, 0.08, 0.04, 1)
+theme_override_fonts/font = ExtResource("63_font_bold")
+theme_override_font_sizes/font_size = 10
+theme_override_styles/normal = SubResource("StyleBoxTexture_pill_normal")
+theme_override_styles/hover = SubResource("StyleBoxTexture_pill_hover")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_pill_pressed")
+theme_override_styles/focus = SubResource("StyleBoxTexture_pill_normal")
+text = "Sair / Login"
+icon = ExtResource("48_ic_menu")
+expand_icon = true
+
+[node name="NpcModal" type="Control" parent="Root"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -256.0
+offset_top = -160.0
+offset_right = 256.0
+offset_bottom = 140.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 0
+
+[node name="DialogBg" type="TextureRect" parent="Root/NpcModal"]
+texture_filter = 2
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("55_npc_frame")
+expand_mode = 1
+
+[node name="PortraitFrameClip" type="Control" parent="Root/NpcModal"]
+unique_name_in_owner = true
+clip_contents = true
+layout_mode = 0
+offset_left = 24.0
+offset_top = 24.0
+offset_right = 164.0
+offset_bottom = 241.0
+mouse_filter = 2
+
+[node name="NpcPortrait" type="TextureRect" parent="Root/NpcModal/PortraitFrameClip"]
+unique_name_in_owner = true
+texture_filter = 2
+layout_mode = 0
+offset_right = 140.0
+offset_bottom = 217.0
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 6
+
+[node name="NpcNameLabel" type="Label" parent="Root/NpcModal"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 22.0
+offset_top = 252.0
+offset_right = 166.0
+offset_bottom = 280.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.227451, 0.0862745, 0.0235294, 1)
+theme_override_colors/font_outline_color = Color(1, 0.93, 0.68, 0.72)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0)
+theme_override_constants/outline_size = 1
+theme_override_fonts/font = ExtResource("63_font_bold")
+theme_override_font_sizes/font_size = 14
+text = "Mooke"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="CloseNpcXButton" type="TextureButton" parent="Root/NpcModal"]
+unique_name_in_owner = true
+texture_filter = 2
+layout_mode = 0
+offset_left = 482.0
+offset_top = 6.0
+offset_right = 506.0
+offset_bottom = 30.0
+tooltip_text = "Fechar diálogo (Esc)"
+focus_mode = 0
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("59_btn_cls_norm")
+texture_pressed = ExtResource("61_btn_cls_prs")
+texture_hover = ExtResource("60_btn_cls_hov")
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="DialogScroll" type="ScrollContainer" parent="Root/NpcModal"]
+layout_mode = 0
+offset_left = 194.0
+offset_top = 22.0
+offset_right = 486.0
+offset_bottom = 114.0
+horizontal_scroll_mode = 0
+
+[node name="DialogMargin" type="MarginContainer" parent="Root/NpcModal/DialogScroll"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/margin_right = 4
+theme_override_constants/margin_bottom = 6
+
+[node name="NpcDialogLabel" type="Label" parent="Root/NpcModal/DialogScroll/DialogMargin"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.141176, 0.109804, 0.0862745, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0)
+theme_override_constants/line_spacing = 1
+theme_override_constants/outline_size = 0
+theme_override_fonts/font = ExtResource("62_font_reg")
+theme_override_font_sizes/font_size = 10
+text = "Bem-vindo à Ilha de Elgale!"
+autowrap_mode = 3
+
+[node name="QuestScrollModal" type="ScrollContainer" parent="Root/NpcModal"]
+layout_mode = 0
+offset_left = 194.0
+offset_top = 121.0
+offset_right = 486.0
+offset_bottom = 226.0
+horizontal_scroll_mode = 0
+
+[node name="QuestModalMargin" type="MarginContainer" parent="Root/NpcModal/QuestScrollModal"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/margin_right = 4
+theme_override_constants/margin_bottom = 6
+
+[node name="QuestModalVBox" type="VBoxContainer" parent="Root/NpcModal/QuestScrollModal/QuestModalMargin"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 3
+
+[node name="NpcQuestButtons" type="VBoxContainer" parent="Root/NpcModal/QuestScrollModal/QuestModalMargin/QuestModalVBox"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 3
+
+[node name="NpcQuestDetail" type="Label" parent="Root/NpcModal/QuestScrollModal/QuestModalMargin/QuestModalVBox"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.24, 0.14, 0.06, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0)
+theme_override_constants/line_spacing = 1
+theme_override_constants/outline_size = 0
+theme_override_fonts/font = ExtResource("62_font_reg")
+theme_override_font_sizes/font_size = 10
+text = ""
+autowrap_mode = 3
+
+[node name="ModalButtons" type="HBoxContainer" parent="Root/NpcModal"]
+layout_mode = 0
+offset_left = 192.0
+offset_top = 248.0
+offset_right = 494.0
+offset_bottom = 282.0
+theme_override_constants/separation = 8
+alignment = 2
+
+[node name="AcceptQuestButton" type="Button" parent="Root/NpcModal/ModalButtons"]
+unique_name_in_owner = true
+texture_filter = 2
+custom_minimum_size = Vector2(118, 30)
+layout_mode = 2
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(0.478431, 0.12549, 0, 1)
+theme_override_colors/font_hover_color = Color(0.360784, 0.0784314, 0, 1)
+theme_override_colors/font_pressed_color = Color(0.266667, 0.054902, 0, 1)
+theme_override_colors/font_outline_color = Color(1, 0.909804, 0.541176, 0.72)
+theme_override_constants/outline_size = 1
+theme_override_fonts/font = ExtResource("63_font_bold")
+theme_override_font_sizes/font_size = 11
+theme_override_styles/normal = SubResource("StyleBoxTexture_btn_yel_norm")
+theme_override_styles/hover = SubResource("StyleBoxTexture_btn_yel_hov")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_btn_yel_prs")
+theme_override_styles/focus = SubResource("StyleBoxTexture_btn_yel_hov")
+text = "Aceitar Missão"
+
+[node name="CompleteQuestButton" type="Button" parent="Root/NpcModal/ModalButtons"]
+unique_name_in_owner = true
+texture_filter = 2
+custom_minimum_size = Vector2(92, 30)
+layout_mode = 2
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(0.478431, 0.12549, 0, 1)
+theme_override_colors/font_hover_color = Color(0.360784, 0.0784314, 0, 1)
+theme_override_colors/font_pressed_color = Color(0.266667, 0.054902, 0, 1)
+theme_override_colors/font_outline_color = Color(1, 0.909804, 0.541176, 0.72)
+theme_override_constants/outline_size = 1
+theme_override_fonts/font = ExtResource("63_font_bold")
+theme_override_font_sizes/font_size = 11
+theme_override_styles/normal = SubResource("StyleBoxTexture_btn_yel_norm")
+theme_override_styles/hover = SubResource("StyleBoxTexture_btn_yel_hov")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_btn_yel_prs")
+theme_override_styles/focus = SubResource("StyleBoxTexture_btn_yel_hov")
+text = "Concluir"
+
+[node name="CloseNpcButton" type="Button" parent="Root/NpcModal/ModalButtons"]
+unique_name_in_owner = true
+texture_filter = 2
+custom_minimum_size = Vector2(78, 30)
+layout_mode = 2
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(0.478431, 0.12549, 0, 1)
+theme_override_colors/font_hover_color = Color(0.360784, 0.0784314, 0, 1)
+theme_override_colors/font_pressed_color = Color(0.266667, 0.054902, 0, 1)
+theme_override_colors/font_outline_color = Color(1, 0.909804, 0.541176, 0.72)
+theme_override_constants/outline_size = 1
+theme_override_fonts/font = ExtResource("63_font_bold")
+theme_override_font_sizes/font_size = 11
+theme_override_styles/normal = SubResource("StyleBoxTexture_btn_yel_norm")
+theme_override_styles/hover = SubResource("StyleBoxTexture_btn_yel_hov")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_btn_yel_prs")
+theme_override_styles/focus = SubResource("StyleBoxTexture_btn_yel_hov")
+text = "Fechar"

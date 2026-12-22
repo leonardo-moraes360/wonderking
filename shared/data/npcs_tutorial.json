@@ -1,0 +1,196 @@
+{
+  "npcs": [
+    {
+      "id": 16,
+      "name_en": "Mooke",
+      "name_ptbr": "Mooke",
+      "role": "npc",
+      "map_id": 301,
+      "mtype": 3,
+      "level": 0,
+      "hp": 0,
+      "mp": 0,
+      "exp": 0,
+      "speed": 0.0,
+      "npc_talk_id": 13,
+      "greeting_en": "Welcome to Elgaill Island! Time to start the adventure!",
+      "greeting_ptbr": "Bem-vindo à Ilha de Elgale! Hora de começar a aventura!",
+      "dialogues_ptbr": [
+        "Ah! Você é um aventureiro novato?",
+        "Parece que há cada vez mais aventureiros chegando à Ilha de Elgale.",
+        "Antes de partir, aprenda a aceitar e concluir missões comigo!"
+      ],
+      "quest_ids": [
+        1,
+        4
+      ],
+      "sprite_idle": "res://assets/npcs/npc_mooke_idle.tres",
+      "sprite_yell": "res://assets/npcs/npc_mooke_yell.tres",
+      "portrait": "res://assets/npcs/npc_mooke_portrait.png"
+    },
+    {
+      "id": 17,
+      "name_en": "Eddie",
+      "name_ptbr": "Eddie",
+      "role": "npc",
+      "map_id": 301,
+      "mtype": 3,
+      "level": 0,
+      "hp": 0,
+      "mp": 0,
+      "exp": 0,
+      "speed": 0.0,
+      "npc_talk_id": 83,
+      "greeting_en": "Diligence without rest is the way to be the best.",
+      "greeting_ptbr": "Dedicação sem descanso é o caminho para ser o melhor.",
+      "dialogues_ptbr": [
+        "Nada de preguiça na hora de treinar!",
+        "Você ainda não pode caçar demônios sem prática. Use [Ctrl] para atacar os Espantalhos ali na frente."
+      ],
+      "quest_ids": [
+        2
+      ],
+      "sprite_idle": "res://assets/npcs/npc_eddie_idle.tres",
+      "portrait": "res://assets/npcs/npc_eddie_portrait.png"
+    },
+    {
+      "id": 20,
+      "name_en": "Scarecrow",
+      "name_ptbr": "Espantalho",
+      "role": "mob",
+      "map_id": 301,
+      "mtype": 9,
+      "level": 1,
+      "hp": 40,
+      "mp": 0,
+      "exp": 10,
+      "exp_raw": 0,
+      "speed": 0.0,
+      "min_attack": 0,
+      "max_attack": 0,
+      "money_min": 1,
+      "money_max": 3,
+      "money_drop_chance": 30,
+      "respawn_seconds": 10,
+      "sprite": "res://assets/npcs/mob_scarecrow_anim.tres"
+    }
+  ],
+  "quests": [
+    {
+      "quest_id": 1,
+      "name_en": "Let's start a quest!",
+      "name_ptbr": "Aceite a missão!",
+      "map_id": 301,
+      "giver_npc_id": 16,
+      "turnin_npc_id": 16,
+      "summary_ptbr": "Mooke está ensinando como aceitar e concluir missões em Elgale. Fale com ele novamente para concluir.",
+      "dialog_offer_ptbr": [
+        "Certo! Para receber missões, primeiro clique no nome da missão desejada.",
+        "Depois, clique em [Aceitar Missão] para começar!"
+      ],
+      "dialog_progress_ptbr": [
+        "Você já aceitou a missão! Agora clique em [Concluir] para receber sua recompensa."
+      ],
+      "dialog_complete_ptbr": [
+        "Muito bem! É assim que se conclui uma missão.",
+        "Agora siga para o campo de treinamento à direita e fale com o Eddie. Também separei um pouco de Zed para a viagem!"
+      ],
+      "objective": {
+        "type": "talk",
+        "npc_id": 16,
+        "required_count": 1
+      },
+      "rewards": {
+        "zed": 200,
+        "exp": 15,
+        "items": []
+      }
+    },
+    {
+      "quest_id": 2,
+      "name_en": "Let's hunt some scarecrows!",
+      "name_ptbr": "Derrote os espantalhos!",
+      "map_id": 301,
+      "giver_npc_id": 17,
+      "turnin_npc_id": 17,
+      "summary_ptbr": "Eddie quer ensinar você a caçar monstros. Derrote 3 Espantalhos na Área do Tutorial usando [Ctrl] e volte até ele.",
+      "dialog_offer_ptbr": [
+        "Parece que ainda falta prática para enfrentar monstros de verdade.",
+        "Derrote 3 Espantalhos ali à direita e volte para falar comigo. Pressione [Ctrl] para atacar!"
+      ],
+      "dialog_progress_ptbr": [
+        "Os Espantalhos são fracos — use [Ctrl] para derrubar 3 deles!"
+      ],
+      "dialog_complete_ptbr": [
+        "Você está se saindo bem melhor do que eu esperava! Aqui está um presente pelo bom treino."
+      ],
+      "objective": {
+        "type": "kill_mob",
+        "mob_id": 20,
+        "target_name_ptbr": "Espantalho",
+        "required_count": 3
+      },
+      "rewards": {
+        "zed": 300,
+        "exp": 30,
+        "items": [
+          {
+            "item_id": 380,
+            "amount": 10,
+            "name_ptbr": "Poção de PV (P)"
+          },
+          {
+            "item_id": 381,
+            "amount": 10,
+            "name_ptbr": "Poção de PM (P)"
+          }
+        ]
+      }
+    },
+    {
+      "quest_id": 4,
+      "name_en": "Let's look at the info!",
+      "name_ptbr": "Confirmação de Loa",
+      "map_id": 301,
+      "giver_npc_id": 16,
+      "turnin_npc_id": 16,
+      "summary_ptbr": "Receba a Confirmação de Loa (item 4414) ao concluir o treinamento básico em Elgale e confirme seu preparo como aventureiro.",
+      "dialog_offer_ptbr": [
+        "Excelente progresso! Antes de seguir para a Vila de Elgale, precisamos registrar sua Confirmação de Loa.",
+        "Aceite esta missão para receber o selo de confirmação do tutorial!"
+      ],
+      "dialog_progress_ptbr": [
+        "Confirme seus dados de aventureiro falando comigo novamente para receber a Confirmação de Loa."
+      ],
+      "dialog_complete_ptbr": [
+        "Parabéns! Você recebeu a Confirmação de Loa e está pronto para explorar o continente de Esior!"
+      ],
+      "objective": {
+        "type": "tutorial_confirm",
+        "item_id": 4414,
+        "required_count": 1
+      },
+      "rewards": {
+        "zed": 100,
+        "exp": 15,
+        "items": [
+          {
+            "item_id": 4414,
+            "amount": 1,
+            "name_ptbr": "Confirmação de Loa"
+          }
+        ]
+      }
+    }
+  ],
+  "quest_items": {
+    "4414": {
+      "item_id": 4414,
+      "name_en": "Loa's Confirmation",
+      "name_ptbr": "Confirmação de Loa",
+      "item_type": 24,
+      "max_stack": 1,
+      "description_ptbr": "Certificado de conclusão do treinamento básico de Loa em Elgale."
+    }
+  }
+}

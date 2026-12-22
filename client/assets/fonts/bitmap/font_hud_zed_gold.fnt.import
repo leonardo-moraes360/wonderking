@@ -1,0 +1,17 @@
+[remap]
+
+importer="font_data_bmfont"
+type="FontFile"
+uid="uid://xepa8ye1somk"
+path="res://.godot/imported/font_hud_zed_gold.fnt-203300c7b4d6b0bbb1763ffe3361fb38.fontdata"
+
+[deps]
+
+source_file="res://assets/fonts/bitmap/font_hud_zed_gold.fnt"
+dest_files=["res://.godot/imported/font_hud_zed_gold.fnt-203300c7b4d6b0bbb1763ffe3361fb38.fontdata"]
+
+[params]
+
+fallbacks=[]
+compress=true
+scaling_mode=2

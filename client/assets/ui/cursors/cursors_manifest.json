@@ -1,0 +1,219 @@
+{
+  "cursor_primary": {
+    "frames": 6,
+    "size_2x": [
+      72,
+      58
+    ],
+    "size_1x": [
+      36,
+      29
+    ],
+    "hotspot_1x": [
+      3,
+      2
+    ],
+    "fps": 8.0,
+    "loop": true,
+    "frame_names": [],
+    "res_paths": [
+      "res://assets/ui/cursors/cursor_primary_00.png",
+      "res://assets/ui/cursors/cursor_primary_01.png",
+      "res://assets/ui/cursors/cursor_primary_02.png",
+      "res://assets/ui/cursors/cursor_primary_03.png",
+      "res://assets/ui/cursors/cursor_primary_04.png",
+      "res://assets/ui/cursors/cursor_primary_05.png"
+    ],
+    "spriteframes": "res://assets/ui/cursors/cursor_primary.tres",
+    "desc": "Primary_Cursor (UseCursor 0) — Blue Winged Crystal Orb (6f)"
+  },
+  "cursor_hand": {
+    "frames": 2,
+    "size_2x": [
+      68,
+      68
+    ],
+    "size_1x": [
+      34,
+      34
+    ],
+    "hotspot_1x": [
+      6,
+      3
+    ],
+    "fps": 0.0,
+    "loop": false,
+    "frame_names": [
+      "hover",
+      "click"
+    ],
+    "res_paths": [
+      "res://assets/ui/cursors/cursor_hand_hover.png",
+      "res://assets/ui/cursors/cursor_hand_click.png"
+    ],
+    "spriteframes": "res://assets/ui/cursors/cursor_hand.tres",
+    "desc": "Mouse_Cursor / Mouse_Click (UseCursor 2 & 3) — White Pointing Glove"
+  },
+  "cursor_grab": {
+    "frames": 2,
+    "size_2x": [
+      52,
+      72
+    ],
+    "size_1x": [
+      26,
+      36
+    ],
+    "hotspot_1x": [
+      13,
+      16
+    ],
+    "fps": 0.0,
+    "loop": false,
+    "frame_names": [
+      "open",
+      "closed"
+    ],
+    "res_paths": [
+      "res://assets/ui/cursors/cursor_grab_open.png",
+      "res://assets/ui/cursors/cursor_grab_closed.png"
+    ],
+    "spriteframes": "res://assets/ui/cursors/cursor_grab.tres",
+    "desc": "Grab / Drag Glove — Open & Closed"
+  },
+  "cursor_target": {
+    "frames": 6,
+    "size_2x": [
+      56,
+      58
+    ],
+    "size_1x": [
+      28,
+      29
+    ],
+    "hotspot_1x": [
+      8,
+      8
+    ],
+    "fps": 10.0,
+    "loop": true,
+    "frame_names": [],
+    "res_paths": [
+      "res://assets/ui/cursors/cursor_target_00.png",
+      "res://assets/ui/cursors/cursor_target_01.png",
+      "res://assets/ui/cursors/cursor_target_02.png",
+      "res://assets/ui/cursors/cursor_target_03.png",
+      "res://assets/ui/cursors/cursor_target_04.png",
+      "res://assets/ui/cursors/cursor_target_05.png"
+    ],
+    "spriteframes": "res://assets/ui/cursors/cursor_target.tres",
+    "desc": "Targetting_Cursor (UseCursor 4) — Blue Crystal Magic Wand (6f)"
+  },
+  "cursor_shoot": {
+    "frames": 1,
+    "size_2x": [
+      120,
+      120
+    ],
+    "size_1x": [
+      60,
+      60
+    ],
+    "hotspot_1x": [
+      30,
+      30
+    ],
+    "fps": 0.0,
+    "loop": false,
+    "frame_names": [],
+    "res_paths": [
+      "res://assets/ui/cursors/cursor_shoot.png"
+    ],
+    "spriteframes": "res://assets/ui/cursors/cursor_shoot.tres",
+    "desc": "shootting_cursor (UseCursor 1) — Metallic Aiming Reticle"
+  },
+  "cursor_sword": {
+    "frames": 8,
+    "size_2x": [
+      56,
+      58
+    ],
+    "size_1x": [
+      28,
+      29
+    ],
+    "hotspot_1x": [
+      1,
+      1
+    ],
+    "fps": 12.0,
+    "loop": true,
+    "frame_names": [],
+    "res_paths": [
+      "res://assets/ui/cursors/cursor_sword_00.png",
+      "res://assets/ui/cursors/cursor_sword_01.png",
+      "res://assets/ui/cursors/cursor_sword_02.png",
+      "res://assets/ui/cursors/cursor_sword_03.png",
+      "res://assets/ui/cursors/cursor_sword_04.png",
+      "res://assets/ui/cursors/cursor_sword_05.png",
+      "res://assets/ui/cursors/cursor_sword_06.png",
+      "res://assets/ui/cursors/cursor_sword_07.png"
+    ],
+    "spriteframes": "res://assets/ui/cursors/cursor_sword.tres",
+    "desc": "Combat / Attack Cursor — Silver Crystal Dagger (8f)"
+  },
+  "cursor_talk": {
+    "frames": 4,
+    "size_2x": [
+      60,
+      48
+    ],
+    "size_1x": [
+      30,
+      24
+    ],
+    "hotspot_1x": [
+      13,
+      22
+    ],
+    "fps": 4.0,
+    "loop": true,
+    "frame_names": [],
+    "res_paths": [
+      "res://assets/ui/cursors/cursor_talk_00.png",
+      "res://assets/ui/cursors/cursor_talk_01.png",
+      "res://assets/ui/cursors/cursor_talk_02.png",
+      "res://assets/ui/cursors/cursor_talk_03.png"
+    ],
+    "spriteframes": "res://assets/ui/cursors/cursor_talk.tres",
+    "desc": "NPC Talk Cursor — Animated Speech Bubble (4f)"
+  },
+  "cursor_inspect": {
+    "frames": 6,
+    "size_2x": [
+      52,
+      70
+    ],
+    "size_1x": [
+      26,
+      35
+    ],
+    "hotspot_1x": [
+      11,
+      20
+    ],
+    "fps": 9.0,
+    "loop": true,
+    "frame_names": [],
+    "res_paths": [
+      "res://assets/ui/cursors/cursor_inspect_00.png",
+      "res://assets/ui/cursors/cursor_inspect_01.png",
+      "res://assets/ui/cursors/cursor_inspect_02.png",
+      "res://assets/ui/cursors/cursor_inspect_03.png",
+      "res://assets/ui/cursors/cursor_inspect_04.png",
+      "res://assets/ui/cursors/cursor_inspect_05.png"
+    ],
+    "spriteframes": "res://assets/ui/cursors/cursor_inspect.tres",
+    "desc": "Inspect Cursor — Magnifying Glass '?' (6f)"
+  }
+}
