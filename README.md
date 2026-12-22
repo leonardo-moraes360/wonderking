@@ -1,53 +1,59 @@
-# Wonder King — Reimplementação Godot 4 + Go
+# Wonder King — Godot 4 + Go Reimplementation
 
-> Reimplementação fiel em **PT-BR** do **Wonder King Online** clássico (2007–2011), cobrindo o fluxo completo **Fase 0 (Login) → Fase 1 (Servidor & Canal) → Fase 2 (Seleção de Personagem) → Fase 3 (Criação de Personagem) → Fase 4 (Loading) → Fase 5 (Tutorial em Elgale — Mapas 300..303 + loader canônico de ~400 mapas)**.
+> Faithful reimplementation of classic **Wonder King Online** (2007–2011) with **PT-BR** localization, covering the full flow from **Phase 0 (Login) → Phase 1 (Server & Channel) → Phase 2 (Character Select) → Phase 3 (Character Creation) → Phase 4 (Loading) → Phase 5 (Elgale Tutorial — Maps 300–303 + canonical loader for ~400 maps)**.
 >
-> Política estrita **anti-P2W / anti-idle** (sem CashItemRecall, Renew, AttractivePoint, Job 4 ou auto-battle).
+> Strict **anti-P2W / anti-idle** policy (no `CashItemRecall`, `Renew`, `AttractivePoint`, Job 4, or auto-battle).
 
 ---
 
-## 1. Estrutura de Diretórios
+## 1. Directory Structure
 
 ```text
 wonderking/
 ├── shared/
-│   ├── data/                  # JSONs canônicos gerados por tools/export_data.py
-│   │   ├── map_300.json       # Floresta de Elgale (2468×825, 19 footholds, portal -> 301)
-│   │   ├── map_301.json       # Casa de Mooke (3280×900, 5 footholds, Mooke/Eddie/7× Espantalho)
-│   │   ├── npcs_tutorial.json # NPCs 16/17, Mob 20 + diálogos PT-BR + Quests #1, #2 e #4 (item 4414)
-│   │   ├── starter_items.json # 4 classes canônicas (1..4), stats base, aparência e 76 itens iniciais
-│   │   └── tutorial_steps.json# 7 etapas exatas PT-BR (docs/glossario-ptbr.md)
+│   ├── data/                    # Canonical JSON datasets & map definitions
+│   │   ├── map_300.json         # Elgale Forest (2468×825, 19 footholds, portal -> 301)
+│   │   ├── map_301.json         # Mooke's House (3280×900, 5 footholds, Mooke/Eddie/7× Scarecrow)
+│   │   ├── map_302.json         # Training Field II
+│   │   ├── map_303.json         # Elgale Town
+│   │   ├── maps/                # Canonical map definitions (map_<id>.json, ~400 maps)
+│   │   ├── npcs_tutorial.json   # NPCs 16/17, Mob 20 + PT-BR dialogues + Quests #1, #2, and #4 (item 4414)
+│   │   ├── starter_items.json   # 4 canonical classes (1..4), base stats, appearance, and 76 starter items
+│   │   ├── tutorial_steps.json  # 7 exact PT-BR tutorial steps
+│   │   └── server_rules_*.json  # Authoritative combat, economy, social, warper, and anti-P2W rule tables
 │   └── protocol/
-│       ├── protocol.md        # Especificação do protocolo WebSocket JSON v1.2.1 (100% retrocompatível v1.0.0/v1.1.0/v1.2.0, ZERO UDP 11050)
-│       └── messages.json      # Schema legível por máquina (162 tipos: 42 v1.0.0 + 78 v1.1.0 + 38 v1.2.0 + 4 v1.2.1)
-├── server/                    # Servidor autoritativo em Go 1.26 (WebSocket :8081, SQLite WAL ACID 22 tabelas)
-│   ├── cmd/wkserver/          # Entrypoint HTTP (/health) + WebSocket (/ws) + shutdown ordenado
-│   ├── internal/              # auth (Argon2i + RateLimiter 64 shards), bdd (Gherkin 74/74), data (catálogos O(1) + loader real ~400 mapas), protocol (v1.2.1), store (SQLite WAL 22 tabelas), world (Ondas 1+2+3 + Wiring E2E v1.2.1)
-│   └── perf/                  # Baseline/after Ondas 1-2 e Onda 3 (-count=5) e perfis pprof (CPU/mem/mutex)
-├── client/                    # Client Godot 4.7.2 (1024×768, GL Compatibility, Nearest pixel art)
+│       ├── protocol.md          # WebSocket JSON protocol specification v1.2.1 (100% backwards-compatible with v1.0.0/v1.1.0/v1.2.0, ZERO UDP 11050)
+│       └── messages.json        # Machine-readable schema (162 message types: 42 v1.0.0 + 78 v1.1.0 + 38 v1.2.0 + 4 v1.2.1)
+├── server/                      # Authoritative Go server (WebSocket :8081, SQLite WAL ACID 22 tables)
+│   ├── cmd/wkserver/            # HTTP (/health) + WebSocket (/ws) entrypoint + graceful shutdown
+│   ├── internal/                # auth (Argon2i + 64-shard RateLimiter), bdd (Gherkin 74/74), data (O(1) catalogs + real ~400-map loader), protocol (v1.2.1), store (SQLite WAL 22 tables), world (Waves 1+2+3 + E2E v1.2.1 wiring)
+│   └── perf/                    # Wave 1–2 and Wave 3 benchmark reports (-count=5) and pprof profiles (CPU/mem/mutex)
+├── client/                      # Godot 4.7.2 client (1024×768, GL Compatibility, Nearest pixel art)
 │   ├── project.godot
-│   ├── assets/                # 130 PNGs + 22 SpriteFrames (.tres) exportados do Paprika + manifest.json
-│   ├── autoload/              # GameState, NetworkClient, SceneRouter
-│   ├── scenes/                # ui/ (Login..HUD), world/ (TutorialWorld), entities/ (Player/NPC/Mob)
-│   └── scripts/               # Lógica de telas, física side-scrolling, rede e verify_client.gd
+│   ├── assets/                  # Pixel-art sprites, 2× HD UI kits, audio, fonts, SpriteFrames (.tres), and manifest.json
+│   ├── autoload/                # GameState, NetworkClient, SceneRouter, AudioManager, CursorManager, DevInspector, HotReloader
+│   ├── scenes/                  # ui/ (Login..HUD), world/ (TutorialWorld), entities/ (Player/NPC/Mob)
+│   └── scripts/                 # Screen controllers, side-scrolling physics, networking, and verify_client.gd
 └── tools/
-    ├── export_data.py         # Exportador determinístico value/*.dat (XOR 0xC5) + wk3r JSON -> shared/data/
-    └── export_paprika_assets.py # Exportador reproduzível de PNGs + SpriteFrames .tres -> client/assets/
+    ├── dev_run.sh               # Dev launcher (Go server + Godot client with DevInspector & HMR)
+    ├── dev_capture_cli.py       # DevInspector CLI for live state, screenshots, audio/video capture, and HMR reload
+    ├── export_data.py           # Deterministic exporter: value/*.dat (XOR 0xC5) + reference JSON -> shared/data/
+    └── export_paprika_assets.py # Reproducible exporter: PNGs + SpriteFrames .tres -> client/assets/
 ```
 
 ---
 
-## 2. Pré-requisitos
+## 2. Prerequisites
 
-- **Go 1.26+** (requerido por `modernc.org/sqlite`, zero CGO)
+- **Go 1.25+** (pure-Go `modernc.org/sqlite`, zero CGO required)
 - **Godot 4.7.2+** (`godot`)
-- **Python 3.10+** (apenas para reexecutar os scripts de exportação em `tools/`)
+- **Python 3.10+** (only required if re-running the asset/data export scripts under `tools/`)
 
 ---
 
-## 3. Como Rodar (Quickstart)
+## 3. Quickstart
 
-### Passo 1 — Iniciar o servidor Go (`:8081`)
+### Step 1 — Start the Go Server (`:8081`)
 
 ```bash
 cd server
@@ -57,60 +63,60 @@ go run ./cmd/wkserver \
   --db ./data/wonderworld.db
 ```
 
-> **Persistência SQLite WAL ACID (Ondas 1+2+3 + Wiring v1.2.1):** o banco padrão é SQLite em modo WAL (`--db ./data/wonderworld.db`, pure-Go via `modernc.org/sqlite`, **22 tabelas normalizadas** com constraints anti-P2W, índices compostos `INDEXED BY`, pool separado `db`/`readDB` e statements preparados). Mapas além de `300`/`301` são carregados sob demanda via `GameData.LoadMap` de `shared/data/maps/map_<id>.json` (com `map_meta` enviado no `map.changed`), e o login Argon2i é protegido pré-hash por `LoginRateLimiter` (64 shards `RWMutex`).
+> **SQLite WAL ACID Persistence (Waves 1+2+3 + v1.2.1 Wiring):** The default database uses SQLite in WAL mode (`--db ./data/wonderworld.db`, pure-Go via `modernc.org/sqlite`, **22 normalized tables** with anti-P2W constraints, composite `INDEXED BY` indexes, split `db`/`readDB` pools, and prepared statements). Maps beyond `300`/`301` are lazily loaded via `GameData.LoadMap` from `shared/data/maps/map_<id>.json` (with `map_meta` delivered in `map.changed`), and Argon2i login is protected pre-hash by `LoginRateLimiter` (64 `RWMutex` shards).
 
-Verifique se o servidor está de pé:
+Verify the server is up:
 
 ```bash
 curl -s http://127.0.0.1:8081/health
-# {"maps":[300,301],"protocol_version":"1.2.1","status":"ok"}
+# {"maps":[300,301,302,303],"protocol_version":"1.2.1","status":"ok"}
 ```
 
-### Passo 2 — Abrir o client Godot 4.7.2
+### Step 2 — Launch the Godot 4.7.2 Client
 
 ```bash
 godot --path ./client
 ```
 
-Ou rode servidor + cliente em modo dev (com DevInspector e HMR) usando:
+Or start both server and client together in dev mode (with DevInspector and Hot Module Reload):
 
 ```bash
 ./tools/dev_run.sh
 ```
 
-> **Endpoint customizado:** por padrão o client conecta em `ws://127.0.0.1:8081/ws`. Para apontar para outro host/porta, exporte `WK_SERVER_URL=ws://<host>:<porta>/ws`.
+> **Custom Endpoint:** By default, the client connects to `ws://127.0.0.1:8081/ws`. To point it to a different host/port, export `WK_SERVER_URL=ws://<host>:<port>/ws`.
 
 ---
 
-## 4. Contas Pré-cadastradas
+## 4. Pre-seeded Accounts
 
-| Usuário | Senha | Papel | Observação |
+| Username | Password | Role | Notes |
 |---|---|---|---|
-| `dummy` | `dummy` | Jogador comum (`is_gm=false`) | Ideal para testar progressão e criação de personagem normal |
-| `wk3r` | `wk3r` | GM (`is_gm=true`) | Habilita comandos GM no chat (`/ents`, `/spawn 20`, `/killall`) e kit visual GM |
+| `dummy` | `dummy` | Regular player (`is_gm=false`) | Ideal for testing normal character creation and progression |
+| `wk3r` | `wk3r` | GM (`is_gm=true`) | Enables GM chat commands (`/ents`, `/spawn 20`, `/killall`) and the visual GM outfit |
 
-> Senhas são verificadas no servidor via **Argon2i** (`t=2, m=16384, p=2, len=16`) com `subtle.ConstantTimeCompare`, rate-limit pré-hash (`LoginRateLimiter` 64 shards `RWMutex`, 30/IP e 10/usuário em 1 min, lockout 30s) e handoff de sessão via `TicketStore` CSPRNG single-use (TTL 30s).
+> Passwords are verified server-side with **Argon2i** (`t=2, m=16384, p=2, len=16`) using `subtle.ConstantTimeCompare`, pre-hash rate limiting (`LoginRateLimiter` with 64 `RWMutex` shards, 30/IP and 10/username per minute, 30s lockout), and single-use CSPRNG session handoff via `TicketStore` (30s TTL).
 
 ---
 
-## 5. Controles do Teclado (Fase 5 — Tutorial)
+## 5. Keyboard Controls (Phase 5 — Tutorial)
 
-| Ação | Teclas |
+| Action | Keys |
 |---|---|
-| Mover esquerda / direita | `←` / `→` ou `A` / `D` |
-| Pular / Pulo duplo | `↑` / `Espaço` / `Alt` (pressione 2× no ar para pulo duplo) |
-| Descer plataforma *one-way* / Agachar | `↓` / `S` (pressione `↓` + pular sobre a plataforma de Elgale) |
-| Usar portal (`300 → 301`) | `↑` sobre o portal luminoso |
-| Atacar (Espantalhos no Mapa 301) | `Ctrl` / `Z` / `J` |
+| Move left / right | `←` / `→` or `A` / `D` |
+| Jump / Double jump | `↑` / `Space` / `Alt` (press twice mid-air to double jump) |
+| Drop through *one-way* platform / Crouch | `↓` / `S` (press `↓` + jump on Elgale platforms) |
+| Enter portal (`300 → 301`) | `↑` while standing on the glowing portal |
+| Attack (Scarecrows on Map 301) | `Ctrl` / `Z` / `J` |
 | Dash | `Shift` / `X` |
-| Interagir com NPC (Mooke / Eddie) | Duplo clique no NPC ou tecla `E` / `Enter` |
-| Chat | Clique na caixa de chat na barra inferior (o client envia automaticamente `"<Nick> : <mensagem>"`) |
+| Interact with NPC (Mooke / Eddie) | Double-click the NPC or press `E` / `Enter` |
+| Chat | Click the chat input on the bottom bar (the client automatically formats `"<Nick> : <message>"`) |
 
 ---
 
-## 6. Testes e Verificação
+## 6. Testing & Verification
 
-### Testes do servidor Go (vet + BDD Gherkin 74/74 + unit/E2E WebSocket + `-race` + build)
+### Go Server Tests (vet + Gherkin BDD 74/74 + unit/E2E WebSocket + `-race` + build)
 
 ```bash
 cd server
@@ -120,26 +126,26 @@ go test -count=1 -race -cover ./internal/...
 go build -o /dev/null ./cmd/wkserver && go build ./...
 ```
 
-> **Ondas 1+2+3 + Wiring E2E v1.2.1 validados:** 6/6 pacotes (`internal/auth`, `internal/bdd` **11 features / 74/74 cenários Gherkin**, `internal/data` com loader real dos ~400 mapas, `internal/protocol` **162 contratos v1.2.1** sem P2W/UDP `11050`, `internal/store` **22 tabelas SQLite WAL ACID**, `internal/world`) passando com `-race` e Godot 4.7.2 (**19/19** `verify_client.gd` `errors=0`).
+> **Validated Waves 1+2+3 + v1.2.1 E2E Wiring:** 6/6 packages (`internal/auth`, `internal/bdd` **11 features / 74/74 Gherkin scenarios**, `internal/data` with the real ~400-map loader, `internal/protocol` **162 v1.2.1 contracts** with zero P2W/UDP `11050`, `internal/store` **22 SQLite WAL ACID tables**, `internal/world`) passing with `-race`, plus Godot 4.7.2 headless verification (**20/20 scenes**, `errors=0`).
 
-### Benchmarks e Profiling (`pprof`)
+### Benchmarks & Profiling (`pprof`)
 
 ```bash
 cd server
 go test -run=^$ -bench=. -benchmem -count=5 ./internal/auth ./internal/data ./internal/store ./internal/world
 ```
 
-> - **Ondas 1+2 (`perf/{baseline,after}.txt`):** fan-out `Move` **8.61×** (`-98%` allocs), `MapRoom.tick` **0 allocs/op**, `SaveCharacterProgress` **9.21×**, `ConcurrentReadsAndWrites` **5.18×**, `PartyExpSplit` **6.31×** e `DataLoadWarm` **38.41×**.
-> - **Onda 3 (`perf/wave3_{baseline,after}.txt`):** `LoginRateLimiter_Parallel` **-95,2%** (`20.8×`, 0 allocs), `GetMonsterBookMob` **-94,0%** (`16.6×`, 0 allocs), `StoreAuctionListPaginated` **-80,0%** (`5.01×`), `WorldAuctionList` **-75,8%** (`4.14×`), `LoadMap_RealMapCold` **-59,1%** (`2.44×`), `StorePlayerStoreBuy` **-43,3%**, `StoreMailSendAndClaim` **-39,7%**, `WorldPvPHit_Arena989` **-35,8%**, com **0 regressão** nos 16 benchmarks das Ondas 1+2.
+> - **Waves 1+2 (`perf/{baseline,after}.txt`):** `Move` fan-out **8.61×** (`-98%` allocs), `MapRoom.tick` **0 allocs/op**, `SaveCharacterProgress` **9.21×**, `ConcurrentReadsAndWrites` **5.18×**, `PartyExpSplit` **6.31×**, and `DataLoadWarm` **38.41×**.
+> - **Wave 3 (`perf/wave3_{baseline,after}.txt`):** `LoginRateLimiter_Parallel` **-95.2%** (`20.8×`, 0 allocs), `GetMonsterBookMob` **-94.0%** (`16.6×`, 0 allocs), `StoreAuctionListPaginated` **-80.0%** (`5.01×`), `WorldAuctionList` **-75.8%** (`4.14×`), `LoadMap_RealMapCold` **-59.1%** (`2.44×`), `StorePlayerStoreBuy` **-43.3%**, `StoreMailSendAndClaim` **-39.7%**, `WorldPvPHit_Arena989` **-35.8%**, with **0 regressions** across the 16 Wave 1+2 benchmarks.
 
-### Verificação headless do client Godot 4.7.2
+### Headless Godot 4.7.2 Client Verification
 
 ```bash
 godot --headless --path ./client --quit
 godot --headless --path ./client --script res://scripts/verify_client.gd
 ```
 
-### Reexportar dados canônicos e assets (requer acervo de pesquisa em `../wonder-king` ou `WK_RESEARCH_ROOT`)
+### Re-exporting Canonical Data & Assets (requires research archive at `../wonder-king` or `WK_RESEARCH_ROOT`)
 
 ```bash
 python3 tools/export_data.py
