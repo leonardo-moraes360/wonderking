@@ -61,15 +61,17 @@ type Session struct {
 	inGameID         int
 	currentMapID     int
 	instanceKey      string
+	options          protocol.PlayerOptions
 }
 
 func newSession(id int64, conn *websocket.Conn) *Session {
 	return &Session{
-		id:     id,
-		conn:   conn,
-		sendCh: make(chan []byte, 256),
-		done:   make(chan struct{}),
-		state:  StateUnauth,
+		id:      id,
+		conn:    conn,
+		sendCh:  make(chan []byte, 256),
+		done:    make(chan struct{}),
+		state:   StateUnauth,
+		options: protocol.PlayerOptions{BgmLevel: 5, SfxLevel: 5},
 	}
 }
 
@@ -200,6 +202,16 @@ func (s *Session) SetChannel(worldID, channelID int) {
 	s.channelID = channelID
 }
 
+// TakeChannel atomically returns and clears the session's selected (worldID, channelID).
+func (s *Session) TakeChannel() (int, int) {
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	wID, chID := s.worldID, s.channelID
+	s.worldID = 0
+	s.channelID = 0
+	return wID, chID
+}
+
 func (s *Session) SelectedChar() string {
 	s.mu.RLock()
 	defer s.mu.RUnlock()
@@ -277,6 +289,24 @@ func (s *Session) InGameLocation() (inGameID, mapID int, instanceKey string) {
 	s.mu.RLock()
 	defer s.mu.RUnlock()
 	return s.inGameID, s.currentMapID, s.instanceKey
+}
+
+func (s *Session) Options() protocol.PlayerOptions {
+	if s == nil {
+		return protocol.PlayerOptions{BgmLevel: 5, SfxLevel: 5}
+	}
+	s.mu.RLock()
+	defer s.mu.RUnlock()
+	return s.options
+}
+
+func (s *Session) SetOptions(opts protocol.PlayerOptions) {
+	if s == nil {
+		return
+	}
+	s.mu.Lock()
+	s.options = opts
+	s.mu.Unlock()
 }
 
 // InGameDispatchInfo reads session state and in-game room routing keys under a single RLock.

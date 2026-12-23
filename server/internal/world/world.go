@@ -35,6 +35,8 @@ type Options struct {
 	TickInterval time.Duration
 	// LoginRateLimit optionally configures the Argon2i login rate limiter (defaults to auth.RateLimitConfig{}).
 	LoginRateLimit *auth.RateLimitConfig
+	// EnforceAttackCadence optionally enforces canonical per-class basic-attack cooldowns server-side.
+	EnforceAttackCadence bool
 }
 
 // World coordinates sessions, channels, character lifecycle, and MapRoom goroutines.
@@ -652,7 +654,7 @@ func (w *World) onDisconnect(sess *Session) {
 		w.tickets.Consume(tok)
 	}
 
-	worldID, chanID := sess.Channel()
+	worldID, chanID := sess.TakeChannel()
 	acc := sess.Account()
 	w.mu.Lock()
 	delete(w.sessions, sess.id)
@@ -738,12 +740,20 @@ func (w *World) rejectOutOfState(sess *Session, env protocol.Envelope, required 
 			Reason:  "already_authenticated",
 			Message: "Sessão já autenticada.",
 		})
-	case protocol.TypeChannelList, protocol.TypeChannelSelect:
-		sess.Send(protocol.TypeAuthError, env.Seq, protocol.AuthError{
-			Code:    protocol.AuthCodeAccountNotExist,
-			Reason:  "not_authenticated",
-			Message: "Faça login antes de selecionar um canal.",
-		})
+	case protocol.TypeChannelList, protocol.TypeChannelSelect, protocol.TypeChannelLeave:
+		if cur == StateUnauth {
+			sess.Send(protocol.TypeAuthError, env.Seq, protocol.AuthError{
+				Code:    protocol.AuthCodeAccountNotExist,
+				Reason:  "not_authenticated",
+				Message: "Faça login antes de selecionar um canal.",
+			})
+		} else {
+			sess.Send(protocol.TypeNotice, env.Seq, protocol.Notice{
+				Level:   "warn",
+				Lines:   []string{"Ação não permitida no estado atual da sessão."},
+				Message: "Ação não permitida no estado atual da sessão.",
+			})
+		}
 	case protocol.TypeCharCreate:
 		sess.Send(protocol.TypeCharCreated, env.Seq, protocol.CharCreatedResp{
 			OK:    false,
@@ -805,6 +815,13 @@ func (w *World) dispatch(sess *Session, env protocol.Envelope) {
 			return
 		}
 		w.handleChannelSelect(sess, env.Seq, env.Payload)
+
+	case protocol.TypeChannelLeave:
+		if state != StateLobby {
+			w.rejectOutOfState(sess, env, StateLobby)
+			return
+		}
+		w.handleChannelLeave(sess, env.Seq)
 
 	case protocol.TypeCharList:
 		if state != StateLobby {
@@ -1023,6 +1040,20 @@ func (w *World) dispatch(sess *Session, env protocol.Envelope) {
 			return
 		}
 		w.handlePlayerSetQuickslot(sess, env.Seq, env.Payload)
+
+	case protocol.TypePlayerOptions:
+		if state != StateInGame {
+			w.rejectOutOfState(sess, env, StateInGame)
+			return
+		}
+		w.handlePlayerOptions(sess, env.Seq, env.Payload)
+
+	case protocol.TypePlayerRestart:
+		if state != StateInGame {
+			w.rejectOutOfState(sess, env, StateInGame)
+			return
+		}
+		w.handlePlayerRestart(sess, env.Seq, env.Payload)
 
 	// --- v1.1.0 Inventory, Drops, Shops & Warper ---
 	case protocol.TypeDropPickup:
@@ -1629,7 +1660,7 @@ func (w *World) buildServerList() []protocol.ServerInfo {
 				}
 				chans = append(chans, protocol.ChannelInfo{
 					ChannelID: cid,
-					Label:     fmt.Sprintf("CH.%s-%02d", g, i),
+					Label:     fmt.Sprintf("CH.%s - %02d", g, i),
 					Load:      load,
 					MaxLoad:   maxLoad,
 					Status:    status,
@@ -1790,6 +1821,39 @@ func (w *World) handleChannelSelect(sess *Session, seq int, raw json.RawMessage)
 		ChannelLabel: chanLabel,
 		MaxSlots:     store.MaxSlotsPerAccount,
 		Characters:   chars,
+	})
+}
+
+// handleChannelLeave handles `channel.leave` (v1.2.2): clears the session's selected channel in StateLobby,
+// decrements the previous channel's load counter if one was selected, stays authenticated on the same WS
+// connection, and responds with an updated `channel.list` snapshot. Safe & idempotent when no channel is selected.
+func (w *World) handleChannelLeave(sess *Session, seq int) {
+	if sess.Account() == nil {
+		sess.Send(protocol.TypeAuthError, seq, protocol.AuthError{
+			Code:    protocol.AuthCodeAccountNotExist,
+			Reason:  "not_authenticated",
+			Message: "Faça login antes de sair de um canal.",
+		})
+		return
+	}
+
+	prevWorld, prevChan := sess.TakeChannel()
+	if prevWorld > 0 && prevChan > 0 {
+		prevKey := fmt.Sprintf("%d:%d", prevWorld, prevChan)
+		w.mu.Lock()
+		if w.channelLoads[prevKey] > 0 {
+			w.channelLoads[prevKey]--
+		}
+		w.mu.Unlock()
+	}
+
+	sess.SetSelectedChar("")
+	if tok := sess.TakePendingTicket(); tok != "" {
+		w.tickets.Consume(tok)
+	}
+
+	sess.Send(protocol.TypeChannelList, seq, protocol.ChannelListResp{
+		Servers: w.buildServerList(),
 	})
 }
 
@@ -2185,6 +2249,10 @@ func (w *World) transitionPlayerToRoom(s *Session, targetRoom *MapRoom, spawnX, 
 }
 
 func (w *World) transitionPlayerToRoomWithSeq(s *Session, seq int, targetRoom *MapRoom, spawnX, spawnY float64) error {
+	return w.transitionPlayerToRoomWithReason(s, seq, targetRoom, spawnX, spawnY, "", "")
+}
+
+func (w *World) transitionPlayerToRoomWithReason(s *Session, seq int, targetRoom *MapRoom, spawnX, spawnY float64, reason, vfx string) error {
 	if s == nil || targetRoom == nil || targetRoom.mapData == nil {
 		return errors.New("sala destino inválida")
 	}
@@ -2252,6 +2320,8 @@ func (w *World) transitionPlayerToRoomWithSeq(s *Session, seq int, targetRoom *M
 		Drops:        drops,
 		TutorialStep: tutStep,
 		MapMeta:      w.buildMapChangedMeta(targetRoom, npcs),
+		Reason:       reason,
+		VFX:          vfx,
 	})
 	return nil
 }
@@ -2457,4 +2527,102 @@ func (w *World) RevivePlayer(inGameID int) (destMapID int, destX, destY float64,
 		MapMeta:      w.buildMapChangedMeta(curRoom, npcs),
 	})
 	return destMapID, destX, destY, nil
+}
+
+// handlePlayerOptions handles `player.options` (Game_Options op 74): clamps 6-step audio levels
+// to [0..5], stores the 7 classic social-refusal flags on the session, and echoes an ok=true ack.
+func (w *World) handlePlayerOptions(sess *Session, seq int, raw json.RawMessage) {
+	if sess == nil {
+		return
+	}
+	var req protocol.PlayerOptions
+	if len(raw) > 0 && string(raw) != "null" {
+		if err := json.Unmarshal(raw, &req); err != nil {
+			okFalse := false
+			sess.Send(protocol.TypePlayerOptions, seq, protocol.PlayerOptions{
+				OK:    &okFalse,
+				Error: "Pedido de opções de jogo inválido.",
+			})
+			return
+		}
+	} else {
+		req = sess.Options()
+	}
+	if req.BgmLevel < 0 {
+		req.BgmLevel = 0
+	} else if req.BgmLevel > 5 {
+		req.BgmLevel = 5
+	}
+	if req.SfxLevel < 0 {
+		req.SfxLevel = 0
+	} else if req.SfxLevel > 5 {
+		req.SfxLevel = 5
+	}
+	req.OK = nil
+	req.Error = ""
+	sess.SetOptions(req)
+
+	okTrue := true
+	ack := req
+	ack.OK = &okTrue
+	sess.Send(protocol.TypePlayerOptions, seq, ack)
+}
+
+// handlePlayerRestart handles `player.restart` (Player_Restart op 73, v1.2.2):
+// atomically runs disconnect hooks (trade escrow cancel, etc.), saves character ACID, leaves MapRoom
+// (broadcasting player.leave), transitions StateInGame -> StateLobby on the same WebSocket,
+// and replies with `char.list` ("char_select", default) or decrements channel load & replies `channel.list` ("channel").
+func (w *World) handlePlayerRestart(sess *Session, seq int, raw json.RawMessage) {
+	if sess == nil {
+		return
+	}
+	var req protocol.PlayerRestartReq
+	if len(raw) > 0 && string(raw) != "null" {
+		_ = json.Unmarshal(raw, &req)
+	}
+	target := strings.ToLower(strings.TrimSpace(req.Target))
+	if target != "channel" {
+		target = "char_select"
+	}
+
+	// Cancel active trade/subsystems while session identity & room are still resolvable.
+	w.runDisconnectHooks(sess)
+	// Leave MapRoom (broadcasts player.leave), save character ACID, and remove from in-game indexes.
+	w.detachFromWorld(sess)
+
+	// Clear character selection / ticket and transition cleanly to StateLobby keeping WS & account alive.
+	sess.SetSelectedChar("")
+	if tok := sess.TakePendingTicket(); tok != "" {
+		w.tickets.Consume(tok)
+	}
+	sess.SetCharIdentity(0, "")
+	sess.SetState(StateLobby)
+
+	if target == "channel" {
+		prevWorld, prevChan := sess.TakeChannel()
+		if prevWorld > 0 && prevChan > 0 {
+			prevKey := fmt.Sprintf("%d:%d", prevWorld, prevChan)
+			w.mu.Lock()
+			if w.channelLoads[prevKey] > 0 {
+				w.channelLoads[prevKey]--
+			}
+			w.mu.Unlock()
+		}
+		sess.Send(protocol.TypeChannelList, seq, protocol.ChannelListResp{
+			Servers: w.buildServerList(),
+		})
+		return
+	}
+
+	acc := sess.Account()
+	var chars []protocol.CharacterSummary
+	if acc != nil {
+		chars = w.summarizeCharacters(acc.ID)
+	} else {
+		chars = []protocol.CharacterSummary{}
+	}
+	sess.Send(protocol.TypeCharList, seq, protocol.CharListResp{
+		MaxSlots:   store.MaxSlotsPerAccount,
+		Characters: chars,
+	})
 }

@@ -195,7 +195,7 @@ func TestAuthChannelAndAllFourClassesCreation(t *testing.T) {
 
 	c.send(protocol.TypeChannelSelect, protocol.ChannelSelectReq{WorldID: 1, ChannelID: 1})
 	chSel := decodePayload[protocol.ChannelSelectedResp](t, c.expectType(protocol.TypeChannelSelected, 2*time.Second))
-	if chSel.WorldName != "Windus" || chSel.ChannelLabel != "CH.A-01" || chSel.MaxSlots != 3 {
+	if chSel.WorldName != "Windus" || chSel.ChannelLabel != "CH.A - 01" || chSel.MaxSlots != 3 {
 		t.Fatalf("unexpected channel.selected: %+v", chSel)
 	}
 
@@ -1393,4 +1393,169 @@ func TestSQLiteWALPersistenceAcrossServerRestart(t *testing.T) {
 		t.Fatalf("expected quest 4 completed across restart, got %+v", info2.Char.Quests)
 	}
 }
+
+func TestChannelLabelsAndLeaveLifecycle(t *testing.T) {
+	dbPath := filepath.Join(t.TempDir(), "channel_leave.db")
+	srv, w := setupTestServer(t, dbPath, world.Options{})
+
+	findLoad := func(servers []protocol.ServerInfo, worldID, chanID int) (string, int) {
+		for _, s := range servers {
+			if s.WorldID != worldID {
+				continue
+			}
+			for _, ch := range s.Channels {
+				if ch.ChannelID == chanID {
+					return ch.Label, ch.Load
+				}
+			}
+		}
+		t.Fatalf("channel %d:%d not found in %+v", worldID, chanID, servers)
+		return "", 0
+	}
+
+	// 1. Unauthenticated channel.leave must be rejected with auth.error (not_authenticated).
+	c := dialTestClient(t, srv)
+	c.send(protocol.TypeChannelLeave, protocol.ChannelLeaveReq{})
+	unauthErr := decodePayload[protocol.AuthError](t, c.expectType(protocol.TypeAuthError, 2*time.Second))
+	if unauthErr.Reason != "not_authenticated" {
+		t.Fatalf("expected not_authenticated for unauth channel.leave, got %+v", unauthErr)
+	}
+
+	// 2. Authenticate and verify 2010 spaced channel labels across all Windus (15) & Kadopan (5) slots.
+	c.send(protocol.TypeAuthLogin, protocol.AuthLoginReq{Username: "dummy", Password: "dummy"})
+	loginOK := decodePayload[protocol.AuthLoginOK](t, c.expectType(protocol.TypeAuthLoginOK, 2*time.Second))
+
+	wantWindus := []string{
+		"CH.A - 01", "CH.A - 02", "CH.A - 03", "CH.A - 04", "CH.A - 05",
+		"CH.B - 01", "CH.B - 02", "CH.B - 03", "CH.B - 04", "CH.B - 05",
+		"CH.C - 01", "CH.C - 02", "CH.C - 03", "CH.C - 04", "CH.C - 05",
+	}
+	if len(loginOK.Servers) < 2 || len(loginOK.Servers[0].Channels) != len(wantWindus) {
+		t.Fatalf("unexpected Windus channels: %+v", loginOK.Servers)
+	}
+	for i, want := range wantWindus {
+		if got := loginOK.Servers[0].Channels[i].Label; got != want {
+			t.Fatalf("Windus channel[%d] label=%q, want %q", i, got, want)
+		}
+	}
+	wantKadopan := []string{"CH.A - 01", "CH.A - 02", "CH.A - 03", "CH.A - 04", "CH.A - 05"}
+	if len(loginOK.Servers[1].Channels) != len(wantKadopan) {
+		t.Fatalf("unexpected Kadopan channels: %+v", loginOK.Servers[1].Channels)
+	}
+	for i, want := range wantKadopan {
+		if got := loginOK.Servers[1].Channels[i].Label; got != want {
+			t.Fatalf("Kadopan channel[%d] label=%q, want %q", i, got, want)
+		}
+	}
+
+	// 3. Idempotent channel.leave BEFORE selecting any channel (stays authenticated, load remains 0, echoes seq).
+	seq := c.send(protocol.TypeChannelLeave, protocol.ChannelLeaveReq{})
+	env := c.expectType(protocol.TypeChannelList, 2*time.Second)
+	if env.Seq != seq {
+		t.Fatalf("expected channel.list reply seq=%d, got %d", seq, env.Seq)
+	}
+	chList := decodePayload[protocol.ChannelListResp](t, env)
+	if lbl, load := findLoad(chList.Servers, 1, 1); lbl != "CH.A - 01" || load != 0 {
+		t.Fatalf("expected Windus 1:1 label=CH.A - 01 load=0, got %q load=%d", lbl, load)
+	}
+
+	// 4. Select channel 1:1 -> load becomes 1 (verified by both c and a second client observer).
+	c.send(protocol.TypeChannelSelect, protocol.ChannelSelectReq{WorldID: 1, ChannelID: 1})
+	chSel := decodePayload[protocol.ChannelSelectedResp](t, c.expectType(protocol.TypeChannelSelected, 2*time.Second))
+	if chSel.ChannelLabel != "CH.A - 01" {
+		t.Fatalf("expected channel_label %q, got %q", "CH.A - 01", chSel.ChannelLabel)
+	}
+
+	cObs := dialTestClient(t, srv)
+	cObs.send(protocol.TypeAuthLogin, protocol.AuthLoginReq{Username: "wk3r", Password: "wk3r"})
+	obsLogin := decodePayload[protocol.AuthLoginOK](t, cObs.expectType(protocol.TypeAuthLoginOK, 2*time.Second))
+	if _, load := findLoad(obsLogin.Servers, 1, 1); load != 1 {
+		t.Fatalf("expected observer to see load=1 on 1:1, got %d", load)
+	}
+
+	// Also create + select a character to verify channel.leave revokes any pending ticket.
+	c.send(protocol.TypeCharCreate, protocol.CharCreateReq{Slot: 0, Name: "LeaveHero", ClassID: 1, Gender: 1})
+	if cr := decodePayload[protocol.CharCreatedResp](t, c.expectType(protocol.TypeCharCreated, 2*time.Second)); !cr.OK {
+		t.Fatalf("create LeaveHero failed: %+v", cr)
+	}
+	c.send(protocol.TypeCharSelect, protocol.CharSelectReq{Slot: 0, Name: "LeaveHero"})
+	if cs := decodePayload[protocol.CharSelectedResp](t, c.expectType(protocol.TypeCharSelected, 2*time.Second)); !cs.OK {
+		t.Fatalf("select LeaveHero failed: %+v", cs)
+	}
+	if active := w.TicketStore().Len(); active != 1 {
+		t.Fatalf("expected 1 active ticket after char.select, got %d", active)
+	}
+
+	// 5. Leave channel -> load decrements 1 -> 0, pending ticket revoked, session stays authenticated on same WS.
+	leaveSeq := c.send(protocol.TypeChannelLeave, protocol.ChannelLeaveReq{})
+	leaveEnv := c.expectType(protocol.TypeChannelList, 2*time.Second)
+	if leaveEnv.Seq != leaveSeq {
+		t.Fatalf("expected channel.list reply seq=%d, got %d", leaveSeq, leaveEnv.Seq)
+	}
+	afterLeave := decodePayload[protocol.ChannelListResp](t, leaveEnv)
+	if _, load := findLoad(afterLeave.Servers, 1, 1); load != 0 {
+		t.Fatalf("expected load=0 on 1:1 after channel.leave, got %d", load)
+	}
+	if active := w.TicketStore().Len(); active != 0 {
+		t.Fatalf("expected pending ticket revoked after channel.leave, got %d", active)
+	}
+
+	// 6. Calling channel.leave a second time is strictly idempotent (load stays 0, no underflow).
+	leaveSeq2 := c.send(protocol.TypeChannelLeave, protocol.ChannelLeaveReq{})
+	leaveEnv2 := c.expectType(protocol.TypeChannelList, 2*time.Second)
+	if leaveEnv2.Seq != leaveSeq2 {
+		t.Fatalf("expected second channel.list reply seq=%d, got %d", leaveSeq2, leaveEnv2.Seq)
+	}
+	afterLeave2 := decodePayload[protocol.ChannelListResp](t, leaveEnv2)
+	if _, load := findLoad(afterLeave2.Servers, 1, 1); load != 0 {
+		t.Fatalf("expected load=0 on 1:1 after duplicate channel.leave, got %d", load)
+	}
+
+	// 7. Re-select a different channel (1:2 = CH.A - 02) on the SAME WS connection without re-logging in.
+	c.send(protocol.TypeChannelSelect, protocol.ChannelSelectReq{WorldID: 1, ChannelID: 2})
+	chSel2 := decodePayload[protocol.ChannelSelectedResp](t, c.expectType(protocol.TypeChannelSelected, 2*time.Second))
+	if chSel2.ChannelLabel != "CH.A - 02" {
+		t.Fatalf("expected channel_label %q, got %q", "CH.A - 02", chSel2.ChannelLabel)
+	}
+	cObs.send(protocol.TypeChannelList, map[string]any{})
+	obsList := decodePayload[protocol.ChannelListResp](t, cObs.expectType(protocol.TypeChannelList, 2*time.Second))
+	if _, l1 := findLoad(obsList.Servers, 1, 1); l1 != 0 {
+		t.Fatalf("expected 1:1 load=0, got %d", l1)
+	}
+	if _, l2 := findLoad(obsList.Servers, 1, 2); l2 != 1 {
+		t.Fatalf("expected 1:2 load=1, got %d", l2)
+	}
+
+	// 8. Enter world -> channel.leave in StateInGame must be rejected with warn notice without decrementing load.
+	c.send(protocol.TypeCharSelect, protocol.CharSelectReq{Slot: 0, Name: "LeaveHero"})
+	c.expectType(protocol.TypeCharSelected, 2*time.Second)
+	c.send(protocol.TypeWorldEnter, protocol.WorldEnterReq{CharName: "LeaveHero"})
+	c.expectType(protocol.TypeWorldSnapshot, 2*time.Second)
+
+	c.send(protocol.TypeChannelLeave, protocol.ChannelLeaveReq{})
+	warnNotice := decodePayload[protocol.Notice](t, c.expectType(protocol.TypeNotice, 2*time.Second))
+	if warnNotice.Level != "warn" {
+		t.Fatalf("expected warn notice for channel.leave in StateInGame, got %+v", warnNotice)
+	}
+	cObs.send(protocol.TypeChannelList, map[string]any{})
+	obsListInGame := decodePayload[protocol.ChannelListResp](t, cObs.expectType(protocol.TypeChannelList, 2*time.Second))
+	if _, l2 := findLoad(obsListInGame.Servers, 1, 2); l2 != 1 {
+		t.Fatalf("expected 1:2 load still 1 after rejected in-game channel.leave, got %d", l2)
+	}
+
+	// 9. Disconnect cleans up 1:2 load cleanly (1 -> 0).
+	_ = c.conn.Close()
+	<-c.closed
+	deadline := time.Now().Add(2 * time.Second)
+	for time.Now().Before(deadline) {
+		cObs.send(protocol.TypeChannelList, map[string]any{})
+		lst := decodePayload[protocol.ChannelListResp](t, cObs.expectType(protocol.TypeChannelList, 2*time.Second))
+		if _, l2 := findLoad(lst.Servers, 1, 2); l2 == 0 {
+			return
+		}
+		time.Sleep(25 * time.Millisecond)
+	}
+	t.Fatalf("expected 1:2 load to return to 0 after disconnect")
+}
+
 

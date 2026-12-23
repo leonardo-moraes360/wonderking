@@ -2,6 +2,7 @@ package world
 
 import (
 	"encoding/json"
+	"fmt"
 	"strings"
 
 	"wonder-world/server/internal/data"
@@ -122,6 +123,10 @@ func (w *World) handleMailSend(s *Session, seq int, payload json.RawMessage) {
 	}
 	if req.ZedAmount < 0 || req.ZedAmount > store.MaxZed || req.ItemCount < 0 {
 		sendMailError(s, seq, store.ErrInvalidAmount.Error())
+		return
+	}
+	if targetSess := w.findSessionByCharName(toName); targetSess != nil && targetSess != s && targetSess.Options().RefuseMail {
+		sendMailError(s, seq, fmt.Sprintf("O jogador %s está recusando mensagens.", targetSess.CharName()))
 		return
 	}
 

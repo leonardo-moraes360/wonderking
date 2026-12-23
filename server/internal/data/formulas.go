@@ -735,3 +735,42 @@ func GetOptionValue(levelReq, classNo2, optID int) float64 {
 	}
 	return coeff * scale
 }
+
+// BasicAttackCadence defines canonical 2010 client basic-attack timing per Job1 class.
+// Measured from 2010 client capture (interactive-20261222-153209):
+// Mage basic attack fires every ~930ms (922-950ms) with impact landing ~365ms after cast start.
+type BasicAttackCadence struct {
+	Interval    time.Duration
+	ImpactDelay time.Duration
+	JitterGrace time.Duration
+}
+
+// BasicAttackCadenceForClass returns the canonical basic-attack cadence for a classic Job1..Job3 class.
+func BasicAttackCadenceForClass(classID int) BasicAttackCadence {
+	switch ResolveJob1(classID) {
+	case 2: // Mage (staff bolt: ~930ms cadence, ~365ms cast-to-impact)
+		return BasicAttackCadence{
+			Interval:    930 * time.Millisecond,
+			ImpactDelay: 365 * time.Millisecond,
+			JitterGrace: 80 * time.Millisecond,
+		}
+	case 3: // Thief (fast dagger/claw swing)
+		return BasicAttackCadence{
+			Interval:    520 * time.Millisecond,
+			ImpactDelay: 200 * time.Millisecond,
+			JitterGrace: 60 * time.Millisecond,
+		}
+	case 4: // Scout (bow/gun shot)
+		return BasicAttackCadence{
+			Interval:    760 * time.Millisecond,
+			ImpactDelay: 280 * time.Millisecond,
+			JitterGrace: 70 * time.Millisecond,
+		}
+	default: // Swordsman (melee slash)
+		return BasicAttackCadence{
+			Interval:    650 * time.Millisecond,
+			ImpactDelay: 240 * time.Millisecond,
+			JitterGrace: 70 * time.Millisecond,
+		}
+	}
+}

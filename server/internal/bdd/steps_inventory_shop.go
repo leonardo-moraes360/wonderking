@@ -616,6 +616,7 @@ func registerInventoryShopWarperSteps(r *Registry) {
 		zed, _ := strconv.Atoi(args[2])
 		ctx.savedInt["zed_start"] = zed
 		return ctx.loginSeededAndEnter(args[0], "dummy", "WarperHero", 1, mapID, func(ch *store.Character) {
+			ch.Level = 5
 			ch.Zed = zed
 		})
 	})

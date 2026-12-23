@@ -24,7 +24,7 @@
       "greeting_ptbr": "Pressione [Enter] para abrir o chat e conversar com outros aventureiros!",
       "dialogues_ptbr": [
         "Ei, novato! Sobreviver contra monstros de verdade exige poções na bolsa.",
-        "Fale com a Jena logo à direita — ela vende Poções de PV (P) por apenas 50 Zed!",
+        "Fale com a Jena logo à direita — ela vende Poções de PV (P) por apenas 20 Zed!",
         "Compre uma poção com ela e traga para mim que eu te dou Poções Verdes de presente."
       ],
       "quest_ids": [
@@ -79,7 +79,7 @@
             "name_en": "HP Potion (S)",
             "name_ptbr": "Poção de PV (Tutorial)",
             "amount": 1,
-            "cost": 50
+            "cost": 20
           }
         ]
       }
@@ -3638,7 +3638,7 @@
       "summary_ptbr": "Robby ensina como comprar itens em uma loja NPC. Compre 1 Poção de PV (Tutorial) com a Jena logo à direita e volte até Robby.",
       "dialog_offer_ptbr": [
         "Você sabe que precisa de poções para sobreviver contra monstros de verdade, certo?",
-        "Vá até a Jena sob a árvore à direita e compre 1 Poção de PV (Tutorial) por 50 Zed!"
+        "Vá até a Jena sob a árvore à direita e compre 1 Poção de PV (Tutorial) por 20 Zed!"
       ],
       "dialog_progress_ptbr": [
         "Clique duas vezes na Jena para abrir a loja e compre 1 Poção de PV (Tutorial)!"

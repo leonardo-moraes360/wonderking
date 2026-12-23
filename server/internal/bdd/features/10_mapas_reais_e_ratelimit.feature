@@ -6,9 +6,9 @@ Feature: 10 - Mapas Reais Canonicos (shared/data/maps) e Rate-Limit de Login Arg
     Given um servidor Wonder World em execucao
     Then o servidor carrega geometria real a partir de shared/data/maps para os mapas canonicos:
       | map_id | nome          | min_footholds | min_portais | min_spawns |
-      | 303    | Elgaill Town  | 100           | 4           | 10         |
-      | 316    | Dioraf Bridge | 80            | 2           | 5          |
-      | 890    | [Mining Site] | 10            | 1           | 1          |
+      | 303    | Vila de Elgale | 100           | 4           | 10         |
+      | 316    | Ponte Dioraf  | 80            | 2           | 5          |
+      | 890    | [Mina]         | 10            | 1           | 1          |
       | 994    | Open Market   | 30            | 1           | 2          |
       | 109    | North Lab 9F  | 40            | 2           | 1          |
     And nenhuma sala desses mapas utiliza geometria sintetizada vazia ou fallback hardcoded de tutorial

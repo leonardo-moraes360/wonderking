@@ -590,6 +590,7 @@ type WarperRoute struct {
 	DestMapID      int    `json:"dest_map_id"`
 	DestMapName    string `json:"dest_map_name"`
 	CostZed        int    `json:"cost_zed"`
+	MinLevel       int    `json:"min_level,omitempty"`
 	RawAmountField int    `json:"raw_amount_field"`
 }
 
@@ -602,6 +603,7 @@ type WarperRouteFlat struct {
 	DestMapID     int    `json:"dest_map_id"`
 	DestMapName   string `json:"dest_map_name"`
 	CostZed       int    `json:"cost_zed"`
+	MinLevel      int    `json:"min_level,omitempty"`
 }
 
 // locateRulesDir resolves the canonical shared/data rules directory.
@@ -890,14 +892,14 @@ func defaultWave1Rules() *CanonicalRules {
 			MissionMaps: MissionMapsRules{
 				ExactMissionMapCount: 15,
 				MissionMaps: []MissionMapDef{
-					{MapID: 10, Name: "[Mission Map]"}, {MapID: 11, Name: "[Mission Map]"},
-					{MapID: 16, Name: "[Mission Map]"}, {MapID: 17, Name: "[Mission Map]"},
-					{MapID: 27, Name: "[Mission Map]"}, {MapID: 41, Name: "[Mission Map]"},
-					{MapID: 45, Name: "[Mission Map]"}, {MapID: 46, Name: "[Mission Map]"},
-					{MapID: 47, Name: "[Mission Map]"}, {MapID: 141, Name: "[Mission Map]"},
-					{MapID: 148, Name: "[Mission Map]"}, {MapID: 149, Name: "[Mission Map]"},
-					{MapID: 181, Name: "[Mission Map]"}, {MapID: 182, Name: "[Mission Map]"},
-					{MapID: 183, Name: "[Mission Map]"},
+					{MapID: 10, Name: "[Mapa de Missão]"}, {MapID: 11, Name: "[Mapa de Missão]"},
+					{MapID: 16, Name: "[Mapa de Missão]"}, {MapID: 17, Name: "[Mapa de Missão]"},
+					{MapID: 27, Name: "[Mapa de Missão]"}, {MapID: 41, Name: "[Mapa de Missão]"},
+					{MapID: 45, Name: "[Mapa de Missão]"}, {MapID: 46, Name: "[Mapa de Missão]"},
+					{MapID: 47, Name: "[Mapa de Missão]"}, {MapID: 141, Name: "[Mapa de Missão]"},
+					{MapID: 148, Name: "[Mapa de Missão]"}, {MapID: 149, Name: "[Mapa de Missão]"},
+					{MapID: 181, Name: "[Mapa de Missão]"}, {MapID: 182, Name: "[Mapa de Missão]"},
+					{MapID: 183, Name: "[Mapa de Missão]"},
 				},
 				AdditionalMissionNamedMaps: []MissionMapDef{
 					{MapID: 180, Name: "[Mission]"},
@@ -1039,13 +1041,13 @@ func defaultWarperRoutes() WarperRoutesFile {
 	return WarperRoutesFile{
 		Summary: WarperSummary{WarperNPCCount: 8, TotalDirectedRoutes: 27},
 		Warpers: []WarperNPC{
-			{NPCID: 442, NPCName: "Wapi", OriginMapID: 303, OriginMapName: "Elgaill Town", RouteCount: 3, Routes: []WarperRoute{
-				{RouteIndex: 0, DestMapID: 316, DestMapName: "Dioraf Bridge", CostZed: 500},
-				{RouteIndex: 1, DestMapID: 323, DestMapName: "Paviola Circus", CostZed: 560},
-				{RouteIndex: 2, DestMapID: 37, DestMapName: "Francis Dock I", CostZed: 2000},
+			{NPCID: 442, NPCName: "Wapi", OriginMapID: 303, OriginMapName: "Vila de Elgale", RouteCount: 3, Routes: []WarperRoute{
+				{RouteIndex: 0, DestMapID: 316, DestMapName: "Ponte Dioraf", CostZed: 500, MinLevel: 5},
+				{RouteIndex: 1, DestMapID: 323, DestMapName: "Circo Paviola", CostZed: 560, MinLevel: 8},
+				{RouteIndex: 2, DestMapID: 37, DestMapName: "Docas de Francis I", CostZed: 2000, MinLevel: 15},
 			}},
 			{NPCID: 443, NPCName: "Wapi", OriginMapID: 39, OriginMapName: "Francis Town", RouteCount: 4, Routes: []WarperRoute{
-				{RouteIndex: 0, DestMapID: 37, DestMapName: "Francis Dock I", CostZed: 3000},
+				{RouteIndex: 0, DestMapID: 37, DestMapName: "Docas de Francis I", CostZed: 3000},
 				{RouteIndex: 1, DestMapID: 385, DestMapName: "WonderPlus", CostZed: 7000},
 				{RouteIndex: 2, DestMapID: 99, DestMapName: "Abeldras Temple", CostZed: 5000},
 				{RouteIndex: 3, DestMapID: 57, DestMapName: "Hellen Town", CostZed: 10000},
@@ -1060,24 +1062,24 @@ func defaultWarperRoutes() WarperRoutesFile {
 			{NPCID: 449, NPCName: "Wapi", OriginMapID: 222, OriginMapName: "Yafkun Campsite", RouteCount: 1, Routes: []WarperRoute{
 				{RouteIndex: 0, DestMapID: 57, DestMapName: "Hellen Town", CostZed: 20000},
 			}},
-			{NPCID: 546, NPCName: "Wapi", OriginMapID: 323, OriginMapName: "Paviola Circus", RouteCount: 5, Routes: []WarperRoute{
-				{RouteIndex: 0, DestMapID: 303, DestMapName: "Elgaill Town", CostZed: 800},
-				{RouteIndex: 1, DestMapID: 316, DestMapName: "Dioraf Bridge", CostZed: 500},
+			{NPCID: 546, NPCName: "Wapi", OriginMapID: 323, OriginMapName: "Circo Paviola", RouteCount: 5, Routes: []WarperRoute{
+				{RouteIndex: 0, DestMapID: 303, DestMapName: "Vila de Elgale", CostZed: 800},
+				{RouteIndex: 1, DestMapID: 316, DestMapName: "Ponte Dioraf", CostZed: 500, MinLevel: 5},
 				{RouteIndex: 2, DestMapID: 350, DestMapName: "Beehive Entrance", CostZed: 1000},
 				{RouteIndex: 3, DestMapID: 332, DestMapName: "Wind Altar", CostZed: 1500},
 				{RouteIndex: 4, DestMapID: 335, DestMapName: "Elgaill Dock", CostZed: 2000},
 			}},
-			{NPCID: 553, NPCName: "Wapi", OriginMapID: 316, OriginMapName: "Dioraf Bridge", RouteCount: 2, Routes: []WarperRoute{
-				{RouteIndex: 0, DestMapID: 323, DestMapName: "Paviola Circus", CostZed: 800},
-				{RouteIndex: 1, DestMapID: 303, DestMapName: "Elgaill Town", CostZed: 500},
+			{NPCID: 553, NPCName: "Wapi", OriginMapID: 316, OriginMapName: "Ponte Dioraf", RouteCount: 2, Routes: []WarperRoute{
+				{RouteIndex: 0, DestMapID: 323, DestMapName: "Circo Paviola", CostZed: 800, MinLevel: 8},
+				{RouteIndex: 1, DestMapID: 303, DestMapName: "Vila de Elgale", CostZed: 500},
 			}},
-			{NPCID: 617, NPCName: "Wapi", OriginMapID: 37, OriginMapName: "Francis Dock I", RouteCount: 3, Routes: []WarperRoute{
+			{NPCID: 617, NPCName: "Wapi", OriginMapID: 37, OriginMapName: "Docas de Francis I", RouteCount: 3, Routes: []WarperRoute{
 				{RouteIndex: 0, DestMapID: 39, DestMapName: "Francis Town", CostZed: 3000},
 				{RouteIndex: 1, DestMapID: 385, DestMapName: "WonderPlus", CostZed: 3000},
-				{RouteIndex: 2, DestMapID: 303, DestMapName: "Elgaill Town", CostZed: 2000},
+				{RouteIndex: 2, DestMapID: 303, DestMapName: "Vila de Elgale", CostZed: 2000},
 			}},
 			{NPCID: 645, NPCName: "Wapi", OriginMapID: 385, OriginMapName: "WonderPlus", RouteCount: 4, Routes: []WarperRoute{
-				{RouteIndex: 0, DestMapID: 37, DestMapName: "Francis Dock I", CostZed: 3000},
+				{RouteIndex: 0, DestMapID: 37, DestMapName: "Docas de Francis I", CostZed: 3000},
 				{RouteIndex: 1, DestMapID: 117, DestMapName: "Entrance To North Lab", CostZed: 5000},
 				{RouteIndex: 2, DestMapID: 39, DestMapName: "Francis Town", CostZed: 7000},
 				{RouteIndex: 3, DestMapID: 57, DestMapName: "Hellen Town", CostZed: 10000},

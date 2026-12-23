@@ -82,10 +82,11 @@ type Account struct {
 }
 
 type StoredQuest struct {
-	QuestID    int            `json:"quest_id"`
-	Status     string         `json:"status"` // "active" | "ready" | "completed"
-	Progress   int            `json:"progress"`
-	Objectives map[string]int `json:"objectives,omitempty"`
+	QuestID     int            `json:"quest_id"`
+	Status      string         `json:"status"` // "active" | "ready" | "completed"
+	Progress    int            `json:"progress"`
+	Objectives  map[string]int `json:"objectives,omitempty"`
+	ExpiresAtMs int64          `json:"expires_at_ms,omitempty"`
 }
 
 // ItemOption represents a single bonus option on a rare/crafted item instance.
@@ -297,6 +298,7 @@ type storeStmts struct {
 	txPvPUpsertRanking        *sql.Stmt
 	txMonsterBookUpsert       *sql.Stmt
 	txMonsterBookCardInsert   *sql.Stmt
+	txMonsterBookCardIncr     *sql.Stmt
 	txQuickslotUpsert         *sql.Stmt
 	txQuickslotDelete         *sql.Stmt
 	txMemoryStoneUpsert       *sql.Stmt
@@ -322,7 +324,7 @@ func (st *storeStmts) close() {
 		st.txPlayerStoreSelectStatus, st.txPlayerStoreItemByID, st.txPlayerStoreItemByUID,
 		st.txPlayerStoreDeleteItem, st.txPlayerStoreDecItem, st.txPlayerStoreHasItems, st.txPlayerStoreClose,
 		st.txPvPSelectCharAndRank, st.txPvPUpsertRanking,
-		st.txMonsterBookUpsert, st.txMonsterBookCardInsert, st.txQuickslotUpsert, st.txQuickslotDelete, st.txMemoryStoneUpsert,
+		st.txMonsterBookUpsert, st.txMonsterBookCardInsert, st.txMonsterBookCardIncr, st.txQuickslotUpsert, st.txQuickslotDelete, st.txMemoryStoneUpsert,
 	}
 	for _, s := range all {
 		if s != nil {
@@ -472,7 +474,7 @@ func (s *Store) prepareHotStatements(ctx context.Context) error {
 		return err
 	}
 	if err := prep(s.readDB, &s.stmts.getCharQuests, `
-		SELECT quest_id, status, progress, objectives_json
+		SELECT quest_id, status, progress, objectives_json, expires_at_ms
 		FROM character_quests
 		WHERE char_id = ?
 		ORDER BY quest_id ASC`); err != nil {
@@ -545,7 +547,7 @@ func (s *Store) prepareHotStatements(ctx context.Context) error {
 		return err
 	}
 	if err := prep(s.db, &s.stmts.txSelectQuestsFull, `
-		SELECT quest_id, status, progress, objectives_json
+		SELECT quest_id, status, progress, objectives_json, expires_at_ms
 		FROM character_quests
 		WHERE char_id = ?`); err != nil {
 		return err
@@ -554,12 +556,13 @@ func (s *Store) prepareHotStatements(ctx context.Context) error {
 		return err
 	}
 	if err := prep(s.db, &s.stmts.txUpsertQuest, `
-		INSERT INTO character_quests (char_id, quest_id, status, progress, objectives_json, updated_at)
-		VALUES (?, ?, ?, ?, ?, CURRENT_TIMESTAMP)
+		INSERT INTO character_quests (char_id, quest_id, status, progress, objectives_json, expires_at_ms, updated_at)
+		VALUES (?, ?, ?, ?, ?, ?, CURRENT_TIMESTAMP)
 		ON CONFLICT(char_id, quest_id) DO UPDATE SET
 			status = excluded.status,
 			progress = excluded.progress,
 			objectives_json = excluded.objectives_json,
+			expires_at_ms = excluded.expires_at_ms,
 			updated_at = CURRENT_TIMESTAMP`); err != nil {
 		return err
 	}
@@ -683,7 +686,7 @@ func (s *Store) prepareHotStatements(ctx context.Context) error {
 		return err
 	}
 	if err := prep(s.readDB, &s.stmts.monsterBookCardsList, `
-		SELECT char_id, mob_id, card_item_id, registered_at
+		SELECT char_id, mob_id, card_item_id, count, registered_at
 		FROM character_monsterbook_cards
 		WHERE char_id = ?
 		ORDER BY mob_id ASC, card_item_id ASC`); err != nil {
@@ -815,8 +818,14 @@ func (s *Store) prepareHotStatements(ctx context.Context) error {
 		return err
 	}
 	if err := prep(s.db, &s.stmts.txMonsterBookCardInsert, `
-		INSERT OR IGNORE INTO character_monsterbook_cards (char_id, mob_id, card_item_id, registered_at)
-		VALUES (?, ?, ?, ?)`); err != nil {
+		INSERT OR IGNORE INTO character_monsterbook_cards (char_id, mob_id, card_item_id, count, registered_at)
+		VALUES (?, ?, ?, 1, ?)`); err != nil {
+		return err
+	}
+	if err := prep(s.db, &s.stmts.txMonsterBookCardIncr, `
+		UPDATE character_monsterbook_cards
+		SET count = count + 1, registered_at = ?
+		WHERE char_id = ? AND card_item_id = ?`); err != nil {
 		return err
 	}
 	if err := prep(s.db, &s.stmts.txQuickslotUpsert, `
@@ -1250,13 +1259,13 @@ func (s *Store) loadCharacterFromRow(row *sql.Row) (*Character, bool) {
 	}
 	ch.Equipped, ch.Inventory = deriveLegacyFromSortedItems(ch.Items)
 
-	// Load quests (including multi-objective progress JSON).
+	// Load quests (including multi-objective progress JSON and timed quest expiration).
 	questRows, err := s.stmts.getCharQuests.Query(ch.CharID)
 	if err == nil {
 		for questRows.Next() {
 			sq := &StoredQuest{}
 			var objRaw []byte
-			if err := questRows.Scan(&sq.QuestID, &sq.Status, &sq.Progress, &objRaw); err == nil {
+			if err := questRows.Scan(&sq.QuestID, &sq.Status, &sq.Progress, &objRaw, &sq.ExpiresAtMs); err == nil {
 				if len(objRaw) > 2 {
 					_ = json.Unmarshal(objRaw, &sq.Objectives)
 				}
@@ -1747,9 +1756,10 @@ func (s *Store) syncCharacterItemsTx(ctx context.Context, tx *sql.Tx, charID int
 }
 
 type dbQuestRow struct {
-	status   string
-	progress int
-	objJSON  string
+	status      string
+	progress    int
+	objJSON     string
+	expiresAtMs int64
 }
 
 func (s *Store) syncCharacterQuestsTx(ctx context.Context, tx *sql.Tx, charID int, quests map[int]*StoredQuest) error {
@@ -1764,7 +1774,7 @@ func (s *Store) syncCharacterQuestsTx(ctx context.Context, tx *sql.Tx, charID in
 			qid int
 			row dbQuestRow
 		)
-		if err := rows.Scan(&qid, &row.status, &row.progress, &row.objJSON); err != nil {
+		if err := rows.Scan(&qid, &row.status, &row.progress, &row.objJSON, &row.expiresAtMs); err != nil {
 			_ = rows.Close()
 			return fmt.Errorf("scan existing quest_id: %w", err)
 		}
@@ -1786,10 +1796,11 @@ func (s *Store) syncCharacterQuestsTx(ctx context.Context, tx *sql.Tx, charID in
 	}
 
 	type pendingQuestUpsert struct {
-		qid      int
-		status   string
-		progress int
-		objJSON  string
+		qid         int
+		status      string
+		progress    int
+		objJSON     string
+		expiresAtMs int64
 	}
 	var toUpsert []pendingQuestUpsert
 	for qid, sq := range quests {
@@ -1807,14 +1818,16 @@ func (s *Store) syncCharacterQuestsTx(ctx context.Context, tx *sql.Tx, charID in
 		if ex, ok := existing[qid]; ok &&
 			ex.status == status &&
 			ex.progress == sq.Progress &&
-			ex.objJSON == objJSON {
+			ex.objJSON == objJSON &&
+			ex.expiresAtMs == sq.ExpiresAtMs {
 			continue
 		}
 		toUpsert = append(toUpsert, pendingQuestUpsert{
-			qid:      qid,
-			status:   status,
-			progress: sq.Progress,
-			objJSON:  objJSON,
+			qid:         qid,
+			status:      status,
+			progress:    sq.Progress,
+			objJSON:     objJSON,
+			expiresAtMs: sq.ExpiresAtMs,
 		})
 	}
 
@@ -1828,7 +1841,7 @@ func (s *Store) syncCharacterQuestsTx(ctx context.Context, tx *sql.Tx, charID in
 
 	upsertStmt := tx.StmtContext(ctx, s.stmts.txUpsertQuest)
 	for _, u := range toUpsert {
-		if _, err := upsertStmt.ExecContext(ctx, charID, u.qid, u.status, u.progress, u.objJSON); err != nil {
+		if _, err := upsertStmt.ExecContext(ctx, charID, u.qid, u.status, u.progress, u.objJSON, u.expiresAtMs); err != nil {
 			return fmt.Errorf("upsert quest %d: %w", u.qid, err)
 		}
 	}

@@ -38,12 +38,12 @@ func TestLoadMapCanonicalAndLazyCache(t *testing.T) {
 		wantRespawnMap  int
 		wantMissionDest int
 	}{
-		{id: 303, wantName: "Elgaill Town", minFootholds: 100, minPortals: 5, minSpawns: 10, wantRespawnMap: 303},
-		{id: 316, wantName: "Dioraf Bridge", minFootholds: 50, minPortals: 2, minSpawns: 5, wantRespawnMap: 303},
-		{id: 890, wantName: "[Mining Site]", minFootholds: 5, minPortals: 1, minSpawns: 1, wantRespawnMap: 303},
+		{id: 303, wantName: "Vila de Elgale", minFootholds: 100, minPortals: 5, minSpawns: 10, wantRespawnMap: 303},
+		{id: 316, wantName: "Ponte Dioraf", minFootholds: 50, minPortals: 2, minSpawns: 5, wantRespawnMap: 303},
+		{id: 890, wantName: "[Mina]", minFootholds: 5, minPortals: 1, minSpawns: 1, wantRespawnMap: 303},
 		{id: 994, wantName: "Open Market", minFootholds: 20, minPortals: 1, minSpawns: 2, wantRespawnMap: 303},
 		{id: 109, wantName: "North Lab 9F", minFootholds: 30, minPortals: 3, minSpawns: 1, wantRespawnMap: 39, wantMissionDest: 10},
-		{id: 10, wantName: "[Mission Map]", minFootholds: 50, minPortals: 1, minSpawns: 30, wantRespawnMap: 39},
+		{id: 10, wantName: "[Mapa de Missão]", minFootholds: 50, minPortals: 1, minSpawns: 30, wantRespawnMap: 39},
 		{id: 399, wantName: "Battlefield", minFootholds: 50, minPortals: 2, minSpawns: 1, wantRespawnMap: 303},
 		{id: 989, wantName: "Farm", minFootholds: 10, minPortals: 1, minSpawns: 0, wantRespawnMap: 303},
 		{id: 991, wantName: "[Guild War]", minFootholds: 100, minPortals: 2, minSpawns: 10, wantRespawnMap: 39},

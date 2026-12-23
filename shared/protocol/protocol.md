@@ -1,6 +1,6 @@
-# WebSocket Protocol Contract — Wonder King (v1.2.1)
+# WebSocket Protocol Contract — Wonder King (v1.2.2)
 
-> **Version:** `1.2.1` (**100% additive and backwards-compatible** with `v1.0.0`, `v1.1.0`, and `v1.2.0` — 42 `v1.0.0` + 78 `v1.1.0` + 38 `v1.2.0` + 4 `v1.2.1` = **162 canonical messages**)
+> **Version:** `1.2.2` (**100% additive and backwards-compatible** with `v1.0.0`, `v1.1.0`, `v1.2.0`, and `v1.2.1` — 42 `v1.0.0` + 78 `v1.1.0` + 38 `v1.2.0` + 4 `v1.2.1` + 1 `v1.2.2` = **163 canonical messages**)
 > **Machine-readable schema:** [`messages.json`](messages.json)
 > **Go implementation:** [`server/internal/protocol/messages.go`](../../server/internal/protocol/messages.go)
 
@@ -9,7 +9,7 @@
 ## 1. Transport & Envelope
 
 - **Transport:** WebSocket (`ws://<host>:8081/ws`) using UTF-8 JSON text frames (**legacy UDP `11050` is abolished**).
-- **HTTP health check:** `GET /health` → `200 OK` JSON `{"status":"ok","protocol_version":"1.2.1",...}`.
+- **HTTP health check:** `GET /health` → `200 OK` JSON `{"status":"ok","protocol_version":"1.2.2",...}`.
 - **Required envelope** for every message (client → server and server → client):
 
 ```json
@@ -108,7 +108,8 @@ PHASE 5 (Tutorial)    Map 300 (Elgale Forest):
 
 - **`channel.list`** *(C→S `{}` / S→C `{"servers": [...]}`)*
 - **`channel.select`** *(C→S, ref. opcode 13)*: `{"world_id": 1, "channel_id": 1}`
-- **`channel.selected`** *(S→C, ref. opcode 13)*: `{"world_id": 1, "world_name": "Windus", "channel_id": 1, "channel_label": "CH.A-01", "max_slots": 3, "characters": [...]}`
+- **`channel.selected`** *(S→C, ref. opcode 13)*: `{"world_id": 1, "world_name": "Windus", "channel_id": 1, "channel_label": "CH.A - 01", "max_slots": 3, "characters": [...]}`
+- **`channel.leave`** *(C→S `{}`, v1.2.2)*: leaves the currently selected channel while keeping the WebSocket authenticated in `StateLobby`, decrements that channel's load counter (idempotent if no channel is selected), clears pending character selection/ticket, and replies with an updated **`channel.list`** (echoing `seq`).
 
 ### 4.3 Characters (Phases 2 & 3)
 
@@ -141,7 +142,7 @@ PHASE 5 (Tutorial)    Map 300 (Elgale Forest):
 ### 4.6 NPCs, Quests & Monster Combat
 
 - **`npc.talk`** *(C→S, ref. opcode 84)* → **`npc.dialog`** *(S→C **MANDATORY UNICAST**)*
-- **`quest.accept`** *(C→S, ref. opcode 91)* → **`quest.state`** *(S→C unicast)*
+- **`quest.accept`** *(C→S, ref. opcode 91)* → **`quest.state`** *(S→C unicast; additive `is_delivery?`, `is_mission?`, `mission_map_id?`, `time_limit_sec?`, `expires_at_ms?`, `remaining_sec?`, `expired?` for timed delivery & `[Mapa de Missão]` quests; `NpcInstanceState` adds `level?`, `hide_level?`, `is_mission_target?` for destructible mission targets such as `276 Black Magic Stone`)*
 - **`quest.complete`** *(C→S, ref. opcode 92)*: `{"quest_id": 1, "npc_id": 16, "choice_index": 0}` (`choice_index` is optional and backwards-compatible with `v1.0.0`, selecting an index in `choose_items` from `mission_gifts.json`). The server validates `status == "active"` and inventory space atomically before granting rewards.
 - **`mob.damage`** *(C→S, ref. opcode 46)* → **`mob.damaged`** *(broadcast)* → **`mob.die`** *(broadcast)* + **`player.exp`** *(unicast)* + **`drop.spawn`** *(broadcast)* → **`mob.respawn`** *(broadcast, real foothold, suppressed inside `[Mission Map]`)*.
 
@@ -186,18 +187,18 @@ All messages below require an authenticated session in `StateInGame` and strictl
 | `inventory.equip` | C→S | `53` | `{"uid", "from_container", "from_slot", "target_slot", "cosmetic"}` — validates `class_req` (Job 1..3), `sex`, `level_req`, `slot_no/slot_no2`. `cosmetic=true` equips into container `1` (`CosmeticWardrobe`, 0 stats). Rejects container `4`. |
 | `inventory.unequip` | C→S | `54` | `{"uid", "from_container", "from_slot", "target_slot"}`. |
 | `inventory.move` | C→S | `55` | `{"container", "from_slot", "to_slot"}` — swaps or merges stacks respecting `max_stack >= 1`. Rejects container `4`. |
-| `inventory.use` | C→S | `63` / `184` | `{"uid", "container", "slot", "item_id"}` — validates slot ownership (fixes legacy `op 184` exploit) and applies anti-P2W sanitization to `Event_Gift` boxes (`5026..5028`), blocking excluded boxes (`842, 5141..5143, 5768`). |
+| `inventory.use` | C→S | `63` / `184` | `{"uid", "container", "slot", "item_id"}` — validates slot ownership (fixes legacy `op 184` exploit), supports Town Scroll `432` (`Pergaminho da Cidade` — consumes 1 scroll ACID and teleports to `respawn_map_id` with `map.changed` `reason: "town_scroll"`, `vfx: "town_scroll"`, zero fake death/EXP loss), registers classic Monster Book cards (all 7 non-P2W 3-card sets, pushing `monsterbook.state` + `player.stats_update`, rejecting Cash Boss Cards `4506..4508`/`4833..4835`), and applies anti-P2W sanitization to `Event_Gift` boxes (`5026..5028`), blocking excluded boxes (`842, 5141..5143, 5768`). |
 | `inventory.drop` | C→S | `56` | `{"uid", "container", "slot", "amount", "zed_amount"}` — supports partial stacks (`0 < amount <= count`) and Zed drops (`435`, validating balance). |
 | `inventory.update` | S→C unicast | `53..66` | `{"ok", "reason", "zed", "equipped", "items": ItemInstanceState[], "granted_items", "error"}`. |
 | `shop.buy` | C→S | `65` | `{"npc_id", "shop_index", "quantity"}` — requires a merchant NPC (29 shops in `shops.json`; rejects the 8 `Wapi` Warpers) on the current map; price and bundle size are resolved strictly server-side in an ACID transaction. |
 | `shop.sell` | C→S | `66` | `{"npc_id", "uid", "container", "slot", "quantity"}` — `Etc = 20 Zed/unit`; `Equip = Round((lvl*(lvl-1)+30)/10)*10`. |
-| `warper.use` | C→S | `252` | `{"npc_id", "route_index"}` — validates one of the 8 `Wapi` NPCs on the current map; server resolves `dest_map_id` and `cost_zed` exclusively from `warper_routes.json`, deducts Zed ACID-safely, and emits `map.changed`. |
+| `warper.use` | C→S | `252` | `{"npc_id", "route_index"}` — validates one of the 8 `Wapi` NPCs on the current map; server resolves `dest_map_id`, `cost_zed`, and `min_level` (`char.Level >= route.MinLevel`) exclusively from `warper_routes.json`, deducts Zed ACID-safely, and emits `map.changed`. |
 
 ### 5.3 Quests, Job Change, Mission Maps & PT Missions (6 types)
 
 | Type | Direction | Legacy Opcode | Payload / Authoritative Rules |
 |---|---|---:|---|
-| `quest.abandon` | C→S | `88` | `{"quest_id"}` — abandons a quest with `status == "active"`, returning `quest.state`. |
+| `quest.abandon` | C→S | `88` | `{"quest_id"}` — abandons a quest with `status == "active"` (removing any undelivered `deliver_item_id` and persisting ACID), returning `quest.state`. Timed quests also auto-expire on server tick (`status: "abandoned"`, `expired: true`). |
 | `job.change` | C→S | `143` | `{"target_tier": 2\|3, "target_job_id": 5..20, "npc_id"}` — validates level (`Job2 Lv30`, `Job3 Lv60`), completed quest, and classic job tree (`11=Archer→20=Ranger`, `12=Gunner→19=Gunslinger`). **Strictly rejects `target_tier >= 4` or `target_job_id >= 21` (`Job4`).** |
 | `job.changed` | S→C unicast/broadcast | `142` / `143` | `{"ok", "in_game_id", "class_id", "job_tier", "job_id", "job_name", "error"}`. |
 | `pt_mission.accept` | C→S | `178` | `{"mission_id", "npc_id"}` — accepts a Part-Time Mission from `pt_missions.json` (`SubSct3+4`). |
@@ -223,8 +224,8 @@ All messages below require an authenticated session in `StateInGame` and strictl
 | `item.enchant_result` | S→C unicast | `154` | `{"ok", "target_item_uid", "item_id", "outcome": "success"\|"fail"\|"broken", "old_level", "new_level", "destroyed", "item", "error"}`. |
 | `craft.make` | C→S | `138` / `161` | `{"mode": "craft"\|"cook", "recipe_item_id", "npc_id"}` — consumes materials (across stacks) + Zed (`10,000` craft / `0` cook) in an ACID transaction. |
 | `craft.result` | S→C unicast | `138` / `158` | `{"ok", "mode", "recipe_item_id", "result_item", "zed_spent", "zed", "mixer_level", "error"}`. |
-| `mining.gather` | C→S | `343..345` | `{"action": "gather"\|"start"\|"stop", "node_id"}` — requires map `890` (`[Mining Site]`) and classic pickaxe `436`; excludes `4351/4475` and `4352 Wonder Stone`. |
-| `mining.result` | S→C unicast | `345` | `{"ok", "active", "gathered": ItemStack[], "error"}`. |
+| `mining.gather` | C→S | `343..345` | `{"action": "gather"\|"start"\|"stop", "node_id"}` — requires map `890` (`[Mina]`) and classic pickaxe `436`; excludes `4351/4475` and `4352 Wonder Stone`. |
+| `mining.result` | S→C unicast | `345` | `{"ok", "active", "gathered": ItemStack[], "message"?, "messages"?, "error"}` — formatted PT-BR feedback (`Mineração> <Item> obtido`, `Picareta necessária`) plus unicast `notice` on gather. |
 
 ### 5.5 Social — Extended Chat, Party, Party Forum, Friends, Guild & Pets (34 types)
 
@@ -330,10 +331,29 @@ All `v1.2.1` additions are **100% additive and backwards-compatible** with `v1.0
 
 - **`PlayerState` (in `world.snapshot`):** adds `quickslots?: QuickslotEntry[]` (A/S/D/F shortcuts loaded from `character_quickslots`).
 - **`MonsterBookEntry` / `MonsterBookStateResp` (`monsterbook.state`):**
-  - `MonsterBookEntry` adds `cards_collected?: int[]` and `cards_required?: int[]`.
-  - `MonsterBookStateResp` adds `registered_cards?: int[]` (persisted in `character_monsterbook_cards`) and `passive_bonus?: MonsterBookPassiveBonusState` (`max_hp`, `max_mp`, `min_atk`, `max_atk`, `min_matk`, `max_matk`, `def`, `mdef`, `str`, `dex`, `con`, `int`, `luk`, `wis`, `hit`, `crit`).
-- **`NpcDialogResp` (`npc.dialog`):** adds `warper_routes?: WarperRouteOption[]` (`route_index`, `dest_map_id`, `dest_map_name`, `cost_zed`, `required_level`) for `Wapi` Warper NPCs (e.g., `442`).
-- **`MapChangedResp` (`map.changed`):** adds `map_meta?: MapChangedMeta` (`map_id`, `name`, `width`, `height`, `respawn_map_id`, `is_mission_map`, `footholds: MapFootholdMeta[]`, `portals: MapPortalMeta[]`, `npcs: MapNPCMeta[]`).
+  - `MonsterBookEntry` adds `cards_collected?: int[]`, `cards_required?: int[]`, and `card_counts?: map<string,int>` (`{"A": 1, "B": 1, "C": 1}`, persisted in `character_monsterbook_cards.count`).
+  - `MonsterBookStateResp` adds `registered_cards?: int[]`, `passive_bonus?: MonsterBookPassiveBonusState`, and card-registration announcement fields (`card_item_id?`, `card_slot?`, `card_label?`, `announcement?` e.g. `"Carta Puma A adicionada."`, mirrored via unicast `notice` `level: "announcement"` `"Anúncio : Carta Puma A adicionada."`).
+- **`NpcDialogResp` (`npc.dialog`):** adds `warper_routes?: WarperRouteOption[]` (`route_index`, `dest_map_id`, `dest_map_name`, `cost_zed`, `required_level`, `min_level?`) for `Wapi` Warper NPCs (e.g., `442` / `553`).
+- **`MapChangedResp` (`map.changed`):** adds `map_meta?: MapChangedMeta` (`map_id`, `name`, `width`, `height`, `respawn_map_id`, `is_mission_map`, `footholds: MapFootholdMeta[]`, `portals: MapPortalMeta[]`, `npcs: MapNPCMeta[]`), plus additive `reason?` & `vfx?` (e.g. `"town_scroll"`).
+
+---
+
+## 7.5. v1.2.2 Extensions (3 New Types — Lobby, Game Options & Restart Parity)
+
+All `v1.2.2` additions are **100% additive and backwards-compatible** with `v1.0.0`, `v1.1.0`, `v1.2.0`, and `v1.2.1` clients.
+
+| Type | Direction | Payload / Authoritative Rules |
+|---|---|---|
+| `channel.leave` | C→S | `{}` — valid in `StateLobby` (rejected with `auth.error` in `StateUnauth` and `notice` warn in `StateInGame`). Atomically clears the session's selected `(world_id, channel_id)`, decrements the channel's load counter if one was selected (idempotent, never underflows), clears any pending character selection/ticket, keeps the session authenticated on the same WebSocket connection, and replies with an updated `channel.list` (`{"servers": [...]}`) echoing `seq`. |
+| `player.options` | Bidirectional (`74`) | `{"bgm_level": 0..5, "sfx_level": 0..5, "refuse_whisper", "refuse_party", "refuse_friend", "refuse_trade", "refuse_quest_alert", "refuse_mail", "refuse_pvp", "ok"?, "error"?}` — valid in `StateInGame`. Clamps audio steps to `0..5`, stores the 7 classic social-refusal flags on the session, enforces `refuse_whisper`, `refuse_party`, `refuse_friend`, `refuse_trade`, and `refuse_mail` live, and echoes normalized options with `ok: true`. |
+| `player.restart` | C→S (`73`) | `{"target"?: "char_select"\|"channel"}` — valid in `StateInGame`. Runs cleanup hooks (cancels active trade/escrow, party/PvP/monsterbook runtime), saves character ACID, leaves `MapRoom` (broadcasting `player.leave`), transitions session cleanly `StateInGame → StateLobby` on the same WebSocket, and replies with `char.list` (for `"char_select"`, default) or decrements channel load & replies with `channel.list` (for `"channel"`). |
+
+- **Channel label formatting (2010 parity):** channel labels in `auth.login_ok`, `channel.list`, and `channel.selected` use `CH.<group> - <nn>` (`CH.A - 01` .. `CH.C - 05`).
+- **Additive `v1.2.2` fields (`omitempty`, 100% backwards-compatible):**
+  - **`PlayerJump` (`player.jump`):** adds `drop_down?: bool` and `jump_flag?: int` (`1 = normal`, `10001 = drop_down` one-way platform drop, `30001 = double_jump`). Server normalizes either representation (`drop_down: true` ↔ `jump_flag: 10001`, `double_jump: true` ↔ `jump_flag: 30001`, default `jump_flag: 1`) before broadcasting.
+  - **`QuestObjectiveProgress` & `NpcQuestOffer`:** `QuestObjectiveProgress` adds `target_name?: string` (localized PT-BR mob/item/NPC label); `NpcQuestOffer` adds `objectives?: QuestObjectiveProgress[]`, `reward_zed?: int`, `reward_exp?: int`, `fixed_rewards?: QuestRewardItem[]`, and `choice_rewards?: QuestRewardItem[]` (for selectable reward pickers like Quest 7 at Chief Draff `13`); `world.snapshot` (`QuestProgress.objectives`) populates multi-objective arrays (e.g. Quest 7 `Para Elgale`: `5× Puma Vermelho` + `5× Puma Azul`).
+  - **`QuestCompleteReq` (`quest.complete`):** adds backwards-compatible `reward_index?: int` alias alongside `choice_index?: int` (takes precedence when present; validated against `0 <= idx < len(choice_rewards)`).
+  - **Equipment swap live broadcast (`inventory.equip` / `inventory.unequip`):** swapping gear between equipped slot and bag slot atomically recalculates derived stats, pushes `player.stats_update` to the player, and broadcasts updated `Equipped` via `player.appear` to other players on the same map.
 
 ---
 

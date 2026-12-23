@@ -8,7 +8,7 @@ import (
 	"sync"
 )
 
-const ProtocolVersion = "1.2.1"
+const ProtocolVersion = "1.2.2"
 
 // Canonical message types matching wonder-world/shared/protocol/messages.json 1:1.
 // v1.0.0 types (42) are strictly frozen and backward-compatible with the Godot 4 client.
@@ -198,6 +198,11 @@ const (
 	TypePlayerQuickslotsUpdate = "player.quickslots_update"
 	TypeMobMove                = "mob.move"
 	TypeMobAttack              = "mob.attack"
+
+	// --- v1.2.2 Lobby, Game Options & Restart Parity (3) ---
+	TypeChannelLeave  = "channel.leave"
+	TypePlayerOptions = "player.options"
+	TypePlayerRestart = "player.restart"
 )
 
 // Auth error codes (docs/20-headless-canais.md, messages.json).
@@ -280,6 +285,7 @@ const (
 
 // Canonical item & skill IDs referenced by v1.1.0 / v1.2.0 contracts.
 const (
+	ItemIDTownScroll      = 432
 	ItemIDZed             = 435
 	ItemIDPickaxe         = 436
 	ItemIDGuildUnionStone = 1675
@@ -341,6 +347,11 @@ const (
 	QuickslotKindEmpty = ""
 	QuickslotKindItem  = "item"
 	QuickslotKindSkill = "skill"
+
+	// Canonical 2010 jump flags (legacy opcode 29 Player_Jump, v1.2.2 additive parity).
+	JumpFlagNormal     = 1
+	JumpFlagDropDown   = 10001
+	JumpFlagDoubleJump = 30001
 )
 
 // Envelope is the mandatory JSON WebSocket frame wrapper.
@@ -616,21 +627,24 @@ type RemotePlayerState struct {
 }
 
 type NpcInstanceState struct {
-	ObjectID      int     `json:"object_id"`
-	NpcID         int     `json:"npc_id"`
-	MobID         int     `json:"mob_id"`
-	Name          string  `json:"name"`
-	Role          string  `json:"role"`
-	IsHostile     bool    `json:"is_hostile"`
-	Alive         bool    `json:"alive"`
-	X             float64 `json:"x"`
-	Y             float64 `json:"y"`
-	HP            int     `json:"hp"`
-	MaxHP         int     `json:"max_hp"`
-	FootholdLeft  float64 `json:"foothold_left"`
-	FootholdRight float64 `json:"foothold_right"`
-	Sprite        string  `json:"sprite,omitempty"`
-	Portrait      string  `json:"portrait,omitempty"`
+	ObjectID        int     `json:"object_id"`
+	NpcID           int     `json:"npc_id"`
+	MobID           int     `json:"mob_id"`
+	Name            string  `json:"name"`
+	Role            string  `json:"role"`
+	IsHostile       bool    `json:"is_hostile"`
+	Alive           bool    `json:"alive"`
+	Level           int     `json:"level,omitempty"`
+	HideLevel       bool    `json:"hide_level,omitempty"`
+	IsMissionTarget bool    `json:"is_mission_target,omitempty"`
+	X               float64 `json:"x"`
+	Y               float64 `json:"y"`
+	HP              int     `json:"hp"`
+	MaxHP           int     `json:"max_hp"`
+	FootholdLeft    float64 `json:"foothold_left"`
+	FootholdRight   float64 `json:"foothold_right"`
+	Sprite          string  `json:"sprite,omitempty"`
+	Portrait        string  `json:"portrait,omitempty"`
 }
 
 type DropState struct {
@@ -644,19 +658,26 @@ type DropState struct {
 }
 
 type QuestObjectiveProgress struct {
-	Kind     string `json:"kind"` // "mob" | "item" | "deliver" | "talk"
-	TargetID int    `json:"target_id"`
-	Current  int    `json:"current"`
-	Required int    `json:"required"`
+	Kind       string `json:"kind"` // "mob" | "item" | "deliver" | "talk"
+	TargetID   int    `json:"target_id"`
+	TargetName string `json:"target_name,omitempty"`
+	Current    int    `json:"current"`
+	Required   int    `json:"required"`
 }
 
 type QuestProgress struct {
-	QuestID    int                      `json:"quest_id"`
-	Name       string                   `json:"name"`
-	Status     string                   `json:"status"`
-	Progress   int                      `json:"progress"`
-	Required   int                      `json:"required"`
-	Objectives []QuestObjectiveProgress `json:"objectives,omitempty"`
+	QuestID      int                      `json:"quest_id"`
+	Name         string                   `json:"name"`
+	Status       string                   `json:"status"`
+	Progress     int                      `json:"progress"`
+	Required     int                      `json:"required"`
+	Objectives   []QuestObjectiveProgress `json:"objectives,omitempty"`
+	IsDelivery   bool                     `json:"is_delivery,omitempty"`
+	IsMission    bool                     `json:"is_mission,omitempty"`
+	MissionMapID int                      `json:"mission_map_id,omitempty"`
+	TimeLimitSec int                      `json:"time_limit_sec,omitempty"`
+	ExpiresAtMs  int64                    `json:"expires_at_ms,omitempty"`
+	RemainingSec int                      `json:"remaining_sec,omitempty"`
 }
 
 type RewardsGranted struct {
@@ -665,16 +686,33 @@ type RewardsGranted struct {
 	Items []ItemStack `json:"items"`
 }
 
+type QuestRewardItem struct {
+	ItemID int    `json:"item_id"`
+	Name   string `json:"name,omitempty"`
+	Amount int    `json:"amount"`
+}
+
 type NpcQuestOffer struct {
-	QuestID     int      `json:"quest_id"`
-	Name        string   `json:"name"`
-	Status      string   `json:"status"`
-	CanAccept   bool     `json:"can_accept"`
-	CanComplete bool     `json:"can_complete"`
-	Summary     string   `json:"summary"`
-	Dialog      []string `json:"dialog"`
-	Progress    int      `json:"progress"`
-	Required    int      `json:"required"`
+	QuestID       int                      `json:"quest_id"`
+	Name          string                   `json:"name"`
+	Status        string                   `json:"status"`
+	CanAccept     bool                     `json:"can_accept"`
+	CanComplete   bool                     `json:"can_complete"`
+	Summary       string                   `json:"summary"`
+	Dialog        []string                 `json:"dialog"`
+	Progress      int                      `json:"progress"`
+	Required      int                      `json:"required"`
+	Objectives    []QuestObjectiveProgress `json:"objectives,omitempty"`
+	RewardZed     int                      `json:"reward_zed,omitempty"`
+	RewardExp     int                      `json:"reward_exp,omitempty"`
+	FixedRewards  []QuestRewardItem        `json:"fixed_rewards,omitempty"`
+	ChoiceRewards []QuestRewardItem        `json:"choice_rewards,omitempty"`
+	IsDelivery    bool                     `json:"is_delivery,omitempty"`
+	IsMission     bool                     `json:"is_mission,omitempty"`
+	MissionMapID  int                      `json:"mission_map_id,omitempty"`
+	TimeLimitSec  int                      `json:"time_limit_sec,omitempty"`
+	ExpiresAtMs   int64                    `json:"expires_at_ms,omitempty"`
+	RemainingSec  int                      `json:"remaining_sec,omitempty"`
 }
 
 // --- Auth & Channel payloads (v1.0.0) ---
@@ -705,6 +743,30 @@ type ChannelListResp struct {
 type ChannelSelectReq struct {
 	WorldID   int `json:"world_id"`
 	ChannelID int `json:"channel_id"`
+}
+
+// ChannelLeaveReq leaves the currently selected channel while keeping the WS session authenticated in StateLobby (v1.2.2).
+type ChannelLeaveReq struct{}
+
+// PlayerOptions represents classic Game_Options (op 74): 6-step BGM/SFX volume (0..5) and 7 social-refusal flags (v1.2.2).
+type PlayerOptions struct {
+	OK               *bool  `json:"ok,omitempty"`
+	BgmLevel         int    `json:"bgm_level"`
+	SfxLevel         int    `json:"sfx_level"`
+	RefuseWhisper    bool   `json:"refuse_whisper"`
+	RefuseParty      bool   `json:"refuse_party"`
+	RefuseFriend     bool   `json:"refuse_friend"`
+	RefuseTrade      bool   `json:"refuse_trade"`
+	RefuseQuestAlert bool   `json:"refuse_quest_alert"`
+	RefuseMail       bool   `json:"refuse_mail"`
+	RefusePvP        bool   `json:"refuse_pvp"`
+	Error            string `json:"error,omitempty"`
+}
+
+// PlayerRestartReq transitions an authenticated in-game session cleanly back to StateLobby
+// ("char_select" keeps channel and replies char.list; "channel" leaves channel and replies channel.list) (op 73, v1.2.2).
+type PlayerRestartReq struct {
+	Target string `json:"target,omitempty"` // "char_select" | "channel"
 }
 
 type ChannelSelectedResp struct {
@@ -819,6 +881,8 @@ type PlayerJump struct {
 	Y          float64 `json:"y"`
 	Facing     int     `json:"facing"`
 	DoubleJump bool    `json:"double_jump"`
+	DropDown   bool    `json:"drop_down,omitempty"`
+	JumpFlag   int     `json:"jump_flag,omitempty"`
 }
 
 type PlayerDash struct {
@@ -853,6 +917,8 @@ type MapChangedResp struct {
 	Drops        []DropState         `json:"drops"`
 	TutorialStep int                 `json:"tutorial_step"`
 	MapMeta      *MapChangedMeta     `json:"map_meta,omitempty"`
+	Reason       string              `json:"reason,omitempty"`
+	VFX          string              `json:"vfx,omitempty"`
 	Error        string              `json:"error,omitempty"`
 }
 
@@ -880,9 +946,19 @@ type QuestAcceptReq struct {
 }
 
 type QuestCompleteReq struct {
-	QuestID     int `json:"quest_id"`
-	NpcID       int `json:"npc_id"`
-	ChoiceIndex int `json:"choice_index,omitempty"`
+	QuestID     int  `json:"quest_id"`
+	NpcID       int  `json:"npc_id"`
+	ChoiceIndex int  `json:"choice_index,omitempty"`
+	RewardIndex *int `json:"reward_index,omitempty"`
+}
+
+// ResolvedChoiceIndex returns *RewardIndex when explicitly supplied by the client (v1.2.2 Pass_Quest parity),
+// falling back to legacy ChoiceIndex (v1.1.0).
+func (r QuestCompleteReq) ResolvedChoiceIndex() int {
+	if r.RewardIndex != nil {
+		return *r.RewardIndex
+	}
+	return r.ChoiceIndex
 }
 
 type QuestStateResp struct {
@@ -893,6 +969,13 @@ type QuestStateResp struct {
 	Required       int                      `json:"required"`
 	RewardsGranted RewardsGranted           `json:"rewards_granted"`
 	Objectives     []QuestObjectiveProgress `json:"objectives,omitempty"`
+	IsDelivery     bool                     `json:"is_delivery,omitempty"`
+	IsMission      bool                     `json:"is_mission,omitempty"`
+	MissionMapID   int                      `json:"mission_map_id,omitempty"`
+	TimeLimitSec   int                      `json:"time_limit_sec,omitempty"`
+	ExpiresAtMs    int64                    `json:"expires_at_ms,omitempty"`
+	RemainingSec   int                      `json:"remaining_sec,omitempty"`
+	Expired        bool                     `json:"expired,omitempty"`
 	Error          string                   `json:"error,omitempty"`
 }
 
@@ -1337,6 +1420,8 @@ type MiningResultResp struct {
 	OK       bool        `json:"ok"`
 	Active   bool        `json:"active"`
 	Gathered []ItemStack `json:"gathered,omitempty"`
+	Message  string      `json:"message,omitempty"`
+	Messages []string    `json:"messages,omitempty"`
 	Error    string      `json:"error,omitempty"`
 }
 
@@ -1916,12 +2001,13 @@ type MonsterBookPassiveBonusState struct {
 }
 
 type MonsterBookEntry struct {
-	MobID          int    `json:"mob_id"`
-	Name           string `json:"name,omitempty"`
-	Kills          int    `json:"kills"`
-	UnlockedAt     int64  `json:"unlocked_at,omitempty"`
-	CardsCollected []int  `json:"cards_collected,omitempty"`
-	CardsRequired  []int  `json:"cards_required,omitempty"`
+	MobID          int            `json:"mob_id"`
+	Name           string         `json:"name,omitempty"`
+	Kills          int            `json:"kills"`
+	UnlockedAt     int64          `json:"unlocked_at,omitempty"`
+	CardsCollected []int          `json:"cards_collected,omitempty"`
+	CardsRequired  []int          `json:"cards_required,omitempty"`
+	CardCounts     map[string]int `json:"card_counts,omitempty"`
 }
 
 type MonsterBookStateResp struct {
@@ -1931,6 +2017,10 @@ type MonsterBookStateResp struct {
 	TransformedMobID int                           `json:"transformed_mob_id"`
 	RegisteredCards  []int                         `json:"registered_cards,omitempty"`
 	PassiveBonus     *MonsterBookPassiveBonusState `json:"passive_bonus,omitempty"`
+	CardItemID       int                           `json:"card_item_id,omitempty"`
+	CardSlot         string                        `json:"card_slot,omitempty"`
+	CardLabel        string                        `json:"card_label,omitempty"`
+	Announcement     string                        `json:"announcement,omitempty"`
 	Error            string                        `json:"error,omitempty"`
 }
 
@@ -2046,6 +2136,7 @@ type WarperRouteOption struct {
 	DestMapName   string `json:"dest_map_name"`
 	CostZed       int64  `json:"cost_zed"`
 	RequiredLevel int    `json:"required_level"`
+	MinLevel      int    `json:"min_level,omitempty"`
 }
 
 type MapFootholdMeta struct {

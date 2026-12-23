@@ -123,6 +123,17 @@ func (w *World) handleChatWhisper(sess *Session, seq int, raw json.RawMessage) {
 			return
 		}
 	}
+	if targetSess != sess && targetSess.Options().RefuseWhisper {
+		sess.Send(protocol.TypeChatWhisper, seq, protocol.ChatWhisper{
+			ToName:       targetName,
+			FromName:     senderName,
+			FromInGameID: senderInGameID,
+			Message:      msg,
+			OK:           socialBoolPtr(false),
+			Error:        fmt.Sprintf("O jogador %s está recusando sussurros.", targetName),
+		})
+		return
+	}
 
 	out := protocol.ChatWhisper{
 		ToName:       targetName,

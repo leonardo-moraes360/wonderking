@@ -1,6 +1,6 @@
 {
   "map_id": 303,
-  "name": "Elgaill Town",
+  "name": "Vila de Elgale",
   "name_en": "Elgaill Town",
   "width": 5120,
   "height": 1758,
@@ -6060,7 +6060,7 @@
       "quest_cond": 0,
       "flag": 1,
       "is_mission_map": false,
-      "target_name": "Fazenda de Elgale I"
+      "target_name": "Fazenda I"
     },
     {
       "x": 3740,
@@ -6071,7 +6071,7 @@
       "quest_cond": 0,
       "flag": 1,
       "is_mission_map": false,
-      "target_name": "Mina de Elgale"
+      "target_name": "[Mina]"
     },
     {
       "x": 2693,
@@ -6115,7 +6115,7 @@
       "quest_cond": 0,
       "flag": 1,
       "is_mission_map": false,
-      "target_name": "Campo de Treinamento II"
+      "target_name": "Campo de Treinamento"
     }
   ],
   "spawns": [

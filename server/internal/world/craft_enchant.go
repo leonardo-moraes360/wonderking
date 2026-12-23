@@ -460,9 +460,10 @@ func (w *World) handleMiningGather(s *Session, seq int, payload json.RawMessage)
 
 	rng := rand.New(rand.NewSource(time.Now().UnixNano()))
 	var (
-		resResp protocol.MiningResultResp
-		invResp protocol.InventoryUpdateResp
-		hasInv  bool
+		resResp      protocol.MiningResultResp
+		invResp      protocol.InventoryUpdateResp
+		hasInv       bool
+		questUpdates []protocol.QuestStateResp
 	)
 
 	room.runLocked(func(r *MapRoom) {
@@ -478,20 +479,21 @@ func (w *World) handleMiningGather(s *Session, seq int, payload json.RawMessage)
 		if r.mapData.MapID != miningMapID {
 			resResp = protocol.MiningResultResp{
 				OK:    false,
-				Error: fmt.Sprintf("mineração só é permitida no Mining Site (mapa %d)", miningMapID),
+				Error: fmt.Sprintf("Mineração só é permitida em [Mina] (mapa %d).", miningMapID),
 			}
 			return
 		}
 		if !hasClassicPickaxe(pe.Char, pickaxeID) {
 			resResp = protocol.MiningResultResp{
 				OK:    false,
-				Error: fmt.Sprintf("picareta clássica (%d) obrigatória para minerar", pickaxeID),
+				Error: "Picareta necessária",
 			}
 			return
 		}
 
 		// Filter canonical ore table against anti-P2W exclusions (blocks 4352 Wonder Stone).
 		allowedOres := make([]data.MiningOreRule, 0, len(ores))
+		oreNames := make(map[int]string, len(ores)+1)
 		for _, o := range ores {
 			if o.ItemID <= 0 || r.gameData.IsExcludedItem(o.ItemID) {
 				continue
@@ -500,6 +502,9 @@ func (w *World) handleMiningGather(s *Session, seq int, payload json.RawMessage)
 				continue
 			}
 			allowedOres = append(allowedOres, o)
+			if o.Name != "" {
+				oreNames[o.ItemID] = o.Name
+			}
 		}
 		if len(allowedOres) == 0 {
 			// Safe fallback ore list for isolated TempDir tests.
@@ -508,6 +513,12 @@ func (w *World) handleMiningGather(s *Session, seq int, payload json.RawMessage)
 				{ItemID: 391, Name: "Iron", Probability: 0.06},
 				{ItemID: 1380, Name: "Copper", Probability: 0.06},
 			}
+			for _, o := range allowedOres {
+				oreNames[o.ItemID] = o.Name
+			}
+		}
+		if questDrop.ItemID > 0 && questDrop.Name != "" {
+			oreNames[questDrop.ItemID] = questDrop.Name
 		}
 
 		gathered := make([]protocol.ItemStack, 0, 2)
@@ -527,10 +538,13 @@ func (w *World) handleMiningGather(s *Session, seq int, payload json.RawMessage)
 		}
 
 		// Add gathered ores atomically if inventory has capacity.
+		var miningMsgs []string
 		if len(gathered) > 0 {
 			toAdd := make([]store.ItemInstance, len(gathered))
+			miningMsgs = make([]string, 0, len(gathered))
 			for i, st := range gathered {
 				toAdd[i] = store.ItemInstance{ItemID: st.ItemID, Container: store.ContainerEtc, Count: st.Amount}
+				miningMsgs = append(miningMsgs, fmt.Sprintf("Mineração> %s obtido", resolveMiningItemName(r.gameData, st.ItemID, oreNames)))
 			}
 			if !canFitItemsInCharacter(pe.Char, r.gameData, toAdd) {
 				resResp = protocol.MiningResultResp{OK: false, Active: false, Error: errInventoryFull.Error()}
@@ -547,12 +561,19 @@ func (w *World) handleMiningGather(s *Session, seq int, payload json.RawMessage)
 			invResp.Reason = "mining"
 			invResp.GrantedItems = gathered
 			hasInv = true
+			gainedIDs := make([]int, 0, len(gathered))
+			for _, st := range gathered {
+				gainedIDs = append(gainedIDs, st.ItemID)
+			}
+			questUpdates = collectQuestItemUpdatesLocked(r, pe, gainedIDs...)
 		}
 
 		resResp = protocol.MiningResultResp{
 			OK:       true,
 			Active:   true,
 			Gathered: gathered,
+			Message:  strings.Join(miningMsgs, "\n"),
+			Messages: miningMsgs,
 		}
 	})
 
@@ -560,6 +581,26 @@ func (w *World) handleMiningGather(s *Session, seq int, payload json.RawMessage)
 	if hasInv {
 		s.Send(protocol.TypeInventoryUpdate, 0, invResp)
 	}
+	if len(resResp.Messages) > 0 {
+		s.Send(protocol.TypeNotice, 0, protocol.Notice{
+			Level:   "info",
+			Lines:   resResp.Messages,
+			Message: resResp.Message,
+		})
+	}
+	for _, qs := range questUpdates {
+		s.Send(protocol.TypeQuestState, 0, qs)
+	}
+}
+
+func resolveMiningItemName(gd *data.GameData, itemID int, oreNames map[int]string) string {
+	if name := cqResolveObjectiveName(gd, "item", itemID); name != "" {
+		return name
+	}
+	if name := oreNames[itemID]; name != "" {
+		return name
+	}
+	return fmt.Sprintf("Item #%d", itemID)
 }
 
 func hasClassicPickaxe(ch *store.Character, pickaxeID int) bool {

@@ -5,6 +5,7 @@ import (
 	"math"
 	"os"
 	"path/filepath"
+	"sort"
 	"strconv"
 	"sync"
 )
@@ -1512,6 +1513,22 @@ func (gd *GameData) GetQuest(questID int) (*CanonicalQuestDef, bool) {
 	}
 	q, ok := gd.CanonicalQuests[questID]
 	return q, ok
+}
+
+// QuestsForNPC returns all canonical quests from quests_subsct.json where npcID is giver (FromNPCID)
+// or turn-in (ToNPCID), sorted deterministically by QuestID.
+func (gd *GameData) QuestsForNPC(npcID int) []*CanonicalQuestDef {
+	if gd == nil || npcID <= 0 || len(gd.CanonicalQuests) == 0 {
+		return nil
+	}
+	var out []*CanonicalQuestDef
+	for _, cq := range gd.CanonicalQuests {
+		if cq != nil && (cq.FromNPCID == npcID || cq.ToNPCID == npcID) {
+			out = append(out, cq)
+		}
+	}
+	sort.Slice(out, func(i, j int) bool { return out[i].ID < out[j].ID })
+	return out
 }
 
 // GetMissionGift returns the canonical MissionGiftDef for questID from shared/data/mission_gifts.json (O(1)).

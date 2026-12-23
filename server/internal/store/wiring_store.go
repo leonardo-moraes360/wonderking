@@ -21,6 +21,7 @@ type StoredMonsterBookCard struct {
 	CharID       int       `json:"char_id"`
 	MobID        int       `json:"mob_id"`
 	CardItemID   int       `json:"card_item_id"`
+	Count        int       `json:"count"`
 	RegisteredAt time.Time `json:"registered_at"`
 }
 
@@ -63,6 +64,11 @@ func (s *Store) MonsterBookRegisterCard(charID, mobID, cardItemID int) (newlyAdd
 			return fmt.Errorf("monsterbook register card rows affected: %w", err)
 		}
 		newlyAdded = affected > 0
+		if !newlyAdded {
+			if _, err := tx.StmtContext(ctx, s.stmts.txMonsterBookCardIncr).ExecContext(ctx, nowStr, charID, cardItemID); err != nil {
+				return fmt.Errorf("monsterbook increment card char %d mob %d card %d: %w", charID, mobID, cardItemID, err)
+			}
+		}
 		return nil
 	})
 	if err != nil {
@@ -90,8 +96,11 @@ func (s *Store) MonsterBookListCards(charID int) ([]StoredMonsterBookCard, error
 		idx := len(out)
 		out = append(out, StoredMonsterBookCard{})
 		c := &out[idx]
-		if err := rows.Scan(&c.CharID, &c.MobID, &c.CardItemID, &regStr); err != nil {
+		if err := rows.Scan(&c.CharID, &c.MobID, &c.CardItemID, &c.Count, &regStr); err != nil {
 			return nil, fmt.Errorf("scan monsterbook card: %w", err)
+		}
+		if c.Count <= 0 {
+			c.Count = 1
 		}
 		c.RegisteredAt = parseTS(regStr)
 	}

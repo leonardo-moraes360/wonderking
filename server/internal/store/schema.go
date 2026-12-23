@@ -90,6 +90,7 @@ CREATE TABLE IF NOT EXISTS character_quests (
 	status          TEXT NOT NULL CHECK(status IN ('active', 'ready', 'completed')),
 	progress        INTEGER NOT NULL DEFAULT 0 CHECK(progress >= 0),
 	objectives_json TEXT NOT NULL DEFAULT '{}',
+	expires_at_ms   INTEGER NOT NULL DEFAULT 0,
 	updated_at      TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
 	PRIMARY KEY (char_id, quest_id)
 );
@@ -286,6 +287,7 @@ CREATE TABLE IF NOT EXISTS character_monsterbook_cards (
 	char_id       INTEGER NOT NULL REFERENCES characters(char_id) ON DELETE CASCADE,
 	mob_id        INTEGER NOT NULL CHECK(mob_id > 0),
 	card_item_id  INTEGER NOT NULL CHECK(card_item_id > 0),
+	count         INTEGER NOT NULL DEFAULT 1 CHECK(count >= 1),
 	registered_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
 	PRIMARY KEY (char_id, card_item_id)
 );
@@ -324,6 +326,9 @@ func initSchema(ctx context.Context, db *sql.DB) error {
 	if err := ensureQuestObjectivesColumn(ctx, db); err != nil {
 		return err
 	}
+	if err := ensureMonsterBookCardCountColumn(ctx, db); err != nil {
+		return err
+	}
 	return nil
 }
 
@@ -334,7 +339,8 @@ func ensureQuestObjectivesColumn(ctx context.Context, db *sql.DB) error {
 	if err != nil {
 		return fmt.Errorf("inspect character_quests columns: %w", err)
 	}
-	hasCol := false
+	hasObjCol := false
+	hasExpCol := false
 	for rows.Next() {
 		var (
 			cid        int
@@ -349,15 +355,59 @@ func ensureQuestObjectivesColumn(ctx context.Context, db *sql.DB) error {
 			return fmt.Errorf("scan character_quests column info: %w", err)
 		}
 		if name == "objectives_json" {
-			hasCol = true
+			hasObjCol = true
+		}
+		if name == "expires_at_ms" {
+			hasExpCol = true
 		}
 	}
 	if err := rows.Close(); err != nil {
 		return fmt.Errorf("close pragma table_info: %w", err)
 	}
-	if !hasCol {
+	if !hasObjCol {
 		if _, err := db.ExecContext(ctx, `ALTER TABLE character_quests ADD COLUMN objectives_json TEXT NOT NULL DEFAULT '{}'`); err != nil {
 			return fmt.Errorf("migrate character_quests.objectives_json: %w", err)
+		}
+	}
+	if !hasExpCol {
+		if _, err := db.ExecContext(ctx, `ALTER TABLE character_quests ADD COLUMN expires_at_ms INTEGER NOT NULL DEFAULT 0`); err != nil {
+			return fmt.Errorf("migrate character_quests.expires_at_ms: %w", err)
+		}
+	}
+	return nil
+}
+
+// ensureMonsterBookCardCountColumn applies an idempotent migration adding count
+// to pre-existing character_monsterbook_cards tables without touching existing rows.
+func ensureMonsterBookCardCountColumn(ctx context.Context, db *sql.DB) error {
+	rows, err := db.QueryContext(ctx, `PRAGMA table_info(character_monsterbook_cards)`)
+	if err != nil {
+		return fmt.Errorf("inspect character_monsterbook_cards columns: %w", err)
+	}
+	hasCount := false
+	for rows.Next() {
+		var (
+			cid        int
+			name       string
+			colType    string
+			notNull    int
+			dfltValue  sql.NullString
+			primaryKey int
+		)
+		if err := rows.Scan(&cid, &name, &colType, &notNull, &dfltValue, &primaryKey); err != nil {
+			_ = rows.Close()
+			return fmt.Errorf("scan character_monsterbook_cards column info: %w", err)
+		}
+		if name == "count" {
+			hasCount = true
+		}
+	}
+	if err := rows.Close(); err != nil {
+		return fmt.Errorf("close pragma table_info(character_monsterbook_cards): %w", err)
+	}
+	if !hasCount {
+		if _, err := db.ExecContext(ctx, `ALTER TABLE character_monsterbook_cards ADD COLUMN count INTEGER NOT NULL DEFAULT 1`); err != nil {
+			return fmt.Errorf("migrate character_monsterbook_cards.count: %w", err)
 		}
 	}
 	return nil

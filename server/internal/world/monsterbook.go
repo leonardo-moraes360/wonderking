@@ -441,6 +441,14 @@ func (w *World) RegisterMonsterCard(s *Session, itemID int) (*protocol.MonsterBo
 		return nil, okCard, err
 	}
 	s.Send(protocol.TypeMonsterBookState, 0, *resp)
+	if resp.Announcement != "" {
+		msg := "Anúncio : " + resp.Announcement
+		s.Send(protocol.TypeNotice, 0, protocol.Notice{
+			Level:   "announcement",
+			Lines:   []string{msg},
+			Message: msg,
+		})
+	}
 	if room := w.sessionRoom(s); room != nil {
 		var (
 			statsResp protocol.PlayerStatsUpdateResp
@@ -498,13 +506,14 @@ func (w *World) RegisterMonsterCardLocked(charID int, itemID int, currentTransfo
 	}
 
 	// Track per-slot ("A"|"B"|"C") card progress in runtime manager as well (persisted in SQLite above).
+	normSlot := strings.ToUpper(strings.TrimSpace(slot))
 	mb := w.monsterBook()
 	mb.mu.Lock()
 	rt := mb.runtimeLocked(charID)
 	if rt.cardSlots[mobID] == nil {
 		rt.cardSlots[mobID] = make(map[string]int, 3)
 	}
-	rt.cardSlots[mobID][strings.ToUpper(strings.TrimSpace(slot))]++
+	rt.cardSlots[mobID][normSlot]++
 	mb.mu.Unlock()
 
 	entries, err := w.store.MonsterBookList(charID)
@@ -515,6 +524,11 @@ func (w *World) RegisterMonsterCardLocked(charID int, itemID int, currentTransfo
 	if err != nil {
 		return nil, true, err
 	}
+	cardLabel, announcement := monsterBookCardLabelPTBR(set, normSlot)
+	built.CardItemID = itemID
+	built.CardSlot = normSlot
+	built.CardLabel = cardLabel
+	built.Announcement = announcement
 	return &built, true, nil
 }
 
@@ -778,6 +792,7 @@ func (w *World) buildMonsterBookStateRespWithEntries(charID int, event string, e
 	}
 
 	cardsByMob := make(map[int][]int)
+	cardCountsByMob := make(map[int]map[string]int)
 	var registeredCards []int
 	if len(cards) > 0 {
 		registeredCards = make([]int, 0, len(cards))
@@ -787,6 +802,18 @@ func (w *World) buildMonsterBookStateRespWithEntries(charID int, event string, e
 			}
 			cardsByMob[c.MobID] = append(cardsByMob[c.MobID], c.CardItemID)
 			registeredCards = append(registeredCards, c.CardItemID)
+			cnt := c.Count
+			if cnt <= 0 {
+				cnt = 1
+			}
+			if w.gameData != nil {
+				if _, slot, ok := w.gameData.GetMonsterBookSetByCardItem(c.CardItemID); ok && slot != "" {
+					if cardCountsByMob[c.MobID] == nil {
+						cardCountsByMob[c.MobID] = make(map[string]int, 3)
+					}
+					cardCountsByMob[c.MobID][strings.ToUpper(strings.TrimSpace(slot))] = cnt
+				}
+			}
 		}
 		sort.Ints(registeredCards)
 		for mobID := range cardsByMob {
@@ -798,11 +825,44 @@ func (w *World) buildMonsterBookStateRespWithEntries(charID int, event string, e
 	return protocol.MonsterBookStateResp{
 		OK:               true,
 		Event:            event,
-		UnlockedMobs:     w.toProtocolMonsterBookEntries(entries, cardsByMob),
+		UnlockedMobs:     w.toProtocolMonsterBookEntries(entries, cardsByMob, cardCountsByMob),
 		TransformedMobID: transformedMobID,
 		RegisteredCards:  registeredCards,
 		PassiveBonus:     bonus.toProtocolState(),
 	}, nil
+}
+
+var monsterBookSetNamePTBR = map[string]string{
+	"puma":      "Puma",
+	"pony":      "Pônei",
+	"bees":      "Abelha",
+	"bee":       "Abelha",
+	"hafen":     "Hafen",
+	"chups":     "Chups",
+	"mad woman": "Mulher Louca",
+	"chubby":    "Gorducho",
+}
+
+func monsterBookCardLabelPTBR(set *data.MonsterBookCardSet, slot string) (string, string) {
+	mobName := ""
+	if set != nil {
+		key := strings.ToLower(strings.TrimSpace(set.SetName))
+		if ptbr, ok := monsterBookSetNamePTBR[key]; ok {
+			mobName = ptbr
+		} else {
+			mobName = strings.TrimSpace(set.SetName)
+		}
+	}
+	if mobName == "" {
+		mobName = "Monstro"
+	}
+	normSlot := strings.ToUpper(strings.TrimSpace(slot))
+	if normSlot == "" {
+		label := fmt.Sprintf("Carta %s", mobName)
+		return label, fmt.Sprintf("%s adicionada.", label)
+	}
+	label := fmt.Sprintf("Carta %s %s", mobName, normSlot)
+	return label, fmt.Sprintf("%s adicionada.", label)
 }
 
 func (w *World) resolveRequiredCardsForMob(mobID int) []int {
@@ -836,7 +896,7 @@ func (w *World) resolveRequiredCardsForMob(mobID int) []int {
 	return nil
 }
 
-func (w *World) toProtocolMonsterBookEntries(entries []store.MonsterBookEntry, cardsByMob map[int][]int) []protocol.MonsterBookEntry {
+func (w *World) toProtocolMonsterBookEntries(entries []store.MonsterBookEntry, cardsByMob map[int][]int, cardCountsByMob map[int]map[string]int) []protocol.MonsterBookEntry {
 	out := make([]protocol.MonsterBookEntry, 0, len(entries))
 	for _, e := range entries {
 		name := ""
@@ -855,6 +915,13 @@ func (w *World) toProtocolMonsterBookEntries(entries []store.MonsterBookEntry, c
 				collected = append([]int(nil), list...)
 			}
 		}
+		var counts map[string]int
+		if cardCountsByMob != nil && len(cardCountsByMob[e.MobID]) > 0 {
+			counts = make(map[string]int, len(cardCountsByMob[e.MobID]))
+			for k, v := range cardCountsByMob[e.MobID] {
+				counts[k] = v
+			}
+		}
 		out = append(out, protocol.MonsterBookEntry{
 			MobID:          e.MobID,
 			Name:           name,
@@ -862,6 +929,7 @@ func (w *World) toProtocolMonsterBookEntries(entries []store.MonsterBookEntry, c
 			UnlockedAt:     unlockedUnix,
 			CardsCollected: collected,
 			CardsRequired:  w.resolveRequiredCardsForMob(e.MobID),
+			CardCounts:     counts,
 		})
 	}
 	return out

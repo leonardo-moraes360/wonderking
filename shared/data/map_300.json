@@ -1,6 +1,6 @@
 {
   "map_id": 300,
-  "name": "Floresta de Elgale (Tutorial)",
+  "name": "Tutorial",
   "name_en": "Tutorial",
   "width": 2468,
   "height": 825,
@@ -3535,7 +3535,7 @@
       "quest_cond": 0,
       "flag": 1,
       "is_mission_map": false,
-      "target_name": "Casa de Mooke (Campo de Treinamento)"
+      "target_name": "Casa de Mooke"
     }
   ],
   "spawns": []

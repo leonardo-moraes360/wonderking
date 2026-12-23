@@ -304,9 +304,10 @@ func (w *World) handleDropPickup(s *Session, seq int, payload json.RawMessage) {
 	}
 
 	var (
-		pickupResp protocol.DropPickupResp
-		invResp    protocol.InventoryUpdateResp
-		reinsert   bool
+		pickupResp   protocol.DropPickupResp
+		invResp      protocol.InventoryUpdateResp
+		reinsert     bool
+		questUpdates []protocol.QuestStateResp
 	)
 
 	room.runLocked(func(r *MapRoom) {
@@ -384,6 +385,7 @@ func (w *World) handleDropPickup(s *Session, seq int, payload json.RawMessage) {
 		}
 		invResp = r.buildInventoryUpdate(pe.Char)
 		invResp.Reason = "drop_pickup"
+		questUpdates = collectQuestItemUpdatesLocked(r, pe, drop.ItemID)
 		r.broadcastAll(protocol.TypeDropDisappear, protocol.DropDisappear{
 			ObjectID: drop.ObjectID,
 			Reason:   "picked_up",
@@ -401,6 +403,9 @@ func (w *World) handleDropPickup(s *Session, seq int, payload json.RawMessage) {
 
 	s.Send(protocol.TypeDropPickup, seq, pickupResp)
 	s.Send(protocol.TypeInventoryUpdate, 0, invResp)
+	for _, qs := range questUpdates {
+		s.Send(protocol.TypeQuestState, 0, qs)
+	}
 }
 
 // findEquippedConflictIndex locates an already-equipped item occupying the same semantic slot
@@ -602,6 +607,9 @@ func (w *World) handleInventoryEquip(s *Session, seq int, payload json.RawMessag
 		statsResp = r.buildStatsUpdate(pe)
 		hasStats = true
 		r.broadcastExcept(pe.InGameID, protocol.TypePlayerAppear, pe.toRemoteState())
+		if pe.PartyID > 0 && w != nil {
+			go w.syncPartyMemberVitals(s)
+		}
 	})
 
 	s.Send(protocol.TypeInventoryUpdate, seq, invResp)
@@ -690,6 +698,9 @@ func (w *World) handleInventoryUnequip(s *Session, seq int, payload json.RawMess
 		statsResp = r.buildStatsUpdate(pe)
 		hasStats = true
 		r.broadcastExcept(pe.InGameID, protocol.TypePlayerAppear, pe.toRemoteState())
+		if pe.PartyID > 0 && w != nil {
+			go w.syncPartyMemberVitals(s)
+		}
 	})
 
 	s.Send(protocol.TypeInventoryUpdate, seq, invResp)
@@ -814,10 +825,11 @@ func (w *World) handleInventoryUse(s *Session, seq int, payload json.RawMessage)
 	tm := w.tradeManager()
 	rng := rand.New(rand.NewSource(time.Now().UnixNano()))
 	var (
-		invResp   protocol.InventoryUpdateResp
-		statsResp protocol.PlayerStatsUpdateResp
-		hasStats  bool
-		mbResp    *protocol.MonsterBookStateResp
+		invResp         protocol.InventoryUpdateResp
+		statsResp       protocol.PlayerStatsUpdateResp
+		hasStats        bool
+		mbResp          *protocol.MonsterBookStateResp
+		townScrollDest  int
 	)
 
 	room.runLocked(func(r *MapRoom) {
@@ -910,6 +922,30 @@ func (w *World) handleInventoryUse(s *Session, seq int, payload json.RawMessage)
 			decrementCharItemAt(pe.Char, idx, 1)
 			mbResp = mbState
 			hasStats = true
+		} else if item.ItemID == protocol.ItemIDTownScroll {
+			// Case 1.75: Pergaminho da Cidade (item 432, Special_Use) — consume 1 scroll ACID
+			// and teleport cleanly to the current map's respawn_map_id (fallback 303 Vila de Elgale)
+			// with zero fake death and zero EXP loss.
+			if tm.IsCharTrading(pe.Char.CharID) {
+				invResp = protocol.InventoryUpdateResp{OK: false, Error: "finalize ou cancele a troca antes de usar o Pergaminho da Cidade"}
+				return
+			}
+			destMapID := r.mapData.RespawnMapID
+			if destMapID <= 0 {
+				destMapID = 303
+			}
+			if r.gameData != nil && r.gameData.IsExcludedMap(destMapID) {
+				invResp = protocol.InventoryUpdateResp{OK: false, Error: "mapa de retorno bloqueado pela política anti-P2W"}
+				return
+			}
+			if r.gameData != nil {
+				if _, okMap, errMap := r.gameData.LoadMap(destMapID); errMap != nil || !okMap {
+					invResp = protocol.InventoryUpdateResp{OK: false, Error: "mapa de retorno indisponível"}
+					return
+				}
+			}
+			decrementCharItemAt(pe.Char, idx, 1)
+			townScrollDest = destMapID
 		} else {
 			// Case 2: Consumable HP/MP potion (via skills.json MagicID or known stats/defaults).
 			hpHeal, mpHeal, usable := resolveConsumableHeal(item.ItemID, pe.Char, r.gameData)
@@ -951,9 +987,27 @@ func (w *World) handleInventoryUse(s *Session, seq int, payload json.RawMessage)
 	s.Send(protocol.TypeInventoryUpdate, seq, invResp)
 	if mbResp != nil {
 		s.Send(protocol.TypeMonsterBookState, 0, *mbResp)
+		if mbResp.Announcement != "" {
+			msg := "Anúncio : " + mbResp.Announcement
+			s.Send(protocol.TypeNotice, 0, protocol.Notice{
+				Level:   "announcement",
+				Lines:   []string{msg},
+				Message: msg,
+			})
+		}
 	}
 	if hasStats {
 		s.Send(protocol.TypePlayerStatsUpdate, 0, statsResp)
+	}
+	if townScrollDest > 0 && invResp.OK {
+		targetRoom, err := w.getOrCreateRoom(townScrollDest)
+		if err != nil {
+			s.Send(protocol.TypeMapChanged, 0, protocol.MapChangedResp{OK: false, Error: err.Error()})
+			return
+		}
+		if err := w.transitionPlayerToRoomWithReason(s, 0, targetRoom, targetRoom.mapData.DefaultSpawn.X, targetRoom.mapData.DefaultSpawn.Y, "town_scroll", "town_scroll"); err != nil {
+			s.Send(protocol.TypeMapChanged, 0, protocol.MapChangedResp{OK: false, Error: err.Error()})
+		}
 	}
 }
 

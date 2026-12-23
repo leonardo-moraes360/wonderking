@@ -1,6 +1,6 @@
 {
   "map_id": 301,
-  "name": "Casa de Mooke (Campo de Treinamento)",
+  "name": "Casa de Mooke",
   "name_en": "Mooke's House",
   "width": 3280,
   "height": 900,
@@ -4139,7 +4139,7 @@
       "quest_cond": 0,
       "flag": 1,
       "is_mission_map": false,
-      "target_name": "Campo de Treinamento II"
+      "target_name": "Campo de Treinamento"
     }
   ],
   "spawns": [

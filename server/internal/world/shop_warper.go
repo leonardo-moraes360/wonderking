@@ -86,7 +86,10 @@ func (w *World) handleShopBuy(s *Session, seq int, payload json.RawMessage) {
 		return
 	}
 
-	var invResp protocol.InventoryUpdateResp
+	var (
+		invResp      protocol.InventoryUpdateResp
+		questUpdates []protocol.QuestStateResp
+	)
 	room.runLocked(func(r *MapRoom) {
 		pe, ok := r.getPlayerBySession(s)
 		if !ok {
@@ -128,9 +131,13 @@ func (w *World) handleShopBuy(s *Session, seq int, payload json.RawMessage) {
 		invResp = r.buildInventoryUpdate(pe.Char)
 		invResp.Reason = "shop_buy"
 		invResp.GrantedItems = []protocol.ItemStack{{ItemID: listing.ItemID, Amount: totalQty}}
+		questUpdates = collectQuestItemUpdatesLocked(r, pe, listing.ItemID)
 	})
 
 	s.Send(protocol.TypeInventoryUpdate, seq, invResp)
+	for _, qs := range questUpdates {
+		s.Send(protocol.TypeQuestState, 0, qs)
+	}
 }
 
 // handleShopSell handles `shop.sell`: validates merchant presence, item ownership (not equipped,
@@ -287,6 +294,10 @@ func (w *World) handleWarperUse(s *Session, seq int, payload json.RawMessage) {
 		}
 		if r.mapData.MapID != warper.OriginMapID && !isNPCPresentOnRoom(r, req.NpcID) {
 			debitErr = fmt.Sprintf("Warper %d não está no mapa atual (%d)", req.NpcID, r.mapData.MapID)
+			return
+		}
+		if route.MinLevel > 0 && pe.Char.Level < route.MinLevel {
+			debitErr = fmt.Sprintf("Nível mínimo %d necessário para viajar para %s.", route.MinLevel, route.DestMapName)
 			return
 		}
 		if pe.Char.Zed < route.CostZed {

@@ -37,8 +37,9 @@ const (
 	mobLeashRangeX           = 420.0
 	mobAttackRangeX          = 80.0
 	mobAttackRangeY          = 64.0
-	mobAttackCooldown        = 1500 * time.Millisecond
-	mobMoveBroadcastInterval = 250 * time.Millisecond
+	mobAttackCooldown         = 1500 * time.Millisecond
+	mobMoveBroadcastInterval  = 250 * time.Millisecond
+	mobPatrolBroadcastInterval = 2000 * time.Millisecond
 )
 
 var (
@@ -101,11 +102,13 @@ type PlayerEntity struct {
 	ActivePet        *store.StoredPet
 	TransformedMobID int
 	MixerLevel       int
-	Quickslots       []protocol.QuickslotEntry
-	LastHPRegenAt    time.Time
-	LastMPRegenAt    time.Time
-	gameData         *data.GameData
-	world            *World
+	Quickslots        []protocol.QuickslotEntry
+	LastHPRegenAt     time.Time
+	LastMPRegenAt     time.Time
+	LastBasicAttackAt time.Time
+	LastBasicHitAt    time.Time
+	gameData          *data.GameData
+	world             *World
 }
 
 func (pe *PlayerEntity) collectBuffBonuses() []data.BuffBonus {
@@ -377,6 +380,8 @@ type NPCInstance struct {
 	IsHostile           bool
 	Alive               bool
 	Level               int
+	HideLevel           bool
+	IsMissionTarget     bool
 	SpawnX              float64
 	SpawnY              float64
 	X                   float64
@@ -406,22 +411,29 @@ type NPCInstance struct {
 }
 
 func (n *NPCInstance) toState() protocol.NpcInstanceState {
+	lvl := n.Level
+	if n.HideLevel {
+		lvl = 0
+	}
 	return protocol.NpcInstanceState{
-		ObjectID:      n.ObjectID,
-		NpcID:         n.NpcID,
-		MobID:         n.NpcID,
-		Name:          n.Name,
-		Role:          n.Role,
-		IsHostile:     n.IsHostile,
-		Alive:         n.Alive,
-		X:             n.X,
-		Y:             n.Y,
-		HP:            n.HP,
-		MaxHP:         n.MaxHP,
-		FootholdLeft:  n.FootholdLeft,
-		FootholdRight: n.FootholdRight,
-		Sprite:        n.Sprite,
-		Portrait:      n.Portrait,
+		ObjectID:        n.ObjectID,
+		NpcID:           n.NpcID,
+		MobID:           n.NpcID,
+		Name:            n.Name,
+		Role:            n.Role,
+		IsHostile:       n.IsHostile,
+		Alive:           n.Alive,
+		Level:           lvl,
+		HideLevel:       n.HideLevel,
+		IsMissionTarget: n.IsMissionTarget,
+		X:               n.X,
+		Y:               n.Y,
+		HP:              n.HP,
+		MaxHP:           n.MaxHP,
+		FootholdLeft:    n.FootholdLeft,
+		FootholdRight:   n.FootholdRight,
+		Sprite:          n.Sprite,
+		Portrait:        n.Portrait,
 	}
 }
 
@@ -535,6 +547,8 @@ func (r *MapRoom) initSpawns() {
 		minAtk := 0
 		maxAtk := 0
 		isStationaryProp := sp.ID == 20 || sp.ID == 510
+		hideLevel := false
+		isMissionTarget := false
 
 		if def != nil {
 			if def.NamePTBR != "" {
@@ -587,6 +601,15 @@ func (r *MapRoom) initSpawns() {
 				if cdef.KindOfType == 2 || cdef.MType == 9 {
 					isStationaryProp = true
 				}
+				if cdef.Level <= 0 && cdef.HP > 0 {
+					level = 0
+					hideLevel = true
+				}
+				if r.isMissionMap && cdef.MType == 9 && cdef.HP > 0 {
+					isMissionTarget = true
+					isHostile = true
+					role = "mob"
+				}
 				if cdef.Speed > 0 && speed <= 0 {
 					speed = cdef.Speed
 				}
@@ -597,6 +620,14 @@ func (r *MapRoom) initSpawns() {
 					maxAtk = cdef.MaxAttack
 				}
 			}
+		}
+		// 2010 live parity for Leaf Puma (npc_id=74, Lv.3, HP=85): deals 20 dmg and respawns in ~5s.
+		if sp.ID == 74 {
+			if respawnSec <= 0 || respawnSec > 5 {
+				respawnSec = 5
+			}
+			minAtk = 20
+			maxAtk = 20
 		}
 		if isHostile && role == "npc" {
 			role = "mob"
@@ -648,10 +679,12 @@ func (r *MapRoom) initSpawns() {
 			NpcID:          sp.ID,
 			Name:           name,
 			Role:           role,
-			IsHostile:      isHostile,
-			Alive:          true,
-			Level:          level,
-			SpawnX:         spawnX,
+			IsHostile:       isHostile,
+			Alive:           true,
+			Level:           level,
+			HideLevel:       hideLevel,
+			IsMissionTarget: isMissionTarget,
+			SpawnX:          spawnX,
 			SpawnY:         snappedY,
 			X:              spawnX,
 			Y:              snappedY,
@@ -1076,6 +1109,9 @@ func (r *MapRoom) tick(now time.Time) {
 }
 
 func (r *MapRoom) tickPlayerLocked(pe *PlayerEntity, now time.Time) {
+	// Auto-expire any active timed quests whose deadline has passed (e.g. timed delivery quests like Q77).
+	r.expireTimedQuestsLocked(pe, now)
+
 	// Expire buffs/debuffs whose TTL has elapsed, and detect active Rest buff in a single pass.
 	resting := false
 	if len(pe.Buffs) > 0 {
@@ -1138,6 +1174,8 @@ func (r *MapRoom) tickPlayerLocked(pe *PlayerEntity, now time.Time) {
 		mpAmt = pe.Derived.MPRegen
 	}
 
+	prevHP := pe.Char.HP
+	prevMP := pe.Char.MP
 	if hpDue {
 		pe.LastHPRegenAt = now
 		if pe.Char.HP < pe.Char.MaxHP {
@@ -1153,6 +1191,15 @@ func (r *MapRoom) tickPlayerLocked(pe *PlayerEntity, now time.Time) {
 			pe.Char.MP += mpAmt
 			if pe.Char.MP > pe.Char.MaxMP {
 				pe.Char.MP = pe.Char.MaxMP
+			}
+		}
+	}
+	if pe.Char.HP != prevHP || pe.Char.MP != prevMP {
+		if pe.Session != nil {
+			pe.Session.Send(protocol.TypePlayerStatsUpdate, 0, r.buildStatsUpdate(pe))
+			if pe.PartyID > 0 && r.world != nil {
+				sess := pe.Session
+				go r.world.syncPartyMemberVitals(sess)
 			}
 		}
 	}
@@ -1344,7 +1391,11 @@ func (r *MapRoom) tickHostileMobsLocked(now time.Time) {
 		inst.AIState = newState
 		moved := math.Abs(inst.X-prevX) >= 0.5
 		stateChanged := newState != prevState || inst.Facing != prevFacing
-		if stateChanged || (moved && (inst.LastMoveBroadcastAt.IsZero() || now.Sub(inst.LastMoveBroadcastAt) >= mobMoveBroadcastInterval)) {
+		broadcastCadence := mobMoveBroadcastInterval
+		if newState == "patrol" {
+			broadcastCadence = mobPatrolBroadcastInterval
+		}
+		if stateChanged || (moved && (inst.LastMoveBroadcastAt.IsZero() || now.Sub(inst.LastMoveBroadcastAt) >= broadcastCadence)) {
 			inst.LastMoveBroadcastAt = now
 			r.broadcastAll(protocol.TypeMobMove, protocol.MobMove{
 				ObjectID: inst.ObjectID,
@@ -1926,11 +1977,21 @@ func effectiveTutorialQuestProgress(qdef *data.QuestDef, sq *store.StoredQuest, 
 }
 
 func (r *MapRoom) buildQuestProgressList(ch *store.Character) []protocol.QuestProgress {
+	now := time.Now()
 	out := make([]protocol.QuestProgress, 0, len(ch.Quests))
 	for qid, sq := range ch.Quests {
 		name := ""
 		required := 1
 		progress := sq.Progress
+		var (
+			objs         []protocol.QuestObjectiveProgress
+			isDelivery   bool
+			isMission    bool
+			missionMapID int
+			timeLimitSec int
+			expiresAtMs  int64
+			remainingSec int
+		)
 		if qdef, ok := r.gameData.Quests[qid]; ok {
 			name = qdef.NamePTBR
 			if qdef.Objective.RequiredCount > 0 {
@@ -1941,20 +2002,36 @@ func (r *MapRoom) buildQuestProgressList(ch *store.Character) []protocol.QuestPr
 			}
 		} else if cq, ok := r.gameData.GetQuest(qid); ok && cq != nil {
 			name = cq.Name
-			_, prog, reqTotal := cqBuildObjectivesSnapshot(cq, sq, ch)
+			isDelivery = cq.DeliveryQuest
+			isMission = cq.PortalID > 0
+			missionMapID = cq.PortalID
+			timeLimitSec = cqTimeLimitSec(cq)
+			var prog, reqTotal int
+			objs, prog, reqTotal = cqBuildObjectivesSnapshot(r.gameData, cq, sq, ch)
 			if reqTotal > 0 {
 				required = reqTotal
 			}
 			if sq.Status == "active" {
 				progress = prog
+				if sq.ExpiresAtMs > 0 {
+					expiresAtMs = sq.ExpiresAtMs
+					remainingSec = cqRemainingSec(sq.ExpiresAtMs, now)
+				}
 			}
 		}
 		out = append(out, protocol.QuestProgress{
-			QuestID:  qid,
-			Name:     name,
-			Status:   sq.Status,
-			Progress: progress,
-			Required: required,
+			QuestID:      qid,
+			Name:         name,
+			Status:       sq.Status,
+			Progress:     progress,
+			Required:     required,
+			Objectives:   objs,
+			IsDelivery:   isDelivery,
+			IsMission:    isMission,
+			MissionMapID: missionMapID,
+			TimeLimitSec: timeLimitSec,
+			ExpiresAtMs:  expiresAtMs,
+			RemainingSec: remainingSec,
 		})
 	}
 	slices.SortFunc(out, func(a, b protocol.QuestProgress) int {
@@ -2033,6 +2110,7 @@ func (r *MapRoom) Enter(pe *PlayerEntity) (
 			pe.LastMPRegenAt = now
 		}
 		r.syncPlayerDerivedLocked(pe)
+		r.expireTimedQuestsLocked(pe, now)
 
 		players = r.snapshotOthers(pe.InGameID)
 		npcs = r.snapshotNPCs()
@@ -2137,6 +2215,20 @@ func (r *MapRoom) HandleJump(inGameID int, req protocol.PlayerJump) {
 		}
 		out := req
 		out.InGameID = pe.InGameID
+		switch {
+		case out.DropDown || out.JumpFlag == protocol.JumpFlagDropDown:
+			out.DropDown = true
+			out.DoubleJump = false
+			out.JumpFlag = protocol.JumpFlagDropDown
+		case out.DoubleJump || out.JumpFlag == protocol.JumpFlagDoubleJump:
+			out.DoubleJump = true
+			out.DropDown = false
+			out.JumpFlag = protocol.JumpFlagDoubleJump
+		default:
+			out.DoubleJump = false
+			out.DropDown = false
+			out.JumpFlag = protocol.JumpFlagNormal
+		}
 		r.broadcastExcept(pe.InGameID, protocol.TypePlayerJump, out)
 	})
 }
@@ -2187,6 +2279,18 @@ func (r *MapRoom) HandleAttack(inGameID int, req protocol.PlayerAttack) {
 				r.mapData.MapID, pe.InGameID, req.InGameID)
 			return
 		}
+		now := time.Now()
+		if r.world != nil && r.world.opts.EnforceAttackCadence {
+			cad := data.BasicAttackCadenceForClass(pe.Char.ClassID)
+			minGap := cad.Interval - cad.JitterGrace
+			if minGap < 0 {
+				minGap = 0
+			}
+			if !pe.LastBasicAttackAt.IsZero() && now.Sub(pe.LastBasicAttackAt) < minGap {
+				return
+			}
+		}
+		pe.LastBasicAttackAt = now
 		pe.interruptRestLocked()
 		if req.Facing != 0 {
 			pe.Facing = req.Facing
@@ -2278,16 +2382,125 @@ func (r *MapRoom) HandleNpcTalk(inGameID, seq int, req protocol.NpcTalkReq) {
 				}
 			}
 
+			var fixedRewards []protocol.QuestRewardItem
+			for _, it := range qdef.Rewards.Items {
+				if r.gameData != nil && r.gameData.IsExcludedItem(it.ItemID) {
+					continue
+				}
+				if it.ItemID > 0 && it.Amount > 0 {
+					itemName := it.NamePTBR
+					if itemName == "" {
+						itemName = cqResolveObjectiveName(r.gameData, "item", it.ItemID)
+					}
+					fixedRewards = append(fixedRewards, protocol.QuestRewardItem{
+						ItemID: it.ItemID,
+						Name:   itemName,
+						Amount: it.Amount,
+					})
+				}
+			}
+
 			offers = append(offers, protocol.NpcQuestOffer{
-				QuestID:     qdef.QuestID,
-				Name:        qdef.NamePTBR,
-				Status:      status,
-				CanAccept:   canAccept,
-				CanComplete: canComplete,
-				Summary:     qdef.SummaryPTBR,
-				Dialog:      dialog,
-				Progress:    progress,
-				Required:    required,
+				QuestID:      qdef.QuestID,
+				Name:         qdef.NamePTBR,
+				Status:       status,
+				CanAccept:    canAccept,
+				CanComplete:  canComplete,
+				Summary:      qdef.SummaryPTBR,
+				Dialog:       dialog,
+				Progress:     progress,
+				Required:     required,
+				RewardZed:    qdef.Rewards.Zed,
+				RewardExp:    qdef.Rewards.Exp,
+				FixedRewards: fixedRewards,
+			})
+		}
+
+		appendCanonicalOffer := func(cq *data.CanonicalQuestDef) {
+			if cq == nil || seenQuest[cq.ID] {
+				return
+			}
+			sq := pe.Char.Quests[cq.ID]
+			// Only surface turn-in-only quests if the player already has them active.
+			if cq.FromNPCID != inst.NpcID && (sq == nil || sq.Status != "active") {
+				return
+			}
+			seenQuest[cq.ID] = true
+			objs, prog, reqTotal := cqBuildObjectivesSnapshot(r.gameData, cq, sq, pe.Char)
+			if reqTotal <= 0 {
+				reqTotal = 1
+			}
+			status := "available"
+			canAccept := (cq.FromNPCID == 0 || cq.FromNPCID == inst.NpcID) &&
+				(cq.AvailableLevel <= 0 || pe.Char.Level >= cq.AvailableLevel)
+			if canAccept && cq.QuestIDCondition > 0 {
+				prereq, has := pe.Char.Quests[cq.QuestIDCondition]
+				if !has || prereq.Status != "completed" {
+					canAccept = false
+				}
+			}
+			canComplete := false
+			if sq != nil {
+				status = sq.Status
+				canAccept = false
+				if sq.Status == "active" && (cq.ToNPCID == 0 || cq.ToNPCID == inst.NpcID) && prog >= reqTotal {
+					canComplete = true
+				}
+			}
+			summary := ""
+			if len(cq.SummaryLines) > 0 {
+				summary = strings.Join(cq.SummaryLines, " ")
+			}
+			rewardZed, rewardExp, fixedStacks, chooseStacks := cqResolveQuestRewards(r.gameData, cq)
+			var fixedRewards []protocol.QuestRewardItem
+			for _, st := range fixedStacks {
+				if st.ItemID > 0 && st.Amount > 0 {
+					fixedRewards = append(fixedRewards, protocol.QuestRewardItem{
+						ItemID: st.ItemID,
+						Name:   cqResolveObjectiveName(r.gameData, "item", st.ItemID),
+						Amount: st.Amount,
+					})
+				}
+			}
+			var choiceRewards []protocol.QuestRewardItem
+			for _, st := range chooseStacks {
+				if st.ItemID > 0 && st.Amount > 0 {
+					choiceRewards = append(choiceRewards, protocol.QuestRewardItem{
+						ItemID: st.ItemID,
+						Name:   cqResolveObjectiveName(r.gameData, "item", st.ItemID),
+						Amount: st.Amount,
+					})
+				}
+			}
+			var (
+				expiresAtMs  int64
+				remainingSec int
+			)
+			if sq != nil && sq.Status == "active" && sq.ExpiresAtMs > 0 {
+				expiresAtMs = sq.ExpiresAtMs
+				remainingSec = cqRemainingSec(sq.ExpiresAtMs, time.Now())
+			}
+			offers = append(offers, protocol.NpcQuestOffer{
+				QuestID:       cq.ID,
+				Name:          cq.Name,
+				Status:        status,
+				CanAccept:     canAccept,
+				CanComplete:   canComplete,
+				Summary:       summary,
+				Dialog:        append([]string(nil), cq.Dialogues...),
+				Progress:      prog,
+				Required:      reqTotal,
+				Objectives:    objs,
+				RewardZed:     rewardZed,
+				RewardExp:     rewardExp,
+				FixedRewards:  fixedRewards,
+				ChoiceRewards: choiceRewards,
+				IsDelivery:    cq.DeliveryQuest,
+				IsMission:     cq.PortalID > 0,
+				MissionMapID:  cq.PortalID,
+				TimeLimitSec:  cqTimeLimitSec(cq),
+				ExpiresAtMs:   expiresAtMs,
+				RemainingSec:  remainingSec,
 			})
 		}
 
@@ -2296,45 +2509,21 @@ func (r *MapRoom) HandleNpcTalk(inGameID, seq int, req protocol.NpcTalkReq) {
 				appendCuratedOffer(qdef)
 				continue
 			}
-			if cq, exists := r.gameData.GetQuest(qid); exists && cq != nil && !seenQuest[cq.ID] {
-				seenQuest[cq.ID] = true
-				sq := pe.Char.Quests[cq.ID]
-				_, prog, reqTotal := cqBuildObjectivesSnapshot(cq, sq, pe.Char)
-				if reqTotal <= 0 {
-					reqTotal = 1
+			if cq, exists := r.gameData.GetQuest(qid); exists && cq != nil {
+				appendCanonicalOffer(cq)
+			}
+		}
+
+		// Also include any canonical quests from quests_subsct.json bound to this NPC (e.g. Fay 555 on Map 304 for Q5 & Q7).
+		if r.gameData != nil {
+			for _, cq := range r.gameData.QuestsForNPC(inst.NpcID) {
+				if cq == nil || seenQuest[cq.ID] {
+					continue
 				}
-				status := "available"
-				canAccept := (cq.FromNPCID == 0 || cq.FromNPCID == inst.NpcID) &&
-					(cq.AvailableLevel <= 0 || pe.Char.Level >= cq.AvailableLevel)
-				if canAccept && cq.QuestIDCondition > 0 {
-					prereq, has := pe.Char.Quests[cq.QuestIDCondition]
-					if !has || prereq.Status != "completed" {
-						canAccept = false
-					}
+				if _, isCurated := r.gameData.Quests[cq.ID]; isCurated {
+					continue
 				}
-				canComplete := false
-				if sq != nil {
-					status = sq.Status
-					canAccept = false
-					if sq.Status == "active" && (cq.ToNPCID == 0 || cq.ToNPCID == inst.NpcID) && prog >= reqTotal {
-						canComplete = true
-					}
-				}
-				summary := ""
-				if len(cq.SummaryLines) > 0 {
-					summary = strings.Join(cq.SummaryLines, " ")
-				}
-				offers = append(offers, protocol.NpcQuestOffer{
-					QuestID:     cq.ID,
-					Name:        cq.Name,
-					Status:      status,
-					CanAccept:   canAccept,
-					CanComplete: canComplete,
-					Summary:     summary,
-					Dialog:      append([]string(nil), cq.Dialogues...),
-					Progress:    prog,
-					Required:    reqTotal,
-				})
+				appendCanonicalOffer(cq)
 			}
 		}
 
@@ -2368,7 +2557,8 @@ func (r *MapRoom) HandleNpcTalk(inGameID, seq int, req protocol.NpcTalkReq) {
 						DestMapID:     rt.DestMapID,
 						DestMapName:   rt.DestMapName,
 						CostZed:       int64(rt.CostZed),
-						RequiredLevel: 0,
+						RequiredLevel: rt.MinLevel,
+						MinLevel:      rt.MinLevel,
 					})
 				}
 			}
@@ -2440,6 +2630,7 @@ func (r *MapRoom) HandleQuestAccept(inGameID, seq int, req protocol.QuestAcceptR
 			Status:         "active",
 			Progress:       initProgress,
 			Required:       required,
+			Objectives:     buildCuratedQuestObjectives(r.gameData, qdef, initProgress, required),
 			RewardsGranted: protocol.RewardsGranted{Items: []protocol.ItemStack{}},
 		})
 	})
@@ -2548,6 +2739,18 @@ func (r *MapRoom) HandleMobDamage(inGameID, seq int, req protocol.MobDamageReq) 
 		inst, exists := r.npcs[req.ObjectID]
 		if !exists || !inst.IsHostile || !inst.Alive {
 			return
+		}
+		now := time.Now()
+		if req.SkillID == 0 && r.world != nil && r.world.opts.EnforceAttackCadence {
+			cad := data.BasicAttackCadenceForClass(pe.Char.ClassID)
+			minGap := cad.Interval - cad.JitterGrace
+			if minGap < 0 {
+				minGap = 0
+			}
+			if !pe.LastBasicHitAt.IsZero() && now.Sub(pe.LastBasicHitAt) < minGap {
+				return
+			}
+			pe.LastBasicHitAt = now
 		}
 
 		pe.interruptRestLocked()
@@ -2664,6 +2867,7 @@ func (r *MapRoom) killMobLocked(inst *NPCInstance, killer *PlayerEntity) {
 				Status:         sq.Status,
 				Progress:       sq.Progress,
 				Required:       req,
+				Objectives:     buildCuratedQuestObjectives(r.gameData, qdef, sq.Progress, req),
 				RewardsGranted: protocol.RewardsGranted{Items: []protocol.ItemStack{}},
 			})
 		}
@@ -2931,6 +3135,8 @@ func (r *MapRoom) execGMCommandLocked(pe *PlayerEntity, seq int, cmd string, arg
 			}
 			sprite = def.Sprite
 		}
+		hideLevel := false
+		isMissionTarget := false
 		if r.gameData != nil {
 			if cdef, ok := r.gameData.GetCanonicalNPC(mobID); ok && cdef != nil {
 				if def == nil {
@@ -2948,6 +3154,13 @@ func (r *MapRoom) execGMCommandLocked(pe *PlayerEntity, seq int, cmd string, arg
 				if cdef.KindOfType == 2 || cdef.MType == 9 {
 					isStationaryProp = true
 				}
+				if cdef.Level <= 0 && cdef.HP > 0 {
+					level = 0
+					hideLevel = true
+				}
+				if r.isMissionMap && cdef.MType == 9 && cdef.HP > 0 {
+					isMissionTarget = true
+				}
 				if cdef.Speed > 0 && speed <= 0 {
 					speed = cdef.Speed
 				}
@@ -2958,6 +3171,14 @@ func (r *MapRoom) execGMCommandLocked(pe *PlayerEntity, seq int, cmd string, arg
 					maxAtk = cdef.MaxAttack
 				}
 			}
+		}
+		// 2010 live parity for Leaf Puma (npc_id=74, Lv.3, HP=85): deals 20 dmg and respawns in ~5s.
+		if mobID == 74 {
+			if respawnSec <= 0 || respawnSec > 5 {
+				respawnSec = 5
+			}
+			minAtk = 20
+			maxAtk = 20
 		}
 
 		aiEnabled := !isStationaryProp && (speed > 0 || minAtk > 0 || maxAtk > 0)
@@ -2987,14 +3208,16 @@ func (r *MapRoom) execGMCommandLocked(pe *PlayerEntity, seq int, cmd string, arg
 			oid := r.nextObjectID
 			r.nextObjectID++
 			inst := &NPCInstance{
-				ObjectID:       oid,
-				NpcID:          mobID,
-				Name:           name,
-				Role:           "mob",
-				IsHostile:      true,
-				Alive:          true,
-				Level:          level,
-				SpawnX:         spawnX,
+				ObjectID:        oid,
+				NpcID:           mobID,
+				Name:            name,
+				Role:            "mob",
+				IsHostile:       true,
+				Alive:           true,
+				Level:           level,
+				HideLevel:       hideLevel,
+				IsMissionTarget: isMissionTarget,
+				SpawnX:          spawnX,
 				SpawnY:         snappedY,
 				X:              spawnX,
 				Y:              snappedY,

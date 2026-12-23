@@ -306,6 +306,10 @@ func (w *World) handleTradeRequest(s *Session, seq int, payload json.RawMessage)
 		sendTradeError(s, seq, 0, "Ambos os jogadores precisam estar no mesmo mapa para negociar.")
 		return
 	}
+	if targetSess.Options().RefuseTrade {
+		sendTradeError(s, seq, 0, "O jogador alvo está recusando pedidos de troca.")
+		return
+	}
 
 	tm := w.tradeManager()
 	tm.mu.Lock()

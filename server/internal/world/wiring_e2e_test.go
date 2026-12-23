@@ -446,6 +446,7 @@ func TestWiringItem4And5_WarperMapMeta_ElgaleQuestsAndAll6Shops(t *testing.T) {
 
 	room302.runLocked(func(r *MapRoom) {
 		pe, _ := r.getPlayerBySession(sess)
+		pe.Char.Level = 5
 		pe.Char.Zed = 50000
 		_ = r.store.SaveCharacter(pe.Char)
 	})

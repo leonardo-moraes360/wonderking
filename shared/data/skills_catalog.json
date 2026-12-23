@@ -1202,9 +1202,9 @@
         0,
         0
       ],
-      "range_px": 250,
-      "aoe_radius_px": 0,
-      "max_targets": 1,
+      "range_px": 380,
+      "aoe_radius_px": 260,
+      "max_targets": 3,
       "damage_mult_by_lv": [
         1.84,
         1.89,

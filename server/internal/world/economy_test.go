@@ -305,9 +305,10 @@ func TestEconomyShopBuySellAndWarperWapi(t *testing.T) {
 	}
 	c.readType(protocol.TypeMapChanged)
 
-	// Give 1000 Zed + 2x Etc item 380 at slot 0.
+	// Give Level 5 + 1000 Zed + 2x Etc item 380 at slot 15.
 	room303.runLocked(func(r *MapRoom) {
 		pe, _ := r.getPlayerBySession(sess)
+		pe.Char.Level = 5
 		pe.Char.Zed = 1000
 		pe.Char.Items = append(pe.Char.Items, store.ItemInstance{ItemID: 380, Container: store.ContainerEtc, Slot: 15, Count: 2})
 		_ = recalcAndPersistInventory(r, pe)

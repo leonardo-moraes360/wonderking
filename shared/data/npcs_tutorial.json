@@ -102,7 +102,7 @@
       },
       "rewards": {
         "zed": 200,
-        "exp": 15,
+        "exp": 4,
         "items": []
       }
     },
@@ -132,7 +132,7 @@
       },
       "rewards": {
         "zed": 300,
-        "exp": 30,
+        "exp": 4,
         "items": [
           {
             "item_id": 380,

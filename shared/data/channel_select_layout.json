@@ -257,7 +257,7 @@
         "channel_id": 1,
         "col": 0,
         "row": 0,
-        "default_label": "CH.A-01",
+        "default_label": "CH.A - 01",
         "rect": {
           "x": 135,
           "y": 361,
@@ -288,7 +288,7 @@
         "channel_id": 2,
         "col": 0,
         "row": 1,
-        "default_label": "CH.A-02",
+        "default_label": "CH.A - 02",
         "rect": {
           "x": 135,
           "y": 397,
@@ -319,7 +319,7 @@
         "channel_id": 3,
         "col": 0,
         "row": 2,
-        "default_label": "CH.A-03",
+        "default_label": "CH.A - 03",
         "rect": {
           "x": 135,
           "y": 433,
@@ -350,7 +350,7 @@
         "channel_id": 4,
         "col": 0,
         "row": 3,
-        "default_label": "CH.A-04",
+        "default_label": "CH.A - 04",
         "rect": {
           "x": 135,
           "y": 469,
@@ -381,7 +381,7 @@
         "channel_id": 5,
         "col": 0,
         "row": 4,
-        "default_label": "CH.A-05",
+        "default_label": "CH.A - 05",
         "rect": {
           "x": 135,
           "y": 505,
@@ -412,7 +412,7 @@
         "channel_id": 6,
         "col": 1,
         "row": 0,
-        "default_label": "CH.B-01",
+        "default_label": "CH.B - 01",
         "rect": {
           "x": 388,
           "y": 361,
@@ -443,7 +443,7 @@
         "channel_id": 7,
         "col": 1,
         "row": 1,
-        "default_label": "CH.B-02",
+        "default_label": "CH.B - 02",
         "rect": {
           "x": 388,
           "y": 397,
@@ -474,7 +474,7 @@
         "channel_id": 8,
         "col": 1,
         "row": 2,
-        "default_label": "CH.B-03",
+        "default_label": "CH.B - 03",
         "rect": {
           "x": 388,
           "y": 433,
@@ -505,7 +505,7 @@
         "channel_id": 9,
         "col": 1,
         "row": 3,
-        "default_label": "CH.B-04",
+        "default_label": "CH.B - 04",
         "rect": {
           "x": 388,
           "y": 469,
@@ -536,7 +536,7 @@
         "channel_id": 10,
         "col": 1,
         "row": 4,
-        "default_label": "CH.B-05",
+        "default_label": "CH.B - 05",
         "rect": {
           "x": 388,
           "y": 505,
@@ -567,7 +567,7 @@
         "channel_id": 11,
         "col": 2,
         "row": 0,
-        "default_label": "CH.C-01",
+        "default_label": "CH.C - 01",
         "rect": {
           "x": 643,
           "y": 361,
@@ -598,7 +598,7 @@
         "channel_id": 12,
         "col": 2,
         "row": 1,
-        "default_label": "CH.C-02",
+        "default_label": "CH.C - 02",
         "rect": {
           "x": 643,
           "y": 397,
@@ -629,7 +629,7 @@
         "channel_id": 13,
         "col": 2,
         "row": 2,
-        "default_label": "CH.C-03",
+        "default_label": "CH.C - 03",
         "rect": {
           "x": 643,
           "y": 433,
@@ -660,7 +660,7 @@
         "channel_id": 14,
         "col": 2,
         "row": 3,
-        "default_label": "CH.C-04",
+        "default_label": "CH.C - 04",
         "rect": {
           "x": 643,
           "y": 469,
@@ -691,7 +691,7 @@
         "channel_id": 15,
         "col": 2,
         "row": 4,
-        "default_label": "CH.C-05",
+        "default_label": "CH.C - 05",
         "rect": {
           "x": 643,
           "y": 505,
@@ -861,6 +861,7 @@
     "list_message": "channel.list",
     "select_request": "channel.select",
     "select_response": "channel.selected",
+    "leave_request": "channel.leave",
     "server_item_fields": {
       "world_id": "Maps to server_tabs[].world_id (1=Windus, 2=Kadopan, 3..4=Em breve)",
       "name": "Rendered dynamically on server tab left half (never baked in PNG)",
@@ -869,7 +870,7 @@
     },
     "channel_item_fields": {
       "channel_id": "Passed in channel.select payload alongside world_id",
-      "label": "Rendered in left capsule of channel_slot_btn (e.g. 'CH.A-01' or 'Canal 1')",
+      "label": "Rendered in left capsule of channel_slot_btn (e.g. 'CH.A - 01' or 'Canal 1')",
       "status": "Selects channel_status_pill state ('excellent' | 'normal' | 'busy') + PT-BR label",
       "load": "Optional player count rendered beside/inside status pill ('Excelente (3/100)')",
       "max_load": "Channel capacity (default 100)"

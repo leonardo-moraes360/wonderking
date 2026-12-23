@@ -65,7 +65,7 @@ var classicSkillProfiles = map[int]skillCombatProfile{
 
 	// Mago
 	6:   {RangePx: 245, MaxTargets: 1},
-	573: {RangePx: 255, MaxTargets: 1},
+	573: {RangePx: 380, AoERadiusPx: 260, MaxTargets: 3}, // Shooting Star / Estrela Cadente (piercing projectile along path, 2010 parity)
 	148: {RangePx: 245, AoERadiusPx: 72, MaxTargets: 2},
 	577: {RangePx: 225, AoERadiusPx: 120, MaxTargets: 3},
 	19:  {RangePx: 245, AoERadiusPx: 84, MaxTargets: 2},
@@ -279,6 +279,9 @@ func (w *World) handlePlayerAllocStat(sess *Session, seq int, raw json.RawMessag
 		}
 
 		pe.Session.Send(protocol.TypePlayerStatsUpdate, seq, r.buildStatsUpdate(pe))
+		if pe.PartyID > 0 && w != nil {
+			go w.syncPartyMemberVitals(sess)
+		}
 	})
 }
 
@@ -415,6 +418,9 @@ func (w *World) handlePlayerAllocSkill(sess *Session, seq int, raw json.RawMessa
 		}
 
 		pe.Session.Send(protocol.TypePlayerStatsUpdate, seq, r.buildStatsUpdate(pe))
+		if pe.PartyID > 0 && w != nil {
+			go w.syncPartyMemberVitals(sess)
+		}
 	})
 }
 

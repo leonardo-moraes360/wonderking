@@ -223,6 +223,13 @@ var v121MessageTypes = []string{
 	TypeMobAttack,
 }
 
+var v122MessageTypes = []string{
+	// Lobby, Game Options & Restart Parity (3)
+	TypeChannelLeave,
+	TypePlayerOptions,
+	TypePlayerRestart,
+}
+
 func TestAllSharedProtocolMessageTypesCovered(t *testing.T) {
 	doc := loadSharedProtocolDoc(t)
 
@@ -241,8 +248,11 @@ func TestAllSharedProtocolMessageTypesCovered(t *testing.T) {
 	if len(v121MessageTypes) != 4 {
 		t.Fatalf("expected exactly 4 additive v1.2.1 message types, got %d", len(v121MessageTypes))
 	}
+	if len(v122MessageTypes) != 3 {
+		t.Fatalf("expected exactly 3 additive v1.2.2 message types, got %d", len(v122MessageTypes))
+	}
 
-	known := make(map[string]bool, len(v100MessageTypes)+len(v110MessageTypes)+len(v120MessageTypes)+len(v121MessageTypes))
+	known := make(map[string]bool, len(v100MessageTypes)+len(v110MessageTypes)+len(v120MessageTypes)+len(v121MessageTypes)+len(v122MessageTypes))
 	for _, msgType := range v100MessageTypes {
 		if known[msgType] {
 			t.Fatalf("duplicate v1.0.0 message type %q", msgType)
@@ -294,6 +304,20 @@ func TestAllSharedProtocolMessageTypesCovered(t *testing.T) {
 			t.Errorf("v1.2.1 message type %q should declare since=\"1.2.1\", got %q", msgType, spec.Since)
 		}
 	}
+	for _, msgType := range v122MessageTypes {
+		if known[msgType] {
+			t.Fatalf("duplicate or colliding v1.2.2 message type %q", msgType)
+		}
+		known[msgType] = true
+		spec, ok := doc.Messages[msgType]
+		if !ok {
+			t.Errorf("v1.2.2 message type %q is missing from messages.json", msgType)
+			continue
+		}
+		if spec.Since != "1.2.2" {
+			t.Errorf("v1.2.2 message type %q should declare since=\"1.2.2\", got %q", msgType, spec.Since)
+		}
+	}
 
 	for msgType := range doc.Messages {
 		if !known[msgType] {
@@ -305,8 +329,8 @@ func TestAllSharedProtocolMessageTypesCovered(t *testing.T) {
 			t.Errorf("internal/protocol defines %q which is not in messages.json", msgType)
 		}
 	}
-	if len(doc.Messages) != 162 {
-		t.Errorf("expected 162 total message types (42 v1.0.0 + 78 v1.1.0 + 38 v1.2.0 + 4 v1.2.1), got %d", len(doc.Messages))
+	if len(doc.Messages) != 165 {
+		t.Errorf("expected 165 total message types (42 v1.0.0 + 78 v1.1.0 + 38 v1.2.0 + 4 v1.2.1 + 3 v1.2.2), got %d", len(doc.Messages))
 	}
 }
 
@@ -499,6 +523,11 @@ func TestAllExamplesUnmarshalIntoTypedGoStructs(t *testing.T) {
 		TypePlayerQuickslotsUpdate: func() any { return &PlayerQuickslotsUpdateResp{} },
 		TypeMobMove:                func() any { return &MobMove{} },
 		TypeMobAttack:              func() any { return &MobAttack{} },
+
+		// v1.2.2 Lobby, Game Options & Restart Parity (3)
+		TypeChannelLeave:  func() any { return &ChannelLeaveReq{} },
+		TypePlayerOptions: func() any { return &PlayerOptions{} },
+		TypePlayerRestart: func() any { return &PlayerRestartReq{} },
 	}
 
 	if len(factories) != len(doc.Messages) {
@@ -609,9 +638,9 @@ func TestV100BackwardCompatibilityAndMarshalEnvelope(t *testing.T) {
 		t.Fatalf("expected TransformedMobID=0, got %d", ps.TransformedMobID)
 	}
 
-	// Verify v1.0.0, v1.1.0, v1.2.0 and v1.2.1 protocol compatibility markers.
+	// Verify v1.0.0, v1.1.0, v1.2.0, v1.2.1 and v1.2.2 protocol compatibility markers.
 	doc := loadSharedProtocolDoc(t)
-	has100, has110, has120, has121 := false, false, false, false
+	has100, has110, has120, has121, has122 := false, false, false, false, false
 	for _, v := range doc.CompatibleVersions {
 		switch v {
 		case "1.0.0":
@@ -622,10 +651,12 @@ func TestV100BackwardCompatibilityAndMarshalEnvelope(t *testing.T) {
 			has120 = true
 		case "1.2.1":
 			has121 = true
+		case "1.2.2":
+			has122 = true
 		}
 	}
-	if !has100 || !has110 || !has120 || !has121 {
-		t.Errorf("compatible_versions must include 1.0.0, 1.1.0, 1.2.0 and 1.2.1, got %v", doc.CompatibleVersions)
+	if !has100 || !has110 || !has120 || !has121 || !has122 {
+		t.Errorf("compatible_versions must include 1.0.0, 1.1.0, 1.2.0, 1.2.1 and 1.2.2, got %v", doc.CompatibleVersions)
 	}
 }
 

@@ -5,6 +5,7 @@ import (
 	"fmt"
 	"log"
 	"sort"
+	"time"
 
 	"wonder-world/server/internal/data"
 	"wonder-world/server/internal/protocol"
@@ -82,7 +83,9 @@ func (w *World) handleQuestAcceptV2(sess *Session, seq int, raw json.RawMessage)
 				reject("completed", "quest já concluída")
 				return
 			}
-			objs, prog, reqTotal := cqBuildObjectivesSnapshot(cq, sq, pe.Char)
+			now := time.Now()
+			limitSec := cqTimeLimitSec(cq)
+			objs, prog, reqTotal := cqBuildObjectivesSnapshot(r.gameData, cq, sq, pe.Char)
 			pe.Session.Send(protocol.TypeQuestState, seq, protocol.QuestStateResp{
 				QuestID:        cq.ID,
 				Name:           cq.Name,
@@ -90,6 +93,12 @@ func (w *World) handleQuestAcceptV2(sess *Session, seq int, raw json.RawMessage)
 				Progress:       prog,
 				Required:       reqTotal,
 				Objectives:     objs,
+				IsDelivery:     cq.DeliveryQuest,
+				IsMission:      cq.PortalID > 0,
+				MissionMapID:   cq.PortalID,
+				TimeLimitSec:   limitSec,
+				ExpiresAtMs:    sq.ExpiresAtMs,
+				RemainingSec:   cqRemainingSec(sq.ExpiresAtMs, now),
 				RewardsGranted: protocol.RewardsGranted{Items: []protocol.ItemStack{}},
 			})
 			return
@@ -143,12 +152,19 @@ func (w *World) handleQuestAcceptV2(sess *Session, seq int, raw json.RawMessage)
 			grantedDelivery = append(grantedDelivery, deliveryStack)
 		}
 
-		sq := &store.StoredQuest{
-			QuestID:    cq.ID,
-			Status:     "active",
-			Objectives: objectives,
+		now := time.Now()
+		limitSec := cqTimeLimitSec(cq)
+		var expiresAtMs int64
+		if limitSec > 0 {
+			expiresAtMs = now.Add(time.Duration(limitSec) * time.Second).UnixMilli()
 		}
-		objs, prog, reqTotal := cqBuildObjectivesSnapshot(cq, sq, pe.Char)
+		sq := &store.StoredQuest{
+			QuestID:     cq.ID,
+			Status:      "active",
+			Objectives:  objectives,
+			ExpiresAtMs: expiresAtMs,
+		}
+		objs, prog, reqTotal := cqBuildObjectivesSnapshot(r.gameData, cq, sq, pe.Char)
 		sq.Progress = prog
 		pe.Char.Quests[cq.ID] = sq
 
@@ -158,6 +174,12 @@ func (w *World) handleQuestAcceptV2(sess *Session, seq int, raw json.RawMessage)
 			reject("available", fmt.Sprintf("falha ao salvar quest: %v", err))
 			return
 		}
+		if len(grantedDelivery) > 0 {
+			if reloaded, ok := r.store.GetCharacter(pe.Char.CharID); ok {
+				pe.Char.Items = reloaded.Items
+				pe.Char.SyncLegacyViews()
+			}
+		}
 
 		pe.Session.Send(protocol.TypeQuestState, seq, protocol.QuestStateResp{
 			QuestID:        cq.ID,
@@ -166,6 +188,12 @@ func (w *World) handleQuestAcceptV2(sess *Session, seq int, raw json.RawMessage)
 			Progress:       prog,
 			Required:       reqTotal,
 			Objectives:     objs,
+			IsDelivery:     cq.DeliveryQuest,
+			IsMission:      cq.PortalID > 0,
+			MissionMapID:   cq.PortalID,
+			TimeLimitSec:   limitSec,
+			ExpiresAtMs:    expiresAtMs,
+			RemainingSec:   cqRemainingSec(expiresAtMs, now),
 			RewardsGranted: protocol.RewardsGranted{Items: []protocol.ItemStack{}},
 		})
 		if len(grantedDelivery) > 0 {
@@ -222,8 +250,28 @@ func (w *World) handleQuestAbandon(sess *Session, seq int, raw json.RawMessage) 
 		backup := pe.Char.Clone()
 		delete(pe.Char.Quests, req.QuestID)
 
+		var (
+			name            string
+			isDelivery      bool
+			isMission       bool
+			missionMapID    int
+			timeLimitSec    int
+			removedDelivery bool
+		)
+		if qdef, ok := r.gameData.Quests[req.QuestID]; ok && qdef != nil {
+			name = qdef.NamePTBR
+		} else if cq, ok := r.gameData.GetQuest(req.QuestID); ok && cq != nil {
+			name = cq.Name
+			isDelivery = cq.DeliveryQuest
+			isMission = cq.PortalID > 0
+			missionMapID = cq.PortalID
+			timeLimitSec = cqTimeLimitSec(cq)
+			removedDelivery = cqRemoveDeliveryItemLocked(pe.Char, r.gameData, cq)
+		}
+
 		if err := r.store.SaveCharacter(pe.Char); err != nil {
 			pe.Char = backup
+			r.syncPlayerDerivedLocked(pe)
 			pe.Session.Send(protocol.TypeQuestState, seq, protocol.QuestStateResp{
 				QuestID:        req.QuestID,
 				Status:         sq.Status,
@@ -232,12 +280,11 @@ func (w *World) handleQuestAbandon(sess *Session, seq int, raw json.RawMessage) 
 			})
 			return
 		}
-
-		name := ""
-		if qdef, ok := r.gameData.Quests[req.QuestID]; ok && qdef != nil {
-			name = qdef.NamePTBR
-		} else if cq, ok := r.gameData.GetQuest(req.QuestID); ok && cq != nil {
-			name = cq.Name
+		if removedDelivery {
+			if reloaded, ok := r.store.GetCharacter(pe.Char.CharID); ok {
+				pe.Char.Items = reloaded.Items
+				pe.Char.SyncLegacyViews()
+			}
 		}
 
 		pe.Session.Send(protocol.TypeQuestState, seq, protocol.QuestStateResp{
@@ -246,8 +293,17 @@ func (w *World) handleQuestAbandon(sess *Session, seq int, raw json.RawMessage) 
 			Status:         "abandoned",
 			Progress:       0,
 			Required:       0,
+			IsDelivery:     isDelivery,
+			IsMission:      isMission,
+			MissionMapID:   missionMapID,
+			TimeLimitSec:   timeLimitSec,
 			RewardsGranted: protocol.RewardsGranted{Items: []protocol.ItemStack{}},
 		})
+		if removedDelivery {
+			invResp := r.buildInventoryUpdate(pe.Char)
+			invResp.Reason = "quest_abandon_delivery"
+			pe.Session.Send(protocol.TypeInventoryUpdate, 0, invResp)
+		}
 	})
 }
 
@@ -304,6 +360,14 @@ func (w *World) handleQuestCompleteV2(sess *Session, seq int, raw json.RawMessag
 				return
 			}
 
+			var consumeStacks []protocol.ItemStack
+			if qdef.Objective.Type == "collect_item" && qdef.Objective.ItemID > 0 {
+				consumeStacks = append(consumeStacks, protocol.ItemStack{
+					ItemID: qdef.Objective.ItemID,
+					Amount: required,
+				})
+			}
+
 			var rewardStacks []protocol.ItemStack
 			for _, it := range qdef.Rewards.Items {
 				if r.gameData != nil && r.gameData.IsExcludedItem(it.ItemID) {
@@ -315,7 +379,7 @@ func (w *World) handleQuestCompleteV2(sess *Session, seq int, raw json.RawMessag
 				}
 			}
 
-			if len(rewardStacks) > 0 && !cqCanFitItemChanges(pe.Char, nil, rewardStacks, r.gameData) {
+			if (len(consumeStacks) > 0 || len(rewardStacks) > 0) && !cqCanFitItemChanges(pe.Char, consumeStacks, rewardStacks, r.gameData) {
 				pe.Session.Send(protocol.TypeQuestState, seq, protocol.QuestStateResp{
 					QuestID:        qdef.QuestID,
 					Name:           qdef.NamePTBR,
@@ -332,8 +396,8 @@ func (w *World) handleQuestCompleteV2(sess *Session, seq int, raw json.RawMessag
 			sq.Status = "completed"
 			sq.Progress = required
 
-			if len(rewardStacks) > 0 {
-				if err := cqApplyItemChanges(pe.Char, nil, rewardStacks, r.gameData); err != nil {
+			if len(consumeStacks) > 0 || len(rewardStacks) > 0 {
+				if err := cqApplyItemChanges(pe.Char, consumeStacks, rewardStacks, r.gameData); err != nil {
 					pe.Char = backup
 					r.syncPlayerDerivedLocked(pe)
 					pe.Session.Send(protocol.TypeQuestState, seq, protocol.QuestStateResp{
@@ -355,6 +419,12 @@ func (w *World) handleQuestCompleteV2(sess *Session, seq int, raw json.RawMessag
 				pe.Char = backup
 				r.syncPlayerDerivedLocked(pe)
 				return
+			}
+			if len(consumeStacks) > 0 || len(rewardStacks) > 0 {
+				if reloaded, ok := r.store.GetCharacter(pe.Char.CharID); ok {
+					pe.Char.Items = reloaded.Items
+					pe.Char.SyncLegacyViews()
+				}
 			}
 
 			grantedOut := rewardStacks
@@ -383,7 +453,7 @@ func (w *World) handleQuestCompleteV2(sess *Session, seq int, raw json.RawMessag
 					Zed:       pe.Char.Zed,
 				})
 			}
-			if len(rewardStacks) > 0 {
+			if len(consumeStacks) > 0 || len(rewardStacks) > 0 {
 				invResp := r.buildInventoryUpdate(pe.Char)
 				invResp.Reason = "quest_complete"
 				invResp.GrantedItems = grantedOut
@@ -432,6 +502,36 @@ func (w *World) handleQuestCompleteV2(sess *Session, seq int, raw json.RawMessag
 			reject(sq.Status, cq.Name, "quest não está ativa para entrega")
 			return
 		}
+		if sq.ExpiresAtMs > 0 && time.Now().UnixMilli() >= sq.ExpiresAtMs {
+			backupExp := pe.Char.Clone()
+			delete(pe.Char.Quests, cq.ID)
+			removedDel := cqRemoveDeliveryItemLocked(pe.Char, r.gameData, cq)
+			if err := r.store.SaveCharacter(pe.Char); err != nil {
+				pe.Char = backupExp
+				r.syncPlayerDerivedLocked(pe)
+			} else if removedDel {
+				if reloaded, ok := r.store.GetCharacter(pe.Char.CharID); ok {
+					pe.Char.Items = reloaded.Items
+					pe.Char.SyncLegacyViews()
+				}
+				invResp := r.buildInventoryUpdate(pe.Char)
+				invResp.Reason = "quest_expired_delivery"
+				pe.Session.Send(protocol.TypeInventoryUpdate, 0, invResp)
+			}
+			pe.Session.Send(protocol.TypeQuestState, seq, protocol.QuestStateResp{
+				QuestID:        cq.ID,
+				Name:           cq.Name,
+				Status:         "abandoned",
+				IsDelivery:     cq.DeliveryQuest,
+				IsMission:      cq.PortalID > 0,
+				MissionMapID:   cq.PortalID,
+				TimeLimitSec:   cqTimeLimitSec(cq),
+				Expired:        true,
+				RewardsGranted: protocol.RewardsGranted{Items: []protocol.ItemStack{}},
+				Error:          "tempo da missão esgotado",
+			})
+			return
+		}
 
 		// Verify all mob kill objectives.
 		for _, m := range cq.MonstersRequired {
@@ -443,7 +543,7 @@ func (w *World) handleQuestCompleteV2(sess *Session, seq int, raw json.RawMessag
 				cur = sq.Objectives[cqMobObjKey(m.MobID)]
 			}
 			if cur < m.Count {
-				objs, prog, reqTotal := cqBuildObjectivesSnapshot(cq, sq, pe.Char)
+				objs, prog, reqTotal := cqBuildObjectivesSnapshot(r.gameData, cq, sq, pe.Char)
 				pe.Session.Send(protocol.TypeQuestState, seq, protocol.QuestStateResp{
 					QuestID:        cq.ID,
 					Name:           cq.Name,
@@ -465,7 +565,7 @@ func (w *World) handleQuestCompleteV2(sess *Session, seq int, raw json.RawMessag
 				continue
 			}
 			if cqCountCharItem(pe.Char, it.ItemID) < it.Count {
-				objs, prog, reqTotal := cqBuildObjectivesSnapshot(cq, sq, pe.Char)
+				objs, prog, reqTotal := cqBuildObjectivesSnapshot(r.gameData, cq, sq, pe.Char)
 				pe.Session.Send(protocol.TypeQuestState, seq, protocol.QuestStateResp{
 					QuestID:        cq.ID,
 					Name:           cq.Name,
@@ -482,7 +582,7 @@ func (w *World) handleQuestCompleteV2(sess *Session, seq int, raw json.RawMessag
 		}
 		if cq.DeliveryQuest && cq.DeliverItemID > 0 && !r.gameData.IsExcludedItem(cq.DeliverItemID) {
 			if cqCountCharItem(pe.Char, cq.DeliverItemID) < 1 {
-				objs, prog, reqTotal := cqBuildObjectivesSnapshot(cq, sq, pe.Char)
+				objs, prog, reqTotal := cqBuildObjectivesSnapshot(r.gameData, cq, sq, pe.Char)
 				pe.Session.Send(protocol.TypeQuestState, seq, protocol.QuestStateResp{
 					QuestID:        cq.ID,
 					Name:           cq.Name,
@@ -504,11 +604,12 @@ func (w *World) handleQuestCompleteV2(sess *Session, seq int, raw json.RawMessag
 		itemsToGrant = append(itemsToGrant, fixedItems...)
 
 		if len(chooseItems) > 0 {
-			if req.ChoiceIndex < 0 || req.ChoiceIndex >= len(chooseItems) {
-				reject("active", cq.Name, fmt.Sprintf("índice de escolha de recompensa inválido: %d", req.ChoiceIndex))
+			choiceIdx := req.ResolvedChoiceIndex()
+			if choiceIdx < 0 || choiceIdx >= len(chooseItems) {
+				reject("active", cq.Name, fmt.Sprintf("índice de escolha de recompensa inválido: %d", choiceIdx))
 				return
 			}
-			itemsToGrant = append(itemsToGrant, chooseItems[req.ChoiceIndex])
+			itemsToGrant = append(itemsToGrant, chooseItems[choiceIdx])
 		}
 
 		// Pre-flight inventory space check BEFORE mutating character state or granting anything.
@@ -526,12 +627,13 @@ func (w *World) handleQuestCompleteV2(sess *Session, seq int, raw json.RawMessag
 			return
 		}
 
-		objs, _, reqTotal := cqBuildObjectivesSnapshot(cq, sq, pe.Char)
+		objs, _, reqTotal := cqBuildObjectivesSnapshot(r.gameData, cq, sq, pe.Char)
 		for i := range objs {
 			objs[i].Current = objs[i].Required
 		}
 		sq.Status = "completed"
 		sq.Progress = reqTotal
+		sq.ExpiresAtMs = 0
 
 		pe.Char.Zed = cqAddZedClamped(pe.Char.Zed, rewardZed)
 		leveledUp := applyExp(pe, rewardExp)
@@ -541,6 +643,12 @@ func (w *World) handleQuestCompleteV2(sess *Session, seq int, raw json.RawMessag
 			r.syncPlayerDerivedLocked(pe)
 			reject("active", cq.Name, fmt.Sprintf("falha ao salvar conclusão da quest: %v", err))
 			return
+		}
+		if len(itemsToConsume) > 0 || len(itemsToGrant) > 0 {
+			if reloaded, ok := r.store.GetCharacter(pe.Char.CharID); ok {
+				pe.Char.Items = reloaded.Items
+				pe.Char.SyncLegacyViews()
+			}
 		}
 
 		grantedOut := itemsToGrant
@@ -617,7 +725,7 @@ func (w *World) onMobKilledForQuests(r *MapRoom, killer *PlayerEntity, mob *NPCI
 		}
 
 		if changed {
-			objs, prog, reqTotal := cqBuildObjectivesSnapshot(cq, sq, killer.Char)
+			objs, prog, reqTotal := cqBuildObjectivesSnapshot(r.gameData, cq, sq, killer.Char)
 			sq.Progress = prog
 			updated = append(updated, protocol.QuestStateResp{
 				QuestID:        cq.ID,
@@ -638,6 +746,164 @@ func (w *World) onMobKilledForQuests(r *MapRoom, killer *PlayerEntity, mob *NPCI
 			killer.Session.Send(protocol.TypeQuestState, 0, qs)
 		}
 	}
+}
+
+// buildCuratedQuestObjectives produces a single-element QuestObjectiveProgress slice with a
+// resolved target_name for curated tutorial/Elgale quests (kill_mob, collect_item, talk).
+func buildCuratedQuestObjectives(gd *data.GameData, qdef *data.QuestDef, current, required int) []protocol.QuestObjectiveProgress {
+	if qdef == nil {
+		return nil
+	}
+	if required <= 0 {
+		required = 1
+	}
+	if current > required {
+		current = required
+	}
+	switch qdef.Objective.Type {
+	case "kill_mob":
+		name := qdef.Objective.TargetNamePTBR
+		if name == "" {
+			name = cqResolveObjectiveName(gd, "mob", qdef.Objective.MobID)
+		}
+		return []protocol.QuestObjectiveProgress{{
+			Kind:       "mob",
+			TargetID:   qdef.Objective.MobID,
+			TargetName: name,
+			Current:    current,
+			Required:   required,
+		}}
+	case "collect_item":
+		name := qdef.Objective.TargetNamePTBR
+		if name == "" {
+			name = cqResolveObjectiveName(gd, "item", qdef.Objective.ItemID)
+		}
+		return []protocol.QuestObjectiveProgress{{
+			Kind:       "item",
+			TargetID:   qdef.Objective.ItemID,
+			TargetName: name,
+			Current:    current,
+			Required:   required,
+		}}
+	default:
+		targetNPC := qdef.Objective.NpcID
+		if targetNPC <= 0 {
+			targetNPC = qdef.TurninNpcID
+		}
+		name := qdef.Objective.TargetNamePTBR
+		if name == "" {
+			name = cqResolveObjectiveName(gd, "talk", targetNPC)
+		}
+		return []protocol.QuestObjectiveProgress{{
+			Kind:       "talk",
+			TargetID:   targetNPC,
+			TargetName: name,
+			Current:    current,
+			Required:   required,
+		}}
+	}
+}
+
+// collectQuestItemUpdatesLocked checks all active quests on pe after gaining one or more items
+// (drop pickup, mining gather, shop purchase), updates stored objective progress, persists ACID
+// when changed, and returns sorted QuestStateResp packets carrying objectives[].target_name.
+func collectQuestItemUpdatesLocked(r *MapRoom, pe *PlayerEntity, itemIDs ...int) []protocol.QuestStateResp {
+	if r == nil || pe == nil || pe.Char == nil || r.gameData == nil || len(pe.Char.Quests) == 0 || len(itemIDs) == 0 {
+		return nil
+	}
+	gained := make(map[int]struct{}, len(itemIDs))
+	for _, id := range itemIDs {
+		if id > 0 {
+			gained[id] = struct{}{}
+		}
+	}
+	if len(gained) == 0 {
+		return nil
+	}
+
+	now := time.Now()
+	var updates []protocol.QuestStateResp
+	for qid, sq := range pe.Char.Quests {
+		if sq == nil || sq.Status != "active" {
+			continue
+		}
+		if qdef, ok := r.gameData.Quests[qid]; ok && qdef != nil {
+			if qdef.Objective.Type != "collect_item" {
+				continue
+			}
+			if _, hit := gained[qdef.Objective.ItemID]; !hit {
+				continue
+			}
+			req := qdef.Objective.RequiredCount
+			if req <= 0 {
+				req = 1
+			}
+			cur := effectiveTutorialQuestProgress(qdef, sq, pe.Char)
+			if cur != sq.Progress {
+				sq.Progress = cur
+				updates = append(updates, protocol.QuestStateResp{
+					QuestID:        qdef.QuestID,
+					Name:           qdef.NamePTBR,
+					Status:         sq.Status,
+					Progress:       cur,
+					Required:       req,
+					Objectives:     buildCuratedQuestObjectives(r.gameData, qdef, cur, req),
+					RewardsGranted: protocol.RewardsGranted{Items: []protocol.ItemStack{}},
+				})
+			}
+			continue
+		}
+
+		cq, ok := r.gameData.GetQuest(qid)
+		if !ok || cq == nil || len(cq.ItemsRequired) == 0 {
+			continue
+		}
+		matched := false
+		changed := false
+		for _, it := range cq.ItemsRequired {
+			if _, hit := gained[it.ItemID]; !hit || it.Count <= 0 {
+				continue
+			}
+			matched = true
+			if sq.Objectives == nil {
+				sq.Objectives = make(map[string]int)
+			}
+			cur := cqCountCharItem(pe.Char, it.ItemID)
+			if cur > it.Count {
+				cur = it.Count
+			}
+			key := cqItemObjKey(it.ItemID)
+			if sq.Objectives[key] != cur {
+				sq.Objectives[key] = cur
+				changed = true
+			}
+		}
+		if matched && changed {
+			objs, prog, reqTotal := cqBuildObjectivesSnapshot(r.gameData, cq, sq, pe.Char)
+			sq.Progress = prog
+			updates = append(updates, protocol.QuestStateResp{
+				QuestID:        cq.ID,
+				Name:           cq.Name,
+				Status:         sq.Status,
+				Progress:       prog,
+				Required:       reqTotal,
+				Objectives:     objs,
+				IsDelivery:     cq.DeliveryQuest,
+				IsMission:      cq.PortalID > 0,
+				MissionMapID:   cq.PortalID,
+				TimeLimitSec:   cqTimeLimitSec(cq),
+				ExpiresAtMs:    sq.ExpiresAtMs,
+				RemainingSec:   cqRemainingSec(sq.ExpiresAtMs, now),
+				RewardsGranted: protocol.RewardsGranted{Items: []protocol.ItemStack{}},
+			})
+		}
+	}
+
+	if len(updates) > 0 {
+		sort.Slice(updates, func(i, j int) bool { return updates[i].QuestID < updates[j].QuestID })
+		_ = r.store.SaveCharacter(pe.Char)
+	}
+	return updates
 }
 
 // handleJobChange validates classic Job1 -> Job2 (Lv30) -> Job3 (Lv60) transitions strictly via
@@ -1010,7 +1276,27 @@ func cqMobObjKey(mobID int) string     { return fmt.Sprintf("mob:%d", mobID) }
 func cqItemObjKey(itemID int) string   { return fmt.Sprintf("item:%d", itemID) }
 func cqDeliverObjKey(itemID int) string { return fmt.Sprintf("deliver:%d", itemID) }
 
-func cqBuildObjectivesSnapshot(cq *data.CanonicalQuestDef, sq *store.StoredQuest, ch *store.Character) ([]protocol.QuestObjectiveProgress, int, int) {
+func cqResolveObjectiveName(gd *data.GameData, kind string, targetID int) string {
+	if gd == nil || targetID <= 0 {
+		return ""
+	}
+	switch kind {
+	case "mob", "talk":
+		if def, ok := gd.NPCs[targetID]; ok && def != nil && def.NamePTBR != "" {
+			return def.NamePTBR
+		}
+		if cdef, ok := gd.GetCanonicalNPC(targetID); ok && cdef != nil && cdef.Name != "" {
+			return cdef.Name
+		}
+	case "item", "deliver":
+		if it, ok := gd.GetItem(targetID); ok && it != nil && it.Name != "" {
+			return it.Name
+		}
+	}
+	return ""
+}
+
+func cqBuildObjectivesSnapshot(gd *data.GameData, cq *data.CanonicalQuestDef, sq *store.StoredQuest, ch *store.Character) ([]protocol.QuestObjectiveProgress, int, int) {
 	objs := make([]protocol.QuestObjectiveProgress, 0, len(cq.MonstersRequired)+len(cq.ItemsRequired)+1)
 	totalCur := 0
 	totalReq := 0
@@ -1027,10 +1313,11 @@ func cqBuildObjectivesSnapshot(cq *data.CanonicalQuestDef, sq *store.StoredQuest
 			cur = m.Count
 		}
 		objs = append(objs, protocol.QuestObjectiveProgress{
-			Kind:     "mob",
-			TargetID: m.MobID,
-			Current:  cur,
-			Required: m.Count,
+			Kind:       "mob",
+			TargetID:   m.MobID,
+			TargetName: cqResolveObjectiveName(gd, "mob", m.MobID),
+			Current:    cur,
+			Required:   m.Count,
 		})
 		totalCur += cur
 		totalReq += m.Count
@@ -1045,10 +1332,11 @@ func cqBuildObjectivesSnapshot(cq *data.CanonicalQuestDef, sq *store.StoredQuest
 			cur = it.Count
 		}
 		objs = append(objs, protocol.QuestObjectiveProgress{
-			Kind:     "item",
-			TargetID: it.ItemID,
-			Current:  cur,
-			Required: it.Count,
+			Kind:       "item",
+			TargetID:   it.ItemID,
+			TargetName: cqResolveObjectiveName(gd, "item", it.ItemID),
+			Current:    cur,
+			Required:   it.Count,
 		})
 		totalCur += cur
 		totalReq += it.Count
@@ -1060,10 +1348,11 @@ func cqBuildObjectivesSnapshot(cq *data.CanonicalQuestDef, sq *store.StoredQuest
 			cur = 1
 		}
 		objs = append(objs, protocol.QuestObjectiveProgress{
-			Kind:     "deliver",
-			TargetID: cq.DeliverItemID,
-			Current:  cur,
-			Required: 1,
+			Kind:       "deliver",
+			TargetID:   cq.DeliverItemID,
+			TargetName: cqResolveObjectiveName(gd, "deliver", cq.DeliverItemID),
+			Current:    cur,
+			Required:   1,
 		})
 		totalCur += cur
 		totalReq++
@@ -1075,10 +1364,11 @@ func cqBuildObjectivesSnapshot(cq *data.CanonicalQuestDef, sq *store.StoredQuest
 			cur = 0
 		}
 		objs = append(objs, protocol.QuestObjectiveProgress{
-			Kind:     "talk",
-			TargetID: cq.ToNPCID,
-			Current:  cur,
-			Required: 1,
+			Kind:       "talk",
+			TargetID:   cq.ToNPCID,
+			TargetName: cqResolveObjectiveName(gd, "talk", cq.ToNPCID),
+			Current:    cur,
+			Required:   1,
 		})
 		totalCur = cur
 		totalReq = 1
@@ -1325,4 +1615,136 @@ func cqFindFreeSlot(items []store.ItemInstance, container, maxSlots int) int {
 		}
 	}
 	return -1
+}
+
+// cqTimeLimitSec returns the canonical quest time limit in seconds (0 when untimed).
+func cqTimeLimitSec(cq *data.CanonicalQuestDef) int {
+	if cq == nil {
+		return 0
+	}
+	total := cq.TimeMin*60 + cq.TimeSec
+	if total < 0 {
+		return 0
+	}
+	return total
+}
+
+// cqRemainingSec returns the remaining whole seconds (rounded up) until expiresAtMs, or 0 if untimed/expired.
+func cqRemainingSec(expiresAtMs int64, now time.Time) int {
+	if expiresAtMs <= 0 {
+		return 0
+	}
+	diffMs := expiresAtMs - now.UnixMilli()
+	if diffMs <= 0 {
+		return 0
+	}
+	return int((diffMs + 999) / 1000)
+}
+
+// cqRemoveDeliveryItemLocked removes 1 unit of cq.DeliverItemID from ch if held.
+func cqRemoveDeliveryItemLocked(ch *store.Character, gd *data.GameData, cq *data.CanonicalQuestDef) bool {
+	if ch == nil || cq == nil || !cq.DeliveryQuest || cq.DeliverItemID <= 0 {
+		return false
+	}
+	if cqCountCharItem(ch, cq.DeliverItemID) < 1 {
+		return false
+	}
+	if err := cqApplyItemChanges(ch, []protocol.ItemStack{{ItemID: cq.DeliverItemID, Amount: 1}}, nil, gd); err != nil {
+		return false
+	}
+	return true
+}
+
+// expireTimedQuestsLocked checks all active timed quests on pe and auto-abandons any whose
+// deadline has elapsed, removing undelivered quest items, persisting ACID, and notifying the client.
+func (r *MapRoom) expireTimedQuestsLocked(pe *PlayerEntity, now time.Time) {
+	if r == nil || pe == nil || pe.Char == nil || len(pe.Char.Quests) == 0 {
+		return
+	}
+	nowMs := now.UnixMilli()
+	var expiredIDs []int
+	for qid, sq := range pe.Char.Quests {
+		if sq == nil || sq.Status != "active" || sq.ExpiresAtMs <= 0 {
+			continue
+		}
+		if nowMs >= sq.ExpiresAtMs {
+			expiredIDs = append(expiredIDs, qid)
+		}
+	}
+	if len(expiredIDs) == 0 {
+		return
+	}
+	sort.Ints(expiredIDs)
+
+	backup := pe.Char.Clone()
+	type expiredSummary struct {
+		questID      int
+		name         string
+		isDelivery   bool
+		isMission    bool
+		missionMapID int
+		timeLimitSec int
+	}
+	summaries := make([]expiredSummary, 0, len(expiredIDs))
+	removedAnyDelivery := false
+	for _, qid := range expiredIDs {
+		delete(pe.Char.Quests, qid)
+		sum := expiredSummary{questID: qid}
+		if qdef, ok := r.gameData.Quests[qid]; ok && qdef != nil {
+			sum.name = qdef.NamePTBR
+		} else if cq, ok := r.gameData.GetQuest(qid); ok && cq != nil {
+			sum.name = cq.Name
+			sum.isDelivery = cq.DeliveryQuest
+			sum.isMission = cq.PortalID > 0
+			sum.missionMapID = cq.PortalID
+			sum.timeLimitSec = cqTimeLimitSec(cq)
+			if cqRemoveDeliveryItemLocked(pe.Char, r.gameData, cq) {
+				removedAnyDelivery = true
+			}
+		}
+		summaries = append(summaries, sum)
+	}
+
+	if err := r.store.SaveCharacter(pe.Char); err != nil {
+		pe.Char = backup
+		r.syncPlayerDerivedLocked(pe)
+		log.Printf("[quests] expireTimedQuestsLocked save failed for char=%d: %v", pe.Char.CharID, err)
+		return
+	}
+	if removedAnyDelivery {
+		if reloaded, ok := r.store.GetCharacter(pe.Char.CharID); ok {
+			pe.Char.Items = reloaded.Items
+			pe.Char.SyncLegacyViews()
+		}
+	}
+
+	if pe.Session == nil {
+		return
+	}
+	for _, sum := range summaries {
+		pe.Session.Send(protocol.TypeQuestState, 0, protocol.QuestStateResp{
+			QuestID:        sum.questID,
+			Name:           sum.name,
+			Status:         "abandoned",
+			Progress:       0,
+			Required:       0,
+			IsDelivery:     sum.isDelivery,
+			IsMission:      sum.isMission,
+			MissionMapID:   sum.missionMapID,
+			TimeLimitSec:   sum.timeLimitSec,
+			Expired:        true,
+			RewardsGranted: protocol.RewardsGranted{Items: []protocol.ItemStack{}},
+		})
+		msg := fmt.Sprintf("Tempo da missão esgotado: %s.", sum.name)
+		pe.Session.Send(protocol.TypeNotice, 0, protocol.Notice{
+			Level:   "warn",
+			Lines:   []string{msg},
+			Message: msg,
+		})
+	}
+	if removedAnyDelivery {
+		invResp := r.buildInventoryUpdate(pe.Char)
+		invResp.Reason = "quest_expired_delivery"
+		pe.Session.Send(protocol.TypeInventoryUpdate, 0, invResp)
+	}
 }

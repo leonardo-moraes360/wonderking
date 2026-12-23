@@ -1096,18 +1096,31 @@ func registerWiringClientServerSteps(r *Registry) {
 			return fmt.Errorf("shop.buy at Jena (529) failed: %+v err=%v", buyResp, err)
 		}
 
-		// 3. Complete Quest #3 at Robby (524)
+		// 3. Complete Quest #3 at Robby (524) — match response by seq to ignore async shop-gather progress push (seq=0)
 		cl.Drain()
-		if _, err := cl.Send(protocol.TypeQuestComplete, protocol.QuestCompleteReq{QuestID: 3, NpcID: 524}); err != nil {
-			return err
-		}
-		compEnv, err := cl.ExpectType(protocol.TypeQuestState, defaultRecvTimeout)
+		compSeq, err := cl.Send(protocol.TypeQuestComplete, protocol.QuestCompleteReq{QuestID: 3, NpcID: 524})
 		if err != nil {
 			return err
 		}
-		compResp, err := decodePayload[protocol.QuestStateResp](compEnv)
-		if err != nil {
-			return err
+		var compResp protocol.QuestStateResp
+		gotComp := false
+		deadline := time.Now().Add(defaultRecvTimeout)
+		for time.Now().Before(deadline) {
+			env, ok := cl.Recv(time.Until(deadline))
+			if !ok {
+				break
+			}
+			if env.Type == protocol.TypeQuestState && env.Seq == compSeq {
+				compResp, err = decodePayload[protocol.QuestStateResp](env)
+				if err != nil {
+					return err
+				}
+				gotComp = true
+				break
+			}
+		}
+		if !gotComp {
+			return fmt.Errorf("timed out waiting for quest #3 completion quest.state (seq=%d)", compSeq)
 		}
 		ctx.lastQuestState[alias+"_q3"] = compResp
 		return nil
@@ -1323,16 +1336,29 @@ func registerWiringClientServerSteps(r *Registry) {
 			return fmt.Errorf("shop.buy Pickaxe (436) at Dozer (537) failed: %+v err=%v", pickResp, err)
 		}
 		cl.Drain()
-		if _, err := cl.Send(protocol.TypeQuestComplete, protocol.QuestCompleteReq{QuestID: 9, NpcID: 537}); err != nil {
-			return err
-		}
-		q9CompEnv, err := cl.ExpectType(protocol.TypeQuestState, defaultRecvTimeout)
+		q9CompSeq, err := cl.Send(protocol.TypeQuestComplete, protocol.QuestCompleteReq{QuestID: 9, NpcID: 537})
 		if err != nil {
 			return err
 		}
-		q9Comp, err := decodePayload[protocol.QuestStateResp](q9CompEnv)
-		if err != nil {
-			return err
+		var q9Comp protocol.QuestStateResp
+		gotQ9Comp := false
+		q9Deadline := time.Now().Add(defaultRecvTimeout)
+		for time.Now().Before(q9Deadline) {
+			env, ok := cl.Recv(time.Until(q9Deadline))
+			if !ok {
+				break
+			}
+			if env.Type == protocol.TypeQuestState && env.Seq == q9CompSeq {
+				q9Comp, err = decodePayload[protocol.QuestStateResp](env)
+				if err != nil {
+					return err
+				}
+				gotQ9Comp = true
+				break
+			}
+		}
+		if !gotQ9Comp {
+			return fmt.Errorf("timed out waiting for quest #9 completion quest.state (seq=%d)", q9CompSeq)
 		}
 		ctx.lastQuestState[alias+"_q9"] = q9Comp
 		return nil

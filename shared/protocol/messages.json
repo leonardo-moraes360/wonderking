@@ -1,6 +1,6 @@
 {
-  "protocol_version": "1.2.1",
-  "compatible_versions": ["1.0.0", "1.1.0", "1.2.0", "1.2.1"],
+  "protocol_version": "1.2.2",
+  "compatible_versions": ["1.0.0", "1.1.0", "1.2.0", "1.2.1", "1.2.2"],
   "transport": "websocket",
   "encoding": "json",
   "endpoint": "/ws",
@@ -152,7 +152,7 @@
             "name": "Windus",
             "status": "open",
             "channels": [
-              {"channel_id": 1, "label": "CH.A-01", "load": 5, "max_load": 100, "status": "excellent"}
+              {"channel_id": 1, "label": "CH.A - 01", "load": 5, "max_load": 100, "status": "excellent"}
             ]
           }
         ]
@@ -188,8 +188,8 @@
             "name": "Windus",
             "status": "open",
             "channels": [
-              {"channel_id": 1, "label": "CH.A-01", "load": 3, "max_load": 100, "status": "excellent"},
-              {"channel_id": 2, "label": "CH.A-02", "load": 1, "max_load": 100, "status": "excellent"}
+              {"channel_id": 1, "label": "CH.A - 01", "load": 3, "max_load": 100, "status": "excellent"},
+              {"channel_id": 2, "label": "CH.A - 02", "load": 1, "max_load": 100, "status": "excellent"}
             ]
           },
           {
@@ -197,7 +197,7 @@
             "name": "Kadopan",
             "status": "open",
             "channels": [
-              {"channel_id": 1, "label": "CH.A-01", "load": 0, "max_load": 100, "status": "excellent"}
+              {"channel_id": 1, "label": "CH.A - 01", "load": 0, "max_load": 100, "status": "excellent"}
             ]
           }
         ]
@@ -232,7 +232,7 @@
         "world_id": 1,
         "world_name": "Windus",
         "channel_id": 1,
-        "channel_label": "CH.A-01",
+        "channel_label": "CH.A - 01",
         "max_slots": 3,
         "characters": []
       }
@@ -559,20 +559,24 @@
     "player.jump": {
       "direction": "bidirectional (C->S intent, S->C broadcast to others)",
       "legacy_opcode": 29,
-      "description": "Registra pulo simples ou pulo duplo e retransmite para outros jogadores no mesmo mapa.",
+      "description": "Registra pulo simples (jump_flag=1), pulo para baixo em plataforma one-way (drop_down=true / jump_flag=10001) ou pulo duplo (double_jump=true / jump_flag=30001) e retransmite para outros jogadores no mesmo mapa.",
       "payload": {
         "in_game_id": "int (preenchido pelo servidor no broadcast)",
         "x": "float",
         "y": "float",
         "facing": "int (-1 | 1)",
-        "double_jump": "bool"
+        "double_jump": "bool",
+        "drop_down": "bool (opcional, v1.2.2 — true para descer plataforma one-way)",
+        "jump_flag": "int (opcional, v1.2.2 — 1=normal | 10001=drop_down | 30001=double_jump)"
       },
       "example": {
         "in_game_id": 501,
         "x": 920.0,
         "y": 509.0,
         "facing": 1,
-        "double_jump": false
+        "double_jump": false,
+        "drop_down": false,
+        "jump_flag": 1
       }
     },
     "player.dash": {
@@ -640,6 +644,8 @@
         "drops": "DropState[]",
         "tutorial_step": "int",
         "map_meta": "MapChangedMeta | null (opcional, v1.2.1)",
+        "reason": "string (opcional, ex.: 'town_scroll')",
+        "vfx": "string (opcional, ex.: 'town_scroll' para pilar de luz ciano)",
         "error": "string (opcional)"
       },
       "example": {
@@ -720,11 +726,12 @@
     "quest.complete": {
       "direction": "C->S",
       "legacy_opcode": 92,
-      "description": "Entrega/conclui missão ativa cujos objetivos foram atingidos, concedendo Zed, EXP e itens.",
+      "description": "Entrega/conclui missão ativa cujos objetivos foram atingidos, concedendo Zed, EXP e itens (aceita reward_index ou choice_index para escolhas de recompensa).",
       "payload": {
         "quest_id": "int",
         "npc_id": "int",
-        "choice_index": "int (opcional, índice em choose_items de mission_gifts.json)"
+        "choice_index": "int (opcional, índice em choose_items de mission_gifts.json)",
+        "reward_index": "int (opcional, v1.2.2 alias de Pass_Quest para índice em choice_rewards; tem precedência quando enviado)"
       },
       "example": {
         "quest_id": 1,
@@ -734,18 +741,27 @@
     "quest.state": {
       "direction": "S->C (unicast)",
       "legacy_opcode": 91,
-      "description": "Atualiza estado de uma missão (accepted/progress/completed) e recompensas aplicadas.",
+      "description": "Atualiza estado de uma missão (accepted/progress/completed/abandoned/expired), metadados de tempo/entrega e recompensas aplicadas.",
       "payload": {
         "quest_id": "int",
         "name": "string",
-        "status": "string (available | active | completed)",
+        "status": "string (available | active | completed | abandoned)",
         "progress": "int",
         "required": "int",
         "rewards_granted": {
           "zed": "int",
           "exp": "int",
           "items": "ItemStack[]"
-        }
+        },
+        "objectives": "QuestObjectiveProgress[] (opcional)",
+        "is_delivery": "bool (opcional, missão de entrega)",
+        "is_mission": "bool (opcional, missão de instância / Mapa de Missão)",
+        "mission_map_id": "int (opcional, portal_id do Mapa de Missão associado)",
+        "time_limit_sec": "int (opcional, tempo limite em segundos)",
+        "expires_at_ms": "int64 (opcional, deadline Unix ms quando ativa)",
+        "remaining_sec": "int (opcional, segundos restantes no snapshot)",
+        "expired": "bool (opcional, true quando expirada automaticamente pelo servidor)",
+        "error": "string (opcional)"
       },
       "example": {
         "quest_id": 4,
@@ -1745,7 +1761,7 @@
       "direction": "C->S",
       "legacy_opcode": 345,
       "since": "1.1.0",
-      "description": "Inicia/para ou executa coleta de mineração no mapa 890 ([Mining Site]) exigindo picareta clássica 436 (exclui 4351/4475 e exclui Wonder Stone 4352).",
+      "description": "Inicia/para ou executa coleta de mineração no mapa 890 ([Mina]) exigindo picareta clássica 436 (exclui 4351/4475 e exclui Wonder Stone 4352).",
       "payload": {
         "action": "string (gather | start | stop)",
         "node_id": "int (opcional)"
@@ -1759,17 +1775,21 @@
       "direction": "S->C (unicast)",
       "legacy_opcode": 345,
       "since": "1.1.0",
-      "description": "Retorna minérios coletados (incluindo item 1392 se Quest 9 ativa) e estado ativo da mineração.",
+      "description": "Retorna minérios coletados (incluindo item 1392 se Quest 9 ativa), feedback formatado ('Mineração> <Item> obtido' / 'Picareta necessária') e estado ativo da mineração.",
       "payload": {
         "ok": "bool",
         "active": "bool",
         "gathered": "ItemStack[] (opcional)",
+        "message": "string (opcional, resumo 'Mineração> <Item> obtido')",
+        "messages": "string[] (opcional, linhas individuais 'Mineração> <Item> obtido')",
         "error": "string (opcional)"
       },
       "example": {
         "ok": true,
         "active": true,
-        "gathered": [{"item_id": 391, "amount": 1}]
+        "gathered": [{"item_id": 391, "amount": 1}],
+        "message": "Mineração> Iron obtido",
+        "messages": ["Mineração> Iron obtido"]
       }
     },
     "chat.whisper": {
@@ -2802,14 +2822,18 @@
       "direction": "S->C (unicast or broadcast)",
       "legacy_opcode": 358,
       "since": "1.2.0",
-      "description": "Estado autoritativo do Monster Book (mobs desbloqueados em character_monsterbook, cartas A/B/C registradas em character_monsterbook_cards, bônus passivo acumulado e mob_id transformado atual).",
+      "description": "Estado autoritativo do Monster Book (mobs desbloqueados em character_monsterbook, cartas A/B/C registradas e contagens em character_monsterbook_cards, bônus passivo acumulado, anúncio PT-BR de carta adicionada e mob_id transformado atual).",
       "payload": {
         "ok": "bool",
         "event": "string (opcional)",
-        "unlocked_mobs": "MonsterBookEntry[] (inclui cards_collected e cards_required em v1.2.1)",
+        "unlocked_mobs": "MonsterBookEntry[] (inclui cards_collected, cards_required e card_counts {A,B,C})",
         "transformed_mob_id": "int (0=normal)",
         "registered_cards": "int[] (opcional, v1.2.1)",
         "passive_bonus": "MonsterBookPassiveBonusState | null (opcional, v1.2.1)",
+        "card_item_id": "int (opcional, item_id da carta recém-registrada)",
+        "card_slot": "string (opcional, A | B | C)",
+        "card_label": "string (opcional, ex.: 'Carta Puma A')",
+        "announcement": "string (opcional, ex.: 'Carta Puma A adicionada.')",
         "error": "string (opcional)"
       },
       "example": {
@@ -3026,6 +3050,57 @@
         "target_hp": 103,
         "target_max_hp": 117,
         "dead": false
+      }
+    },
+    "channel.leave": {
+      "direction": "C->S",
+      "legacy_opcode": null,
+      "since": "1.2.2",
+      "description": "Sai do canal selecionado no lobby (ex.: ao voltar da Seleção de Personagem para Seleção de Canal), decrementando a carga do canal mantendo a sessão WebSocket autenticada; idempotente caso nenhum canal esteja selecionado. Servidor responde com channel.list atualizado ecoando seq.",
+      "payload": {},
+      "example": {}
+    },
+    "player.options": {
+      "direction": "bidirectional (C->S update, S->C ack)",
+      "legacy_opcode": 74,
+      "since": "1.2.2",
+      "description": "Atualiza opções clássicas de jogo (níveis 0..5 de BGM/SFX e 7 flags de recusa social: sussurro, grupo, amizade, troca, alertas de missão, correio e PvP). Servidor normaliza 0..5, aplica recusas sociais em tempo real na sessão e ecoa confirmação com ok=true.",
+      "payload": {
+        "ok": "bool | null (opcional, preenchido pelo servidor no ack)",
+        "bgm_level": "int (0..5, padrão 5)",
+        "sfx_level": "int (0..5, padrão 5)",
+        "refuse_whisper": "bool",
+        "refuse_party": "bool",
+        "refuse_friend": "bool",
+        "refuse_trade": "bool",
+        "refuse_quest_alert": "bool",
+        "refuse_mail": "bool",
+        "refuse_pvp": "bool",
+        "error": "string (opcional)"
+      },
+      "example": {
+        "ok": true,
+        "bgm_level": 4,
+        "sfx_level": 4,
+        "refuse_whisper": false,
+        "refuse_party": false,
+        "refuse_friend": false,
+        "refuse_trade": false,
+        "refuse_quest_alert": false,
+        "refuse_mail": false,
+        "refuse_pvp": false
+      }
+    },
+    "player.restart": {
+      "direction": "C->S",
+      "legacy_opcode": 73,
+      "since": "1.2.2",
+      "description": "Retorna um jogador autenticado em StateInGame de volta para StateLobby salvando o personagem ACID, saindo do MapRoom (broadcast player.leave), cancelando trade/hooks ativos e mantendo a conexão WebSocket viva. target='char_select' (padrão) mantém o canal e responde char.list; target='channel' sai do canal (decrementando carga) e responde channel.list.",
+      "payload": {
+        "target": "string (opcional: 'char_select' | 'channel', padrão 'char_select')"
+      },
+      "example": {
+        "target": "char_select"
       }
     }
   }

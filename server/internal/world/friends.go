@@ -306,6 +306,14 @@ func (w *World) handleFriendInvite(sess *Session, seq int, raw json.RawMessage) 
 		})
 		return
 	}
+	if targetSess.Options().RefuseFriend {
+		sess.Send(protocol.TypeFriendState, seq, protocol.FriendStateResp{
+			OK:      false,
+			Friends: []protocol.FriendEntry{},
+			Error:   "O jogador alvo está recusando pedidos de amizade.",
+		})
+		return
+	}
 
 	fm := w.friendManager()
 	if w.store != nil {

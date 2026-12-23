@@ -509,6 +509,14 @@ func (w *World) handlePartyInvite(sess *Session, seq int, raw json.RawMessage) {
 			return
 		}
 	}
+	if targetSess.Options().RefuseParty {
+		sess.Send(protocol.TypePartyState, seq, protocol.PartyStateResp{
+			OK:      false,
+			Members: []protocol.PartyMemberState{},
+			Error:   "O jogador alvo está recusando convites de grupo.",
+		})
+		return
+	}
 
 	pm := w.partyManager()
 	now := time.Now()

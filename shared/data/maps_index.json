@@ -231,7 +231,7 @@
     },
     {
       "map_id": 10,
-      "name": "[Mission Map]",
+      "name": "[Mapa de Missão]",
       "name_kr": "[미션]",
       "width": 4800,
       "height": 4000,
@@ -253,7 +253,7 @@
     },
     {
       "map_id": 11,
-      "name": "[Mission Map]",
+      "name": "[Mapa de Missão]",
       "name_kr": "[미션]",
       "width": 3573,
       "height": 1602,
@@ -363,7 +363,7 @@
     },
     {
       "map_id": 16,
-      "name": "[Mission Map]",
+      "name": "[Mapa de Missão]",
       "name_kr": "[미션]",
       "width": 2900,
       "height": 1200,
@@ -385,7 +385,7 @@
     },
     {
       "map_id": 17,
-      "name": "[Mission Map]",
+      "name": "[Mapa de Missão]",
       "name_kr": "[미션]",
       "width": 4808,
       "height": 1200,
@@ -605,7 +605,7 @@
     },
     {
       "map_id": 27,
-      "name": "[Mission Map]",
+      "name": "[Mapa de Missão]",
       "name_kr": "[미션]",
       "width": 4000,
       "height": 3780,
@@ -913,7 +913,7 @@
     },
     {
       "map_id": 41,
-      "name": "[Mission Map]",
+      "name": "[Mapa de Missão]",
       "name_kr": "[미션]",
       "width": 3200,
       "height": 1200,
@@ -1001,7 +1001,7 @@
     },
     {
       "map_id": 45,
-      "name": "[Mission Map]",
+      "name": "[Mapa de Missão]",
       "name_kr": "[미션]",
       "width": 3134,
       "height": 1500,
@@ -1023,7 +1023,7 @@
     },
     {
       "map_id": 46,
-      "name": "[Mission Map]",
+      "name": "[Mapa de Missão]",
       "name_kr": "[미션]",
       "width": 4000,
       "height": 1200,
@@ -1045,7 +1045,7 @@
     },
     {
       "map_id": 47,
-      "name": "[Mission Map]",
+      "name": "[Mapa de Missão]",
       "name_kr": "[미션]",
       "width": 5600,
       "height": 1200,
@@ -3091,7 +3091,7 @@
     },
     {
       "map_id": 141,
-      "name": "[Mission Map]",
+      "name": "[Mapa de Missão]",
       "name_kr": "[미션]",
       "width": 5600,
       "height": 4200,
@@ -3245,7 +3245,7 @@
     },
     {
       "map_id": 148,
-      "name": "[Mission Map]",
+      "name": "[Mapa de Missão]",
       "name_kr": "",
       "width": 3000,
       "height": 1100,
@@ -3267,7 +3267,7 @@
     },
     {
       "map_id": 149,
-      "name": "[Mission Map]",
+      "name": "[Mapa de Missão]",
       "name_kr": "",
       "width": 2400,
       "height": 900,
@@ -3949,7 +3949,7 @@
     },
     {
       "map_id": 181,
-      "name": "[Mission Map]",
+      "name": "[Mapa de Missão]",
       "name_kr": "",
       "width": 4800,
       "height": 3200,
@@ -3971,7 +3971,7 @@
     },
     {
       "map_id": 182,
-      "name": "[Mission Map]",
+      "name": "[Mapa de Missão]",
       "name_kr": "",
       "width": 3000,
       "height": 1200,
@@ -3993,7 +3993,7 @@
     },
     {
       "map_id": 183,
-      "name": "[Mission Map]",
+      "name": "[Mapa de Missão]",
       "name_kr": "",
       "width": 4000,
       "height": 2800,
@@ -5907,7 +5907,7 @@
     },
     {
       "map_id": 303,
-      "name": "Elgaill Town",
+      "name": "Vila de Elgale",
       "name_kr": "",
       "width": 5120,
       "height": 1758,
@@ -5929,7 +5929,7 @@
     },
     {
       "map_id": 304,
-      "name": "Elgaill Environs I",
+      "name": "Arredores de Elgale I",
       "name_kr": "",
       "width": 3500,
       "height": 860,
@@ -5951,7 +5951,7 @@
     },
     {
       "map_id": 305,
-      "name": "Elgaill Environs II",
+      "name": "Arredores de Elgale II",
       "name_kr": "",
       "width": 3000,
       "height": 1300,
@@ -5973,7 +5973,7 @@
     },
     {
       "map_id": 306,
-      "name": "Elgaill Environs III",
+      "name": "Arredores de Elgale III",
       "name_kr": "",
       "width": 2400,
       "height": 1800,
@@ -5995,7 +5995,7 @@
     },
     {
       "map_id": 307,
-      "name": "Farm I",
+      "name": "Fazenda I",
       "name_kr": "",
       "width": 3547,
       "height": 1350,
@@ -6017,7 +6017,7 @@
     },
     {
       "map_id": 308,
-      "name": "Farm II",
+      "name": "Fazenda II",
       "name_kr": "",
       "width": 2916,
       "height": 1427,
@@ -6061,7 +6061,7 @@
     },
     {
       "map_id": 310,
-      "name": "Farm II",
+      "name": "Fazenda II",
       "name_kr": "",
       "width": 4982,
       "height": 1479,
@@ -6083,7 +6083,7 @@
     },
     {
       "map_id": 311,
-      "name": "Forest of Spirits Entrance",
+      "name": "Entrada da Floresta dos Espíritos",
       "name_kr": "",
       "width": 2500,
       "height": 2200,
@@ -6105,7 +6105,7 @@
     },
     {
       "map_id": 312,
-      "name": "Forest of Spirits I",
+      "name": "Floresta dos Espíritos I",
       "name_kr": "",
       "width": 4008,
       "height": 1600,
@@ -6127,7 +6127,7 @@
     },
     {
       "map_id": 313,
-      "name": "Forest of Spirits II",
+      "name": "Floresta dos Espíritos II",
       "name_kr": "",
       "width": 3984,
       "height": 2263,
@@ -6193,7 +6193,7 @@
     },
     {
       "map_id": 316,
-      "name": "Dioraf Bridge",
+      "name": "Ponte Dioraf",
       "name_kr": "",
       "width": 4300,
       "height": 2431,
@@ -6215,7 +6215,7 @@
     },
     {
       "map_id": 317,
-      "name": "Elgaill Hill I",
+      "name": "Colina de Elgale I",
       "name_kr": "",
       "width": 6000,
       "height": 1500,
@@ -6237,7 +6237,7 @@
     },
     {
       "map_id": 318,
-      "name": "Elgaill Hill II",
+      "name": "Colina de Elgale II",
       "name_kr": "",
       "width": 7050,
       "height": 1500,
@@ -6259,7 +6259,7 @@
     },
     {
       "map_id": 319,
-      "name": "Elgaill Hill III",
+      "name": "Colina de Elgale III",
       "name_kr": "",
       "width": 5475,
       "height": 2000,
@@ -6281,7 +6281,7 @@
     },
     {
       "map_id": 320,
-      "name": "Elgaill Hill IV",
+      "name": "Colina de Elgale IV",
       "name_kr": "",
       "width": 7387,
       "height": 2500,
@@ -6303,7 +6303,7 @@
     },
     {
       "map_id": 321,
-      "name": "Elgaill Hill V",
+      "name": "Colina de Elgale V",
       "name_kr": "",
       "width": 3200,
       "height": 1800,
@@ -6325,7 +6325,7 @@
     },
     {
       "map_id": 322,
-      "name": "Elgaill Hill V",
+      "name": "Colina de Elgale V",
       "name_kr": "",
       "width": 3000,
       "height": 2200,
@@ -6347,7 +6347,7 @@
     },
     {
       "map_id": 323,
-      "name": "Paviola Circus",
+      "name": "Circo Paviola",
       "name_kr": "",
       "width": 4242,
       "height": 1830,
@@ -6633,7 +6633,7 @@
     },
     {
       "map_id": 336,
-      "name": "Contaminated Forest I",
+      "name": "Floresta Contaminada I",
       "name_kr": "오염된숲1",
       "width": 1300,
       "height": 1500,
@@ -6655,7 +6655,7 @@
     },
     {
       "map_id": 337,
-      "name": "Contaminated Forest II",
+      "name": "Floresta Contaminada II",
       "name_kr": "오염된숲2",
       "width": 2500,
       "height": 1600,
@@ -6677,7 +6677,7 @@
     },
     {
       "map_id": 338,
-      "name": "Contaminated Forest III",
+      "name": "Floresta Contaminada III",
       "name_kr": "오염된숲3",
       "width": 3000,
       "height": 2000,
@@ -8283,7 +8283,7 @@
     },
     {
       "map_id": 890,
-      "name": "[Mining Site]",
+      "name": "[Mina]",
       "name_kr": "",
       "width": 1930,
       "height": 928,

@@ -1,6 +1,6 @@
 {
   "map_id": 302,
-  "name": "Campo de Treinamento II",
+  "name": "Campo de Treinamento",
   "name_en": "Training Field",
   "width": 3800,
   "height": 975,
@@ -8318,7 +8318,7 @@
       "quest_cond": 0,
       "flag": 1,
       "is_mission_map": false,
-      "target_name": "Casa de Mooke (Campo de Treinamento)"
+      "target_name": "Casa de Mooke"
     },
     {
       "x": 3617,

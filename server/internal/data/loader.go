@@ -154,11 +154,12 @@ type QuestDef struct {
 }
 
 type QuestObjective struct {
-	Type          string `json:"type"`
-	NpcID         int    `json:"npc_id"`
-	MobID         int    `json:"mob_id"`
-	ItemID        int    `json:"item_id"`
-	RequiredCount int    `json:"required_count"`
+	Type           string `json:"type"`
+	NpcID          int    `json:"npc_id"`
+	MobID          int    `json:"mob_id"`
+	ItemID         int    `json:"item_id"`
+	TargetNamePTBR string `json:"target_name_ptbr,omitempty"`
+	RequiredCount  int    `json:"required_count"`
 }
 
 type QuestRewards struct {
