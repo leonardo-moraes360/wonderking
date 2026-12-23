@@ -1,7 +1,7 @@
 [gd_scene load_steps=21 format=3]
 
 [ext_resource type="Script" path="res://scripts/ui/login_screen.gd" id="1_script"]
-[ext_resource type="Texture2D" path="res://assets/ui/login/kit/login_bg_clean_1024x768.png" id="2_bg"]
+[ext_resource type="PackedScene" path="res://scenes/ui/LobbySkyBackdrop.tscn" id="2_bg"]
 [ext_resource type="Texture2D" path="res://assets/ui/login/kit/login_logo_wk.png" id="3_logo"]
 [ext_resource type="Texture2D" path="res://assets/ui/login/kit/login_panel_frame.png" id="4_panel"]
 [ext_resource type="Texture2D" path="res://assets/ui/login/kit/login_label_pill.png" id="5_label_pill"]
@@ -35,17 +35,8 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_script")
 
-[node name="Background" type="TextureRect" parent="."]
-texture_filter = 2
+[node name="Background" parent="." instance=ExtResource("2_bg")]
 layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-texture = ExtResource("2_bg")
-expand_mode = 1
-stretch_mode = 5
 
 [node name="Logo" type="Sprite2D" parent="."]
 unique_name_in_owner = true
@@ -467,7 +458,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-color = Color(0.02, 0.02, 0.04, 0.58)
+color = Color(0, 0, 0, 0)
 
 [node name="ModalCenter" type="CenterContainer" parent="ModalOverlay"]
 layout_mode = 1

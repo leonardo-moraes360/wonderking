@@ -1,7 +1,7 @@
 [gd_scene load_steps=12 format=3]
 
 [ext_resource type="Script" path="res://scripts/ui/channel_select_screen.gd" id="1_script"]
-[ext_resource type="Texture2D" path="res://assets/ui/login/kit/login_bg_clean_1024x768.png" id="2_bg"]
+[ext_resource type="PackedScene" path="res://scenes/ui/LobbySkyBackdrop.tscn" id="2_bg"]
 [ext_resource type="Texture2D" path="res://assets/ui/login/kit/login_logo_wk.png" id="3_logo"]
 [ext_resource type="Texture2D" path="res://assets/ui/channel/kit/channel_panel_frame.png" id="4_panel"]
 [ext_resource type="Texture2D" path="res://assets/ui/channel/kit/channel_header_pill.png" id="5_header_pill"]
@@ -26,17 +26,8 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_script")
 
-[node name="Background" type="TextureRect" parent="."]
-texture_filter = 2
+[node name="Background" parent="." instance=ExtResource("2_bg")]
 layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-texture = ExtResource("2_bg")
-expand_mode = 1
-stretch_mode = 5
 
 [node name="Logo" type="Sprite2D" parent="."]
 unique_name_in_owner = true
@@ -169,11 +160,11 @@ stretch_mode = 0
 unique_name_in_owner = true
 texture_filter = 2
 layout_mode = 0
-offset_left = 69.0
+offset_left = 113.0
 offset_top = 12.0
-offset_right = 148.0
+offset_right = 192.0
 offset_bottom = 56.0
-tooltip_text = "Voltar ao login (Esc)"
+tooltip_text = "Sair e voltar ao login (Esc)"
 focus_mode = 0
 mouse_default_cursor_shape = 2
 texture_normal = ExtResource("7_yel_normal")
@@ -194,41 +185,7 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 theme_type_variation = &"LoginYellowBtnLabel"
-text = "Voltar"
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="RefreshButton" type="TextureButton" parent="ButtonDock"]
-unique_name_in_owner = true
-texture_filter = 2
-layout_mode = 0
-offset_left = 157.0
-offset_top = 12.0
-offset_right = 236.0
-offset_bottom = 56.0
-tooltip_text = "Atualizar lista de canais (F5)"
-focus_mode = 0
-mouse_default_cursor_shape = 2
-texture_normal = ExtResource("7_yel_normal")
-texture_pressed = ExtResource("9_yel_pressed")
-texture_hover = ExtResource("8_yel_hover")
-texture_disabled = ExtResource("9_yel_pressed")
-ignore_texture_size = true
-stretch_mode = 0
-
-[node name="Label" type="Label" parent="ButtonDock/RefreshButton"]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_top = -1.0
-offset_bottom = -1.0
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 2
-theme_type_variation = &"LoginYellowBtnLabel"
-theme_override_font_sizes/font_size = 11
-text = "Atualizar"
+text = "Sair"
 horizontal_alignment = 1
 vertical_alignment = 1
 
@@ -236,9 +193,9 @@ vertical_alignment = 1
 unique_name_in_owner = true
 texture_filter = 2
 layout_mode = 0
-offset_left = 245.0
+offset_left = 201.0
 offset_top = 12.0
-offset_right = 324.0
+offset_right = 280.0
 offset_bottom = 56.0
 tooltip_text = "Entrar no canal selecionado (Enter)"
 focus_mode = 0

@@ -51,6 +51,8 @@ const TYPE_COLORS := {
 @onready var tab_job1_lbl: Label = %TabJob1Label
 @onready var tab_job2_btn: TextureButton = %TabJob2Button
 @onready var tab_job2_lbl: Label = %TabJob2Label
+@onready var tab_job3_btn: TextureButton = %TabJob3Button
+@onready var tab_job3_lbl: Label = %TabJob3Label
 @onready var class_summary_label: Label = %ClassSummaryLabel
 @onready var skill_grid: GridContainer = %SkillGrid
 @onready var tooltip_panel: Control = %SkillTooltipPanel
@@ -71,6 +73,8 @@ var _icon_cache: Dictionary = {}    # path -> Texture2D
 var _qs_btn_normal_style: StyleBoxFlat = null
 var _qs_btn_active_style: StyleBoxFlat = null
 var _qs_btn_hover_style: StyleBoxFlat = null
+var _tree_canvas: Control = null
+var _tree_edges: Array[Dictionary] = [] # [{from: Vector2, to: Vector2, unlocked: bool}]
 
 
 func _ready() -> void:
@@ -80,11 +84,14 @@ func _ready() -> void:
 
 	_init_styles()
 	_ensure_catalog_loaded()
+	_mount_parchment_tree_canvas()
 
 	close_button.pressed.connect(close_window)
 	tab_basic_btn.pressed.connect(func() -> void: _select_tab(0))
 	tab_job1_btn.pressed.connect(func() -> void: _select_tab(1))
 	tab_job2_btn.pressed.connect(func() -> void: _select_tab(2))
+	if tab_job3_btn != null:
+		tab_job3_btn.pressed.connect(func() -> void: _select_tab(3))
 	header_drag_bar.gui_input.connect(_on_header_gui_input)
 
 	var gs := _get_game_state()
@@ -352,16 +359,74 @@ func _load_icon_tex(icon_path: String) -> Texture2D:
 	return null
 
 
+func _mount_parchment_tree_canvas() -> void:
+	var scroll := get_node_or_null("SkillScroll") as ScrollContainer
+	if scroll == null:
+		return
+	if skill_grid != null:
+		skill_grid.visible = false
+	_tree_canvas = Control.new()
+	_tree_canvas.name = "SkillTreeCanvas"
+	_tree_canvas.custom_minimum_size = Vector2(436, 460)
+	_tree_canvas.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_tree_canvas.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_tree_canvas.draw.connect(_on_tree_canvas_draw)
+	scroll.add_child(_tree_canvas)
+
+
+func _on_tree_canvas_draw() -> void:
+	if _tree_canvas == null:
+		return
+	var sz := _tree_canvas.size
+	# Fundo estilo pergaminho clássico (paridade frame_824922)
+	var bg_rect := Rect2(Vector2.ZERO, sz)
+	_tree_canvas.draw_rect(bg_rect, Color(0.69, 0.48, 0.22, 1.0), true)
+	# Textura sutil de pergaminho (faixas orgânicas quentes + borda marrom escura)
+	for i in range(0, int(sz.y), 14):
+		var tint := Color(0.76, 0.56, 0.28, 0.22) if ((i / 14) % 2 == 0) else Color(0.56, 0.36, 0.14, 0.16)
+		_tree_canvas.draw_rect(Rect2(4.0, float(i), sz.x - 8.0, 10.0), tint, true)
+	_tree_canvas.draw_rect(Rect2(1.0, 1.0, sz.x - 2.0, sz.y - 2.0), Color(0.28, 0.14, 0.04, 1.0), false, 3.0)
+
+	# Setas brancas direcionais de pré-requisito conectando pai -> filho (frame_824922)
+	for edge in _tree_edges:
+		var p_from: Vector2 = edge["from"]
+		var p_to: Vector2 = edge["to"]
+		var unlocked: bool = bool(edge.get("unlocked", false))
+		var line_col := Color(1.0, 0.98, 0.90, 0.98) if unlocked else Color(0.95, 0.92, 0.86, 0.85)
+		var out_col := Color(0.22, 0.12, 0.04, 0.92)
+		var pts := PackedVector2Array()
+		if absf(p_from.x - p_to.x) < 4.0:
+			pts = PackedVector2Array([p_from, p_to])
+		else:
+			var mid_y := p_from.y + 18.0
+			if p_to.y <= p_from.y + 24.0:
+				mid_y = p_from.y
+			pts = PackedVector2Array([p_from, Vector2(p_from.x, mid_y), Vector2(p_to.x, mid_y), p_to])
+		_tree_canvas.draw_polyline(pts, out_col, 7.0, true)
+		_tree_canvas.draw_polyline(pts, line_col, 3.6, true)
+
+		# Ponta da seta apontando para o ícone filho
+		var tip := p_to
+		var tri_out := PackedVector2Array([tip + Vector2(0, 3), tip + Vector2(-8, -9), tip + Vector2(8, -9)])
+		var tri_in := PackedVector2Array([tip, tip + Vector2(-5.5, -7.5), tip + Vector2(5.5, -7.5)])
+		_tree_canvas.draw_colored_polygon(tri_out, out_col)
+		_tree_canvas.draw_colored_polygon(tri_in, line_col)
+
+
 func _update_tab_visuals(class_name_ptbr: String) -> void:
 	tab_basic_lbl.text = "Básico"
 	tab_job1_lbl.text = class_name_ptbr
 	tab_job2_lbl.text = "2ª Classe"
+	if tab_job3_lbl != null:
+		tab_job3_lbl.text = "3ª Classe"
 
 	var tabs := [
 		[0, tab_basic_btn, tab_basic_lbl],
 		[1, tab_job1_btn, tab_job1_lbl],
 		[2, tab_job2_btn, tab_job2_lbl],
 	]
+	if tab_job3_btn != null and tab_job3_lbl != null:
+		tabs.append([3, tab_job3_btn, tab_job3_lbl])
 	for item in tabs:
 		var tier: int = item[0]
 		var btn: TextureButton = item[1]
@@ -391,7 +456,7 @@ func refresh() -> void:
 	sp_value_label.text = str(sp)
 	_update_tab_visuals(class_name_ptbr)
 
-	# Coleta skills da aba ativa filtradas pela classe do personagem (anti-P2W: nunca Job4).
+	# Coleta skills da aba ativa filtradas pela classe do personagem (anti-P2W: estritamente ZERO 4ª Classe)
 	var cat := _get_catalog()
 	var list: Array[Dictionary] = []
 	for sid_var in cat:
@@ -399,6 +464,8 @@ func refresh() -> void:
 		if not (sk is Dictionary):
 			continue
 		var sk_tier := int(sk.get("job_tier", 1))
+		if sk_tier >= 4:
+			continue
 		var sk_cid := int(sk.get("class_id", 0))
 		if sk_tier != _active_tier:
 			continue
@@ -426,23 +493,168 @@ func refresh() -> void:
 		if _get_effective_level(sk) > 0:
 			learned_count += 1
 
-	var tab_hint := "Ativas/Buffs: clique em A/S/D/F ou clique direito"
+	var tab_hint := "Clique no ícone para evoluir (+1) · Arraste ou clique direito p/ atalho"
 	if _active_tier == 2:
-		tab_hint = "Prévia Clássica 2ª Classe (desbloqueio no Nv.30)"
+		tab_hint = "Árvore 2ª Classe (desbloqueio no Nv.30)"
+	elif _active_tier == 3:
+		tab_hint = "Árvore 3ª Classe (desbloqueio no Nv.60 · Clássico)"
 	class_summary_label.text = "%s Nv.%d · %d/%d aprendidas · %s" % [
 		class_name_ptbr, lv, learned_count, list.size(), tab_hint
 	]
 
-	for child in skill_grid.get_children():
+	if _tree_canvas == null:
+		return
+	for child in _tree_canvas.get_children():
 		child.queue_free()
+	_tree_edges.clear()
 
+	# Posiciona cada nó da árvore em grade de 4 colunas × N linhas (frame_824922)
+	var node_centers: Dictionary = {} # skill_id -> Vector2
+	var max_row := 0
+	var used_cells: Dictionary = {}
+	for idx in range(list.size()):
+		var sk := list[idx]
+		var col := int(sk.get("tree_col", idx % 4))
+		var row := int(sk.get("tree_row", idx / 4))
+		# Normaliza para caber limpo em 4 colunas (0..3) sem sobrepor nós
+		col = clampi(col, 0, 3)
+		while used_cells.has("%d:%d" % [col, row]):
+			col = (col + 1) % 4
+			if col == 0:
+				row += 1
+		used_cells["%d:%d" % [col, row]] = true
+		max_row = maxi(max_row, row)
+		var cx := 64.0 + float(col) * 102.0
+		var cy := 44.0 + float(row) * 92.0
+		var sid := int(sk.get("skill_id", 0))
+		node_centers[sid] = Vector2(cx, cy)
+		var node_ctrl := _build_tree_skill_node(sk, Vector2(cx, cy))
+		_tree_canvas.add_child(node_ctrl)
+
+	# Conecta setas direcionais pai -> filho com base em prereq_skill_id
 	for sk in list:
-		skill_grid.add_child(_build_skill_card(sk))
+		var sid := int(sk.get("skill_id", 0))
+		var pid := int(sk.get("prereq_skill_id", 0))
+		if pid > 0 and node_centers.has(pid) and node_centers.has(sid):
+			var p_pos: Vector2 = node_centers[pid]
+			var c_pos: Vector2 = node_centers[sid]
+			var unlocked := _get_learned_level(pid) >= int(sk.get("prereq_skill_level", 1))
+			_tree_edges.append({
+				"from": p_pos + Vector2(0.0, 34.0),
+				"to": c_pos + Vector2(0.0, -30.0),
+				"unlocked": unlocked,
+			})
+
+	var canvas_h := maxf(392.0, float(max_row + 1) * 92.0 + 48.0)
+	_tree_canvas.custom_minimum_size = Vector2(436.0, canvas_h)
+	_tree_canvas.queue_redraw()
 
 	if _hovered_skill_id > 0 and tooltip_panel.visible:
 		var hsk := get_skill_def(_hovered_skill_id)
 		if not hsk.is_empty():
 			_populate_tooltip(hsk)
+
+
+func _build_tree_skill_node(sk: Dictionary, center_pos: Vector2) -> Control:
+	var sid := int(sk.get("skill_id", 0))
+	var sk_type := str(sk.get("type", "active"))
+	var max_lv := maxi(1, int(sk.get("max_level", 1)))
+	var learned_lv := _get_learned_level(sid)
+	var eff_lv := _get_effective_level(sk)
+	var alloc_info := _can_allocate(sk)
+	var can_alloc := bool(alloc_info["ok"])
+	var can_bind := (sk_type != "passive") and (eff_lv > 0)
+
+	var node := _SkillCardControl.new()
+	node.skill_def = sk
+	node.can_drag_skill = can_bind
+	node.icon_texture = _load_icon_tex(str(sk.get("icon_path", "")))
+	node.custom_minimum_size = Vector2(56, 68)
+	node.size = Vector2(56, 68)
+	node.position = center_pos - Vector2(28.0, 28.0)
+	node.mouse_filter = Control.MOUSE_FILTER_STOP
+	node.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+
+	# Moldura quadrada escura (dourada se aprendida ou alocável)
+	var frame := Panel.new()
+	frame.position = Vector2(4, 0)
+	frame.size = Vector2(48, 48)
+	frame.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var fsb := StyleBoxFlat.new()
+	fsb.bg_color = Color(0.14, 0.15, 0.18, 0.98)
+	fsb.border_color = Color(1.0, 0.80, 0.24, 1.0) if eff_lv > 0 else (Color(0.86, 0.92, 0.98, 0.95) if can_alloc else Color(0.28, 0.28, 0.32, 0.95))
+	fsb.set_border_width_all(2)
+	fsb.set_corner_radius_all(4)
+	frame.add_theme_stylebox_override("panel", fsb)
+	node.add_child(frame)
+
+	var icon_rect := TextureRect.new()
+	icon_rect.texture = node.icon_texture
+	icon_rect.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	icon_rect.position = Vector2(10, 6)
+	icon_rect.size = Vector2(36, 36)
+	icon_rect.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	icon_rect.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	icon_rect.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	if eff_lv == 0:
+		icon_rect.modulate = Color(0.50, 0.50, 0.54, 0.92) if not can_alloc else Color(0.82, 0.82, 0.86, 0.98)
+	node.add_child(icon_rect)
+
+	# Badge [P] no canto inferior direito do ícone para habilidades passivas (frame_824922)
+	if sk_type == "passive":
+		var p_lbl := Label.new()
+		p_lbl.text = "P"
+		p_lbl.position = Vector2(34, 30)
+		p_lbl.size = Vector2(16, 16)
+		p_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		p_lbl.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+		p_lbl.add_theme_font_override("font", FONT_UI_DISPLAY)
+		p_lbl.add_theme_font_size_override("font_size", 11)
+		p_lbl.add_theme_color_override("font_color", Color(1.0, 1.0, 1.0, 1.0))
+		p_lbl.add_theme_color_override("font_outline_color", Color(0.04, 0.04, 0.06, 1.0))
+		p_lbl.add_theme_constant_override("outline_size", 3)
+		p_lbl.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		node.add_child(p_lbl)
+
+	# Contador cur/max diretamente abaixo do ícone quadrado (3/15, 0/15, 0/10)
+	# Paridade 2010 (frame_2640750): destaque AMARELO brilhante com texto escuro quando SP > 0, pré-requisitos ok e nível < máx!
+	var cnt_bg := PanelContainer.new()
+	cnt_bg.position = Vector2(4, 49)
+	cnt_bg.size = Vector2(48, 17)
+	cnt_bg.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var csb := StyleBoxFlat.new()
+	var highlight_alloc := can_alloc and learned_lv < max_lv
+	csb.bg_color = Color(1.0, 0.86, 0.14, 1.0) if highlight_alloc else Color(0.18, 0.20, 0.24, 0.96)
+	csb.border_color = Color(0.24, 0.16, 0.02, 1.0) if highlight_alloc else Color(0.06, 0.06, 0.08, 1.0)
+	csb.set_border_width_all(1)
+	csb.set_corner_radius_all(3)
+	cnt_bg.add_theme_stylebox_override("panel", csb)
+	node.add_child(cnt_bg)
+
+	var cnt_lbl := Label.new()
+	cnt_lbl.text = "%d/%d" % [learned_lv, max_lv]
+	cnt_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	cnt_lbl.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	cnt_lbl.add_theme_font_override("font", FONT_UI_BOLD)
+	cnt_lbl.add_theme_font_size_override("font_size", 10)
+	var cnt_text_col := Color(0.08, 0.08, 0.10, 1.0) if highlight_alloc else (Color(1.0, 0.92, 0.44, 1.0) if learned_lv > 0 else Color(0.88, 0.90, 0.94, 0.95))
+	cnt_lbl.add_theme_color_override("font_color", cnt_text_col)
+	cnt_lbl.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	cnt_bg.add_child(cnt_lbl)
+
+	node.mouse_entered.connect(func() -> void: _show_tooltip(sk))
+	node.mouse_exited.connect(func() -> void: _hide_tooltip_for(sid))
+	node.gui_input.connect(func(ev: InputEvent) -> void:
+		if ev is InputEventMouseButton and ev.pressed:
+			var mb := ev as InputEventMouseButton
+			if mb.button_index == MOUSE_BUTTON_LEFT and can_alloc:
+				_on_alloc_pressed(sid)
+				node.accept_event()
+			elif mb.button_index == MOUSE_BUTTON_RIGHT and can_bind:
+				_assign_skill_next_quickslot(sk)
+				node.accept_event()
+	)
+	return node
 
 
 func _build_skill_card(sk: Dictionary) -> Control:

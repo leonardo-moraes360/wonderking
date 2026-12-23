@@ -23,8 +23,15 @@ const PROP_SIGN_DOWN_ALT := preload("res://assets/maps/elgaill/prop_sign_down_al
 const PROP_TRAINING_TENT := preload("res://assets/maps/elgaill/prop_training_tent.png")
 const PROP_TRAINING_BANNER := preload("res://assets/maps/elgaill/prop_training_banner.png")
 const FONT_REWARD_EXP: Font = preload("res://assets/fonts/bitmap/font_reward_exp.fnt")
+const FONT_DMG_ENEMY: Font = preload("res://assets/fonts/bitmap/font_dmg_enemy.fnt")
 const FONT_DMG_NORMAL: Font = preload("res://assets/fonts/bitmap/font_dmg_normal.fnt")
 const FONT_DMG_CRIT: Font = preload("res://assets/fonts/bitmap/font_dmg_crit.fnt")
+const FONT_UI_DISPLAY: Font = preload("res://assets/fonts/ui/NotoSansDisplay-Bold.ttf")
+const TEX_KEYCAP_LEFT: Texture2D = preload("res://assets/ui/tutorial/keycap_left.png")
+const TEX_KEYCAP_RIGHT: Texture2D = preload("res://assets/ui/tutorial/keycap_right.png")
+const TEX_ARROW_GO: Texture2D = preload("res://assets/ui/tutorial/arrow_go_right.png")
+const TEX_SPARKLE_GOLD: Texture2D = preload("res://assets/ui/tutorial/vfx_star_gold.png")
+const TEX_SPARKLE_CYAN: Texture2D = preload("res://assets/ui/tutorial/vfx_star_cyan.png")
 
 @onready var parallax_far: ParallaxLayer = %ParallaxFar
 @onready var parallax_mid: ParallaxLayer = %ParallaxMid
@@ -53,20 +60,133 @@ var _sent_tutorial_steps: Dictionary = {}
 var _current_map_data: Dictionary = {}
 var _minimap_accum: float = 0.0
 var _damage_cascade_by_mob: Dictionary = {} # oid -> {count: int, last_msec: int}
+var _tut_key_left: Sprite2D = null
+var _tut_key_right: Sprite2D = null
+var _tut_go_arrow: Sprite2D = null
+var _tut_go_base_pos: Vector2 = Vector2(820.0, 562.0)
+var _local_skill_cd_until_msec: Dictionary = {} # skill_id -> msec
+var _targeted_mob_oid: int = 0
 
 
 func _ready() -> void:
-	AudioManager.play_bgm("elgaill")
+	_play_map_bgm(GameState.current_map_id)
 	_connect_network_signals()
-	if hud != null and hud.has_signal("quickslot_triggered"):
-		hud.quickslot_triggered.connect(_on_hud_quickslot_triggered)
+	if hud != null:
+		if hud.has_signal("quickslot_triggered"):
+			hud.quickslot_triggered.connect(_on_hud_quickslot_triggered)
+		if hud.has_signal("world_vfx_requested"):
+			hud.world_vfx_requested.connect(_on_hud_world_vfx_requested)
 	build_map(GameState.current_map_id)
+
+
+func _play_map_bgm(map_id: int, is_mission_map: bool = false) -> void:
+	if AudioManager == null:
+		return
+	if AudioManager.has_method("play_bgm_for_map"):
+		AudioManager.play_bgm_for_map(map_id, AudioManager.MAP_BGM_FADE_IN, AudioManager.MAP_BGM_FADE_OUT, is_mission_map)
+	else:
+		if is_mission_map:
+			AudioManager.play_bgm("mission_map")
+			return
+		match map_id:
+			303:
+				AudioManager.play_bgm("elgaill_town")
+			890:
+				AudioManager.play_bgm("mining_site")
+			_:
+				AudioManager.play_bgm("elgaill")
+
+
+func _canonical_map_name_ptbr(map_id: int, fallback: String = "") -> String:
+	if map_id in [10, 11, 16, 17, 27, 41, 45, 46, 47, 141, 148, 149, 180, 181, 182, 183]:
+		return "[Mapa de Missão]"
+	match map_id:
+		300:
+			return "Tutorial"
+		301:
+			return "Casa de Mooke"
+		302:
+			return "Campo de Treinamento"
+		303:
+			return "Vila de Elgale"
+		304:
+			return "Arredores de Elgale I"
+		305:
+			return "Arredores de Elgale II"
+		306:
+			return "Arredores de Elgale III"
+		307:
+			return "Fazenda I"
+		308:
+			return "Fazenda II"
+		309:
+			return "Floresta dos Espíritos"
+		310:
+			return "Fazenda II"
+		311:
+			return "Entrada da Floresta dos Espíritos"
+		312:
+			return "Floresta dos Espíritos I"
+		313:
+			return "Floresta dos Espíritos II"
+		314:
+			return "Floresta dos Espíritos III"
+		315:
+			return "Floresta dos Espíritos IV"
+		316:
+			return "Ponte Dioraf"
+		317:
+			return "Colina de Elgale I"
+		318:
+			return "Colina de Elgale II"
+		319:
+			return "Colina de Elgale III"
+		320:
+			return "Colina de Elgale IV"
+		321, 322:
+			return "Colina de Elgale V"
+		323:
+			return "Circo Paviola"
+		336:
+			return "Floresta Contaminada I"
+		337:
+			return "Floresta Contaminada II"
+		338:
+			return "Floresta Contaminada III"
+		890:
+			return "[Mina]"
+	var md := GameState.load_map_data(map_id)
+	if bool(md.get("is_mission_map", false)):
+		return "[Mapa de Missão]"
+	var ptbr := str(md.get("name_ptbr", "")).strip_edges()
+	if not ptbr.is_empty():
+		return ptbr
+	if not fallback.strip_edges().is_empty():
+		return fallback.strip_edges()
+	return "Mapa %d" % map_id
+
+
+func _set_targeted_mob(oid: int) -> void:
+	if _targeted_mob_oid == oid:
+		return
+	if _targeted_mob_oid > 0 and _mob_nodes.has(_targeted_mob_oid) and is_instance_valid(_mob_nodes[_targeted_mob_oid]):
+		var prev_mob: Area2D = _mob_nodes[_targeted_mob_oid]
+		if prev_mob.has_method("set_targeted"):
+			prev_mob.set_targeted(false)
+	_targeted_mob_oid = oid
+	if _targeted_mob_oid > 0 and _mob_nodes.has(_targeted_mob_oid) and is_instance_valid(_mob_nodes[_targeted_mob_oid]):
+		var next_mob: Area2D = _mob_nodes[_targeted_mob_oid]
+		if next_mob.has_method("set_targeted"):
+			next_mob.set_targeted(true)
 
 
 func _exit_tree() -> void:
 	_disconnect_network_signals()
-	if hud != null and hud.has_signal("quickslot_triggered") and hud.quickslot_triggered.is_connected(_on_hud_quickslot_triggered):
-		hud.quickslot_triggered.disconnect(_on_hud_quickslot_triggered)
+	if hud != null:
+		if hud.has_signal("quickslot_triggered") and hud.quickslot_triggered.is_connected(_on_hud_quickslot_triggered):
+			hud.quickslot_triggered.disconnect(_on_hud_quickslot_triggered)
+		if hud.has_signal("world_vfx_requested") and hud.world_vfx_requested.is_connected(_on_hud_world_vfx_requested):
+			hud.world_vfx_requested.disconnect(_on_hud_world_vfx_requested)
 
 
 func _connect_network_signals() -> void:
@@ -91,6 +211,7 @@ func _connect_network_signals() -> void:
 	NetworkClient.drop_pickup.connect(_on_drop_pickup)
 	NetworkClient.drop_disappear.connect(_on_drop_disappear)
 	NetworkClient.player_exp.connect(_on_player_exp)
+	NetworkClient.quest_state.connect(_on_quest_state_vfx)
 	NetworkClient.npc_dialog.connect(_on_npc_dialog_received)
 	NetworkClient.disconnected.connect(_on_disconnected)
 
@@ -138,6 +259,8 @@ func _disconnect_network_signals() -> void:
 		NetworkClient.drop_disappear.disconnect(_on_drop_disappear)
 	if NetworkClient.player_exp.is_connected(_on_player_exp):
 		NetworkClient.player_exp.disconnect(_on_player_exp)
+	if NetworkClient.quest_state.is_connected(_on_quest_state_vfx):
+		NetworkClient.quest_state.disconnect(_on_quest_state_vfx)
 	if NetworkClient.npc_dialog.is_connected(_on_npc_dialog_received):
 		NetworkClient.npc_dialog.disconnect(_on_npc_dialog_received)
 	if NetworkClient.disconnected.is_connected(_on_disconnected):
@@ -185,12 +308,17 @@ func build_map(map_id: int) -> void:
 	_map_change_pending = false
 	_damage_cascade_by_mob.clear()
 	_minimap_accum = 0.0
+	_tut_key_left = null
+	_tut_key_right = null
+	_tut_go_arrow = null
+	_targeted_mob_oid = 0
 
 	var map_data := GameState.load_map_data(map_id)
 	if map_data.is_empty():
 		push_error("TutorialWorld: falha ao carregar dados do mapa %d" % map_id)
 		return
 	_current_map_data = map_data
+	_play_map_bgm(map_id, bool(map_data.get("is_mission_map", false)))
 
 	_map_width = float(map_data.get("width", 2468))
 	_map_height = float(map_data.get("height", 825))
@@ -210,8 +338,11 @@ func build_map(map_id: int) -> void:
 	if hud != null:
 		if hud.has_method("clear_target_mob"):
 			hud.clear_target_mob()
+		var canonical_title := _canonical_map_name_ptbr(map_id, GameState.current_map_name)
 		if hud.has_method("setup_minimap"):
-			hud.setup_minimap(map_id, GameState.current_map_name, GameState.selected_channel_label, map_data)
+			hud.setup_minimap(map_id, canonical_title, GameState.selected_channel_label, map_data)
+		if hud.has_method("show_map_entry_title"):
+			hud.show_map_entry_title(canonical_title)
 		_push_minimap_markers()
 
 
@@ -501,6 +632,34 @@ func _build_landmark_props(map_id: int) -> void:
 		sign_sp.texture = PROP_SIGN_DOWN_ALT
 		sign_sp.position = Vector2(2140.0, 388.0)
 		map_props_root.add_child(sign_sp)
+
+		# Seta pulsante "Ir ->" na subida direita do Mapa 300 (paridade frame_216791)
+		_tut_go_arrow = Sprite2D.new()
+		_tut_go_arrow.name = "TutorialGoArrow"
+		_tut_go_arrow.texture = TEX_ARROW_GO
+		_tut_go_arrow.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+		_tut_go_base_pos = Vector2(818.0, 562.0)
+		_tut_go_arrow.position = _tut_go_base_pos
+		_tut_go_arrow.scale = Vector2(0.62, 0.62)
+		_tut_go_arrow.z_index = 14
+		map_props_root.add_child(_tut_go_arrow)
+
+		# Teclas 3D [<-] e [->] flanqueando o jogador no spawn do Mapa 300 (frame_216791)
+		_tut_key_left = Sprite2D.new()
+		_tut_key_left.name = "TutorialKeyLeft"
+		_tut_key_left.texture = TEX_KEYCAP_LEFT
+		_tut_key_left.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+		_tut_key_left.scale = Vector2(0.46, 0.46)
+		_tut_key_left.z_index = 16
+		map_props_root.add_child(_tut_key_left)
+
+		_tut_key_right = Sprite2D.new()
+		_tut_key_right.name = "TutorialKeyRight"
+		_tut_key_right.texture = TEX_KEYCAP_RIGHT
+		_tut_key_right.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+		_tut_key_right.scale = Vector2(0.46, 0.46)
+		_tut_key_right.z_index = 16
+		map_props_root.add_child(_tut_key_right)
 	elif map_id == 301:
 		# Bandeira do campo de treinamento próxima ao Mooke
 		var banner := Sprite2D.new()
@@ -575,6 +734,7 @@ func _build_portals(map_data: Dictionary) -> void:
 		var short_target := raw_target.split(" (")[0].strip_edges()
 		if short_target.is_empty():
 			short_target = raw_target
+		short_target = _canonical_map_name_ptbr(end_id, short_target)
 
 		var area := Area2D.new()
 		area.position = Vector2(px + pw * 0.5, py + ph * 0.5)
@@ -657,18 +817,40 @@ func _build_portals(map_data: Dictionary) -> void:
 		sparkles.color_ramp = grad
 		area.add_child(sparkles)
 
-		# 7. Prompt flutuante limpo acima do portal (sem sobrepor os mastros)
-		var prompt_base_y := -ph * 0.5 - 32.0
+		# 7. Placa clássica de destino dentro do arco do portal (paridade 2010: frame_1231995 / frame_1984131)
+		var plaque_base_y := -26.0
+		var plaque := PanelContainer.new()
+		plaque.name = "PortalDestinationPlaque"
+		plaque.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		var psb := StyleBoxFlat.new()
+		psb.bg_color = Color(0.10, 0.13, 0.34, 0.90)
+		psb.border_color = Color(0.95, 0.96, 1.0, 0.96)
+		psb.set_border_width_all(2)
+		psb.set_corner_radius_all(8)
+		psb.content_margin_left = 10.0
+		psb.content_margin_right = 10.0
+		psb.content_margin_top = 3.0
+		psb.content_margin_bottom = 3.0
+		psb.shadow_color = Color(0.0, 0.0, 0.0, 0.55)
+		psb.shadow_size = 3
+		plaque.add_theme_stylebox_override("panel", psb)
+		var est_w := clampf(float(short_target.length()) * 7.2 + 24.0, 74.0, 196.0)
+		plaque.position = Vector2(-est_w * 0.5, plaque_base_y)
+		plaque.custom_minimum_size = Vector2(est_w, 24.0)
+		plaque.z_index = 14
+
 		var prompt := Label.new()
-		prompt.text = "[↑] %s" % short_target
-		prompt.position = Vector2(-110.0, prompt_base_y)
-		prompt.size = Vector2(220.0, 24.0)
+		prompt.text = short_target
 		prompt.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		prompt.add_theme_font_size_override("font_size", 12)
-		prompt.add_theme_color_override("font_color", Color(0.78, 0.96, 1.0))
-		prompt.add_theme_color_override("font_outline_color", Color(0.04, 0.12, 0.22, 0.95))
-		prompt.add_theme_constant_override("outline_size", 4)
-		area.add_child(prompt)
+		prompt.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+		prompt.add_theme_font_override("font", FONT_UI_DISPLAY)
+		prompt.add_theme_font_size_override("font_size", 11)
+		prompt.add_theme_color_override("font_color", Color(1.0, 1.0, 1.0, 1.0))
+		prompt.add_theme_color_override("font_outline_color", Color(0.04, 0.06, 0.18, 0.95))
+		prompt.add_theme_constant_override("outline_size", 2)
+		prompt.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		plaque.add_child(prompt)
+		area.add_child(plaque)
 
 		_portal_fx_entries.append({
 			"end_id": end_id,
@@ -678,8 +860,10 @@ func _build_portals(map_data: Dictionary) -> void:
 			"arcane_ring": arcane_ring,
 			"vortex": vortex,
 			"core_glow": core_glow,
+			"plaque": plaque,
+			"plaque_style": psb,
 			"prompt": prompt,
-			"prompt_base_y": prompt_base_y,
+			"prompt_base_y": plaque_base_y,
 		})
 
 		var rect_shape := RectangleShape2D.new()
@@ -921,6 +1105,7 @@ func _on_mob_clicked(oid: int, mob_pos: Vector2) -> void:
 		return
 	if hud != null and hud.has_method("is_chat_focused") and hud.is_chat_focused():
 		hud.unfocus_chat()
+	_set_targeted_mob(oid)
 	_player.trigger_attack(mob_pos.x, oid)
 
 
@@ -945,7 +1130,16 @@ func _on_hud_quickslot_triggered(slot_key: String) -> void:
 		return
 	if hud != null and hud.has_method("is_chat_focused") and hud.is_chat_focused():
 		hud.unfocus_chat()
-	match slot_key:
+	var k := slot_key.to_upper()
+	var binding: Dictionary = {}
+	if hud != null and hud.has_method("get_quickslot_binding"):
+		binding = hud.get_quickslot_binding(k)
+	else:
+		binding = GameState.get_quickslot(k)
+	if not binding.is_empty() and str(binding.get("kind", "")) == "skill":
+		_cast_quickslot_skill(k, binding)
+		return
+	match k:
 		"Z":
 			_player.trigger_attack()
 		"X":
@@ -959,14 +1153,14 @@ func _on_hud_quickslot_triggered(slot_key: String) -> void:
 		"R":
 			if _player.has_method("toggle_rest"):
 				_player.toggle_rest()
-		"A", "S", "D", "F":
-			_cast_quickslot_skill(slot_key)
+		_:
+			_cast_quickslot_skill(k, binding)
 
 
-func _cast_quickslot_skill(slot_key: String) -> void:
+func _cast_quickslot_skill(slot_key: String, preloaded_binding: Dictionary = {}) -> void:
 	if _player == null or not is_instance_valid(_player) or GameState.is_dead:
 		return
-	var binding: Dictionary = GameState.get_quickslot(slot_key)
+	var binding: Dictionary = preloaded_binding if not preloaded_binding.is_empty() else GameState.get_quickslot(slot_key)
 	if binding.is_empty() or str(binding.get("kind", "")) != "skill":
 		return
 	var sid := int(binding.get("id", 0))
@@ -976,11 +1170,16 @@ func _cast_quickslot_skill(slot_key: String) -> void:
 		if _player.has_method("toggle_rest"):
 			_player.toggle_rest()
 		return
+	var now_ms := Time.get_ticks_msec()
 	var rem_cd := GameState.get_skill_cooldown_remaining_ms(sid)
-	if rem_cd > 0:
+	var local_until := int(_local_skill_cd_until_msec.get(sid, 0))
+	if rem_cd > 0 or now_ms < local_until:
 		return
+	# Cadência canônica 2010: Energy Bolt (573) ~1000ms de intervalo entre conjurações
+	var min_interval_ms := 1000 if sid == 573 else 450
+	_local_skill_cd_until_msec[sid] = now_ms + min_interval_ms
 	var sk_lv := maxi(1, GameState.get_skill_level(sid))
-	var target_oid := _find_nearest_mob_in_front(320.0)
+	var target_oid := _find_nearest_mob_in_front(360.0)
 	if _player.has_method("cancel_rest"):
 		_player.cancel_rest()
 	if _player.has_method("play_skill_cast"):
@@ -1033,6 +1232,7 @@ func _on_player_action_triggered(action_name: String) -> void:
 func _process(delta: float) -> void:
 	_fx_elapsed += delta
 	_animate_portals(delta)
+	_animate_tutorial_world_prompts()
 
 	if _player == null:
 		return
@@ -1089,6 +1289,30 @@ func _push_minimap_markers() -> void:
 	hud.update_minimap(_player.global_position, npcs_arr, mobs_arr, portals_arr, remotes_arr)
 
 
+func _animate_tutorial_world_prompts() -> void:
+	if GameState.current_map_id != 300:
+		return
+	if _tut_go_arrow != null and is_instance_valid(_tut_go_arrow):
+		var show_go := not GameState.tutorial_completed and GameState.tutorial_step <= 3
+		_tut_go_arrow.visible = show_go
+		if show_go:
+			var pulse := 0.5 + 0.5 * sin(_fx_elapsed * 4.5)
+			_tut_go_arrow.position = _tut_go_base_pos + Vector2(pulse * 10.0, 0.0)
+			var sc := 0.60 + pulse * 0.06
+			_tut_go_arrow.scale = Vector2(sc, sc)
+	if _player != null and is_instance_valid(_player):
+		var show_lr := not GameState.tutorial_completed and GameState.tutorial_step <= 2 and _player.global_position.x < 420.0
+		var bob := sin(_fx_elapsed * 4.2) * 2.5
+		if _tut_key_left != null and is_instance_valid(_tut_key_left):
+			_tut_key_left.visible = show_lr
+			if show_lr:
+				_tut_key_left.global_position = _player.global_position + Vector2(-46.0, -18.0 + bob)
+		if _tut_key_right != null and is_instance_valid(_tut_key_right):
+			_tut_key_right.visible = show_lr
+			if show_lr:
+				_tut_key_right.global_position = _player.global_position + Vector2(46.0, -18.0 + bob)
+
+
 func _animate_portals(delta: float) -> void:
 	if _portal_fx_entries.is_empty():
 		return
@@ -1117,15 +1341,17 @@ func _animate_portals(delta: float) -> void:
 			glow.scale = Vector2(gl, gl * 1.15)
 			glow.modulate.a = 0.34 + pulse * 0.16
 
+		var plaque: Control = entry.get("plaque")
 		var prompt: Label = entry.get("prompt")
+		var is_active := int(entry.get("end_id", 0)) == _active_portal_target and _active_portal_target > 0
+		if plaque != null and is_instance_valid(plaque):
+			var base_y: float = float(entry.get("prompt_base_y", -26.0))
+			plaque.position.y = base_y + bob * 0.45
+			var psb_v: Variant = entry.get("plaque_style")
+			if psb_v is StyleBoxFlat:
+				(psb_v as StyleBoxFlat).border_color = Color(1.0, 0.90, 0.36, 1.0) if is_active else Color(0.95, 0.96, 1.0, 0.96)
 		if is_instance_valid(prompt):
-			var base_y: float = float(entry.get("prompt_base_y", -94.0))
-			prompt.position.y = base_y + bob
-			var is_active := int(entry.get("end_id", 0)) == _active_portal_target and _active_portal_target > 0
-			if is_active:
-				prompt.add_theme_color_override("font_color", Color(1.0, 0.94, 0.45))
-			else:
-				prompt.add_theme_color_override("font_color", Color(0.78, 0.96, 1.0))
+			prompt.add_theme_color_override("font_color", Color(1.0, 0.94, 0.45) if is_active else Color(1.0, 1.0, 1.0))
 
 
 func _report_tutorial_step(completed_step: int) -> void:
@@ -1364,7 +1590,11 @@ func _on_map_changed(payload: Dictionary) -> void:
 		var err_msg := str(payload.get("error", "Este portal ainda não está disponível."))
 		GameState.append_notice("warn", err_msg)
 		return
+	var is_town_scroll := (str(payload.get("reason", "")) == "town_scroll" or str(payload.get("vfx", "")) == "town_scroll")
 	build_map(GameState.current_map_id)
+	if is_town_scroll:
+		AudioManager.play_sfx("portal")
+		spawn_world_town_scroll_vfx()
 
 
 func _on_mob_damaged(payload: Dictionary) -> void:
@@ -1382,12 +1612,14 @@ func _on_mob_damaged(payload: Dictionary) -> void:
 			(old_hit as Label).visible = false
 		mob.set("_hit_label_timer", 0.0)
 		_spawn_damage_popup(oid, mob.global_position, dmg, is_crit)
+		_set_targeted_mob(oid)
 		if hud != null and hud.has_method("show_target_mob"):
 			var m_name_v: Variant = mob.get("mob_name_ptbr")
 			var m_name := str(m_name_v) if (m_name_v != null and not str(m_name_v).is_empty()) else str(payload.get("name", "Monstro"))
 			var m_lv_v: Variant = mob.get("mob_level")
-			var m_lv := maxi(1, int(m_lv_v)) if m_lv_v != null else maxi(1, int(payload.get("level", 1)))
-			hud.show_target_mob(oid, m_name, m_lv, new_hp, new_max_hp)
+			var m_lv := int(m_lv_v) if m_lv_v != null else int(payload.get("level", 1))
+			var hide_lv := bool(mob.get("hide_level")) or bool(payload.get("hide_level", false)) or int(mob.get("mob_id")) == 276 or m_lv <= 0
+			hud.show_target_mob(oid, m_name, m_lv, new_hp, new_max_hp, hide_lv)
 
 
 func _spawn_damage_popup(oid: int, mob_pos: Vector2, dmg: int, is_crit: bool) -> void:
@@ -1401,12 +1633,13 @@ func _spawn_damage_popup(oid: int, mob_pos: Vector2, dmg: int, is_crit: bool) ->
 	var popup := Label.new()
 	popup.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	popup.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	popup.add_theme_font_override("font", FONT_DMG_CRIT if is_crit else FONT_DMG_NORMAL)
-	popup.add_theme_font_size_override("font_size", 24 if is_crit else 20)
+	# Paridade 2010: dígitos vermelho/laranja com contorno branco/preto e sinal '-' à frente ("- 6", "- 489")
+	popup.add_theme_font_override("font", FONT_DMG_CRIT if is_crit else FONT_DMG_ENEMY)
+	popup.add_theme_font_size_override("font_size", 26 if is_crit else 22)
 	popup.add_theme_color_override("font_color", Color.WHITE)
 	popup.add_theme_color_override("font_shadow_color", Color(0, 0, 0, 0))
 	popup.add_theme_constant_override("outline_size", 0)
-	popup.text = "-%d!" % dmg if is_crit else "-%d" % dmg
+	popup.text = "- %d!" % absi(dmg) if is_crit else "- %d" % absi(dmg)
 	popup.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	popup.size = Vector2(180.0, 32.0)
 	popup.pivot_offset = Vector2(90.0, 16.0)
@@ -1431,6 +1664,8 @@ func _on_mob_die(payload: Dictionary) -> void:
 	var oid := int(payload.get("object_id", 0))
 	if _mob_nodes.has(oid) and is_instance_valid(_mob_nodes[oid]):
 		_mob_nodes[oid].apply_die()
+	if _targeted_mob_oid == oid:
+		_set_targeted_mob(0)
 	_damage_cascade_by_mob.erase(oid)
 	if hud != null and hud.has_method("clear_target_mob"):
 		hud.clear_target_mob(oid)
@@ -1559,28 +1794,170 @@ func _on_drop_disappear(payload: Dictionary) -> void:
 
 
 func _on_player_exp(payload: Dictionary) -> void:
-	var gained := int(payload.get("gained", 0))
-	if gained <= 0 or _player == null or not is_instance_valid(_player):
+	if _player == null or not is_instance_valid(_player):
 		return
-	var popup := Label.new()
-	popup.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-	popup.add_theme_font_override("font", FONT_REWARD_EXP)
-	popup.add_theme_font_size_override("font_size", 16)
-	popup.add_theme_color_override("font_color", Color.WHITE)
-	popup.add_theme_color_override("font_shadow_color", Color(0, 0, 0, 0))
-	popup.add_theme_constant_override("outline_size", 0)
-	popup.text = "EXP.+%d" % gained
-	popup.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	popup.size = Vector2(180, 20)
-	popup.global_position = _player.global_position + Vector2(-90, -118)
-	popup.z_index = 20
-	entities_root.add_child(popup)
+	var gained := int(payload.get("gained", 0))
+	if gained > 0:
+		var popup := Label.new()
+		popup.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+		popup.add_theme_font_override("font", FONT_REWARD_EXP)
+		popup.add_theme_font_size_override("font_size", 16)
+		popup.add_theme_color_override("font_color", Color.WHITE)
+		popup.add_theme_color_override("font_shadow_color", Color(0, 0, 0, 0))
+		popup.add_theme_constant_override("outline_size", 0)
+		popup.text = "EXP.+%d" % gained
+		popup.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		popup.size = Vector2(180, 20)
+		popup.global_position = _player.global_position + Vector2(-90, -118)
+		popup.z_index = 20
+		entities_root.add_child(popup)
 
-	var tw := create_tween()
+		var tw := create_tween()
+		tw.set_parallel(true)
+		tw.tween_property(popup, "global_position:y", popup.global_position.y - 36.0, 1.0)
+		tw.tween_property(popup, "modulate:a", 0.0, 1.0).set_delay(0.35)
+		tw.chain().tween_callback(popup.queue_free)
+
+	if bool(payload.get("leveled_up", false)):
+		spawn_world_level_up_vfx()
+
+
+func _on_quest_state_vfx(payload: Dictionary) -> void:
+	if str(payload.get("status", "")) == "completed":
+		spawn_world_quest_complete_vfx()
+
+
+func _on_hud_world_vfx_requested(kind: String, _label_text: String) -> void:
+	if kind == "level_up":
+		spawn_world_level_up_vfx()
+	elif kind == "quest_complete":
+		spawn_world_quest_complete_vfx()
+	elif kind == "quest_start":
+		spawn_world_quest_start_vfx()
+	elif kind == "town_scroll":
+		spawn_world_town_scroll_vfx()
+
+
+func spawn_world_level_up_vfx() -> void:
+	if _player == null or not is_instance_valid(_player):
+		return
+	_spawn_world_celebration_banner("LEVEL UP", Color(1.0, 0.90, 0.24, 1.0), Color(0.55, 0.14, 0.02, 1.0), -98.0, 22)
+	_spawn_world_ground_sparkles(true)
+
+
+func spawn_world_quest_complete_vfx() -> void:
+	if _player == null or not is_instance_valid(_player):
+		return
+	_spawn_world_celebration_banner("Missão Concluída!", Color(1.0, 0.86, 0.22, 1.0), Color(0.10, 0.14, 0.34, 1.0), -130.0, 20)
+	_spawn_world_ground_sparkles(false)
+
+
+func spawn_world_quest_start_vfx() -> void:
+	# Paridade 2010 (frame_3211851): banner "Missão Iniciada!" dourado-laranja subindo acima do jogador ao aceitar missão
+	if _player == null or not is_instance_valid(_player):
+		return
+	_spawn_world_celebration_banner("Missão Iniciada!", Color(1.0, 0.78, 0.20, 1.0), Color(0.42, 0.14, 0.02, 1.0), -122.0, 20)
+	_spawn_world_ground_sparkles(false)
+
+
+func spawn_world_town_scroll_vfx() -> void:
+	# Paridade 2010 (frame_4027494): pilar vertical luminoso ciano ascendendo sobre o jogador ao usar Pergaminho da Cidade (432)
+	if _player == null or not is_instance_valid(_player):
+		return
+	var add_mat := _get_add_material()
+	var holder := Node2D.new()
+	holder.name = "TownScrollBeamVfx"
+	holder.global_position = _player.global_position
+	holder.z_index = 34
+	entities_root.add_child(holder)
+
+	var beam := AnimatedSprite2D.new()
+	beam.sprite_frames = PORTAL_BEAM_ANIM
+	beam.material = add_mat
+	beam.position = Vector2(0.0, -76.0)
+	beam.scale = Vector2(0.88, 1.65)
+	beam.modulate = Color(0.56, 0.96, 1.0, 0.96)
+	beam.play("default")
+	holder.add_child(beam)
+
+	var core := Sprite2D.new()
+	core.texture = PORTAL_CORE_GLOW
+	core.material = add_mat
+	core.position = Vector2(0.0, -48.0)
+	core.scale = Vector2(0.92, 1.35)
+	core.modulate = Color(0.68, 0.98, 1.0, 0.78)
+	holder.add_child(core)
+
+	var tw := holder.create_tween().set_parallel(true)
+	tw.tween_property(beam, "scale", Vector2(1.22, 2.05), 0.55).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	tw.tween_property(holder, "modulate:a", 0.0, 0.35).set_delay(0.32)
+	tw.chain().tween_callback(holder.queue_free)
+
+	_spawn_world_ground_sparkles(true)
+
+
+func _spawn_world_celebration_banner(text_str: String, fill_col: Color, outline_col: Color, y_offset: float, font_sz: int) -> void:
+	if _player == null or not is_instance_valid(_player):
+		return
+	var holder := Node2D.new()
+	holder.global_position = _player.global_position + Vector2(0.0, y_offset)
+	holder.z_index = 32
+	entities_root.add_child(holder)
+
+	var lbl := Label.new()
+	lbl.text = text_str
+	lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	lbl.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	lbl.position = Vector2(-130.0, -20.0)
+	lbl.size = Vector2(260.0, 40.0)
+	lbl.add_theme_font_override("font", FONT_UI_DISPLAY)
+	lbl.add_theme_font_size_override("font_size", font_sz)
+	lbl.add_theme_color_override("font_color", fill_col)
+	lbl.add_theme_color_override("font_outline_color", outline_col)
+	lbl.add_theme_constant_override("outline_size", 6)
+	lbl.add_theme_color_override("font_shadow_color", Color(0.0, 0.0, 0.0, 0.75))
+	lbl.add_theme_constant_override("shadow_offset_x", 0)
+	lbl.add_theme_constant_override("shadow_offset_y", 2)
+	holder.add_child(lbl)
+
+	holder.scale = Vector2(0.45, 0.45)
+	var tw := holder.create_tween()
+	tw.set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	tw.tween_property(holder, "scale", Vector2(1.08, 1.08), 0.24)
+	tw.tween_property(holder, "scale", Vector2(1.0, 1.0), 0.12)
+	tw.tween_interval(1.65)
 	tw.set_parallel(true)
-	tw.tween_property(popup, "global_position:y", popup.global_position.y - 36.0, 1.0)
-	tw.tween_property(popup, "modulate:a", 0.0, 1.0).set_delay(0.35)
-	tw.chain().tween_callback(popup.queue_free)
+	tw.tween_property(holder, "position:y", holder.position.y - 26.0, 0.65)
+	tw.tween_property(holder, "modulate:a", 0.0, 0.65)
+	tw.chain().tween_callback(holder.queue_free)
+
+
+func _spawn_world_ground_sparkles(with_pillar: bool) -> void:
+	if _player == null or not is_instance_valid(_player):
+		return
+	var add_mat := _get_add_material()
+	var base := _player.global_position
+	var count := 16 if with_pillar else 10
+	for i in range(count):
+		var sp := Sprite2D.new()
+		sp.texture = TEX_SPARKLE_GOLD if (i % 2 == 0) else TEX_SPARKLE_CYAN
+		sp.material = add_mat
+		sp.z_index = 28
+		var rx := randf_range(-34.0, 34.0)
+		var ry := randf_range(-8.0, 4.0)
+		sp.global_position = base + Vector2(rx, ry)
+		var s0 := randf_range(0.32, 0.64)
+		sp.scale = Vector2(s0, s0)
+		entities_root.add_child(sp)
+
+		var rise := randf_range(58.0, 118.0) if with_pillar else randf_range(38.0, 74.0)
+		var delay := randf_range(0.0, 0.35)
+		var dur := randf_range(0.75, 1.25)
+		var tw := sp.create_tween().set_parallel(true)
+		tw.tween_property(sp, "global_position", sp.global_position + Vector2(randf_range(-10.0, 10.0), -rise), dur).set_delay(delay).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+		tw.tween_property(sp, "rotation", randf_range(-2.2, 2.2), dur).set_delay(delay)
+		tw.tween_property(sp, "modulate:a", 0.0, dur * 0.45).set_delay(delay + dur * 0.55)
+		tw.chain().tween_callback(sp.queue_free)
 
 
 func _on_disconnected(_reason: String) -> void:

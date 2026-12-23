@@ -17,13 +17,6 @@ const DOT_ERROR := Color(1.0, 0.36, 0.32, 1.0)
 
 const AUDIO_ON_COLOR := Color(1.0, 0.86, 0.38, 0.96)
 const AUDIO_MUTED_COLOR := Color(0.62, 0.65, 0.72, 0.88)
-const LOGO_FLOAT_AMP_Y := 7.5
-const LOGO_FLOAT_PERIOD_Y := 3.2
-const LOGO_FLOAT_AMP_X := 2.2
-const LOGO_FLOAT_PERIOD_X := 5.7
-const LOGO_TILT_DEG := 1.35
-const LOGO_TILT_PERIOD := 4.6
-const LOGO_BREATH_AMP := 0.014
 
 @onready var logo_sprite: Sprite2D = %Logo
 @onready var id_input_pill: TextureRect = %IdInputPill
@@ -55,17 +48,13 @@ const LOGO_BREATH_AMP := 0.014
 var _busy: bool = false
 var _modal_mode: String = ""
 var _return_focus: Control = null
-var _logo_base_pos: Vector2 = Vector2(512.5, 102.0)
-var _logo_base_scale: Vector2 = Vector2(0.5, 0.5)
-var _logo_float_time: float = 0.0
-var _logo_intro_offset_y: float = 0.0
-var _logo_tween: Tween = null
 
 
 func _ready() -> void:
-	_logo_base_pos = logo_sprite.position
-	_logo_base_scale = logo_sprite.scale
-	_start_logo_float()
+	# Logo 100% estacionário conforme captura 2010 (nuvens deslizam atrás pelo LobbySkyBackdrop)
+	logo_sprite.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
+	logo_sprite.rotation = 0.0
+	logo_sprite.modulate.a = 1.0
 
 	AudioManager.play_bgm("login")
 	AudioManager.mute_changed.connect(_on_audio_mute_changed)
@@ -113,38 +102,6 @@ func _ready() -> void:
 		id_input.grab_focus()
 
 
-func _start_logo_float() -> void:
-	if _logo_tween != null and _logo_tween.is_valid():
-		_logo_tween.kill()
-	# Sprite2D ignora gui/common/snap_controls_to_pixels, garantindo flutuação 100% subpixel a 60+ FPS
-	logo_sprite.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
-	_logo_float_time = 0.0
-	_logo_intro_offset_y = -10.0
-	logo_sprite.modulate.a = 0.0
-	_update_logo_float()
-	_logo_tween = create_tween()
-	_logo_tween.bind_node(self)
-	_logo_tween.set_parallel(true)
-	_logo_tween.tween_property(logo_sprite, "modulate:a", 1.0, 0.45).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
-	_logo_tween.tween_property(self, "_logo_intro_offset_y", 0.0, 0.65).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
-
-
-func _process(delta: float) -> void:
-	_logo_float_time += delta
-	_update_logo_float()
-
-
-func _update_logo_float() -> void:
-	var t := _logo_float_time
-	var dy := sin(t * TAU / LOGO_FLOAT_PERIOD_Y) * LOGO_FLOAT_AMP_Y + _logo_intro_offset_y
-	var dx := sin(t * TAU / LOGO_FLOAT_PERIOD_X + 0.6) * LOGO_FLOAT_AMP_X
-	var tilt := deg_to_rad(LOGO_TILT_DEG) * sin(t * TAU / LOGO_TILT_PERIOD + 1.1)
-	var breath := 1.0 + LOGO_BREATH_AMP * sin(t * TAU / LOGO_FLOAT_PERIOD_Y - 0.55)
-	logo_sprite.position = _logo_base_pos + Vector2(dx, dy)
-	logo_sprite.rotation = tilt
-	logo_sprite.scale = _logo_base_scale * breath
-
-
 func _refresh_sound_toggle() -> void:
 	var muted := AudioManager.is_muted()
 	sound_toggle_button.text = "Som: Mudo" if muted else "Som: ON"
@@ -187,9 +144,6 @@ func _unhandled_key_input(event: InputEvent) -> void:
 
 
 func _exit_tree() -> void:
-	if _logo_tween != null and _logo_tween.is_valid():
-		_logo_tween.kill()
-	_logo_tween = null
 	if AudioManager.mute_changed.is_connected(_on_audio_mute_changed):
 		AudioManager.mute_changed.disconnect(_on_audio_mute_changed)
 	if NetworkClient.connected.is_connected(_on_ws_connected):

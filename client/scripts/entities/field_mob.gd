@@ -18,10 +18,14 @@ extends Area2D
 
 signal clicked(object_id: int, world_pos: Vector2)
 
+const FONT_DMG_ENEMY: Font = preload("res://assets/fonts/bitmap/font_dmg_enemy.fnt")
 const FONT_DMG_NORMAL: Font = preload("res://assets/fonts/bitmap/font_dmg_normal.fnt")
 const FONT_DMG_CRIT: Font = preload("res://assets/fonts/bitmap/font_dmg_crit.fnt")
 const FX_HIT_SPARK: Texture2D = preload("res://assets/fx/fx_hit_spark.png")
 const FALLBACK_FRAMES: SpriteFrames = preload("res://assets/mobs/mob_yellow_puma.tres")
+const TEX_KEYCAP_CTRL: Texture2D = preload("res://assets/ui/tutorial/keycap_ctrl.png")
+const TEX_ARROW_DOWN: Texture2D = preload("res://assets/ui/tutorial/arrow_dock_down.png")
+const FONT_UI_DISPLAY: Font = preload("res://assets/fonts/ui/NotoSansDisplay-Bold.ttf")
 
 const DEFAULT_MOB_SPRITES := {
 	20: "res://assets/npcs/mob_scarecrow_anim.tres",
@@ -38,11 +42,13 @@ const DEFAULT_MOB_NAMES_PTBR := {
 	63: "Puma Azul",
 	64: "Puma Vermelho",
 	74: "Puma Folha",
+	276: "Pedra de Magia Negra",
 	510: "Estátua do Tigre",
 }
 
 const STATIONARY_MOB_IDS := {
 	20: true,
+	276: true,
 	510: true,
 }
 
@@ -56,6 +62,8 @@ var object_id: int = 0
 var mob_id: int = 21
 var mob_name_ptbr: String = "Puma Amarelo"
 var mob_level: int = 1
+var is_mission_target: bool = false
+var hide_level: bool = false
 var hp: int = 35
 var max_hp: int = 35
 
@@ -70,6 +78,14 @@ var _hit_label_timer: float = 0.0
 var _attack_timer: float = 0.0
 var _die_tween: Tween = null
 var _attack_lunge_tween: Tween = null
+var _ctrl_keycap: Sprite2D = null
+var _ctrl_base_y: float = -122.0
+var _ctrl_bob_time: float = 0.0
+var _is_targeted: bool = false
+var _target_triangle: Node2D = null
+var _target_tri_base_y: float = -56.0
+var _mission_attack_prompt: Node2D = null
+var _mission_prompt_base_y: float = -88.0
 
 var _sprite_w: float = 48.0
 var _sprite_h: float = 32.0
@@ -145,7 +161,7 @@ func setup(data: Dictionary) -> void:
 
 	var raw_name := str(data.get("name_ptbr", data.get("name", def.get("name_ptbr", ""))))
 	if DEFAULT_MOB_NAMES_PTBR.has(mob_id):
-		if raw_name.is_empty() or raw_name == "Scarecrow" or raw_name == "Yellow Puma" or raw_name == "Leaf Puma" or raw_name == "Blue Puma" or raw_name == "Red Puma" or raw_name == "Tiger Statue":
+		if raw_name.is_empty() or raw_name == "Scarecrow" or raw_name == "Yellow Puma" or raw_name == "Leaf Puma" or raw_name == "Blue Puma" or raw_name == "Red Puma" or raw_name == "Tiger Statue" or raw_name == "Black Magic Stone":
 			raw_name = str(DEFAULT_MOB_NAMES_PTBR[mob_id])
 	elif raw_name.is_empty() and GameState != null and GameState.monsterbook_catalog.has(mob_id):
 		var mb_entry: Variant = GameState.monsterbook_catalog.get(mob_id)
@@ -155,8 +171,13 @@ func setup(data: Dictionary) -> void:
 		raw_name = "Monstro %d" % mob_id
 	mob_name_ptbr = raw_name
 
-	mob_level = maxi(1, int(data.get("level", def.get("level", 1))))
-	name_label.text = "%s (Nv.%d)" % [mob_name_ptbr, mob_level]
+	var raw_lv := int(data.get("level", def.get("level", 1)))
+	mob_level = maxi(0, raw_lv)
+	is_mission_target = bool(data.get("is_mission_target", false)) or (mob_id == 276)
+	hide_level = bool(data.get("hide_level", false)) or (mob_id == 276) or (raw_lv <= 0)
+	# Paridade 2010 (frame_376319 / frame_841925): sem nameplate de texto estático sobre mobs de campo ou Espantalhos
+	name_label.text = ""
+	name_label.visible = false
 
 	max_hp = maxi(1, int(data.get("max_hp", data.get("hp", def.get("hp", 35)))))
 	hp = clampi(int(data.get("hp", max_hp)), 0, max_hp)
@@ -219,16 +240,100 @@ func _configure_geometry(frames: SpriteFrames, def: Dictionary) -> void:
 	collision_shape.shape = rect
 	collision_shape.position = Vector2(0.0, -_hitbox_h * 0.5 - _ground_lift_y)
 
-	var top_y := -_sprite_h - _ground_lift_y - 14.0
-	hp_bar.offset_left = -36.0
-	hp_bar.offset_right = 36.0
-	hp_bar.offset_top = top_y - 10.0
+	var top_y := -_sprite_h - _ground_lift_y - 10.0
+	hp_bar.offset_left = -24.0
+	hp_bar.offset_right = 24.0
+	hp_bar.offset_top = top_y - 6.0
 	hp_bar.offset_bottom = top_y
 
 	name_label.offset_left = -76.0
 	name_label.offset_right = 76.0
 	name_label.offset_top = 4.0
 	name_label.offset_bottom = 24.0
+
+	_ensure_target_triangle(top_y - 14.0)
+	if is_mission_target:
+		_ensure_mission_attack_prompt(top_y - 46.0)
+	elif _mission_attack_prompt != null:
+		_mission_attack_prompt.visible = false
+	if mob_id == 20:
+		_ensure_scarecrow_ctrl_keycap()
+	elif _ctrl_keycap != null:
+		_ctrl_keycap.visible = false
+
+
+func _ensure_mission_attack_prompt(prompt_y: float) -> void:
+	# Paridade 2010 (frame_5809804): "ATAQUE" laranja em destaque + seta laranja para baixo acima do alvo de missão
+	if _mission_attack_prompt == null:
+		_mission_attack_prompt = Node2D.new()
+		_mission_attack_prompt.name = "MissionAttackPrompt"
+		_mission_attack_prompt.z_index = 20
+
+		var lbl := Label.new()
+		lbl.text = "ATAQUE"
+		lbl.position = Vector2(-68.0, -34.0)
+		lbl.size = Vector2(136.0, 28.0)
+		lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		lbl.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+		lbl.add_theme_font_override("font", FONT_UI_DISPLAY)
+		lbl.add_theme_font_size_override("font_size", 22)
+		lbl.add_theme_color_override("font_color", Color(1.0, 0.56, 0.06, 1.0))
+		lbl.add_theme_color_override("font_outline_color", Color(0.14, 0.04, 0.01, 1.0))
+		lbl.add_theme_constant_override("outline_size", 6)
+		lbl.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		_mission_attack_prompt.add_child(lbl)
+
+		var arr := Sprite2D.new()
+		arr.texture = TEX_ARROW_DOWN
+		arr.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+		arr.position = Vector2(0.0, 12.0)
+		arr.scale = Vector2(0.46, 0.46)
+		arr.modulate = Color(1.0, 0.62, 0.14, 1.0)
+		_mission_attack_prompt.add_child(arr)
+		add_child(_mission_attack_prompt)
+	_mission_prompt_base_y = prompt_y
+	_mission_attack_prompt.position = Vector2(0.0, _mission_prompt_base_y)
+	_mission_attack_prompt.visible = _alive and is_mission_target
+
+
+func _ensure_target_triangle(tri_y: float) -> void:
+	if _target_triangle == null:
+		_target_triangle = Node2D.new()
+		_target_triangle.name = "TargetTriangle"
+		_target_triangle.z_index = 18
+		var out_tri := Polygon2D.new()
+		out_tri.color = Color(0.16, 0.02, 0.02, 0.98)
+		out_tri.polygon = PackedVector2Array([Vector2(-8, -8), Vector2(8, -8), Vector2(0, 4)])
+		var in_tri := Polygon2D.new()
+		in_tri.color = Color(0.96, 0.16, 0.14, 1.0)
+		in_tri.polygon = PackedVector2Array([Vector2(-6, -6.5), Vector2(6, -6.5), Vector2(0, 2)])
+		_target_triangle.add_child(out_tri)
+		_target_triangle.add_child(in_tri)
+		add_child(_target_triangle)
+	_target_tri_base_y = tri_y
+	_target_triangle.position = Vector2(0.0, _target_tri_base_y)
+	_target_triangle.visible = _alive and _is_targeted
+
+
+func set_targeted(targeted: bool) -> void:
+	_is_targeted = targeted and _alive
+	if _target_triangle != null:
+		_target_triangle.visible = _is_targeted
+	hp_bar.visible = _alive and (_is_targeted or hp < max_hp)
+
+
+func _ensure_scarecrow_ctrl_keycap() -> void:
+	if _ctrl_keycap == null:
+		_ctrl_keycap = Sprite2D.new()
+		_ctrl_keycap.name = "CtrlKeycapPrompt"
+		_ctrl_keycap.texture = TEX_KEYCAP_CTRL
+		_ctrl_keycap.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+		_ctrl_keycap.scale = Vector2(0.44, 0.44)
+		_ctrl_keycap.z_index = 14
+		add_child(_ctrl_keycap)
+	_ctrl_base_y = -_sprite_h - _ground_lift_y - 34.0
+	_ctrl_keycap.position = Vector2(0.0, _ctrl_base_y)
+	_ctrl_keycap.visible = _alive
 
 
 func _configure_patrol(data: Dictionary, def: Dictionary) -> void:
@@ -372,13 +477,15 @@ func apply_damaged(dmg: int, new_hp: int, new_max_hp: int, is_crit: bool) -> voi
 	mob_sprite.modulate = Color(1.0, 0.45, 0.45)
 
 	hit_label.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-	hit_label.add_theme_font_override("font", FONT_DMG_CRIT if is_crit else FONT_DMG_NORMAL)
+	hit_label.add_theme_font_override("font", FONT_DMG_CRIT if is_crit else FONT_DMG_ENEMY)
 	hit_label.add_theme_font_size_override("font_size", 32)
 	hit_label.add_theme_color_override("font_color", Color.WHITE)
-	hit_label.text = "%d" % absi(dmg)
+	hit_label.text = "- %d" % absi(dmg)
 	hit_label.position = Vector2(-52.0, -_sprite_h - _ground_lift_y - 46.0)
 	hit_label.visible = true
 	_hit_label_timer = 0.65
+	if mob_id == 20:
+		hp_bar.visible = _alive and hp < max_hp
 
 	if AudioManager != null:
 		AudioManager.play_sfx("mob_hit", -3.0, randf_range(0.92, 1.08))
@@ -409,6 +516,11 @@ func _spawn_hit_spark(is_crit: bool) -> void:
 
 func apply_die() -> void:
 	_alive = false
+	_is_targeted = false
+	if _target_triangle != null:
+		_target_triangle.visible = false
+	if _mission_attack_prompt != null:
+		_mission_attack_prompt.visible = false
 	hp = 0
 	hp_bar.value = 0
 	_attack_timer = 0.0
@@ -463,14 +575,29 @@ func apply_respawn(x: float, y: float, new_hp: int, new_max_hp: int) -> void:
 
 func _sync_visuals() -> void:
 	visible = _alive
-	hp_bar.visible = _alive
-	name_label.visible = _alive
+	hp_bar.visible = _alive and (_is_targeted or hp < max_hp)
+	name_label.visible = false
+	if _target_triangle != null:
+		_target_triangle.visible = _alive and _is_targeted
+	if _mission_attack_prompt != null:
+		_mission_attack_prompt.visible = _alive and is_mission_target
+	if _ctrl_keycap != null:
+		_ctrl_keycap.visible = _alive and mob_id == 20
 	collision_shape.set_deferred("disabled", not _alive)
 	hp_bar.max_value = max_hp
 	hp_bar.value = hp
 
 
 func _process(delta: float) -> void:
+	if _alive and ((_ctrl_keycap != null and _ctrl_keycap.visible) or (_target_triangle != null and _target_triangle.visible) or (_mission_attack_prompt != null and _mission_attack_prompt.visible)):
+		_ctrl_bob_time += delta
+		if _ctrl_keycap != null and _ctrl_keycap.visible:
+			_ctrl_keycap.position.y = _ctrl_base_y + sin(_ctrl_bob_time * 3.0 + float(object_id) * 0.7) * 2.5
+		if _target_triangle != null and _target_triangle.visible:
+			_target_triangle.position.y = _target_tri_base_y + sin(_ctrl_bob_time * 6.0) * 2.2
+		if _mission_attack_prompt != null and _mission_attack_prompt.visible:
+			_mission_attack_prompt.position.y = _mission_prompt_base_y + sin(_ctrl_bob_time * 5.0) * 4.0
+
 	if _flash_timer > 0.0:
 		_flash_timer -= delta
 		if _flash_timer <= 0.0:

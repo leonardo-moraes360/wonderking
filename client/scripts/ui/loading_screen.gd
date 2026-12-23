@@ -100,8 +100,7 @@ var _preview_mode: bool = false
 
 
 func _ready() -> void:
-	AudioManager.stop_bgm(0.5)
-
+	# Mantém a BGM do lobby ("login") contínua durante o loading até a transição direta para "elgaill" no mundo (captura 2010)
 	_load_layout_json()
 	_apply_copy_from_layout()
 	_build_route_waypoints()

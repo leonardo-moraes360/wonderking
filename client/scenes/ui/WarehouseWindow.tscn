@@ -1,0 +1,13 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/warehouse_window.gd" id="1_script"]
+
+[node name="WarehouseWindow" type="Control"]
+visible = false
+layout_mode = 3
+anchors_preset = 0
+offset_left = 254.0
+offset_top = 152.0
+offset_right = 770.0
+offset_bottom = 538.0
+script = ExtResource("1_script")

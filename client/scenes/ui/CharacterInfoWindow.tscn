@@ -1,0 +1,15 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/character_info_window.gd" id="1_script"]
+
+[node name="CharacterInfoWindow" type="Control"]
+visible = false
+z_index = 42
+layout_mode = 3
+anchors_preset = 0
+offset_left = 102.0
+offset_top = 42.0
+offset_right = 492.0
+offset_bottom = 636.0
+mouse_filter = 2
+script = ExtResource("1_script")

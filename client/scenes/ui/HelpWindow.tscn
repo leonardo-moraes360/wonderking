@@ -1,0 +1,13 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/help_window.gd" id="1_script"]
+
+[node name="HelpWindow" type="Control"]
+visible = false
+layout_mode = 3
+anchors_preset = 0
+offset_left = 216.0
+offset_top = 174.0
+offset_right = 808.0
+offset_bottom = 518.0
+script = ExtResource("1_script")

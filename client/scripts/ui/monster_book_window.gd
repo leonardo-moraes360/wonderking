@@ -128,6 +128,10 @@ func _ready() -> void:
 	_load_catalog()
 	_build_ui()
 	_connect_signals()
+	var gs_inv := _get_game_state()
+	if gs_inv != null and gs_inv.has_signal("inventory_updated"):
+		if not gs_inv.inventory_updated.is_connected(refresh_from_state):
+			gs_inv.inventory_updated.connect(refresh_from_state)
 	_apply_filters()
 	refresh_from_state()
 
@@ -137,6 +141,9 @@ func _exit_tree() -> void:
 	if gs != null and gs.has_signal("monsterbook_updated"):
 		if gs.monsterbook_updated.is_connected(_on_monsterbook_updated):
 			gs.monsterbook_updated.disconnect(_on_monsterbook_updated)
+	if gs != null and gs.has_signal("inventory_updated"):
+		if gs.inventory_updated.is_connected(refresh_from_state):
+			gs.inventory_updated.disconnect(refresh_from_state)
 	var nc := _get_network_client()
 	if nc != null and nc.has_signal("monsterbook_state"):
 		if nc.monsterbook_state.is_connected(_on_network_monsterbook_state):
@@ -736,11 +743,11 @@ func _build_right_page() -> void:
 	_detail_active_badge.add_theme_stylebox_override("normal", active_sb)
 	portrait_holder.add_child(_detail_active_badge)
 
-	# Peças de Carta A / B / C + contador real Cartas: X/3 (sets clássicos v1.2.1)
+	# Peças de Carta A / B / C + botão "Inventário" para registrar cartas da bolsa (paridade frame_3221853, anti-P2W Geral)
 	_detail_pieces_row = HBoxContainer.new()
 	_detail_pieces_row.name = "CardPiecesRow"
-	_detail_pieces_row.position = Vector2(552, 353)
-	_detail_pieces_row.size = Vector2(282, 38)
+	_detail_pieces_row.position = Vector2(548, 342)
+	_detail_pieces_row.size = Vector2(288, 52)
 	_detail_pieces_row.alignment = BoxContainer.ALIGNMENT_CENTER
 	_detail_pieces_row.add_theme_constant_override("separation", 5)
 	_book_root.add_child(_detail_pieces_row)
@@ -757,17 +764,38 @@ func _build_right_page() -> void:
 	_detail_piece_nodes.clear()
 	for idx_letter in range(3):
 		var letter: String = ["A", "B", "C"][idx_letter]
+		var slot_col := VBoxContainer.new()
+		slot_col.add_theme_constant_override("separation", 2)
+
 		var slot_panel := PanelContainer.new()
 		slot_panel.name = "CardSlot_%s" % letter
 		slot_panel.add_theme_stylebox_override("panel", _style_card_missing)
 		var box := HBoxContainer.new()
 		box.add_theme_constant_override("separation", 3)
+		var icon_holder := Control.new()
+		icon_holder.custom_minimum_size = Vector2(26, 26)
 		var icon := TextureRect.new()
-		icon.custom_minimum_size = Vector2(28, 28)
+		icon.set_anchors_preset(Control.PRESET_FULL_RECT)
 		icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 		icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 		icon.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
-		box.add_child(icon)
+		icon_holder.add_child(icon)
+		# Badge vermelho contornado de contagem de cartas no canto inferior direito (frame_3567914)
+		var count_badge := Label.new()
+		count_badge.visible = false
+		count_badge.text = "1"
+		count_badge.position = Vector2(10, 12)
+		count_badge.size = Vector2(16, 14)
+		count_badge.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+		count_badge.vertical_alignment = VERTICAL_ALIGNMENT_BOTTOM
+		count_badge.add_theme_font_override("font", FONT_DISPLAY_BOLD)
+		count_badge.add_theme_font_size_override("font_size", 10)
+		count_badge.add_theme_color_override("font_color", Color(1.0, 1.0, 1.0, 1.0))
+		count_badge.add_theme_color_override("font_outline_color", Color(0.86, 0.08, 0.08, 1.0))
+		count_badge.add_theme_constant_override("outline_size", 4)
+		count_badge.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		icon_holder.add_child(count_badge)
+		box.add_child(icon_holder)
 		var lbl := Label.new()
 		lbl.text = letter
 		lbl.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
@@ -776,14 +804,32 @@ func _build_right_page() -> void:
 		lbl.add_theme_color_override("font_color", Color(0.38, 0.34, 0.30, 1.0))
 		box.add_child(lbl)
 		slot_panel.add_child(box)
-		_detail_pieces_row.add_child(slot_panel)
+		slot_col.add_child(slot_panel)
+
+		var inv_btn := Button.new()
+		inv_btn.name = "CardRegisterBtn_%s" % letter
+		inv_btn.text = "Inventário"
+		inv_btn.tooltip_text = "Você pode registrar cartas de monstro do seu inventário."
+		inv_btn.custom_minimum_size = Vector2(66, 17)
+		inv_btn.focus_mode = Control.FOCUS_NONE
+		inv_btn.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+		inv_btn.add_theme_font_override("font", FONT_UI_BOLD)
+		inv_btn.add_theme_font_size_override("font_size", 8)
+		var cap_slot := idx_letter
+		inv_btn.pressed.connect(func() -> void: _on_register_card_slot_pressed(cap_slot))
+		slot_col.add_child(inv_btn)
+
+		_detail_pieces_row.add_child(slot_col)
 		_detail_piece_nodes.append({
 			"index": idx_letter,
 			"letter": letter,
 			"panel": slot_panel,
 			"box": box,
 			"icon": icon,
+			"count_badge": count_badge,
 			"label": lbl,
+			"inv_btn": inv_btn,
+			"card_id": 0,
 		})
 
 	# Caixa de Stats, Lore e Bônus do Monstro
@@ -1219,10 +1265,22 @@ func _render_detail_panel() -> void:
 			var letter: String = str(pn["letter"])
 			var slot_panel: PanelContainer = pn["panel"]
 			var icon: TextureRect = pn["icon"]
+			var count_badge: Label = pn.get("count_badge", null)
 			var lbl: Label = pn["label"]
+			var inv_btn: Button = pn.get("inv_btn", null)
 			var ppath: String = str(pieces_dict.get(letter, ""))
 			var slot_card_id: int = required_cards[idx_slot] if idx_slot < required_cards.size() else 0
+			pn["card_id"] = slot_card_id
 			var piece_collected: bool = (slot_card_id > 0 and collected_set.has(slot_card_id))
+			var has_in_bag: bool = (slot_card_id > 0 and not _find_card_in_bag(slot_card_id).is_empty())
+			var card_cnt: int = 0
+			if unlock_info is Dictionary and (unlock_info as Dictionary).get("card_counts") is Dictionary:
+				card_cnt = int(((unlock_info as Dictionary)["card_counts"] as Dictionary).get(letter, 0))
+			if piece_collected and card_cnt <= 0:
+				card_cnt = 1
+			if count_badge != null:
+				count_badge.visible = card_cnt > 0
+				count_badge.text = str(card_cnt)
 
 			if slot_card_id > 0 and not ppath.is_empty():
 				icon.texture = _load_tex(ppath, TEX_UNKNOWN_CARD)
@@ -1243,9 +1301,39 @@ func _render_detail_panel() -> void:
 				lbl.text = letter
 				lbl.add_theme_color_override("font_color", Color(0.42, 0.38, 0.34, 0.88))
 				if slot_card_id > 0:
-					slot_panel.tooltip_text = "Carta %s (#%d) — Ainda não coletada" % [letter, slot_card_id]
+					slot_panel.tooltip_text = "Carta %s (#%d) — Você pode registrar cartas de monstro do seu inventário." % [letter, slot_card_id]
 				else:
-					slot_panel.tooltip_text = "Carta %s — Ainda não coletada" % letter
+					slot_panel.tooltip_text = "Carta %s — Você pode registrar cartas de monstro do seu inventário." % letter
+
+			if inv_btn != null:
+				var btn_sb := StyleBoxFlat.new()
+				btn_sb.set_border_width_all(1)
+				btn_sb.set_corner_radius_all(3)
+				if piece_collected:
+					inv_btn.text = "Registrada"
+					inv_btn.disabled = true
+					inv_btn.tooltip_text = "Carta %s já registrada no Livro de Monstros." % letter
+					btn_sb.bg_color = Color(0.16, 0.34, 0.22, 0.90)
+					btn_sb.border_color = Color(0.42, 0.72, 0.48, 0.90)
+					inv_btn.add_theme_color_override("font_color", Color(0.76, 0.96, 0.80, 1.0))
+				elif has_in_bag:
+					inv_btn.text = "Inventário"
+					inv_btn.disabled = false
+					inv_btn.tooltip_text = "Clique para registrar Carta %s (#%d) do seu inventário!" % [letter, slot_card_id]
+					btn_sb.bg_color = Color(0.86, 0.56, 0.10, 1.0)
+					btn_sb.border_color = Color(1.0, 0.88, 0.34, 1.0)
+					inv_btn.add_theme_color_override("font_color", Color.WHITE)
+				else:
+					inv_btn.text = "Inventário"
+					inv_btn.disabled = false
+					inv_btn.tooltip_text = "Você pode registrar cartas de monstro do seu inventário."
+					btn_sb.bg_color = Color(0.16, 0.22, 0.32, 0.92)
+					btn_sb.border_color = Color(0.38, 0.46, 0.58, 0.88)
+					inv_btn.add_theme_color_override("font_color", Color(0.82, 0.86, 0.94, 0.95))
+				inv_btn.add_theme_stylebox_override("normal", btn_sb)
+				inv_btn.add_theme_stylebox_override("hover", btn_sb)
+				inv_btn.add_theme_stylebox_override("pressed", btn_sb)
+				inv_btn.add_theme_stylebox_override("disabled", btn_sb)
 
 	# Botões de Transformação / Reverter
 	_btn_transform.disabled = (not is_unlocked) or is_active
@@ -1261,6 +1349,45 @@ func _render_detail_panel() -> void:
 	)
 
 	_btn_revert.disabled = (active_mob_id <= 0)
+
+
+func _find_card_in_bag(card_item_id: int) -> Dictionary:
+	if card_item_id <= 0:
+		return {}
+	for it_v in GameState.inventory_items:
+		if not (it_v is Dictionary):
+			continue
+		var it: Dictionary = it_v
+		if int(it.get("item_id", 0)) == card_item_id and int(it.get("container", 3)) == 3:
+			return it
+	return {}
+
+
+func _on_register_card_slot_pressed(slot_idx: int) -> void:
+	if slot_idx < 0 or slot_idx >= _detail_piece_nodes.size():
+		return
+	var pn: Dictionary = _detail_piece_nodes[slot_idx]
+	var letter: String = str(pn.get("letter", "A"))
+	var card_id: int = int(pn.get("card_id", 0))
+	if card_id <= 0:
+		AudioManager.play_sfx("ui_click")
+		GameState.append_notice("info", "Você pode registrar cartas de monstro do seu inventário.")
+		return
+	var bag_item := _find_card_in_bag(card_id)
+	if bag_item.is_empty():
+		AudioManager.play_sfx("ui_click")
+		GameState.append_notice("info", "Carta %s (#%d) não encontrada no seu inventário." % [letter, card_id])
+		return
+	AudioManager.play_sfx("ui_click")
+	if NetworkClient.is_ws_connected():
+		NetworkClient.send_message("inventory.use", {
+			"uid": int(bag_item.get("uid", 0)),
+			"container": int(bag_item.get("container", 3)),
+			"slot": int(bag_item.get("slot", 0)),
+			"item_id": card_id,
+		})
+	else:
+		GameState.append_notice("info", "Carta %s registrada (modo offline)." % letter)
 
 
 func _render_passive_bonuses(unlocked_map: Dictionary) -> void:

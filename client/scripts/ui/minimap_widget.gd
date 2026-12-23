@@ -60,6 +60,8 @@ var _collapsed: bool = false
 var _expanded: bool = false
 var _pulse_time: float = 0.0
 var _redraw_accum: float = 0.0
+var _player_head_tex: Texture2D = null
+var _player_head_cache_key: String = ""
 
 
 func _ready() -> void:
@@ -477,27 +479,68 @@ func _on_map_canvas_draw() -> void:
 		map_canvas.draw_circle(pt, 3.4, COLOR_OUTLINE)
 		map_canvas.draw_circle(pt, 2.5, COLOR_REMOTE)
 
-	# 5. NPCs (pinos claros com ! / ?)
+	# 5. NPCs (pinos claros com ícones ! / ? de missão diretamente no minimapa — frame_801918 / frame_824922)
 	var font := ThemeDB.fallback_font
 	for n_entry in _npc_markers:
 		var pt := _world_to_canvas(n_entry["pos"], xform)
 		if not clip_rect.has_point(pt):
 			continue
-		map_canvas.draw_circle(pt, 3.8, COLOR_OUTLINE)
-		map_canvas.draw_circle(pt, 2.8, COLOR_NPC)
 		var qtag := str(n_entry.get("quest_tag", ""))
-		if font != null and (qtag == "available" or qtag == "complete"):
-			var glyph := "?" if qtag == "complete" else "!"
-			var gcol := COLOR_QUEST_DONE if qtag == "complete" else COLOR_QUEST_AVAIL
-			map_canvas.draw_string(font, pt + Vector2(-2.0, -5.0), glyph, HORIZONTAL_ALIGNMENT_LEFT, -1, 10, COLOR_OUTLINE)
-			map_canvas.draw_string(font, pt + Vector2(-3.0, -6.0), glyph, HORIZONTAL_ALIGNMENT_LEFT, -1, 10, gcol)
+		if font != null and (qtag == "available" or qtag == "complete" or qtag == "in_progress"):
+			var is_done := (qtag == "complete")
+			var glyph := "?" if (is_done or qtag == "in_progress") else "!"
+			var badge_bg := Color(0.95, 0.78, 0.14, 1.0) if is_done else (Color(0.62, 0.24, 0.88, 1.0) if qtag == "in_progress" else Color(0.92, 0.18, 0.14, 1.0))
+			map_canvas.draw_circle(pt + Vector2(0.0, -4.0), 5.8, COLOR_OUTLINE)
+			map_canvas.draw_circle(pt + Vector2(0.0, -4.0), 4.6, badge_bg)
+			map_canvas.draw_string(font, pt + Vector2(-2.5, -0.5), glyph, HORIZONTAL_ALIGNMENT_LEFT, -1, 10, Color(1.0, 0.98, 0.82, 1.0))
+		else:
+			map_canvas.draw_circle(pt, 3.8, COLOR_OUTLINE)
+			map_canvas.draw_circle(pt, 2.8, COLOR_NPC)
 
-	# 6. Jogador local (destaque laranja-dourado pulsante)
+	# 6. Jogador local — retrato da cabeça do personagem (paridade frame_801918 / frame_824922)
 	if _has_player:
 		var p_pt := _world_to_canvas(_player_pos, xform)
-		p_pt.x = clampf(p_pt.x, 4.0, sz.x - 4.0)
-		p_pt.y = clampf(p_pt.y, 4.0, sz.y - 4.0)
-		var ring_r := 5.2 + 1.2 * (0.5 + 0.5 * sin(_pulse_time * 5.2))
-		map_canvas.draw_arc(p_pt, ring_r, 0.0, TAU, 20, COLOR_PLAYER_RING, 1.6, true)
-		map_canvas.draw_circle(p_pt, 4.0, COLOR_OUTLINE)
-		map_canvas.draw_circle(p_pt, 3.0, COLOR_PLAYER_CORE)
+		p_pt.x = clampf(p_pt.x, 9.0, sz.x - 9.0)
+		p_pt.y = clampf(p_pt.y, 9.0, sz.y - 9.0)
+		var head_tex := _get_player_head_portrait()
+		if head_tex != null:
+			var hsz := Vector2(18.0, 18.0)
+			var dst := Rect2(p_pt - hsz * 0.5, hsz)
+			map_canvas.draw_rect(Rect2(dst.position - Vector2(1.5, 1.5), dst.size + Vector2(3.0, 3.0)), COLOR_OUTLINE, true)
+			map_canvas.draw_rect(Rect2(dst.position - Vector2(0.5, 0.5), dst.size + Vector2(1.0, 1.0)), Color(1.0, 0.92, 0.60, 1.0), true)
+			var ts := head_tex.get_size()
+			var src := Rect2(ts.x * 0.14, ts.y * 0.04, ts.x * 0.72, ts.y * 0.44)
+			map_canvas.draw_texture_rect_region(head_tex, dst, src)
+		else:
+			var ring_r := 5.2 + 1.2 * (0.5 + 0.5 * sin(_pulse_time * 5.2))
+			map_canvas.draw_arc(p_pt, ring_r, 0.0, TAU, 20, COLOR_PLAYER_RING, 1.6, true)
+			map_canvas.draw_circle(p_pt, 4.0, COLOR_OUTLINE)
+			map_canvas.draw_circle(p_pt, 3.0, COLOR_PLAYER_CORE)
+
+
+func _get_player_head_portrait() -> Texture2D:
+	var gs := get_node_or_null("/root/GameState")
+	var cid := 2
+	var gender := 1
+	if gs != null and gs.get("self_player") is Dictionary:
+		var sp: Dictionary = gs.get("self_player")
+		cid = int(sp.get("class_id", 2))
+		gender = int(sp.get("gender", 1))
+	var cls_key := "swordsman"
+	match cid:
+		2: cls_key = "mage"
+		3: cls_key = "thief"
+		4: cls_key = "scout"
+		_: cls_key = "swordsman"
+	var g_key := "f" if gender == 2 else "m"
+	var key := "%s_%s" % [cls_key, g_key]
+	if key == _player_head_cache_key and _player_head_tex != null:
+		return _player_head_tex
+	var path := "res://assets/ui/charcreate/portraits/portrait_%s.png" % key
+	if ResourceLoader.exists(path):
+		var res := load(path)
+		if res is Texture2D:
+			_player_head_tex = res as Texture2D
+			_player_head_cache_key = key
+			return _player_head_tex
+	return null

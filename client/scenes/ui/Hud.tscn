@@ -655,6 +655,7 @@ show_percentage = false
 
 [node name="TargetHpLabel" type="Label" parent="Root/TargetBar/TargetHpProgress"]
 unique_name_in_owner = true
+visible = false
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -818,17 +819,17 @@ layout_mode = 1
 anchors_preset = 1
 anchor_left = 1.0
 anchor_right = 1.0
-offset_left = -194.0
+offset_left = -220.0
 offset_top = 110.0
 offset_right = -6.0
-offset_bottom = 250.0
+offset_bottom = 296.0
 grow_horizontal = 0
 mouse_filter = 1
 
 [node name="TrackerHeaderBg" type="TextureRect" parent="Root/QuestTrackerPanel"]
 texture_filter = 2
 layout_mode = 0
-offset_right = 188.0
+offset_right = 214.0
 offset_bottom = 28.0
 mouse_filter = 2
 texture = ExtResource("16_qt_hdr")
@@ -838,9 +839,9 @@ stretch_mode = 0
 [node name="TrackerTabMine" type="Button" parent="Root/QuestTrackerPanel/TrackerHeaderBg"]
 unique_name_in_owner = true
 layout_mode = 0
-offset_left = 8.0
+offset_left = 6.0
 offset_top = 3.0
-offset_right = 80.0
+offset_right = 98.0
 offset_bottom = 25.0
 focus_mode = 0
 mouse_default_cursor_shape = 2
@@ -852,14 +853,14 @@ theme_override_styles/normal = SubResource("StyleBoxEmpty_transparent")
 theme_override_styles/hover = SubResource("StyleBoxEmpty_transparent")
 theme_override_styles/pressed = SubResource("StyleBoxEmpty_transparent")
 theme_override_styles/focus = SubResource("StyleBoxEmpty_transparent")
-text = "Minhas"
+text = "Minhas Missões"
 
 [node name="TrackerTabNew" type="Button" parent="Root/QuestTrackerPanel/TrackerHeaderBg"]
 unique_name_in_owner = true
 layout_mode = 0
-offset_left = 84.0
+offset_left = 100.0
 offset_top = 3.0
-offset_right = 158.0
+offset_right = 186.0
 offset_bottom = 25.0
 focus_mode = 0
 mouse_default_cursor_shape = 2
@@ -871,15 +872,15 @@ theme_override_styles/normal = SubResource("StyleBoxEmpty_transparent")
 theme_override_styles/hover = SubResource("StyleBoxEmpty_transparent")
 theme_override_styles/pressed = SubResource("StyleBoxEmpty_transparent")
 theme_override_styles/focus = SubResource("StyleBoxEmpty_transparent")
-text = "Novas"
+text = "Nova Missão"
 
 [node name="QuestTrackerCloseBtn" type="TextureButton" parent="Root/QuestTrackerPanel/TrackerHeaderBg"]
 unique_name_in_owner = true
 texture_filter = 2
 layout_mode = 0
-offset_left = 161.0
+offset_left = 187.0
 offset_top = 3.0
-offset_right = 183.0
+offset_right = 209.0
 offset_bottom = 25.0
 tooltip_text = "Fechar Diário de Missões [Q]"
 focus_mode = 0
@@ -892,31 +893,33 @@ stretch_mode = 5
 texture_filter = 2
 layout_mode = 0
 offset_top = 30.0
-offset_right = 188.0
-offset_bottom = 140.0
+offset_right = 214.0
+offset_bottom = 186.0
 mouse_filter = 2
 texture = ExtResource("17_qt_body")
 expand_mode = 1
 stretch_mode = 0
 
 [node name="QuestScroll" type="ScrollContainer" parent="Root/QuestTrackerPanel/TrackerBodyBg"]
+unique_name_in_owner = true
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 offset_left = 8.0
 offset_top = 6.0
-offset_right = -8.0
+offset_right = -24.0
 offset_bottom = -6.0
 grow_horizontal = 2
 grow_vertical = 2
 horizontal_scroll_mode = 0
+vertical_scroll_mode = 2
 
 [node name="QuestListBox" type="VBoxContainer" parent="Root/QuestTrackerPanel/TrackerBodyBg/QuestScroll"]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
-theme_override_constants/separation = 3
+theme_override_constants/separation = 4
 
 [node name="BottomHud" type="Control" parent="Root"]
 layout_mode = 1
@@ -1126,6 +1129,7 @@ scroll_following = true
 
 [node name="ChatInputBg" type="TextureRect" parent="Root/BottomHud/ChatPanel"]
 unique_name_in_owner = true
+visible = false
 texture_filter = 2
 layout_mode = 0
 offset_top = 120.0
@@ -1326,70 +1330,19 @@ theme_override_fonts/font = ExtResource("63_font_bold")
 theme_override_font_sizes/font_size = 10
 text = "F"
 
-[node name="SlotC" type="TextureButton" parent="Root/BottomHud/HotkeyBar/Quickslots"]
+[node name="SlotZ" type="TextureButton" parent="Root/BottomHud/HotkeyBar/Quickslots"]
 texture_filter = 2
 layout_mode = 0
 offset_left = 172.0
 offset_right = 210.0
 offset_bottom = 38.0
-tooltip_text = "Pular [C / Alt]"
+tooltip_text = "Atalho [Z] — vazio"
 focus_mode = 0
 mouse_default_cursor_shape = 2
 texture_normal = ExtResource("29_hk_slot")
 texture_hover = ExtResource("30_hk_hover")
 ignore_texture_size = true
 stretch_mode = 0
-
-[node name="IconTex" type="TextureRect" parent="Root/BottomHud/HotkeyBar/Quickslots/SlotC"]
-texture_filter = 2
-layout_mode = 0
-offset_left = 6.0
-offset_top = 6.0
-offset_right = 32.0
-offset_bottom = 32.0
-mouse_filter = 2
-texture = ExtResource("52_ic_jump")
-expand_mode = 1
-stretch_mode = 5
-
-[node name="KeyLbl" type="Label" parent="Root/BottomHud/HotkeyBar/Quickslots/SlotC"]
-layout_mode = 0
-offset_left = 4.0
-offset_top = 2.0
-offset_right = 20.0
-offset_bottom = 16.0
-theme_override_colors/font_color = Color(1, 1, 1, 0.96)
-theme_override_colors/font_outline_color = Color(0.04, 0.04, 0.06, 0.95)
-theme_override_constants/outline_size = 2
-theme_override_fonts/font = ExtResource("63_font_bold")
-theme_override_font_sizes/font_size = 10
-text = "C"
-
-[node name="SlotZ" type="TextureButton" parent="Root/BottomHud/HotkeyBar/Quickslots"]
-texture_filter = 2
-layout_mode = 0
-offset_left = 215.0
-offset_right = 253.0
-offset_bottom = 38.0
-tooltip_text = "Atacar [Z / Ctrl]"
-focus_mode = 0
-mouse_default_cursor_shape = 2
-texture_normal = ExtResource("29_hk_slot")
-texture_hover = ExtResource("30_hk_hover")
-ignore_texture_size = true
-stretch_mode = 0
-
-[node name="IconTex" type="TextureRect" parent="Root/BottomHud/HotkeyBar/Quickslots/SlotZ"]
-texture_filter = 2
-layout_mode = 0
-offset_left = 6.0
-offset_top = 6.0
-offset_right = 32.0
-offset_bottom = 32.0
-mouse_filter = 2
-texture = ExtResource("50_ic_atk")
-expand_mode = 1
-stretch_mode = 5
 
 [node name="KeyLbl" type="Label" parent="Root/BottomHud/HotkeyBar/Quickslots/SlotZ"]
 layout_mode = 0
@@ -1407,28 +1360,16 @@ text = "Z"
 [node name="SlotX" type="TextureButton" parent="Root/BottomHud/HotkeyBar/Quickslots"]
 texture_filter = 2
 layout_mode = 0
-offset_left = 258.0
-offset_right = 296.0
+offset_left = 215.0
+offset_right = 253.0
 offset_bottom = 38.0
-tooltip_text = "Esquivar / Dash [X]"
+tooltip_text = "Atalho [X] — vazio"
 focus_mode = 0
 mouse_default_cursor_shape = 2
 texture_normal = ExtResource("29_hk_slot")
 texture_hover = ExtResource("30_hk_hover")
 ignore_texture_size = true
 stretch_mode = 0
-
-[node name="IconTex" type="TextureRect" parent="Root/BottomHud/HotkeyBar/Quickslots/SlotX"]
-texture_filter = 2
-layout_mode = 0
-offset_left = 6.0
-offset_top = 6.0
-offset_right = 32.0
-offset_bottom = 32.0
-mouse_filter = 2
-texture = ExtResource("51_ic_dash")
-expand_mode = 1
-stretch_mode = 5
 
 [node name="KeyLbl" type="Label" parent="Root/BottomHud/HotkeyBar/Quickslots/SlotX"]
 layout_mode = 0
@@ -1443,13 +1384,13 @@ theme_override_fonts/font = ExtResource("63_font_bold")
 theme_override_font_sizes/font_size = 10
 text = "X"
 
-[node name="SlotV" type="TextureButton" parent="Root/BottomHud/HotkeyBar/Quickslots"]
+[node name="SlotC" type="TextureButton" parent="Root/BottomHud/HotkeyBar/Quickslots"]
 texture_filter = 2
 layout_mode = 0
-offset_left = 301.0
-offset_right = 339.0
+offset_left = 258.0
+offset_right = 296.0
 offset_bottom = 38.0
-tooltip_text = "Interagir / Coletar [V / G]"
+tooltip_text = "Atalho [C] — vazio"
 focus_mode = 0
 mouse_default_cursor_shape = 2
 texture_normal = ExtResource("29_hk_slot")
@@ -1457,17 +1398,32 @@ texture_hover = ExtResource("30_hk_hover")
 ignore_texture_size = true
 stretch_mode = 0
 
-[node name="IconTex" type="TextureRect" parent="Root/BottomHud/HotkeyBar/Quickslots/SlotV"]
+[node name="KeyLbl" type="Label" parent="Root/BottomHud/HotkeyBar/Quickslots/SlotC"]
+layout_mode = 0
+offset_left = 4.0
+offset_top = 2.0
+offset_right = 20.0
+offset_bottom = 16.0
+theme_override_colors/font_color = Color(1, 1, 1, 0.96)
+theme_override_colors/font_outline_color = Color(0.04, 0.04, 0.06, 0.95)
+theme_override_constants/outline_size = 2
+theme_override_fonts/font = ExtResource("63_font_bold")
+theme_override_font_sizes/font_size = 10
+text = "C"
+
+[node name="SlotV" type="TextureButton" parent="Root/BottomHud/HotkeyBar/Quickslots"]
 texture_filter = 2
 layout_mode = 0
-offset_left = 6.0
-offset_top = 6.0
-offset_right = 32.0
-offset_bottom = 32.0
-mouse_filter = 2
-texture = ExtResource("53_ic_inter")
-expand_mode = 1
-stretch_mode = 5
+offset_left = 301.0
+offset_right = 339.0
+offset_bottom = 38.0
+tooltip_text = "Atalho [V] — vazio"
+focus_mode = 0
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("29_hk_slot")
+texture_hover = ExtResource("30_hk_hover")
+ignore_texture_size = true
+stretch_mode = 0
 
 [node name="KeyLbl" type="Label" parent="Root/BottomHud/HotkeyBar/Quickslots/SlotV"]
 layout_mode = 0
@@ -1619,7 +1575,7 @@ texture_filter = 2
 custom_minimum_size = Vector2(106, 28)
 layout_mode = 2
 size_flags_horizontal = 3
-tooltip_text = "Personagem & Equipamentos [C]"
+tooltip_text = "Personagem e Atributos [E]"
 focus_mode = 0
 mouse_default_cursor_shape = 2
 theme_override_colors/font_color = Color(0.14, 0.16, 0.22, 1)

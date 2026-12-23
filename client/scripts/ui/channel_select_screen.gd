@@ -36,9 +36,16 @@ const TEX_PILL_EXCELLENT: Texture2D = preload("res://assets/ui/channel/kit/chann
 const TEX_PILL_NORMAL: Texture2D = preload("res://assets/ui/channel/kit/channel_status_pill_normal.png")
 const TEX_PILL_BUSY: Texture2D = preload("res://assets/ui/channel/kit/channel_status_pill_busy.png")
 
-const BADGE_NEW_FRAMES: SpriteFrames = preload("res://assets/ui/channel/kit/channel_badge_new.tres")
-const BADGE_PINGPONG := [0, 1, 2, 1]
-const BADGE_STEP_SEC := 0.24
+const SLOT_COL_LETTERS := ["A", "B", "C"]
+
+const GRAYSCALE_SHADER_CODE := """
+shader_type canvas_item;
+void fragment() {
+	vec4 c = texture(TEXTURE, UV) * COLOR;
+	float g = dot(c.rgb, vec3(0.299, 0.587, 0.114));
+	COLOR = vec4(vec3(g), c.a);
+}
+"""
 
 # Coordenadas canônicas relativas a ChannelWindow (94, 207) — 1_ServerSelect.dat & 1_ChannelSelect.dat
 const TAB_LAYOUTS := [
@@ -56,15 +63,6 @@ const SLOT_ROWS := 5
 const SLOT_COLS := 3
 const SLOT_COUNT := 15
 const SLOT_SIZE := Vector2(248, 36)
-
-# Flutuação harmônica subpixel idêntica à LoginScreen (Sprite2D ignora snap_controls_to_pixels)
-const LOGO_FLOAT_AMP_Y := 7.5
-const LOGO_FLOAT_PERIOD_Y := 3.2
-const LOGO_FLOAT_AMP_X := 2.2
-const LOGO_FLOAT_PERIOD_X := 5.7
-const LOGO_TILT_DEG := 1.35
-const LOGO_TILT_PERIOD := 4.6
-const LOGO_BREATH_AMP := 0.014
 
 const DOT_IDLE := Color(0.58, 0.74, 0.88, 1.0)
 const DOT_CONNECTING := Color(1.0, 0.76, 0.22, 1.0)
@@ -94,7 +92,6 @@ const NOTICE_PTBR := "A jogabilidade pode ficar instável quando o canal estiver
 @onready var channel_slots_layer: Control = %ChannelSlotsLayer
 @onready var warning_label: Label = %WarningLabel
 @onready var back_button: TextureButton = %BackButton
-@onready var refresh_button: TextureButton = %RefreshButton
 @onready var enter_button: TextureButton = %EnterButton
 @onready var enter_button_label: Label = %EnterButtonLabel
 @onready var status_dot: ColorRect = %StatusDot
@@ -107,24 +104,19 @@ var _tab_entries: Array[Dictionary] = []
 var _slot_entries: Array[Dictionary] = []
 var _waiting: bool = false
 var _empty_btn_style: StyleBoxEmpty = null
-
-var _logo_base_pos: Vector2 = Vector2(512.5, 102.0)
-var _logo_base_scale: Vector2 = Vector2(0.5, 0.5)
-var _logo_float_time: float = 0.0
-
-var _new_badge_root: Control = null
-var _new_badge_rect: TextureRect = null
-var _badge_elapsed: float = 0.0
-var _badge_step_idx: int = 0
+var _grayscale_mat: ShaderMaterial = null
 
 
 func _ready() -> void:
 	_empty_btn_style = StyleBoxEmpty.new()
+	var gs_shader := Shader.new()
+	gs_shader.code = GRAYSCALE_SHADER_CODE
+	_grayscale_mat = ShaderMaterial.new()
+	_grayscale_mat.shader = gs_shader
 
-	_logo_base_pos = logo_sprite.position
-	_logo_base_scale = logo_sprite.scale
+	# Logo 100% estacionário conforme captura 2010 (nuvens deslizam atrás pelo LobbySkyBackdrop)
 	logo_sprite.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
-	_update_logo_float()
+	logo_sprite.rotation = 0.0
 
 	AudioManager.play_bgm("login")
 	AudioManager.mute_changed.connect(_on_audio_mute_changed)
@@ -134,7 +126,6 @@ func _ready() -> void:
 	warning_label.text = NOTICE_PTBR
 
 	back_button.pressed.connect(_on_back_pressed)
-	refresh_button.pressed.connect(_on_refresh_pressed)
 	enter_button.pressed.connect(_on_enter_pressed)
 
 	NetworkClient.channel_list_received.connect(_on_channel_list_received)
@@ -154,6 +145,8 @@ func _ready() -> void:
 			NetworkClient.send_channel_list()
 	else:
 		_select_world(_find_first_open_world(), false)
+		if NetworkClient.is_ws_connected():
+			NetworkClient.send_channel_list()
 
 
 func _exit_tree() -> void:
@@ -171,38 +164,6 @@ func _exit_tree() -> void:
 		NetworkClient.notice_received.disconnect(_on_notice_received)
 
 
-func _process(delta: float) -> void:
-	_logo_float_time += delta
-	_update_logo_float()
-	_update_new_badge_pulse(delta)
-
-
-func _update_logo_float() -> void:
-	var t := _logo_float_time
-	var dy := sin(t * TAU / LOGO_FLOAT_PERIOD_Y) * LOGO_FLOAT_AMP_Y
-	var dx := sin(t * TAU / LOGO_FLOAT_PERIOD_X + 0.6) * LOGO_FLOAT_AMP_X
-	var tilt := deg_to_rad(LOGO_TILT_DEG) * sin(t * TAU / LOGO_TILT_PERIOD + 1.1)
-	var breath := 1.0 + LOGO_BREATH_AMP * sin(t * TAU / LOGO_FLOAT_PERIOD_Y - 0.55)
-	logo_sprite.position = _logo_base_pos + Vector2(dx, dy)
-	logo_sprite.rotation = tilt
-	logo_sprite.scale = _logo_base_scale * breath
-
-
-func _update_new_badge_pulse(delta: float) -> void:
-	if _new_badge_root == null or not _new_badge_root.visible or _new_badge_rect == null:
-		return
-	_badge_elapsed += delta
-	if _badge_elapsed >= BADGE_STEP_SEC:
-		_badge_elapsed -= BADGE_STEP_SEC
-		_badge_step_idx = (_badge_step_idx + 1) % BADGE_PINGPONG.size()
-		var frame_i: int = BADGE_PINGPONG[_badge_step_idx]
-		var tex := BADGE_NEW_FRAMES.get_frame_texture(&"pulse", frame_i)
-		if tex != null:
-			_new_badge_rect.texture = tex
-	var pulse_scale := 1.0 + 0.035 * sin(_logo_float_time * 4.8)
-	_new_badge_root.scale = Vector2(pulse_scale, pulse_scale)
-
-
 func _apply_empty_button_styles(btn: Button) -> void:
 	btn.flat = true
 	btn.focus_mode = Control.FOCUS_NONE
@@ -214,15 +175,13 @@ func _apply_empty_button_styles(btn: Button) -> void:
 
 
 # ==============================================================================
-# Construção das 4 Abas de Servidor (1_ServerSelect.dat) + Selo "NOVO"
+# Construção das 4 Abas de Servidor (1_ServerSelect.dat)
 # ==============================================================================
 
 func _build_tabs() -> void:
 	for child in server_tabs_layer.get_children():
 		child.queue_free()
 	_tab_entries.clear()
-	_new_badge_root = null
-	_new_badge_rect = null
 
 	for i in range(TAB_LAYOUTS.size()):
 		var cfg: Dictionary = TAB_LAYOUTS[i]
@@ -303,48 +262,6 @@ func _build_tabs() -> void:
 			"hovered": false,
 		})
 
-	# Selo pulsante "NOVO" sobre o canto superior direito de F1 Windus (acima de todas as abas)
-	var badge_root := Control.new()
-	badge_root.name = "NewBadge"
-	badge_root.size = Vector2(82, 42)
-	badge_root.pivot_offset = badge_root.size * 0.5
-	badge_root.position = Vector2(142, 46)
-	badge_root.mouse_filter = Control.MOUSE_FILTER_IGNORE
-
-	var badge_rect := TextureRect.new()
-	badge_rect.name = "BadgeSprite"
-	badge_rect.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
-	badge_rect.set_anchors_preset(Control.PRESET_FULL_RECT)
-	badge_rect.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	badge_rect.stretch_mode = TextureRect.STRETCH_SCALE
-	badge_rect.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	badge_rect.texture = BADGE_NEW_FRAMES.get_frame_texture(&"pulse", 0)
-	badge_root.add_child(badge_rect)
-
-	var badge_lbl := Label.new()
-	badge_lbl.name = "BadgeLabel"
-	badge_lbl.set_anchors_preset(Control.PRESET_FULL_RECT)
-	badge_lbl.pivot_offset = badge_root.size * 0.5
-	badge_lbl.rotation_degrees = -6.0
-	badge_lbl.offset_top = -1.0
-	badge_lbl.offset_bottom = -1.0
-	badge_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	badge_lbl.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	badge_lbl.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	badge_lbl.text = "NOVO"
-	badge_lbl.add_theme_font_override("font", FONT_BOLD)
-	badge_lbl.add_theme_font_size_override("font_size", 11)
-	badge_lbl.add_theme_color_override("font_color", Color(1.0, 1.0, 1.0, 1.0))
-	badge_lbl.add_theme_color_override("font_outline_color", Color(0.72, 0.14, 0.0, 0.98))
-	badge_lbl.add_theme_color_override("font_shadow_color", Color(0.32, 0.04, 0.0, 0.82))
-	badge_lbl.add_theme_constant_override("outline_size", 3)
-	badge_lbl.add_theme_constant_override("shadow_offset_y", 1)
-	badge_root.add_child(badge_lbl)
-
-	server_tabs_layer.add_child(badge_root)
-	_new_badge_root = badge_root
-	_new_badge_rect = badge_rect
-
 
 func _refresh_tab_states() -> void:
 	for entry in _tab_entries:
@@ -374,9 +291,10 @@ func _refresh_tab_states() -> void:
 				wname = str(entry["default_name"])
 			name_lbl.text = wname
 			var is_kadopan := (wid == 2)
-			name_lbl.add_theme_font_size_override("font_size", 13 if (is_kadopan or wname.length() > 6) else 15)
-			name_lbl.position = Vector2(11 if is_kadopan else 14, 30 if is_kadopan else 28)
+			name_lbl.add_theme_font_size_override("font_size", 14 if (is_kadopan or wname.length() > 6) else 15)
+			name_lbl.position = Vector2(11 if is_kadopan else 14, 29 if is_kadopan else 28)
 			holder.modulate = Color(1.0, 1.0, 1.0, 1.0)
+			bg.material = null
 			bg.modulate = Color(1.0, 1.0, 1.0, 1.0)
 			key_lbl.modulate = Color(1.0, 1.0, 1.0, 1.0)
 
@@ -395,19 +313,22 @@ func _refresh_tab_states() -> void:
 				name_lbl.add_theme_color_override("font_outline_color", outline_col)
 			btn.tooltip_text = "%s (%s) — %d canais" % [wname, str(entry["key"]), channels.size()]
 		else:
-			name_lbl.text = "Em breve"
-			name_lbl.add_theme_font_size_override("font_size", 12)
-			name_lbl.position = Vector2(14, 34)
-			name_lbl.add_theme_color_override("font_color", TAB_NAME_COLOR_DISABLED)
+			# F2 exibe "Kadopan" em tons de cinza mesmo fechado; apenas F3/F4 exibem "Em breve" (captura 2010)
+			var is_named_closed := (wid == 2)
+			var closed_label := str(world_data.get("name", entry["default_name"])).strip_edges() if is_named_closed else "Em breve"
+			if closed_label.is_empty():
+				closed_label = str(entry["default_name"]) if is_named_closed else "Em breve"
+			name_lbl.text = closed_label
+			name_lbl.add_theme_font_size_override("font_size", 15 if is_named_closed else 12)
+			name_lbl.position = Vector2(11 if is_named_closed else 14, 29 if is_named_closed else 34)
+			name_lbl.add_theme_color_override("font_color", Color(0.94, 0.95, 0.97, 0.94) if is_named_closed else TAB_NAME_COLOR_DISABLED)
 			name_lbl.add_theme_color_override("font_outline_color", TAB_NAME_OUTLINE_DISABLED)
 			bg.texture = tex_set["normal"]
+			bg.material = _grayscale_mat
 			holder.modulate = Color(1.0, 1.0, 1.0, 1.0)
-			bg.modulate = Color(0.64, 0.66, 0.72, 0.76)
-			key_lbl.modulate = Color(0.86, 0.88, 0.92, 0.90)
-			btn.tooltip_text = "Servidor indisponível no momento"
-
-		if bool(entry["recommended"]) and _new_badge_root != null:
-			_new_badge_root.visible = is_open
+			bg.modulate = Color(0.84, 0.85, 0.88, 0.92) if is_named_closed else Color(0.76, 0.78, 0.82, 0.86)
+			key_lbl.modulate = Color(0.90, 0.91, 0.94, 0.94)
+			btn.tooltip_text = "%s — Servidor indisponível no momento" % closed_label if is_named_closed else "Servidor indisponível no momento"
 
 
 func _on_tab_pressed(world_id: int) -> void:
@@ -417,6 +338,8 @@ func _on_tab_pressed(world_id: int) -> void:
 		if int(entry["world_id"]) == world_id and bool(entry["open"]):
 			AudioManager.play_sfx("ui_click")
 			_select_world(world_id, true)
+			if NetworkClient.is_ws_connected():
+				NetworkClient.send_channel_list()
 			return
 
 
@@ -441,6 +364,12 @@ func _on_tab_hover_changed(tab_idx: int, hovered: bool) -> void:
 # Grade Clássica 3×5 (15 Slots — 1_ChannelSelect.dat)
 # ==============================================================================
 
+func _default_slot_label(slot_idx: int) -> String:
+	var col: int = clampi(slot_idx / SLOT_ROWS, 0, SLOT_COL_LETTERS.size() - 1)
+	var row: int = (slot_idx % SLOT_ROWS) + 1
+	return "CH.%s - %02d" % [SLOT_COL_LETTERS[col], row]
+
+
 func _build_channel_slots() -> void:
 	for child in channel_slots_layer.get_children():
 		child.queue_free()
@@ -450,6 +379,7 @@ func _build_channel_slots() -> void:
 		var col: int = slot_idx / SLOT_ROWS
 		var row: int = slot_idx % SLOT_ROWS
 		var pos := Vector2(SLOT_COL_X[col], SLOT_START_Y + float(row) * SLOT_STEP_Y)
+		var default_lbl := _default_slot_label(slot_idx)
 
 		var cell := Control.new()
 		cell.name = "ChannelSlot_%02d" % (slot_idx + 1)
@@ -468,14 +398,14 @@ func _build_channel_slots() -> void:
 
 		var ch_lbl := Label.new()
 		ch_lbl.name = "ChannelLabel"
-		ch_lbl.position = Vector2(13, 0)
-		ch_lbl.size = Vector2(70, 36)
+		ch_lbl.position = Vector2(9, 0)
+		ch_lbl.size = Vector2(78, 36)
 		ch_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		ch_lbl.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 		ch_lbl.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		ch_lbl.text = "---"
+		ch_lbl.text = default_lbl
 		ch_lbl.add_theme_font_override("font", FONT_BOLD)
-		ch_lbl.add_theme_font_size_override("font_size", 11)
+		ch_lbl.add_theme_font_size_override("font_size", 10)
 		ch_lbl.add_theme_color_override("font_color", SLOT_TEXT_DISABLED)
 		ch_lbl.add_theme_color_override("font_outline_color", SLOT_OUTLINE_ACTIVE)
 		ch_lbl.add_theme_color_override("font_shadow_color", Color(0.0, 0.0, 0.0, 0.8))
@@ -539,7 +469,7 @@ func _build_channel_slots() -> void:
 			"active": false,
 			"hovered": false,
 			"channel_id": 0,
-			"channel_label": "---",
+			"channel_label": default_lbl,
 			"status_key": "excellent",
 			"load": 0,
 			"max_load": 100,
@@ -609,7 +539,7 @@ func _populate_channels() -> void:
 			var cid := int(ch.get("channel_id", i + 1))
 			var label_txt := str(ch.get("label", ch.get("name", ""))).strip_edges()
 			if label_txt.is_empty():
-				label_txt = "CH.%02d" % cid
+				label_txt = _default_slot_label(i)
 			var status_key := _resolve_channel_status(ch)
 			var status_ptbr := _status_to_ptbr(status_key)
 			var load_val := int(ch.get("load", ch.get("players", 0)))
@@ -637,17 +567,18 @@ func _populate_channels() -> void:
 				max_load,
 			]
 		else:
+			var inactive_lbl := _default_slot_label(i)
 			slot["active"] = false
 			slot["hovered"] = false
 			slot["channel_id"] = 0
-			slot["channel_label"] = "---"
+			slot["channel_label"] = inactive_lbl
 			slot["status_key"] = "excellent"
 			slot["load"] = 0
 			slot["max_load"] = 100
 
-			cell.modulate = Color(0.86, 0.88, 0.92, 0.42)
+			cell.modulate = Color(0.86, 0.88, 0.92, 0.52)
 			bg.texture = TEX_SLOT_NORMAL
-			ch_lbl.text = "---"
+			ch_lbl.text = inactive_lbl
 			ch_lbl.add_theme_color_override("font_color", SLOT_TEXT_DISABLED)
 			ch_lbl.add_theme_color_override("font_outline_color", SLOT_OUTLINE_ACTIVE)
 			pill.visible = false
@@ -893,9 +824,7 @@ func _on_audio_mute_changed(_muted: bool) -> void:
 func _set_waiting(waiting: bool) -> void:
 	_waiting = waiting
 	enter_button.disabled = waiting or _selected_channel_id <= 0
-	refresh_button.disabled = waiting
 	enter_button.modulate = Color(0.66, 0.66, 0.74, 0.88) if enter_button.disabled else Color(1.0, 1.0, 1.0, 1.0)
-	refresh_button.modulate = Color(0.66, 0.66, 0.74, 0.88) if waiting else Color(1.0, 1.0, 1.0, 1.0)
 	enter_button_label.text = "..." if waiting else "Entrar"
 	_refresh_tab_states()
 	for slot in _slot_entries:

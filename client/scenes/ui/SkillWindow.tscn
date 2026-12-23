@@ -89,23 +89,23 @@ expand_mode = 1
 
 [node name="SpPrefixLabel" type="Label" parent="SpCapsule"]
 layout_mode = 0
-offset_left = 12.0
+offset_left = 8.0
 offset_top = 3.0
-offset_right = 54.0
+offset_right = 76.0
 offset_bottom = 23.0
 theme_override_colors/font_color = Color(1, 0.86, 0.36, 1)
 theme_override_fonts/font = ExtResource("13")
-theme_override_font_sizes/font_size = 12
-text = "SP:"
+theme_override_font_sizes/font_size = 11
+text = "PT. HAB."
 vertical_alignment = 1
 
 [node name="SpValueLabel" type="Label" parent="SpCapsule"]
 unique_name_in_owner = true
 texture_filter = 1
 layout_mode = 0
-offset_left = 54.0
+offset_left = 76.0
 offset_top = 4.0
-offset_right = 128.0
+offset_right = 132.0
 offset_bottom = 24.0
 theme_override_fonts/font = ExtResource("15")
 text = "0"
@@ -138,7 +138,7 @@ theme_override_constants/separation = 6
 [node name="TabBasicButton" type="TextureButton" parent="TabsBar"]
 unique_name_in_owner = true
 texture_filter = 2
-custom_minimum_size = Vector2(96, 27)
+custom_minimum_size = Vector2(88, 27)
 layout_mode = 2
 focus_mode = 0
 texture_normal = ExtResource("8")
@@ -165,7 +165,7 @@ vertical_alignment = 1
 [node name="TabJob1Button" type="TextureButton" parent="TabsBar"]
 unique_name_in_owner = true
 texture_filter = 2
-custom_minimum_size = Vector2(124, 27)
+custom_minimum_size = Vector2(106, 27)
 layout_mode = 2
 focus_mode = 0
 texture_normal = ExtResource("10")
@@ -192,7 +192,7 @@ vertical_alignment = 1
 [node name="TabJob2Button" type="TextureButton" parent="TabsBar"]
 unique_name_in_owner = true
 texture_filter = 2
-custom_minimum_size = Vector2(110, 27)
+custom_minimum_size = Vector2(96, 27)
 layout_mode = 2
 focus_mode = 0
 texture_normal = ExtResource("8")
@@ -213,6 +213,33 @@ theme_override_colors/font_color = Color(0.92, 0.95, 1, 0.94)
 theme_override_fonts/font = ExtResource("13")
 theme_override_font_sizes/font_size = 11
 text = "2ª Classe"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="TabJob3Button" type="TextureButton" parent="TabsBar"]
+unique_name_in_owner = true
+texture_filter = 2
+custom_minimum_size = Vector2(96, 27)
+layout_mode = 2
+focus_mode = 0
+texture_normal = ExtResource("8")
+texture_pressed = ExtResource("10")
+texture_hover = ExtResource("9")
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="TabJob3Label" type="Label" parent="TabsBar/TabJob3Button"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.92, 0.95, 1, 0.94)
+theme_override_fonts/font = ExtResource("13")
+theme_override_font_sizes/font_size = 11
+text = "3ª Classe"
 horizontal_alignment = 1
 vertical_alignment = 1
 

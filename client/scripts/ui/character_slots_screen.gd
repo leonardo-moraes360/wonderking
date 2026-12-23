@@ -15,12 +15,6 @@ const TEX_SLOT_FRAME_SELECTED: Texture2D = preload("res://assets/ui/charselect/k
 const TEX_STAT_CARD: Texture2D = preload("res://assets/ui/charselect/kit/charselect_stat_card.png")
 const TEX_EXP_FILL: Texture2D = preload("res://assets/ui/charselect/kit/charselect_exp_fill.png")
 
-const TEX_EMPTY_BANNER_NORMAL: Texture2D = preload("res://assets/ui/charselect/kit/charselect_empty_banner_normal.png")
-const TEX_EMPTY_BANNER_HOVER: Texture2D = preload("res://assets/ui/charselect/kit/charselect_empty_banner_hover.png")
-
-const TEX_STAGE_RING_NORMAL: Texture2D = preload("res://assets/ui/charselect/kit/charselect_stage_ring_normal.png")
-const TEX_STAGE_RING_SELECTED: Texture2D = preload("res://assets/ui/charselect/kit/charselect_stage_ring_selected.png")
-
 const TEX_BTN_YELLOW_NORMAL: Texture2D = preload("res://assets/ui/login/kit/login_btn_yellow_normal.png")
 const TEX_BTN_YELLOW_HOVER: Texture2D = preload("res://assets/ui/login/kit/login_btn_yellow_hover.png")
 const TEX_BTN_YELLOW_PRESSED: Texture2D = preload("res://assets/ui/login/kit/login_btn_yellow_pressed.png")
@@ -42,11 +36,10 @@ const STAT_CARD_SIZE := Vector2(275.0, 170.0)
 const EXP_TRACK_LOCAL_POS := Vector2(52.5, 124.0)
 const EXP_TRACK_SIZE := Vector2(107.0, 15.5)
 
-const EMPTY_BANNER_LOCAL_POS := Vector2(49.0, 155.0)
-const EMPTY_BANNER_SIZE := Vector2(228.0, 48.0)
+const EMPTY_BANNER_LOCAL_POS := Vector2(24.0, 158.0)
+const EMPTY_BANNER_SIZE := Vector2(279.0, 52.0)
 
-const STAGE_RING_LOCAL_POS := Vector2(89.0, 267.0)
-const STAGE_RING_SIZE := Vector2(148.0, 36.0)
+const GROUND_SHADOW_SIZE := Vector2(64.0, 16.0)
 const CHARACTER_FEET_LOCAL := Vector2(163.0, 285.0)
 
 # Geometria exata das 7 linhas do charselect_stat_card.png (1x: 275x170)
@@ -83,18 +76,9 @@ const COL_VAL_EXP_OUTLINE := Color8(240, 240, 240, 225)
 const COL_VAL_OUTLINE := Color8(17, 17, 17, 245)
 
 const COL_BANNER_NORMAL := Color(1.0, 1.0, 1.0, 1.0)
-const COL_BANNER_NORMAL_OUTLINE := Color8(16, 40, 72, 248)
-const COL_BANNER_HOVER := Color8(94, 24, 0, 255)
-const COL_BANNER_HOVER_OUTLINE := Color8(255, 242, 168, 235)
-
-# Flutuação suave subpixel do logo marca-d'água atrás do vidro central
-const LOGO_FLOAT_AMP_Y := 5.5
-const LOGO_FLOAT_PERIOD_Y := 3.6
-const LOGO_FLOAT_AMP_X := 1.8
-const LOGO_FLOAT_PERIOD_X := 6.0
-const LOGO_TILT_DEG := 1.0
-const LOGO_TILT_PERIOD := 5.0
-const LOGO_BREATH_AMP := 0.012
+const COL_BANNER_NORMAL_OUTLINE := Color8(12, 12, 16, 255)
+const COL_BANNER_HOVER := Color8(255, 236, 148, 255)
+const COL_BANNER_HOVER_OUTLINE := Color8(16, 12, 6, 255)
 
 const DOT_IDLE := Color(0.58, 0.74, 0.88, 1.0)
 const DOT_CONNECTING := Color(1.0, 0.76, 0.22, 1.0)
@@ -105,7 +89,6 @@ const AUDIO_ON_COLOR := Color(1.0, 0.86, 0.38, 0.96)
 const AUDIO_MUTED_COLOR := Color(0.62, 0.65, 0.72, 0.88)
 
 @onready var logo_sprite: Sprite2D = %Logo
-@onready var header_label: Label = %HeaderLabel
 @onready var slots_layer: Control = %SlotsLayer
 @onready var delete_button: TextureButton = %DeleteButton
 @onready var create_button: TextureButton = %CreateButton
@@ -133,28 +116,22 @@ var _slot_entries: Array[Dictionary] = []
 var _empty_btn_style: StyleBoxEmpty = null
 var _glass_clip_style: StyleBoxFlat = null
 var _glass_gradient_tex: GradientTexture2D = null
-
-var _logo_base_pos: Vector2 = Vector2(512.5, 102.0)
-var _logo_base_scale: Vector2 = Vector2(0.5, 0.5)
-var _logo_float_time: float = 0.0
+var _ground_shadow_tex: GradientTexture2D = null
 
 
 func _ready() -> void:
 	_empty_btn_style = StyleBoxEmpty.new()
 	_init_frosted_glass_resources()
 
-	_logo_base_pos = logo_sprite.position
-	_logo_base_scale = logo_sprite.scale
+	# Logo marca-d'água 100% estacionário conforme captura 2010
 	logo_sprite.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
 	logo_sprite.modulate = Color(0.75, 0.88, 1.0, 0.55)
-	_update_logo_float()
+	logo_sprite.rotation = 0.0
 
 	AudioManager.play_bgm("login")
 	AudioManager.mute_changed.connect(_on_audio_mute_changed)
 	sound_toggle_button.pressed.connect(_on_sound_toggle_pressed)
 	_refresh_sound_toggle()
-
-	_refresh_top_status_pill()
 
 	delete_button.pressed.connect(_on_delete_pressed)
 	create_button.pressed.connect(_on_create_pressed)
@@ -197,22 +174,6 @@ func _exit_tree() -> void:
 		NetworkClient.message_received.disconnect(_on_raw_message_received)
 
 
-func _process(delta: float) -> void:
-	_logo_float_time += delta
-	_update_logo_float()
-
-
-func _update_logo_float() -> void:
-	var t := _logo_float_time
-	var dy := sin(t * TAU / LOGO_FLOAT_PERIOD_Y) * LOGO_FLOAT_AMP_Y
-	var dx := sin(t * TAU / LOGO_FLOAT_PERIOD_X + 0.6) * LOGO_FLOAT_AMP_X
-	var tilt := deg_to_rad(LOGO_TILT_DEG) * sin(t * TAU / LOGO_TILT_PERIOD + 1.1)
-	var breath := 1.0 + LOGO_BREATH_AMP * sin(t * TAU / LOGO_FLOAT_PERIOD_Y - 0.55)
-	logo_sprite.position = _logo_base_pos + Vector2(dx, dy)
-	logo_sprite.rotation = tilt
-	logo_sprite.scale = _logo_base_scale * breath
-
-
 func _init_frosted_glass_resources() -> void:
 	_glass_clip_style = StyleBoxFlat.new()
 	_glass_clip_style.bg_color = Color(1.0, 1.0, 1.0, 1.0)
@@ -242,21 +203,22 @@ func _init_frosted_glass_resources() -> void:
 	_glass_gradient_tex.fill_from = Vector2(0.0, 0.0)
 	_glass_gradient_tex.fill_to = Vector2(0.0, 1.0)
 
-
-func _refresh_top_status_pill() -> void:
-	var parts: Array[String] = []
-	var world_txt := GameState.selected_world_name.strip_edges()
-	var chan_txt := GameState.selected_channel_label.strip_edges()
-	var user_txt := GameState.username.strip_edges()
-	if world_txt.is_empty():
-		world_txt = "Windus"
-	if chan_txt.is_empty():
-		chan_txt = "CH.A-01"
-	parts.append(world_txt)
-	parts.append(chan_txt)
-	if not user_txt.is_empty():
-		parts.append(user_txt)
-	header_label.text = " • ".join(parts)
+	# Sombra oval escura discreta sob os pés do personagem (sem stage ring, conforme 2010)
+	var shadow_grad := Gradient.new()
+	shadow_grad.interpolation_mode = Gradient.GRADIENT_INTERPOLATE_LINEAR
+	shadow_grad.offsets = PackedFloat32Array([0.0, 0.62, 1.0])
+	shadow_grad.colors = PackedColorArray([
+		Color(0.06, 0.07, 0.10, 0.48),
+		Color(0.06, 0.07, 0.10, 0.24),
+		Color(0.06, 0.07, 0.10, 0.0),
+	])
+	_ground_shadow_tex = GradientTexture2D.new()
+	_ground_shadow_tex.gradient = shadow_grad
+	_ground_shadow_tex.width = 64
+	_ground_shadow_tex.height = 16
+	_ground_shadow_tex.fill = GradientTexture2D.FILL_RADIAL
+	_ground_shadow_tex.fill_from = Vector2(0.5, 0.5)
+	_ground_shadow_tex.fill_to = Vector2(1.0, 0.5)
 
 
 func _apply_empty_button_styles(btn: Button) -> void:
@@ -315,7 +277,7 @@ func _build_slot_cards() -> void:
 		frame_rect.texture = TEX_SLOT_FRAME_NORMAL
 		card.add_child(frame_rect)
 
-		# 3) Palco de personagem ocupado (anel de piso + sprite pixel-art animado Nearest + arma)
+		# 3) Palco de personagem ocupado (sombra oval discreta + sprite pixel-art Nearest em stance)
 		var occupied_layer := Control.new()
 		occupied_layer.name = "OccupiedLayer"
 		occupied_layer.set_anchors_preset(Control.PRESET_FULL_RECT)
@@ -323,16 +285,16 @@ func _build_slot_cards() -> void:
 		occupied_layer.visible = false
 		card.add_child(occupied_layer)
 
-		var stage_ring := TextureRect.new()
-		stage_ring.name = "StageRing"
-		stage_ring.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
-		stage_ring.position = STAGE_RING_LOCAL_POS
-		stage_ring.size = STAGE_RING_SIZE
-		stage_ring.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-		stage_ring.stretch_mode = TextureRect.STRETCH_SCALE
-		stage_ring.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		stage_ring.texture = TEX_STAGE_RING_NORMAL
-		occupied_layer.add_child(stage_ring)
+		var ground_shadow := TextureRect.new()
+		ground_shadow.name = "GroundShadow"
+		ground_shadow.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+		ground_shadow.position = CHARACTER_FEET_LOCAL - GROUND_SHADOW_SIZE * 0.5
+		ground_shadow.size = GROUND_SHADOW_SIZE
+		ground_shadow.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		ground_shadow.stretch_mode = TextureRect.STRETCH_SCALE
+		ground_shadow.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		ground_shadow.texture = _ground_shadow_tex
+		occupied_layer.add_child(ground_shadow)
 
 		var feet_anchor := Node2D.new()
 		feet_anchor.name = "CharacterFeetAnchor"
@@ -468,7 +430,7 @@ func _build_slot_cards() -> void:
 		hit_btn.mouse_exited.connect(func() -> void: _on_slot_hover_changed(idx_captured, false))
 		card.add_child(hit_btn)
 
-		# 6) Camada de slot vazio com banner "Criar Personagem" acima do hit_btn (clique direto navega para criação!)
+		# 6) Camada de slot vazio com texto flutuante "Criar Personagem" direto sobre o vidro (sem pill, conforme 2010)
 		var empty_layer := Control.new()
 		empty_layer.name = "EmptyLayer"
 		empty_layer.set_anchors_preset(Control.PRESET_FULL_RECT)
@@ -476,18 +438,12 @@ func _build_slot_cards() -> void:
 		empty_layer.visible = true
 		card.add_child(empty_layer)
 
-		var empty_banner_btn := TextureButton.new()
-		empty_banner_btn.name = "EmptyBannerButton"
-		empty_banner_btn.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+		var empty_banner_btn := Button.new()
+		empty_banner_btn.name = "EmptyPromptButton"
 		empty_banner_btn.position = EMPTY_BANNER_LOCAL_POS
 		empty_banner_btn.size = EMPTY_BANNER_SIZE
-		empty_banner_btn.focus_mode = Control.FOCUS_NONE
+		_apply_empty_button_styles(empty_banner_btn)
 		empty_banner_btn.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
-		empty_banner_btn.ignore_texture_size = true
-		empty_banner_btn.stretch_mode = TextureButton.STRETCH_SCALE
-		empty_banner_btn.texture_normal = TEX_EMPTY_BANNER_NORMAL
-		empty_banner_btn.texture_hover = TEX_EMPTY_BANNER_HOVER
-		empty_banner_btn.texture_pressed = TEX_EMPTY_BANNER_HOVER
 		empty_banner_btn.tooltip_text = "Criar um novo personagem no Slot %d" % (slot_idx + 1)
 		empty_banner_btn.pressed.connect(func() -> void: _on_empty_banner_pressed(idx_captured))
 		empty_banner_btn.mouse_entered.connect(func() -> void: _on_empty_banner_hover_changed(idx_captured, true))
@@ -495,21 +451,19 @@ func _build_slot_cards() -> void:
 		empty_layer.add_child(empty_banner_btn)
 
 		var empty_banner_lbl := Label.new()
-		empty_banner_lbl.name = "EmptyBannerLabel"
+		empty_banner_lbl.name = "EmptyPromptLabel"
 		empty_banner_lbl.set_anchors_preset(Control.PRESET_FULL_RECT)
-		empty_banner_lbl.offset_top = -1.0
-		empty_banner_lbl.offset_bottom = -1.0
 		empty_banner_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		empty_banner_lbl.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 		empty_banner_lbl.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		empty_banner_lbl.text = "Criar Personagem"
 		empty_banner_lbl.add_theme_font_override("font", FONT_BOLD)
-		empty_banner_lbl.add_theme_font_size_override("font_size", 15)
+		empty_banner_lbl.add_theme_font_size_override("font_size", 21)
 		empty_banner_lbl.add_theme_color_override("font_color", COL_BANNER_NORMAL)
 		empty_banner_lbl.add_theme_color_override("font_outline_color", COL_BANNER_NORMAL_OUTLINE)
-		empty_banner_lbl.add_theme_color_override("font_shadow_color", Color(0.0, 0.0, 0.0, 0.72))
-		empty_banner_lbl.add_theme_constant_override("outline_size", 3)
-		empty_banner_lbl.add_theme_constant_override("shadow_offset_y", 1)
+		empty_banner_lbl.add_theme_color_override("font_shadow_color", Color(0.0, 0.0, 0.0, 0.55))
+		empty_banner_lbl.add_theme_constant_override("outline_size", 6)
+		empty_banner_lbl.add_theme_constant_override("shadow_offset_y", 2)
 		empty_banner_btn.add_child(empty_banner_lbl)
 
 		slots_layer.add_child(card)
@@ -518,7 +472,7 @@ func _build_slot_cards() -> void:
 			"card": card,
 			"frame": frame_rect,
 			"occupied_layer": occupied_layer,
-			"stage_ring": stage_ring,
+			"ground_shadow": ground_shadow,
 			"avatar": avatar,
 			"empty_layer": empty_layer,
 			"empty_banner_btn": empty_banner_btn,
@@ -581,7 +535,6 @@ func _make_stat_value_label(
 # ==============================================================================
 
 func _populate_all_slots() -> void:
-	_refresh_top_status_pill()
 	for i in range(_slot_entries.size()):
 		var entry: Dictionary = _slot_entries[i]
 		var ch := GameState.get_character_in_slot(i)
@@ -607,16 +560,12 @@ func _populate_all_slots() -> void:
 				cls_name = GameState.get_class_name_ptbr(cid)
 			var lvl := int(ch.get("level", 1))
 			var hp := int(ch.get("hp", 100))
-			var max_hp := maxi(1, int(ch.get("max_hp", hp)))
 			var mp := int(ch.get("mp", 30))
-			var max_mp := maxi(1, int(ch.get("max_mp", mp)))
 			var exp_val := maxi(0, int(ch.get("exp", 0)))
 			var max_exp := maxi(1, int(ch.get("max_exp", 100)))
 			var exp_ratio := clampf(float(exp_val) / float(max_exp), 0.0, 1.0)
 			var exp_pct := clampi(int(round(exp_ratio * 100.0)), 0, 100)
 			var guild_name := str(ch.get("guild_name", "")).strip_edges()
-			if guild_name.is_empty():
-				guild_name = "—"
 
 			var st_raw: Variant = ch.get("stats", {})
 			var st: Dictionary = st_raw if st_raw is Dictionary else {}
@@ -625,12 +574,12 @@ func _populate_all_slots() -> void:
 			avatar.configure(ch)
 			avatar.set_facing(1)
 
-			# Preenchimento dos 13 campos de atributos
+			# Preenchimento dos 13 campos de atributos (HP/MP únicos e Guilda vazia como "", conforme 2010)
 			(stat_values["name"] as Label).text = cname
 			(stat_values["class_name"] as Label).text = cls_name
 			(stat_values["level"] as Label).text = str(lvl)
-			(stat_values["hp"] as Label).text = "%d / %d" % [hp, max_hp]
-			(stat_values["mp"] as Label).text = "%d / %d" % [mp, max_mp]
+			(stat_values["hp"] as Label).text = "%d" % hp
+			(stat_values["mp"] as Label).text = "%d" % mp
 			(stat_values["exp"] as Label).text = "%d %%" % exp_pct
 			(stat_values["guild"] as Label).text = guild_name
 
@@ -667,9 +616,8 @@ func _update_selection_visuals() -> void:
 	for i in range(_slot_entries.size()):
 		var entry: Dictionary = _slot_entries[i]
 		var frame_rect: TextureRect = entry["frame"]
-		var stage_ring: TextureRect = entry["stage_ring"]
 		var empty_banner_lbl: Label = entry["empty_banner_lbl"]
-		var empty_banner_btn: TextureButton = entry["empty_banner_btn"]
+		var empty_banner_btn: Button = entry["empty_banner_btn"]
 		var is_selected := (i == _selected_slot)
 		var is_hovered := bool(entry["hovered"]) or bool(entry["banner_hovered"])
 
@@ -680,11 +628,9 @@ func _update_selection_visuals() -> void:
 		else:
 			frame_rect.texture = TEX_SLOT_FRAME_NORMAL
 
-		stage_ring.texture = TEX_STAGE_RING_SELECTED if is_selected else TEX_STAGE_RING_NORMAL
-
 		var avatar: PaperDollAvatar = entry["avatar"]
 		if bool(entry["occupied"]):
-			avatar.play_anim("walk" if is_selected else "stance")
+			avatar.play_anim("stance")
 
 		var banner_hot := bool(entry["banner_hovered"]) and not _busy
 		if banner_hot:
@@ -867,6 +813,8 @@ func _on_back_pressed() -> void:
 	if _busy or modal_overlay.visible:
 		return
 	AudioManager.play_sfx("ui_click")
+	if NetworkClient.is_ws_connected():
+		NetworkClient.send_channel_leave()
 	SceneRouter.go_to("channel")
 
 

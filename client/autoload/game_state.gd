@@ -75,7 +75,7 @@ var servers: Array = []
 var selected_world_id: int = 1
 var selected_world_name: String = "Windus"
 var selected_channel_id: int = 1
-var selected_channel_label: String = "CH.A-01"
+var selected_channel_label: String = "CH.A - 01"
 
 var max_slots: int = 3
 var characters: Array = []

@@ -3,6 +3,8 @@ extends SceneTree
 ## Script headless de verificação: carrega e instancia todas as cenas e valida dados/protocolo.
 
 const SCENE_PATHS := [
+	"res://scenes/ui/LobbySkyBackdrop.tscn",
+	"res://scenes/ui/StartupSplashScreen.tscn",
 	"res://scenes/ui/LoginScreen.tscn",
 	"res://scenes/ui/ChannelSelectScreen.tscn",
 	"res://scenes/ui/CharacterSlotsScreen.tscn",

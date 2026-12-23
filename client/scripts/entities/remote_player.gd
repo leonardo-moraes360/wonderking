@@ -68,8 +68,13 @@ func apply_move(payload: Dictionary) -> void:
 func apply_jump(payload: Dictionary) -> void:
 	target_pos = Vector2(float(payload.get("x", target_pos.x)), float(payload.get("y", target_pos.y)))
 	facing = int(payload.get("facing", facing))
+	var jump_flag := int(payload.get("jump_flag", 0))
+	var is_drop := bool(payload.get("drop_down", false)) or jump_flag == 10001
+	var is_double := bool(payload.get("double_jump", payload.get("is_double", payload.get("double", false)))) or jump_flag == 30001
 	_switch_anim("jump")
-	var is_double := bool(payload.get("is_double", payload.get("double", false)))
+	if is_drop:
+		# Descida por plataforma one-way (jump_flag=10001): anima queda suave sem poeira de salto para cima
+		return
 	if is_double:
 		_spawn_air_ring()
 	else:

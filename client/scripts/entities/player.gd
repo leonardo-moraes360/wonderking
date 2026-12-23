@@ -20,7 +20,20 @@ const DASH_DURATION := 0.16
 const DASH_GHOST_INTERVAL := 0.035
 const DASH_GHOST_COUNT := 4
 const DASH_COOLDOWN := 0.45
-const ATTACK_COOLDOWN := 0.35
+# Cadência de ataque básico calibrada pela captura ao vivo 2010 (Mago ~930ms intervalo, ~365ms impacto)
+const ATTACK_COOLDOWN := 0.93
+const ATTACK_COOLDOWN_BY_CLASS := {
+	1: 0.62, # Espadachim
+	2: 0.93, # Mago (live 2010: ~930ms)
+	3: 0.50, # Ladino
+	4: 0.78, # Batedor
+}
+const ATTACK_HIT_DELAY_BY_CLASS := {
+	1: 0.18,
+	2: 0.365, # Mago (live 2010: ~365ms cast-to-impact)
+	3: 0.14,
+	4: 0.26,
+}
 const SYNC_INTERVAL := 0.08
 const LAND_DUST_MIN_VY := 220.0
 
@@ -30,6 +43,8 @@ const FX_SLASH_ARC: Texture2D = preload("res://assets/fx/fx_slash_arc.png")
 const FX_MAGIC_BOLT: Texture2D = preload("res://assets/fx/fx_magic_bolt.png")
 const FX_ARROW_STREAK: Texture2D = preload("res://assets/fx/fx_arrow_streak.png")
 const FONT_DMG_ENEMY: Font = preload("res://assets/fonts/bitmap/font_dmg_enemy.fnt")
+const FONT_DMG_HEAL: Font = preload("res://assets/fonts/bitmap/font_dmg_heal.fnt")
+const FONT_DMG_MP: Font = preload("res://assets/fonts/bitmap/font_dmg_mp.fnt")
 
 @onready var paper_doll: PaperDollAvatar = %PaperDollAvatar
 @onready var name_label: Label = %NameLabel
@@ -59,6 +74,8 @@ var _allow_drop_through: bool = true
 var _was_on_floor: bool = false
 var _prev_vy: float = 0.0
 var _rest_aura_node: Node2D = null
+var _last_known_hp: int = -1
+var _last_known_mp: int = -1
 
 
 func _ready() -> void:
@@ -69,6 +86,8 @@ func _ready() -> void:
 	_on_rest_state_changed(GameState.is_resting)
 	_on_death_state_changed(GameState.is_dead)
 	_switch_anim("sit" if GameState.is_resting else "stance")
+	_last_known_hp = int(GameState.self_player.get("hp", -1))
+	_last_known_mp = int(GameState.self_player.get("mp", -1))
 	if not GameState.inventory_updated.is_connected(_apply_appearance):
 		GameState.inventory_updated.connect(_apply_appearance)
 	if not GameState.monsterbook_updated.is_connected(_apply_transformation):
@@ -77,6 +96,10 @@ func _ready() -> void:
 		GameState.rest_state_changed.connect(_on_rest_state_changed)
 	if not GameState.death_state_changed.is_connected(_on_death_state_changed):
 		GameState.death_state_changed.connect(_on_death_state_changed)
+	if not GameState.state_updated.is_connected(_check_vitals_recovery):
+		GameState.state_updated.connect(_check_vitals_recovery)
+	if not GameState.stats_updated.is_connected(_check_vitals_recovery):
+		GameState.stats_updated.connect(_check_vitals_recovery)
 
 
 func _exit_tree() -> void:
@@ -88,7 +111,56 @@ func _exit_tree() -> void:
 		GameState.rest_state_changed.disconnect(_on_rest_state_changed)
 	if GameState.death_state_changed.is_connected(_on_death_state_changed):
 		GameState.death_state_changed.disconnect(_on_death_state_changed)
+	if GameState.state_updated.is_connected(_check_vitals_recovery):
+		GameState.state_updated.disconnect(_check_vitals_recovery)
+	if GameState.stats_updated.is_connected(_check_vitals_recovery):
+		GameState.stats_updated.disconnect(_check_vitals_recovery)
 	_clear_rest_aura()
+
+
+func _check_vitals_recovery() -> void:
+	var cur_hp := int(GameState.self_player.get("hp", -1))
+	var cur_mp := int(GameState.self_player.get("mp", -1))
+	if _last_known_hp >= 0 and cur_hp > _last_known_hp:
+		show_recovery_float(cur_hp - _last_known_hp, "hp")
+	if _last_known_mp >= 0 and cur_mp > _last_known_mp:
+		show_recovery_float(cur_mp - _last_known_mp, "mp")
+	if cur_hp >= 0:
+		_last_known_hp = cur_hp
+	if cur_mp >= 0:
+		_last_known_mp = cur_mp
+
+
+func show_recovery_float(amount: int, kind: String) -> void:
+	if amount <= 0:
+		return
+	var parent_node := get_parent()
+	if parent_node == null:
+		return
+	var is_mp := (kind == "mp")
+	var popup := Label.new()
+	popup.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	popup.add_theme_font_override("font", FONT_DMG_MP if is_mp else FONT_DMG_HEAL)
+	popup.add_theme_font_size_override("font_size", 22)
+	popup.add_theme_color_override("font_color", Color.WHITE)
+	popup.add_theme_color_override("font_shadow_color", Color(0, 0, 0, 0))
+	popup.add_theme_constant_override("outline_size", 0)
+	popup.text = "%d" % amount
+	popup.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	popup.size = Vector2(120, 28)
+	popup.pivot_offset = Vector2(60, 14)
+	var y_off := -122.0 if is_mp else -102.0
+	var x_off := 12.0 if is_mp else -12.0
+	popup.global_position = global_position + Vector2(-60.0 + x_off, y_off)
+	popup.z_index = 34
+	popup.scale = Vector2(1.45, 1.45)
+	parent_node.add_child(popup)
+	var ptw := popup.create_tween().set_parallel(true)
+	ptw.set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	ptw.tween_property(popup, "scale", Vector2(1.18, 1.18), 0.16)
+	ptw.tween_property(popup, "global_position:y", popup.global_position.y - 38.0, 0.90).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	ptw.tween_property(popup, "modulate:a", 0.0, 0.36).set_delay(0.54)
+	ptw.chain().tween_callback(popup.queue_free)
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -204,9 +276,15 @@ func cancel_rest() -> void:
 func show_hit_feedback(damage: int) -> void:
 	cancel_rest()
 	if paper_doll != null and is_instance_valid(paper_doll):
-		paper_doll.modulate = Color(1.5, 0.45, 0.45, 1.0)
+		# Paridade 2010 (frame_843925): flash de impacto + piscada semitransparente de i-frames pós-dano
+		paper_doll.modulate = Color(1.45, 0.50, 0.50, 0.55)
 		var tw := paper_doll.create_tween()
-		tw.tween_property(paper_doll, "modulate", Color.WHITE if not GameState.is_dead else Color(0.62, 0.62, 0.70, 0.85), 0.22)
+		var base_col := Color.WHITE if not GameState.is_dead else Color(0.62, 0.62, 0.70, 0.85)
+		tw.tween_property(paper_doll, "modulate", Color(1.0, 1.0, 1.0, 0.36), 0.10)
+		for _b in range(5):
+			tw.tween_property(paper_doll, "modulate", Color(1.0, 1.0, 1.0, 0.92), 0.09)
+			tw.tween_property(paper_doll, "modulate", Color(1.0, 1.0, 1.0, 0.34), 0.09)
+		tw.tween_property(paper_doll, "modulate", base_col, 0.10)
 	if damage > 0:
 		var parent_node := get_parent()
 		if parent_node != null:
@@ -217,7 +295,7 @@ func show_hit_feedback(damage: int) -> void:
 			popup.add_theme_color_override("font_color", Color.WHITE)
 			popup.add_theme_color_override("font_shadow_color", Color(0, 0, 0, 0))
 			popup.add_theme_constant_override("outline_size", 0)
-			popup.text = "-%d" % damage
+			popup.text = "- %d" % damage
 			popup.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 			popup.size = Vector2(120, 22)
 			popup.global_position = global_position + Vector2(-60.0, -96.0)
@@ -367,11 +445,7 @@ func _physics_process(delta: float) -> void:
 
 	var crouching := false
 	if not blocked:
-		# Interagir com NPC ([E] / Enter)
-		if Input.is_action_just_pressed("interact"):
-			interact_requested.emit()
-
-		# Portal ou Pulo / Pulo Duplo
+		# Portal ou Pulo / Pulo Duplo (E abre Informações do Personagem e Enter abre Chat no HUD)
 		if Input.is_action_just_pressed("jump"):
 			if _can_use_portal and is_on_floor() and not Input.is_action_pressed("down"):
 				portal_requested.emit()
@@ -451,7 +525,16 @@ func _perform_jump(is_double: bool) -> void:
 			AudioManager.play_sfx("jump", -4.0)
 		_spawn_jump_dust(1.0)
 		jumped.emit(false)
-		NetworkClient.send_player_jump(global_position.x, global_position.y, facing, false)
+		if NetworkClient.is_ws_connected():
+			NetworkClient.send_message("player.jump", {
+				"in_game_id": GameState.get_self_in_game_id(),
+				"x": global_position.x,
+				"y": global_position.y,
+				"facing": facing,
+				"double_jump": false,
+				"drop_down": false,
+				"jump_flag": 1,
+			})
 	else:
 		velocity.y = DOUBLE_JUMP_VELOCITY
 		_jumps_used = 2
@@ -459,7 +542,16 @@ func _perform_jump(is_double: bool) -> void:
 			AudioManager.play_sfx("jump", -3.0, 1.32)
 		_spawn_double_jump_ring()
 		jumped.emit(true)
-		NetworkClient.send_player_jump(global_position.x, global_position.y, facing, true)
+		if NetworkClient.is_ws_connected():
+			NetworkClient.send_message("player.jump", {
+				"in_game_id": GameState.get_self_in_game_id(),
+				"x": global_position.x,
+				"y": global_position.y,
+				"facing": facing,
+				"double_jump": true,
+				"drop_down": false,
+				"jump_flag": 30001,
+			})
 
 
 func _is_standing_on_one_way() -> bool:
@@ -484,6 +576,17 @@ func _try_drop_through() -> void:
 	global_position.y += 4.0
 	velocity.y = 80.0
 	dropped_down.emit()
+	# Paridade 2010 (#32 #5 / #38): descida de plataforma one-way envia drop_down=true / jump_flag=10001
+	if NetworkClient.is_ws_connected():
+		NetworkClient.send_message("player.jump", {
+			"in_game_id": GameState.get_self_in_game_id(),
+			"x": global_position.x,
+			"y": global_position.y,
+			"facing": facing,
+			"double_jump": false,
+			"drop_down": true,
+			"jump_flag": 10001,
+		})
 
 
 func _perform_dash() -> void:
@@ -507,14 +610,23 @@ func _perform_dash() -> void:
 		NetworkClient.send_player_dash(_dash_dir, global_position.x, global_position.y, 1)
 
 
+func _get_attack_cooldown(class_id: int) -> float:
+	return float(ATTACK_COOLDOWN_BY_CLASS.get(class_id, ATTACK_COOLDOWN))
+
+
+func _get_attack_hit_delay(class_id: int) -> float:
+	return float(ATTACK_HIT_DELAY_BY_CLASS.get(class_id, 0.20))
+
+
 func _perform_attack(preferred_mob_oid: int = 0) -> void:
 	cancel_rest()
-	_attack_cd = ATTACK_COOLDOWN
-	_attack_anim_timer = 0.22
+	var cid := int(GameState.self_player.get("class_id", 1))
+	_attack_cd = _get_attack_cooldown(cid)
+	var hit_delay := _get_attack_hit_delay(cid)
+	_attack_anim_timer = maxf(0.28, hit_delay + 0.06)
 	attack_area.position.x = facing * 46.0
 	paper_doll.play_attack()
 	action_triggered.emit("attack")
-	var cid := int(GameState.self_player.get("class_id", 1))
 	var atk_type := "melee"
 	var sfx_key := "attack_melee"
 	match cid:
@@ -538,7 +650,20 @@ func _perform_attack(preferred_mob_oid: int = 0) -> void:
 	if NetworkClient.is_ws_connected():
 		NetworkClient.send_player_attack(global_position.x, global_position.y, facing, atk_type)
 
-	# Detecta Espantalhos atingidos na área frontal (física + checagem geométrica imediata ao virar com clique)
+	# Agenda entrega do impacto de dano alinhada ao cast-to-hit real de 2010 (~365ms Mago)
+	var cap_facing := facing
+	var cap_cid := cid
+	var cap_pref := preferred_mob_oid
+	if hit_delay > 0.01 and is_inside_tree():
+		get_tree().create_timer(hit_delay).timeout.connect(func() -> void:
+			if is_instance_valid(self) and not GameState.is_dead:
+				_dispatch_attack_hit(cap_cid, cap_facing, cap_pref)
+		)
+	else:
+		_dispatch_attack_hit(cap_cid, cap_facing, cap_pref)
+
+
+func _dispatch_attack_hit(cid: int, atk_facing: int, preferred_mob_oid: int) -> void:
 	var hit_ids: Array[int] = []
 	for area in attack_area.get_overlapping_areas():
 		if area.has_method("get_object_id") and area.has_method("is_alive") and area.is_alive():
@@ -558,7 +683,7 @@ func _perform_attack(preferred_mob_oid: int = 0) -> void:
 			if hit_ids.has(oid):
 				continue
 			var rel: Vector2 = (sibling as Area2D).global_position - global_position
-			var in_front := (rel.x * float(facing)) >= -18.0 and absf(rel.x) <= max_reach_x
+			var in_front := (rel.x * float(atk_facing)) >= -18.0 and absf(rel.x) <= max_reach_x
 			var in_y := absf(rel.y) <= 76.0
 			if (in_front and in_y) or (preferred_mob_oid > 0 and oid == preferred_mob_oid and absf(rel.x) <= max_reach_x + 30.0 and in_y):
 				hit_ids.append(oid)
@@ -750,9 +875,9 @@ func _spawn_attack_vfx(class_id: int) -> void:
 
 			var tw := bolt.create_tween().set_parallel(true)
 			tw.set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
-			tw.tween_property(bolt, "global_position", bolt.global_position + Vector2(dir_f * 150.0, 0.0), 0.26)
-			tw.tween_property(bolt, "scale", Vector2(dir_f * 1.1, 0.95), 0.26)
-			tw.tween_property(bolt, "modulate:a", 0.0, 0.19).set_delay(0.07)
+			tw.tween_property(bolt, "global_position", bolt.global_position + Vector2(dir_f * 165.0, 0.0), 0.365)
+			tw.tween_property(bolt, "scale", Vector2(dir_f * 1.1, 0.95), 0.365)
+			tw.tween_property(bolt, "modulate:a", 0.0, 0.16).set_delay(0.205)
 			tw.chain().tween_callback(bolt.queue_free)
 		4:
 			# Batedor: rastro veloz de flecha

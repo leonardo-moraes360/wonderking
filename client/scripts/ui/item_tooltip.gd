@@ -52,18 +52,19 @@ func _ready() -> void:
 
 
 func _build_panel_style() -> void:
+	# Paridade 2010 (frame_1984131 / frame_575879): vidro escuro translúcido compacto com borda branca arredondada 1px
 	_panel_style = StyleBoxFlat.new()
-	_panel_style.bg_color = Color(0.078, 0.086, 0.125, 0.95)
-	_panel_style.border_color = Color(0.84, 0.54, 0.20, 0.95)
-	_panel_style.set_border_width_all(2)
+	_panel_style.bg_color = Color(0.045, 0.055, 0.075, 0.88)
+	_panel_style.border_color = Color(0.95, 0.96, 0.98, 0.92)
+	_panel_style.set_border_width_all(1)
 	_panel_style.set_corner_radius_all(6)
 	_panel_style.content_margin_left = 10.0
 	_panel_style.content_margin_right = 10.0
 	_panel_style.content_margin_top = 8.0
 	_panel_style.content_margin_bottom = 8.0
-	_panel_style.shadow_color = Color(0.0, 0.0, 0.0, 0.55)
-	_panel_style.shadow_size = 6
-	_panel_style.shadow_offset = Vector2(2.0, 3.0)
+	_panel_style.shadow_color = Color(0.0, 0.0, 0.0, 0.45)
+	_panel_style.shadow_size = 4
+	_panel_style.shadow_offset = Vector2(1.0, 2.0)
 	add_theme_stylebox_override("panel", _panel_style)
 
 
@@ -90,18 +91,18 @@ func show_item_dict(item_def: Dictionary, screen_pos: Vector2, instance_data: Di
 	var rarity := ItemCatalog.get_rare_type_to_rarity(rare_type, base_rarity)
 	var rarity_color := ItemCatalog.get_rarity_color(rarity)
 
-	# Borda superior & cor de raridade
+	# Linha divisória fina e borda branca nítida (raridade destaca o título acima de Comum)
 	if _accent_bar != null:
-		_accent_bar.color = rarity_color
+		_accent_bar.color = Color(0.86, 0.89, 0.94, 0.42)
 	if _panel_style != null:
-		_panel_style.border_color = rarity_color.lerp(Color(0.84, 0.54, 0.20, 0.95), 0.55)
+		_panel_style.border_color = Color(0.95, 0.96, 0.98, 0.92) if rarity == "common" else rarity_color.lerp(Color(0.96, 0.96, 0.98, 0.95), 0.45)
 
 	# Ícone pixel art 32x32 nítido (Nearest)
 	if _icon_rect != null:
 		_icon_rect.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 		_icon_rect.texture = ItemCatalog.get_icon(item_id)
 
-	# Nome + Encantamento + Quantidade
+	# Nome + Encantamento + Quantidade (branco limpo no topo esquerdo em itens comuns)
 	var name_str := str(item_def.get("name_ptbr", "Item #%d" % item_id))
 	var enchant_lvl := int(instance_data.get("enchant_level", 0))
 	var qty := int(instance_data.get("count", instance_data.get("amount", 0)))
@@ -111,18 +112,24 @@ func show_item_dict(item_def: Dictionary, screen_pos: Vector2, instance_data: Di
 		name_str = "%s (×%d)" % [name_str, qty]
 	if _name_label != null:
 		_name_label.text = name_str
-		_name_label.add_theme_color_override("font_color", rarity_color)
+		_name_label.add_theme_color_override("font_color", Color.WHITE if rarity == "common" else rarity_color)
 
-	# Subtítulo: Categoria / Slot • Raridade
+	# Subtítulo clássico ao lado do ícone: "Tipo: Material" / "Tipo: Consumível" / "Tipo: Equipamento"
 	var cat := str(item_def.get("category", "etc"))
 	var slot_lbl := ItemCatalog.get_equip_slot_label(str(item_def.get("equip_slot", "")))
-	var cat_lbl := ItemCatalog.get_category_label(cat)
-	var rar_lbl := ItemCatalog.get_rarity_label(rarity)
+	var type_ptbr := "Material"
+	match cat.to_lower():
+		"consumable":
+			type_ptbr = "Consumível"
+		"equipment", "equip", "weapon", "armor":
+			type_ptbr = ("Equipamento (%s)" % slot_lbl) if not slot_lbl.is_empty() else "Equipamento"
+		"quest":
+			type_ptbr = "Missão"
+		_:
+			type_ptbr = "Material" if not bool(item_def.get("is_zed", false)) else "Moeda"
 	if _subtitle_label != null:
-		if not slot_lbl.is_empty():
-			_subtitle_label.text = "%s (%s) • %s" % [cat_lbl, slot_lbl, rar_lbl]
-		else:
-			_subtitle_label.text = "%s • %s" % [cat_lbl, rar_lbl]
+		var rar_suffix := "" if rarity == "common" else (" • %s" % ItemCatalog.get_rarity_label(rarity))
+		_subtitle_label.text = "Tipo: %s%s" % [type_ptbr, rar_suffix]
 
 	# Requisitos (nível / classe / gênero)
 	var req_parts: Array[String] = []
@@ -163,7 +170,7 @@ func show_item_dict(item_def: Dictionary, screen_pos: Vector2, instance_data: Di
 	_populate_price(item_def, instance_data)
 
 	visible = true
-	size = Vector2(260.0, 0.0)
+	size = Vector2(236.0, 0.0)
 	reset_size()
 	move_to(screen_pos)
 	call_deferred("_reclamp_after_layout")
@@ -306,7 +313,7 @@ func move_to(screen_pos: Vector2) -> void:
 
 func _reclamp_after_layout() -> void:
 	if visible:
-		size = Vector2(maxf(260.0, get_combined_minimum_size().x), 0.0)
+		size = Vector2(maxf(236.0, get_combined_minimum_size().x), 0.0)
 		reset_size()
 		move_to(_last_screen_pos)
 

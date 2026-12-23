@@ -1,0 +1,214 @@
+[gd_scene load_steps=9 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/startup_splash_screen.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://assets/ui/loading/splash/splash_mine_bg.png" id="2_bg"]
+[ext_resource type="Texture2D" path="res://assets/ui/login/kit/login_logo_wk.png" id="3_logo"]
+[ext_resource type="Texture2D" path="res://assets/ui/loading/splash/splash_chibi_miner.png" id="4_chibi"]
+[ext_resource type="FontFile" path="res://assets/fonts/ui/NotoSans-Bold.ttf" id="5_font_bold"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_tip_box"]
+bg_color = Color(0.0509804, 0.0509804, 0.0588235, 0.9)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.941176, 0.941176, 0.960784, 0.95)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ores_box"]
+bg_color = Color(0.0980392, 0.101961, 0.109804, 0.88)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.933333, 0.933333, 0.94902, 0.92)
+corner_radius_top_left = 14
+corner_radius_top_right = 14
+corner_radius_bottom_right = 14
+corner_radius_bottom_left = 14
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ores_header"]
+bg_color = Color(0.0509804, 0.0509804, 0.0588235, 0.98)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.952941, 0.952941, 0.968627, 0.98)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[node name="StartupSplashScreen" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_script")
+
+[node name="Background" type="TextureRect" parent="."]
+texture_filter = 2
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("2_bg")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Logo" type="Sprite2D" parent="."]
+texture_filter = 4
+position = Vector2(114, 78)
+scale = Vector2(0.36, 0.36)
+texture = ExtResource("3_logo")
+
+[node name="TipBox" type="Panel" parent="."]
+layout_mode = 0
+offset_left = 286.0
+offset_top = 108.0
+offset_right = 826.0
+offset_bottom = 244.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_tip_box")
+
+[node name="TipLabel" type="RichTextLabel" parent="TipBox"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 44.0
+offset_top = 14.0
+offset_right = -18.0
+offset_bottom = -12.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_colors/default_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0.02, 0.02, 0.03, 0.98)
+theme_override_constants/outline_size = 3
+theme_override_fonts/normal_font = ExtResource("5_font_bold")
+theme_override_fonts/bold_font = ExtResource("5_font_bold")
+theme_override_font_sizes/normal_font_size = 21
+theme_override_font_sizes/bold_font_size = 26
+bbcode_enabled = true
+text = "[center]Para minerar, você precisa de uma picareta.
+Equipe a picareta
+e pressione [color=#FFD633][b]\"B\"[/b][/color] na mina.[/center]"
+scroll_active = false
+
+[node name="ChibiMiner" type="TextureRect" parent="."]
+texture_filter = 2
+layout_mode = 0
+offset_left = 228.0
+offset_top = 94.0
+offset_right = 332.0
+offset_bottom = 249.0
+mouse_filter = 2
+texture = ExtResource("4_chibi")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="OresPanel" type="Panel" parent="."]
+layout_mode = 0
+offset_left = 51.0
+offset_top = 297.0
+offset_right = 555.0
+offset_bottom = 636.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_ores_box")
+
+[node name="OresGrid" type="GridContainer" parent="OresPanel"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 18.0
+offset_top = 34.0
+offset_right = -18.0
+offset_bottom = -12.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/h_separation = 6
+theme_override_constants/v_separation = 6
+columns = 5
+
+[node name="OresHeaderPanel" type="Panel" parent="."]
+layout_mode = 0
+offset_left = 136.0
+offset_top = 281.0
+offset_right = 470.0
+offset_bottom = 320.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_ores_header")
+
+[node name="OresHeaderLabel" type="Label" parent="OresHeaderPanel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("5_font_bold")
+theme_override_font_sizes/font_size = 15
+text = "Itens que você pode obter minerando."
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="FooterBar" type="Control" parent="."]
+layout_mode = 0
+offset_top = 708.0
+offset_right = 1024.0
+offset_bottom = 768.0
+mouse_filter = 2
+
+[node name="CopyrightPrimary" type="Label" parent="FooterBar"]
+layout_mode = 0
+offset_left = 36.0
+offset_top = 12.0
+offset_right = 760.0
+offset_bottom = 34.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.92, 0.92, 0.94, 0.96)
+theme_override_fonts/font = ExtResource("5_font_bold")
+theme_override_font_sizes/font_size = 12
+text = "WONDER WORLD — RECONSTRUÇÃO CLÁSSICA DE WONDER KING ONLINE (PT-BR)"
+vertical_alignment = 1
+
+[node name="CopyrightSecondary" type="Label" parent="FooterBar"]
+layout_mode = 0
+offset_left = 36.0
+offset_top = 32.0
+offset_right = 760.0
+offset_bottom = 52.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.76, 0.78, 0.82, 0.92)
+theme_override_fonts/font = ExtResource("5_font_bold")
+theme_override_font_sizes/font_size = 11
+text = "RPG DE MISSÕES INFINITAS — W/O/N/D/E/R/K/I/N/G"
+vertical_alignment = 1
+
+[node name="SkipHint" type="Label" parent="FooterBar"]
+layout_mode = 0
+offset_left = 740.0
+offset_top = 22.0
+offset_right = 994.0
+offset_bottom = 44.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.68, 0.72, 0.78, 0.78)
+theme_override_fonts/font = ExtResource("5_font_bold")
+theme_override_font_sizes/font_size = 11
+text = "Clique ou pressione uma tecla"
+horizontal_alignment = 2
+vertical_alignment = 1

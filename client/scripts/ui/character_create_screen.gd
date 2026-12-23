@@ -50,11 +50,50 @@ const PORTRAITS_HD := {
 	},
 }
 
-const WEAPON_ICONS := {
-	1: preload("res://assets/items/starter_wooden_club.png"),
-	2: preload("res://assets/items/starter_shabby_staff.png"),
-	3: preload("res://assets/items/starter_rusty_dagger.png"),
-	4: preload("res://assets/items/starter_shabby_bow.png"),
+const TEX_GENDER_WM_MALE: Texture2D = preload("res://assets/ui/charcreate/kit/charcreate_gender_wm_male.png")
+const TEX_GENDER_WM_FEMALE: Texture2D = preload("res://assets/ui/charcreate/kit/charcreate_gender_wm_female.png")
+
+const JOB_MEDALLIONS := {
+	1: [
+		preload("res://assets/ui/charcreate/kit/medallions/medallion_c1_0.png"),
+		preload("res://assets/ui/charcreate/kit/medallions/medallion_c1_1.png"),
+		preload("res://assets/ui/charcreate/kit/medallions/medallion_c1_2.png"),
+		preload("res://assets/ui/charcreate/kit/medallions/medallion_c1_3.png"),
+		preload("res://assets/ui/charcreate/kit/medallions/medallion_c1_4.png"),
+		preload("res://assets/ui/charcreate/kit/medallions/medallion_c1_5.png"),
+	],
+	2: [
+		preload("res://assets/ui/charcreate/kit/medallions/medallion_c2_0.png"),
+		preload("res://assets/ui/charcreate/kit/medallions/medallion_c2_1.png"),
+		preload("res://assets/ui/charcreate/kit/medallions/medallion_c2_2.png"),
+		preload("res://assets/ui/charcreate/kit/medallions/medallion_c2_3.png"),
+		preload("res://assets/ui/charcreate/kit/medallions/medallion_c2_4.png"),
+		preload("res://assets/ui/charcreate/kit/medallions/medallion_c2_5.png"),
+	],
+	3: [
+		preload("res://assets/ui/charcreate/kit/medallions/medallion_c3_0.png"),
+		preload("res://assets/ui/charcreate/kit/medallions/medallion_c3_1.png"),
+		preload("res://assets/ui/charcreate/kit/medallions/medallion_c3_2.png"),
+		preload("res://assets/ui/charcreate/kit/medallions/medallion_c3_3.png"),
+		preload("res://assets/ui/charcreate/kit/medallions/medallion_c3_4.png"),
+		preload("res://assets/ui/charcreate/kit/medallions/medallion_c3_5.png"),
+	],
+	4: [
+		preload("res://assets/ui/charcreate/kit/medallions/medallion_c4_0.png"),
+		preload("res://assets/ui/charcreate/kit/medallions/medallion_c4_1.png"),
+		preload("res://assets/ui/charcreate/kit/medallions/medallion_c4_2.png"),
+		preload("res://assets/ui/charcreate/kit/medallions/medallion_c4_3.png"),
+		preload("res://assets/ui/charcreate/kit/medallions/medallion_c4_4.png"),
+		preload("res://assets/ui/charcreate/kit/medallions/medallion_c4_5.png"),
+	],
+}
+
+# Rótulos curtos PT-BR dos 6 medalhões (2 colunas x 3 linhas — 1_UIsource_137)
+const MEDALLION_LABELS_PTBR := {
+	1: ["Guerreiro", "Cavaleiro", "Berserker", "Paladino", "Juggernaut", "Templário"],
+	2: ["Sacerdote", "Feiticeiro", "Sancto", "Bruxo", "Exorcista", "Necromante"],
+	3: ["Renegado", "Ninja", "Velhaco", "Assassino", "Saqueador", "Perseguidor"],
+	4: ["Pistoleiro", "Arqueiro", "Atirador", "Patrulheiro", "F. Atirador", "Guardião"],
 }
 
 const CLASS_ORDER := [1, 2, 3, 4] # 1=Espadachim, 2=Mago, 3=Ladino, 4=Batedor
@@ -70,10 +109,10 @@ const STAT_BADGES_LAYOUT := [
 ]
 const STAT_BADGE_SIZE := Vector2(60, 62)
 
-# Coordenadas canônicas das 4 pílulas de aparência (1_CharacterCreate.dat)
+# Coordenadas canônicas das 4 pílulas de aparência (1_CharacterCreate.dat — Hair, Eyes, Shirt, Pants)
 const APPEARANCE_LAYOUT := [
 	{"part": "hair", "label": "Cabelo", "pos": Vector2(324, 418)},
-	{"part": "face", "label": "Rosto", "pos": Vector2(324, 447)},
+	{"part": "face", "label": "Olhos", "pos": Vector2(324, 447)},
 	{"part": "shirt", "label": "Camisa", "pos": Vector2(324, 476)},
 	{"part": "bottom", "label": "Calça", "pos": Vector2(324, 505)},
 ]
@@ -148,14 +187,6 @@ const CLASS_FALLBACKS := {
 	},
 }
 
-# Flutuação suave da marca d'água do logo (idêntica às telas Login/Canal)
-const LOGO_FLOAT_AMP_Y := 5.0
-const LOGO_FLOAT_PERIOD_Y := 3.8
-const LOGO_FLOAT_AMP_X := 1.6
-const LOGO_FLOAT_PERIOD_X := 6.2
-const LOGO_TILT_DEG := 0.9
-const LOGO_TILT_PERIOD := 5.2
-
 const DOT_IDLE := Color(0.58, 0.74, 0.88, 1.0)
 const DOT_CONNECTING := Color(1.0, 0.76, 0.22, 1.0)
 const DOT_CONNECTED := Color(0.36, 0.88, 0.48, 1.0)
@@ -164,34 +195,22 @@ const DOT_ERROR := Color(1.0, 0.36, 0.32, 1.0)
 const AUDIO_ON_COLOR := Color(1.0, 0.86, 0.38, 0.96)
 const AUDIO_MUTED_COLOR := Color(0.62, 0.65, 0.72, 0.88)
 
-const STATUS_OK_COLOR := Color(0.486, 1.0, 0.486, 1.0)
-const STATUS_ERROR_COLOR := Color(1.0, 0.42, 0.369, 1.0)
-const STATUS_INFO_COLOR := Color(1.0, 0.90, 0.56, 1.0)
-
-const ORB_TEXT_NORMAL := Color(0.784, 0.22, 0.0, 1.0)
-const ORB_OUTLINE_NORMAL := Color(1.0, 0.91, 0.502, 0.96)
-const ORB_TEXT_SELECTED := Color(0.847, 0.188, 0.0, 1.0)
+const ORB_TEXT_NORMAL := Color(0.54, 0.14, 0.0, 1.0)
+const ORB_TEXT_SELECTED := Color(0.847, 0.21, 0.0, 1.0)
 const ORB_OUTLINE_SELECTED := Color(1.0, 1.0, 1.0, 1.0)
 
 @onready var logo_sprite: Sprite2D = %Logo
 @onready var portrait_rect: TextureRect = %PortraitRect
+@onready var portrait_class_title: Label = %PortraitClassTitle
 @onready var gender_male_btn: TextureButton = %GenderMaleButton
 @onready var gender_female_btn: TextureButton = %GenderFemaleButton
 
+@onready var gender_watermark: TextureRect = %GenderWatermark
 @onready var class_title_label: Label = %ClassTitleLabel
-@onready var gender_badge_label: Label = %GenderBadgeLabel
-@onready var weapon_icon: TextureRect = %WeaponIcon
-@onready var class_quote_label: Label = %ClassQuoteLabel
+@onready var medallions_layer: Control = %MedallionsLayer
 @onready var class_desc_label: Label = %ClassDescLabel
-@onready var job_path_line_1: Label = %JobPathLine1
-@onready var job_path_line_2: Label = %JobPathLine2
-@onready var hp_base_label: Label = %HpBaseLabel
-@onready var mp_base_label: Label = %MpBaseLabel
-@onready var primary_stat_label: Label = %PrimaryStatLabel
 @onready var stat_badges_layer: Control = %StatBadgesLayer
 
-@onready var name_status_pill: PanelContainer = %NameStatusPill
-@onready var name_status_label: Label = %NameStatusLabel
 @onready var name_input: LineEdit = %NameInput
 @onready var check_name_button: TextureButton = %CheckNameButton
 @onready var preview_avatar: PaperDollAvatar = %PreviewAvatar
@@ -226,14 +245,13 @@ var _busy: bool = false
 
 var _layout_classes: Dictionary = {} # class_id -> Dictionary from charcreate_layout.json
 var _stat_badge_entries: Array[Dictionary] = []
+var _medallion_entries: Array[Dictionary] = []
 var _appearance_entries: Dictionary = {} # part -> Dictionary
 var _class_orb_entries: Dictionary = {} # class_id -> Dictionary
 var _name_regex: RegEx = null
 var _empty_btn_style: StyleBoxEmpty = null
 
 var _portrait_tween: Tween = null
-var _logo_base_pos: Vector2 = Vector2(512.5, 102.0)
-var _logo_float_time: float = 0.0
 var _return_focus: Control = null
 
 
@@ -243,9 +261,10 @@ func _ready() -> void:
 	# Alinhado 1:1 com ValidateCharacterName em server/internal/store/store.go (Unicode letters/digits/'_'/'-')
 	_name_regex.compile("^[\\p{L}\\p{N}_-]+$")
 
-	_logo_base_pos = logo_sprite.position
+	# Logo marca-d'água 100% estacionário conforme captura 2010
 	logo_sprite.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
 	logo_sprite.modulate = Color(1.0, 1.0, 1.0, 0.35)
+	logo_sprite.rotation = 0.0
 
 	AudioManager.play_bgm("login")
 	AudioManager.mute_changed.connect(_on_audio_mute_changed)
@@ -255,8 +274,9 @@ func _ready() -> void:
 	_load_charcreate_layout()
 
 	preview_avatar.set_facing(1)
-	preview_avatar.play_anim("walk")
+	preview_avatar.play_anim("stance")
 
+	_build_medallions_grid()
 	_build_stat_badges()
 	_build_appearance_pills()
 	_build_class_orbs()
@@ -295,16 +315,6 @@ func _exit_tree() -> void:
 		NetworkClient.disconnected.disconnect(_on_disconnected)
 	if NetworkClient.connection_error.is_connected(_on_connection_error):
 		NetworkClient.connection_error.disconnect(_on_connection_error)
-
-
-func _process(delta: float) -> void:
-	_logo_float_time += delta
-	var t := _logo_float_time
-	var dy := sin(t * TAU / LOGO_FLOAT_PERIOD_Y) * LOGO_FLOAT_AMP_Y
-	var dx := sin(t * TAU / LOGO_FLOAT_PERIOD_X + 0.6) * LOGO_FLOAT_AMP_X
-	var tilt := deg_to_rad(LOGO_TILT_DEG) * sin(t * TAU / LOGO_TILT_PERIOD + 1.1)
-	logo_sprite.position = _logo_base_pos + Vector2(dx, dy)
-	logo_sprite.rotation = tilt
 
 
 func _unhandled_key_input(event: InputEvent) -> void:
@@ -420,6 +430,56 @@ func _apply_empty_button_styles(btn: Button) -> void:
 	btn.add_theme_stylebox_override("pressed", _empty_btn_style)
 	btn.add_theme_stylebox_override("disabled", _empty_btn_style)
 	btn.add_theme_stylebox_override("focus", _empty_btn_style)
+
+
+func _build_medallions_grid() -> void:
+	for child in medallions_layer.get_children():
+		child.queue_free()
+	_medallion_entries.clear()
+
+	# Grade 2×3 de medalhões circulares de evolução (1_UIsource_137 — captura 2010)
+	const COL_XS := [6.0, 78.0]
+	const ROW_YS := [4.0, 88.0, 172.0]
+	const DISC_SIZE := Vector2(58.0, 58.0)
+
+	for row_i in range(3):
+		for col_i in range(2):
+			var holder := Control.new()
+			holder.name = "Medallion_%d_%d" % [row_i, col_i]
+			holder.position = Vector2(COL_XS[col_i], ROW_YS[row_i])
+			holder.size = Vector2(68.0, 78.0)
+			holder.mouse_filter = Control.MOUSE_FILTER_IGNORE
+
+			var icon := TextureRect.new()
+			icon.name = "MedallionIcon"
+			icon.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+			icon.position = Vector2(5.0, 0.0)
+			icon.size = DISC_SIZE
+			icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+			icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+			icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			holder.add_child(icon)
+
+			var lbl := Label.new()
+			lbl.name = "MedallionLabel"
+			lbl.position = Vector2(-4.0, 59.0)
+			lbl.size = Vector2(76.0, 17.0)
+			lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+			lbl.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+			lbl.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			lbl.clip_text = true
+			lbl.add_theme_font_override("font", FONT_BOLD)
+			lbl.add_theme_font_size_override("font_size", 10)
+			lbl.add_theme_color_override("font_color", Color(1.0, 0.85, 0.36, 1.0))
+			lbl.add_theme_color_override("font_outline_color", Color(0.42, 0.08, 0.0, 0.92))
+			lbl.add_theme_constant_override("outline_size", 2)
+			holder.add_child(lbl)
+
+			medallions_layer.add_child(holder)
+			_medallion_entries.append({
+				"icon": icon,
+				"label": lbl,
+			})
 
 
 func _build_stat_badges() -> void:
@@ -584,8 +644,8 @@ func _build_class_orbs() -> void:
 
 		var lbl := Label.new()
 		lbl.name = "OrbLabel"
-		lbl.position = Vector2(8, 22)
-		lbl.size = Vector2(83, 55)
+		lbl.position = Vector2(4, 22)
+		lbl.size = Vector2(91, 55)
 		lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		lbl.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 		lbl.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -593,8 +653,7 @@ func _build_class_orbs() -> void:
 		lbl.add_theme_font_override("font", FONT_DISPLAY)
 		lbl.add_theme_font_size_override("font_size", 10 if cls_name.length() >= 9 else 14)
 		lbl.add_theme_color_override("font_color", ORB_TEXT_NORMAL)
-		lbl.add_theme_color_override("font_outline_color", ORB_OUTLINE_NORMAL)
-		lbl.add_theme_constant_override("outline_size", 2)
+		lbl.add_theme_constant_override("outline_size", 0)
 		holder.add_child(lbl)
 
 		var btn := Button.new()
@@ -673,27 +732,30 @@ func _refresh_single_orb(cid: int) -> void:
 	var bg: TextureRect = entry["bg"]
 	var lbl: Label = entry["label"]
 	var is_selected := (cid == _class_id)
+	var is_long := lbl.text.length() >= 9
 
+	# Orbe selecionado: rótulo maior com contorno branco espesso; não selecionado: marrom-avermelhado sem contorno branco (captura 2010)
 	if is_selected:
 		bg.texture = TEX_ORB_SELECTED
+		lbl.add_theme_font_size_override("font_size", 13 if is_long else 19)
 		lbl.add_theme_color_override("font_color", ORB_TEXT_SELECTED)
 		lbl.add_theme_color_override("font_outline_color", ORB_OUTLINE_SELECTED)
-		lbl.add_theme_constant_override("outline_size", 3)
+		lbl.add_theme_constant_override("outline_size", 5)
 	elif bool(entry["pressed"]):
 		bg.texture = TEX_ORB_PRESSED
+		lbl.add_theme_font_size_override("font_size", 10 if is_long else 14)
 		lbl.add_theme_color_override("font_color", ORB_TEXT_NORMAL)
-		lbl.add_theme_color_override("font_outline_color", ORB_OUTLINE_NORMAL)
-		lbl.add_theme_constant_override("outline_size", 2)
+		lbl.add_theme_constant_override("outline_size", 0)
 	elif bool(entry["hovered"]):
 		bg.texture = TEX_ORB_HOVER
+		lbl.add_theme_font_size_override("font_size", 11 if is_long else 15)
 		lbl.add_theme_color_override("font_color", ORB_TEXT_SELECTED)
-		lbl.add_theme_color_override("font_outline_color", ORB_OUTLINE_SELECTED)
-		lbl.add_theme_constant_override("outline_size", 2)
+		lbl.add_theme_constant_override("outline_size", 0)
 	else:
 		bg.texture = TEX_ORB_NORMAL
+		lbl.add_theme_font_size_override("font_size", 10 if is_long else 14)
 		lbl.add_theme_color_override("font_color", ORB_TEXT_NORMAL)
-		lbl.add_theme_color_override("font_outline_color", ORB_OUTLINE_NORMAL)
-		lbl.add_theme_constant_override("outline_size", 2)
+		lbl.add_theme_constant_override("outline_size", 0)
 
 
 func _refresh_gender_buttons() -> void:
@@ -747,48 +809,31 @@ func _refresh_view(animate_portrait: bool = false) -> void:
 	_update_portrait(animate_portrait)
 
 	class_title_label.text = cls_name
-	if _gender == 1:
-		gender_badge_label.text = "♂ Masculino"
-		gender_badge_label.add_theme_color_override("font_color", Color(0.76, 0.92, 1.0, 1.0))
-	else:
-		gender_badge_label.text = "♀ Feminino"
-		gender_badge_label.add_theme_color_override("font_color", Color(1.0, 0.8, 0.88, 1.0))
+	portrait_class_title.text = cls_name.to_upper()
+	gender_watermark.texture = TEX_GENDER_WM_MALE if _gender == 1 else TEX_GENDER_WM_FEMALE
 
-	if WEAPON_ICONS.has(_class_id):
-		weapon_icon.texture = WEAPON_ICONS[_class_id]
+	var quote_txt := str(cls["quote_ptbr"]).strip_edges()
+	var desc_txt := str(cls["description_ptbr"]).strip_edges()
+	class_desc_label.text = "%s\n\n%s" % [quote_txt, desc_txt] if not quote_txt.is_empty() else desc_txt
 
-	class_quote_label.text = str(cls["quote_ptbr"])
-	class_desc_label.text = str(cls["description_ptbr"])
-
-	var paths: Array = cls.get("job_paths_ptbr", [])
-	if paths.size() >= 1 and paths[0] is Array:
-		job_path_line_1.text = "▸ " + "  →  ".join(PackedStringArray(paths[0]))
-		job_path_line_1.visible = true
-	else:
-		job_path_line_1.visible = false
-	if paths.size() >= 2 and paths[1] is Array:
-		job_path_line_2.text = "▸ " + "  →  ".join(PackedStringArray(paths[1]))
-		job_path_line_2.visible = true
-	else:
-		job_path_line_2.visible = false
-
-	hp_base_label.text = "PV Base: %d" % int(cls["base_hp"])
-	mp_base_label.text = "PM Base: %d" % int(cls["base_mp"])
-	primary_stat_label.text = "Foco: %s" % str(cls["primary_focus"])
+	# Atualiza grade 2×3 de medalhões de evolução da classe selecionada
+	var med_texs: Array = JOB_MEDALLIONS.get(_class_id, JOB_MEDALLIONS[1])
+	var med_names: Array = MEDALLION_LABELS_PTBR.get(_class_id, MEDALLION_LABELS_PTBR[1])
+	for i in range(_medallion_entries.size()):
+		var m_entry: Dictionary = _medallion_entries[i]
+		if i < med_texs.size():
+			(m_entry["icon"] as TextureRect).texture = med_texs[i]
+		if i < med_names.size():
+			(m_entry["label"] as Label).text = str(med_names[i])
 
 	var stats: Dictionary = cls.get("stats", {})
-	var primary_keys: Array = cls.get("primary_keys", [])
 	for badge in _stat_badge_entries:
 		var sk: String = badge["key"]
 		var val_lbl: Label = badge["value_label"]
 		var val := int(stats.get(sk, 5))
 		val_lbl.text = str(val)
-		# Destaque clássico WK: atributos primários em branco puro, secundários em dourado quente
-		var is_primary := sk in primary_keys
-		val_lbl.add_theme_color_override(
-			"font_color",
-			Color(1.0, 1.0, 1.0, 1.0) if is_primary else Color(1.0, 0.91, 0.42, 1.0)
-		)
+		# Números em branco uniforme em todos os 6 selos (captura 2010)
+		val_lbl.add_theme_color_override("font_color", Color(1.0, 1.0, 1.0, 1.0))
 
 	_refresh_appearance_labels()
 	if not _busy:
@@ -800,16 +845,16 @@ func _refresh_appearance_labels() -> void:
 	var bottom_names := ["Oliva", "Marrom", "Azul"] if _gender == 1 else ["Vermelha", "Âmbar", "Violeta"]
 
 	if _appearance_entries.has("hair"):
-		(_appearance_entries["hair"]["value_label"] as Label).text = "Estilo %d" % (_hair_idx + 1)
+		(_appearance_entries["hair"]["value_label"] as Label).text = "Cabelo %d" % (_hair_idx + 1)
 	if _appearance_entries.has("face"):
-		(_appearance_entries["face"]["value_label"] as Label).text = "Rosto %d" % (_face_idx + 1)
+		(_appearance_entries["face"]["value_label"] as Label).text = "Olhos %d" % (_face_idx + 1)
 	if _appearance_entries.has("shirt"):
 		(_appearance_entries["shirt"]["value_label"] as Label).text = shirt_names[_shirt_idx]
 	if _appearance_entries.has("bottom"):
 		(_appearance_entries["bottom"]["category_label"] as Label).text = "Calça" if _gender == 1 else "Saia"
 		(_appearance_entries["bottom"]["value_label"] as Label).text = bottom_names[_bottom_idx]
 
-	# Atualiza o paper-doll pixel art completo em tempo real dentro de charcreate_preview_box
+	# Atualiza o paper-doll pixel art em pose ociosa "stance" (captura 2010)
 	preview_avatar.configure({
 		"class_id": _class_id,
 		"gender": _gender,
@@ -819,7 +864,7 @@ func _refresh_appearance_labels() -> void:
 		"bottom_index": _bottom_idx,
 	})
 	preview_avatar.set_facing(1)
-	preview_avatar.play_anim("walk")
+	preview_avatar.play_anim("stance")
 
 
 # ==============================================================================
@@ -837,26 +882,14 @@ func _validate_name_locally(raw_name: String) -> Dictionary:
 	return {"ok": true, "name": n}
 
 
-func _show_name_status(msg: String, color: Color) -> void:
-	if msg.is_empty():
-		name_status_pill.visible = false
-		name_status_label.text = ""
-		return
-	name_status_label.text = msg
-	name_status_label.add_theme_color_override("font_color", color)
-	name_status_pill.visible = true
-
-
 func _on_name_changed(new_text: String) -> void:
 	var trimmed := new_text.strip_edges()
 	if trimmed.is_empty():
 		_name_verified = false
 		_verified_name = ""
-		_show_name_status("", STATUS_INFO_COLOR)
 		_refresh_idle_footer()
 	elif trimmed != _verified_name:
 		_name_verified = false
-		_show_name_status("Clique em Verificar para checar o nome.", STATUS_INFO_COLOR)
 
 
 func _on_check_name_pressed() -> void:
@@ -869,30 +902,29 @@ func _on_check_name_pressed() -> void:
 		_name_verified = false
 		_verified_name = ""
 		var err_msg := str(check["message"])
-		_show_name_status(err_msg, STATUS_ERROR_COLOR)
 		_set_footer_status(err_msg, DOT_ERROR)
+		_open_message_modal(err_msg, name_input)
 		return
 
 	var clean_name := str(check["name"])
 	if NetworkClient.is_ws_connected():
-		_show_name_status("Verificando disponibilidade...", STATUS_INFO_COLOR)
 		_set_footer_status("Verificando nome '%s'..." % clean_name, DOT_CONNECTING)
 		NetworkClient.send_char_check_name(clean_name)
 	else:
 		# Validação local limpa quando rodando offline/preview
 		_name_verified = true
 		_verified_name = clean_name
-		_show_name_status("Nome válido! (modo offline)", STATUS_OK_COLOR)
-		_set_footer_status("Nome '%s' válido localmente" % clean_name, DOT_CONNECTED)
+		_set_footer_status("Nome '%s' disponível (modo offline)" % clean_name, DOT_CONNECTED)
+		_open_message_modal("Este nome está disponível.", name_input)
 
 
 func _on_check_name_result(payload: Dictionary) -> void:
 	var avail := bool(payload.get("available", false))
-	var msg := str(payload.get("message", "Nome disponível!" if avail else "Este nome já está em uso."))
+	var msg := str(payload.get("message", "Este nome está disponível." if avail else "Este nome já está em uso."))
 	_name_verified = avail
 	_verified_name = str(payload.get("name", "")) if avail else ""
-	_show_name_status(msg, STATUS_OK_COLOR if avail else STATUS_ERROR_COLOR)
 	_set_footer_status(msg, DOT_CONNECTED if avail else DOT_ERROR)
+	_open_message_modal(msg, name_input)
 
 
 func _set_busy(busy: bool) -> void:
@@ -915,18 +947,16 @@ func _on_create_pressed() -> void:
 	var check := _validate_name_locally(name_input.text)
 	if not bool(check["ok"]):
 		var err_msg := str(check["message"])
-		_show_name_status(err_msg, STATUS_ERROR_COLOR)
 		_set_footer_status(err_msg, DOT_ERROR)
-		_open_error_modal(err_msg, name_input)
+		_open_message_modal(err_msg, name_input)
 		return
 
 	var clean_name := str(check["name"])
 	if not NetworkClient.is_ws_connected():
-		_open_error_modal("Sem conexão ativa com o servidor para criar o personagem.", name_input)
+		_open_message_modal("Sem conexão ativa com o servidor para criar o personagem.", name_input)
 		return
 
 	_set_busy(true)
-	_show_name_status("Criando personagem...", STATUS_INFO_COLOR)
 	_set_footer_status("Criando '%s'..." % clean_name, DOT_CONNECTING)
 	NetworkClient.send_char_create(
 		GameState.pending_create_slot,
@@ -947,9 +977,8 @@ func _on_char_created(payload: Dictionary) -> void:
 		SceneRouter.go_to("char_select")
 	else:
 		var err_msg := str(payload.get("error", "Não foi possível criar o personagem."))
-		_show_name_status(err_msg, STATUS_ERROR_COLOR)
 		_set_footer_status("Falha na criação", DOT_ERROR)
-		_open_error_modal(err_msg, name_input)
+		_open_message_modal(err_msg, name_input)
 
 
 func _on_back_pressed() -> void:
@@ -967,7 +996,7 @@ func _on_disconnected(_reason: String) -> void:
 func _on_connection_error(message: String) -> void:
 	_set_busy(false)
 	_set_footer_status("Erro de conexão", DOT_ERROR)
-	_open_error_modal(message, name_input)
+	_open_message_modal(message, name_input)
 
 
 # ==============================================================================
@@ -1040,11 +1069,11 @@ func _add_modal_yellow_button(label_text: String, on_pressed: Callable, btn_size
 	return btn
 
 
-func _open_error_modal(message: String, focus_target: Control = null) -> void:
+func _open_message_modal(message: String, focus_target: Control = null) -> void:
 	_return_focus = focus_target
-	modal_dialog.custom_minimum_size = Vector2(396, 214)
-	modal_title_label.text = "Criação de Personagem — Aviso"
-	modal_body_label.text = "[color=#FFE8C2]%s[/color]" % message
+	modal_dialog.custom_minimum_size = Vector2(360, 196)
+	modal_title_label.text = "MENSAGEM"
+	modal_body_label.text = "[center][color=#FFFFFF]%s[/color][/center]" % message
 	_clear_modal_buttons()
 	_add_modal_yellow_button("OK", _close_modal, Vector2(92, 36))
 	modal_overlay.visible = true

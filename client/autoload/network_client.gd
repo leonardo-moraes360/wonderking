@@ -364,6 +364,10 @@ func send_channel_select(world_id: int, channel_id: int) -> int:
 	})
 
 
+func send_channel_leave() -> int:
+	return send_message("channel.leave", {})
+
+
 func send_char_list() -> int:
 	return send_message("char.list", {})
 

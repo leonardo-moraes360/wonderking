@@ -250,6 +250,10 @@ func _is_interactive_control(ctrl: Control) -> bool:
 		return true
 	if ctrl is BaseButton:
 		return not (ctrl as BaseButton).disabled
+	if ctrl is LineEdit:
+		return (ctrl as LineEdit).editable
+	if ctrl is TextEdit:
+		return (ctrl as TextEdit).editable
 	if ctrl is Slider or ctrl is ScrollBar or ctrl is TabBar or ctrl is SpinBox or ctrl is ItemList or ctrl is Tree:
 		return true
 	return false
