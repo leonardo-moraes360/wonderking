@@ -12,7 +12,7 @@ dest_files=["res://.godot/imported/bgm_login.mp3-4c91eec16284615c29358bf000e1462
 
 [params]
 
-loop=false
+loop=true
 loop_offset=0
 bpm=0
 beat_count=0

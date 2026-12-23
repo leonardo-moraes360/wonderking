@@ -12,7 +12,7 @@ dest_files=["res://.godot/imported/bgm_elgaill.mp3-7483c0f4c09232808b0916508c406
 
 [params]
 
-loop=false
+loop=true
 loop_offset=0
 bpm=0
 beat_count=0
